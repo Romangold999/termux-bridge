@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-alternative-tunnel-port-probe-034",
   "sequence": 34,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:33:25.920579+00:00",
+  "heartbeat_at": "2026-11-27T01:33:44.148218+00:00",
   "last_completed_sequence": 33,
   "last_completed_id": "20261127-bridge-proxy-and-network-diagnostic-033"
 }
