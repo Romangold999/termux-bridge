@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-honor-package-dump-probe-096",
   "sequence": 96,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'echo PACKAGE_DUMP; cmd package dump com.hd.live.wallpaper.hd.parallax 2>&1 | head -70; echo PACKAGE_PATH; cmd package path com.hd.live.wallpaper.hd.parallax 2>&1; echo END'"
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'echo PACKAGE_DUMP; cmd package dump com.hd.live.wallpaper.hd.parallax 2>&1 | head -70; echo PACKAGE_PATH; cmd package path com.hd.live.wallpaper.hd.parallax 2>&1; echo END'",
+  "completed_at": "2026-11-27T21:50:16.180936+00:00"
 }
