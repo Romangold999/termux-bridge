@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-adb-status-check-192-168-0-113-110",
-  "sequence": 110,
-  "status": "failed",
-  "started_at": "2026-11-27T22:29:05.347221+00:00",
-  "finished_at": "2026-11-27T22:29:05.507278+00:00",
-  "exit_code": 1,
-  "stdout": "=== DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== MDNS SERVICES ===\nadb: mdns is not supported by this version of adb.\n=== SHARP CHECK ===\ndevice\n=== TARGET CHECK ===\nerror: device '192.168.0.113:38303' not found\n",
+  "id": "20261128-scan-adb-ports-192-168-0-113-111",
+  "sequence": 111,
+  "status": "completed",
+  "started_at": "2026-11-27T22:29:49.163613+00:00",
+  "finished_at": "2026-11-27T22:30:14.902198+00:00",
+  "exit_code": 0,
+  "stdout": "OPEN_PORTS=35103,42013,64660\n=== DEVICES BEFORE ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== SHARP CHECK ===\ndevice\n",
   "stderr": "",
   "error": null
 }
