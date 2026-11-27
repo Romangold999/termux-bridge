@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-termux-boot-inspect-014",
-  "sequence": 14,
-  "status": "completed",
+  "id": "20261127-prepare-termux-boot-script-015",
+  "sequence": 15,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\necho '=== TERMUX BOOT PACKAGE ==='\nif command -v pm >/dev/null 2>&1; then pm list packages | grep -E 'com\\.termux\\.boot|com\\.termux$' || true; else echo 'pm unavailable'; fi\necho '=== BOOT DIRECTORY ==='\nif [ -d \"$HOME/.termux/boot\" ]; then ls -la \"$HOME/.termux/boot\"; else echo 'NO_BOOT_DIRECTORY'; fi\necho '=== TERMUX API COMMANDS ==='\nfor c in termux-wake-lock termux-notification; do command -v \"$c\" || true; done\necho '=== LAUNCHER ==='\nsed -n '1,200p' \"$HOME/.local/bin/pushbridge\"\necho '=== BRIDGE STATUS ==='\npushbridge status\necho '=== TUNNEL PROCESS ==='\nps -A | grep -E 'bridge\\.py|tunnl|ssh' | grep -v grep || true",
+  "command": "set -eu\nmkdir -p \"$HOME/.termux/boot\"\ncat > \"$HOME/.termux/boot/ start-push-bridge\" <<'EOF'\n#!/data/data/com.termux/files/usr/bin/bash\nset -eu\nmkdir -p \"$HOME/.config/termux-push-bridge\"\ntermux-wake-lock >/dev/null 2>&1 || true\n\"$HOME/.local/bin/pushbridge\" start >> \"$HOME/.config/termux-push-bridge/boot.log\" 2>&1\nEOF\nmv \"$HOME/.termux/boot/ start-push-bridge\" \"$HOME/.termux/boot/start-push-bridge\"\nchmod 700 \"$HOME/.termux/boot/start-push-bridge\"\nbash -n \"$HOME/.termux/boot/start-push-bridge\"\necho 'BOOT_SCRIPT_CREATED'\nls -l \"$HOME/.termux/boot/start-push-bridge\"\necho '=== INSTALL SOURCE ==='\ndumpsys package com.termux 2>/dev/null | grep -iE 'installerPackageName|initiatingPackageName|originatingPackageName' | head -n 8 || true\necho '=== COMPANION PACKAGES ==='\npm list packages | grep -E 'com\\.termux\\.(boot|api)' || true\necho '=== BRIDGE STILL RUNNING ==='\npushbridge status",
   "approval": "not_required",
-  "timeout_seconds": 40,
-  "completed_at": "2026-11-27T02:36:06.872732+00:00"
+  "timeout_seconds": 40
 }
