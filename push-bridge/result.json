@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-prepare-termux-boot-script-015",
-  "sequence": 15,
+  "id": "20261127-detect-termux-installer-016",
+  "sequence": 16,
   "status": "completed",
-  "started_at": "2026-11-27T02:36:32.749337+00:00",
-  "finished_at": "2026-11-27T02:36:33.199280+00:00",
+  "started_at": "2026-11-27T02:37:36.984871+00:00",
+  "finished_at": "2026-11-27T02:37:37.341326+00:00",
   "exit_code": 0,
-  "stdout": "BOOT_SCRIPT_CREATED\n-rwx------. 1 u0_a564 u0_a564 224 Nov 27 05:36 /data/data/com.termux/files/home/.termux/boot/start-push-bridge\n=== INSTALL SOURCE ===\n=== COMPANION PACKAGES ===\npackage:com.termux.api\n=== BRIDGE STILL RUNNING ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "stdout": "=== PACKAGE INSTALLER INFO ===\n=== PACKAGE PATH ===\npackage:/data/app/~~VaHmuB2gVAEaqklgk7DC3w==/com.termux-eenIe8xlishLMR0JT8jvsw==/base.apk\n=== APP DETAILS ===\n=== APP STORE PACKAGES ===\npackage:zed.rainxch.githubstore\npackage:io.github.xororz.localdream\npackage:io.github.romanvht.byedpi\npackage:org.fdroid.fdroid\npackage:com.github.android\n=== TERMUX BOOT PREPARED ===\nYES\n=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
