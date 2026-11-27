@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-inspect-post-oidc-logs-050",
-  "sequence": 50,
+  "id": "20261127-final-pushbridge-status-051",
+  "sequence": 51,
   "status": "ready",
   "operation": "shell",
-  "command": "tail -n 18 ~/.config/termux-push-bridge/bridge.log\nexit 0",
+  "command": "pushbridge status\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health\nexit 0",
   "approval": "not_required",
   "timeout_seconds": 25
 }
