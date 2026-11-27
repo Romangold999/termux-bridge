@@ -22,7 +22,7 @@ jobs:
       - name: Send signed event to Termux
         env:
           PUSH_BRIDGE_HMAC: ${{ secrets.PUSH_BRIDGE_HMAC }}
-          PUSH_BRIDGE_URL: https://PENDING-TUNNEL-URL
+          PUSH_BRIDGE_URL: https://fresh-valley-b07ff48b.tunnl.gg
         run: |
           python3 - <<'PY'
           import hashlib, hmac, json, os, secrets, time, urllib.request
