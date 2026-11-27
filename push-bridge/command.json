@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261128-host-honor-fix-087",
-  "sequence": 87,
-  "status": "completed",
+  "id": "20261128-honor-ssh-login-088",
+  "sequence": 88,
+  "status": "pending",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "{ mkdir -p \"$HOME/.cache/honor-setup\"; printf '%s' 'IyEvZGF0YS9kYXRhL2NvbS50ZXJtdXgvZmlsZXMvdXNyL2Jpbi9iYXNoCnNldCAtZXUKS0VZX0ZJTEU9IiRIT01FLy5zc2gvaWRfZWQyNTUxOS5wdWIiCmlmIFsgISAtZiAiJEtFWV9GSUxFIiBdOyB0aGVuIGVjaG8gIlRhbmsyIHB1YmxpYyBrZXkgbm90IGZvdW5kIjsgZXhpdCAxOyBmaQpLRVk9IiQoY2F0ICIkS0VZX0ZJTEUiKSIKU1NIX0RJUj0iJEhPTUUvLnNzaCIKQVVUSD0iJFNTSF9ESVIvYXV0aG9yaXplZF9rZXlzIgpta2RpciAtcCAiJFNTSF9ESVIiCmNobW9kIDcwMCAiJFNTSF9ESVIiCnRvdWNoICIkQVVUSCIKY2htb2QgNjAwICIkQVVUSCIKaWYgISBncmVwIC1GcXggIiRLRVkiICIkQVVUSCI7IHRoZW4gcHJpbnRmICclc1xuJyAiJEtFWSIgPj4gIiRBVVRIIjsgZmkKZWNobyAiPT09IEhPTk9SIFNTSCBLRVkgU0VUVVAgPT09IgplY2hvICJVc2VyOiAkKHdob2FtaSkiCmVjaG8gIkhvbWU6ICRIT01FIgplY2hvICJBdXRob3JpemVkIGtleXM6ICRBVVRIIgplY2hvICI9PT0gS0VZIEZJTkdFUlBSSU5UUyA9PT0iCnNzaC1rZXlnZW4gLWxmICIkQVVUSCIgMj4mMSB8fCB0cnVlCmVjaG8gIj09PSBTU0hEIFNUQVRVUyA9PT0iCmlmICEgcGdyZXAgLWFmICdzc2hkJyA+L2Rldi9udWxsIDI+JjE7IHRoZW4gc3NoZDsgc2xlZXAgMTsgZmkKcGdyZXAgLWFmICdzc2hkJyB8fCB0cnVlCmVjaG8gIlNldHVwIGZpbmlzaGVkLiBFeGlzdGluZyBhdXRob3JpemVkX2tleXMgZW50cmllcyB3ZXJlIHByZXNlcnZlZC4iCg==' | base64 -d > \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; chmod 644 \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; echo '=== SCRIPT SIZE ==='; wc -c \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; echo '=== TANK2 WIFI IP ==='; getprop dhcp.wlan0.ipaddress; getprop dhcp.wlan0.gateway; echo '=== START HTTP SERVER ==='; (nohup python -m http.server 8765 --bind 0.0.0.0 --directory \"$HOME/.cache/honor-setup\" >/dev/null 2>&1 </dev/null &); sleep 2; echo '=== HTTP CHECK ==='; curl -sS --max-time 3 http://127.0.0.1:8765/fix_honor_ssh_key.sh | head -n 2; }",
-  "completed_at": "2026-11-27T21:29:09.093761+00:00"
+  "command": "echo '=== HONOR SSH LOGIN ==='\nssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'printf \"HONOR_TERMUX_REACHED\\\\n\"; whoami; printf \"HOME=%s\\\\n\" \"$HOME\"; uname -a'\nrc=$?\necho \"ssh_exit_code=$rc\"\nexit 0"
 }
