@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "idle",
-  "command_id": null,
-  "sequence": null,
-  "detail": "polling",
+  "phase": "received",
+  "command_id": "20261127-bridge-cloudflared-availability-019",
+  "sequence": 19,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:19:41.171232+00:00",
+  "heartbeat_at": "2026-11-27T01:19:59.481643+00:00",
   "last_completed_sequence": 18,
   "last_completed_id": "20261127-bridge-tunnel-readiness-018"
 }
