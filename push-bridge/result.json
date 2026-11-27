@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-test-adb-open-ports-192-168-0-113-107",
-  "sequence": 107,
+  "id": "20261128-retry-adb-offline-192-168-0-113-108",
+  "sequence": 108,
   "status": "completed",
-  "started_at": "2026-11-27T22:19:36.058059+00:00",
-  "finished_at": "2026-11-27T22:19:52.988087+00:00",
+  "started_at": "2026-11-27T22:22:01.536476+00:00",
+  "finished_at": "2026-11-27T22:22:04.793317+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB CONNECT 35103 ===\nfailed to connect to 192.168.0.113:35103\n=== ADB CONNECT 42013 ===\nfailed to connect to 192.168.0.113:42013\n=== DEVICE LIST ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n192.168.0.113:42013    offline transport_id:4\n\n=== TCP SERVICE BANNERS ===\n35103 TimeoutError timed out\n42013 TimeoutError timed out\n",
-  "stderr": "",
+  "stdout": "=== RECONNECT OFFLINE ===\nreconnecting 192.168.0.113:42013\n=== DEVICE STATE ===\n=== SHELL TEST ===\n=== DEVICE LIST ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== SERVER TRACKING ===\nusb_backend: NATIVE\nmdns_backend: LIBADBMDNS\nversion: \"37.0.0p1\"\nbuild: \"android-tools\"\nexecutable_absolute_path: \"/data/data/com.termux/files/usr/bin/adb\"\nlog_absolute_path: \"/data/data/com.termux/files/usr/tmp/adb.10564.log\"\nos: \"Linux 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 (aarch64)\"\ntrace_level: \"\"\nburst_mode: false\nmdns_enabled: true\nkeystore_path: \"/data/data/com.termux/files/home/.android/adbkey\"\nknown_hosts_path: \"/data/data/com.termux/files/home/.android/adb_known_hosts.pb\"\n",
+  "stderr": "error: device '192.168.0.113:42013' not found\nadb: device '192.168.0.113:42013' not found\n",
   "error": null
 }
