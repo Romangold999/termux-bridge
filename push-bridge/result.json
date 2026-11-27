@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-infinix-torch-verify-121",
-  "sequence": 121,
+  "id": "20261128-infinix-torch-final-confirm-122",
+  "sequence": 122,
   "status": "completed",
-  "started_at": "2026-11-27T22:38:23.128784+00:00",
-  "finished_at": "2026-11-27T22:38:26.780730+00:00",
+  "started_at": "2026-11-27T22:38:51.725689+00:00",
+  "finished_at": "2026-11-27T22:39:00.547299+00:00",
   "exit_code": 0,
-  "stdout": "=== FLASHLIGHT TILE CURRENT STATE ===\n=== CAMERA TORCH CLIENTS ===\n=== FLASHLIGHT GLOBAL SETTINGS ===\n0\n",
+  "stdout": "=== FLASHLIGHT SWITCH XML ===\n<node index=\"2\" text=\"Выкл\" resource-id=\"\" class=\"android.widget.Switch\" package=\"com.android.systemui\" content-desc=\"Фонарик\" checkable=\"true\" checked=\"false\" clickable=\"true\" enabled=\"true\" focusable=\"true\" focused=\"false\" scrollable=\"false\" long-clickable=\"true\" password=\"false\" selected=\"false\" bounds=\"[540,1107][762,1326]\">\n<node index=\"0\" text=\"\" resource-id=\"\" class=\"android.widget.FrameLayout\" package=\"com.android.systemui\" content-desc=\"Фонарик\" checkable=\"false\" checked=\"false\" clickable=\"true\" enabled=\"true\" focusable=\"true\" focused=\"false\" scrollable=\"false\" long-clickable=\"true\" password=\"false\" selected=\"false\" bounds=\"[564,1125][738,1299]\">\n=== STATE VIA CAMERA SERVICE ===\n",
   "stderr": "",
   "error": null
 }
