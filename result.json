@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-bridge-graceful-stop-fix-006",
-  "sequence": 6,
+  "id": "20261127-bridge-graceful-stop-apply-007",
+  "sequence": 7,
   "status": "completed",
-  "started_at": "2026-11-27T00:56:42.275979+00:00",
-  "finished_at": "2026-11-27T00:56:42.396869+00:00",
+  "started_at": "2026-11-27T00:57:12.151762+00:00",
+  "finished_at": "2026-11-27T00:57:12.279154+00:00",
   "exit_code": 0,
-  "stdout": "--- execute body ---\n 189     print(\"Выполняю:\", task_id)\n 190     status, code, error = \"completed\", 0, None\n 191     try:\n 192         with open(LOG_OUT, \"w\", encoding=\"utf-8\") as fo, open(LOG_ERR, \"w\", encoding=\"utf-8\") as fe:\n 193             p = subprocess.Popen(command, shell=True,\n 194                 executable=\"/data/data/com.termux/files/usr/bin/bash\",\n 195                 cwd=HOME, stdout=fo, stderr=fe, text=True, start_new_session=True)\n 196             deadline = time.monotonic() + timeout\n 197             last_heartbeat = time.monotonic()\n 198             while p.poll() is None:\n 199                 if time.monotonic() >= deadline:\n 200                     try:\n 201                         os.killpg(p.pid, signal.SIGTERM)\n 202                         p.wait(timeout=5)\n 203                     except Exception:\n 204                         try: os.killpg(p.pid, signal.SIGKILL)\n 205                         except Exception: pass\n 206                     status, code = \"timeout\", -1\n 207                     error = \"Превышено время выполнения: %s секунд\" % timeout\n 208                     break\n 209                 if time.monotonic() - last_heartbeat >= HEARTBEAT_SECONDS:\n 210                     safe_state(\"running\", task_id, seq, \"still_running\")\n 211                     last_heartbeat = time.monotonic()\n 212                 time.sleep(1)\n 213             if status != \"timeout\":\n 214                 code = p.returncode\n 215                 status = \"completed\" if code == 0 else \"failed\"\n 216         with open(LOG_OUT, encoding=\"utf-8\", errors=\"replace\") as f:\n 217             out = f.read()\n 218         with open(LOG_ERR, encoding=\"utf-8\", errors=\"replace\") as f:\n 219             err = f.read()\n 220     except Exception as e:\n 221         out, err, code, status, error = \"\", \"\", -1, \"failed\", str(e)\n 222     return make_result(task_id, seq, status, started, code, out, err, error)\n 223 \n 224 print(\"Termux Bridge v2 — защищённый однокомандный режим\")\n 225 print(\"Репозиторий:\", REPO)\n 226 print(\"Опрос:\", POLL, \"сек.; heartbeat:\", HEARTBEAT_SECONDS, \"сек.\")\n 227 print(\"Ожидаю command.json. Для остановки нажми CTRL+C.\")\n 228 \n",
+  "stdout": "GRACEFUL_STOP_PATCH_APPLIED\nSYNTAX_OK\n",
   "stderr": "",
   "error": null
 }
