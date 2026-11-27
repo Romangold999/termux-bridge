@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-check-001",
-  "sequence": 1,
-  "status": "acknowledged",
+  "id": "20261127-bridge-audit-002",
+  "sequence": 2,
+  "status": "ready",
   "operation": "shell",
-  "command": "printf 'BRIDGE_OK\\n'; printf 'DEVICE: '; uname -a; printf 'POLL_INTERVAL: '; python -c \"import json,os; p=os.path.expanduser('~/.config/termux-bridge/config.json'); print(json.load(open(p))['poll_interval'])\"",
+  "command": "printf '%s\\n' '=== BRIDGE SCRIPT ==='; sed -n '1,280p' \"$HOME/termux-bridge.py\"; printf '%s\\n' '=== SAFE CONFIG SUMMARY ==='; python - <<'PY'\nimport json,os,stat,datetime\np=os.path.expanduser('~/.config/termux-bridge/config.json')\nd=json.load(open(p,encoding='utf-8'))\nprint('repository:',d.get('repository'))\nprint('poll_interval:',d.get('poll_interval'))\nprint('token_present:',bool(d.get('token')))\nprint('config_mode:',oct(stat.S_IMODE(os.stat(p).st_mode)))\nprint('utc_now:',datetime.datetime.now(datetime.timezone.utc).isoformat())\nPY\nprintf '%s\\n' '=== LOCAL STATE ==='; cat \"$HOME/.config/termux-bridge/state.json\" 2>/dev/null || true; printf '%s\\n' '=== PROCESS ==='; ps -A | grep -E '[t]ermux-bridge|[p]ython.*termux-bridge' || true",
   "approval": "not_required",
-  "created_at": "2026-11-27T00:40:00Z",
-  "timeout_seconds": 30,
-  "acknowledged_at": "2026-11-27T00:41:30Z"
+  "created_at": "2026-11-27T00:43:45Z",
+  "timeout_seconds": 30
 }
