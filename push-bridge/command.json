@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "id": "push-bridge-idle",
-  "sequence": 0,
-  "status": "idle",
-  "command": "",
-  "timeout_seconds": 300,
-  "approval": "not_required"
+  "id": "20261127-oidc-roundtrip-test-001",
+  "sequence": 1,
+  "status": "ready",
+  "operation": "shell",
+  "command": "echo PUSH_OIDC_ROUNDTRIP_OK\n date -u '+%Y-%m-%dT%H:%M:%SZ'\necho 'PHONE_EXECUTION_CONFIRMED'",
+  "approval": "not_required",
+  "timeout_seconds": 30
 }
