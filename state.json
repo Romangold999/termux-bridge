@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "idle",
-  "command_id": null,
-  "sequence": null,
-  "detail": "polling",
+  "phase": "received",
+  "command_id": "20261127-tunnl-hostkey-preflight-038",
+  "sequence": 38,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:44:56.372985+00:00",
+  "heartbeat_at": "2026-11-27T01:45:28.051150+00:00",
   "last_completed_sequence": 37,
   "last_completed_id": "20261127-bridge-localhostrun-public-probe-037"
 }
