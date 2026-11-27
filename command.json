@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-self-restart-008",
-  "sequence": 8,
+  "id": "20261127-bridge-process-check-009",
+  "sequence": 9,
   "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport os, subprocess, sys, time\nbridge_pid = os.getppid()\nscript = r'''import os, signal, subprocess, sys, time\npid = int(sys.argv[1])\nlog = os.path.expanduser(\"~/.config/termux-bridge/restart.log\")\ntime.sleep(2)\ntry:\n    os.kill(pid, signal.SIGINT)\nexcept ProcessLookupError:\n    pass\nfor _ in range(40):\n    try:\n        os.kill(pid, 0)\n    except ProcessLookupError:\n        break\n    time.sleep(0.5)\nelse:\n    with open(log, \"a\") as f: f.write(\"Old bridge did not exit; restart aborted\\\\n\")\n    raise SystemExit(2)\nwith open(log, \"a\") as f: f.write(time.strftime(\"%Y-%m-%d %H:%M:%S\") + \" restarting bridge\\\\n\")\nwith open(log, \"a\") as f:\n    subprocess.Popen([sys.executable, os.path.expanduser(\"~/termux-bridge.py\")], stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)\n'''\nsubprocess.Popen([sys.executable, \"-c\", script, str(bridge_pid)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, close_fds=True)\nprint(\"RESTART_SUPERVISOR_STARTED\")\nprint(\"OLD_BRIDGE_PID\", bridge_pid)\nprint(\"SUPERVISOR_WILL_SEND_CTRL_C_AND_RELAUNCH\")\nPY",
+  "command": "echo '--- bridge processes ---'; pgrep -af 'termux-bridge.py' || true; echo '--- python processes ---'; ps -A -o PID,PPID,ARGS | grep -E 'termux-bridge|python' | grep -v grep; echo '--- restart log ---'; cat \"$HOME/.config/termux-bridge/restart.log\" 2>/dev/null || true",
   "approval": "not_required",
-  "created_at": "2026-11-27T00:58:40Z",
+  "created_at": "2026-11-27T00:59:30Z",
   "timeout_seconds": 30
 }
