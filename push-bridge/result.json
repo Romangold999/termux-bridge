@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-clean-draft-148",
-  "sequence": 148,
+  "id": "20261128-max-papa-verify-header-149",
+  "sequence": 149,
   "status": "completed",
-  "started_at": "2026-11-27T23:10:59.442903+00:00",
-  "finished_at": "2026-11-27T23:11:09.907995+00:00",
+  "started_at": "2026-11-27T23:11:31.365498+00:00",
+  "finished_at": "2026-11-27T23:11:34.008640+00:00",
   "exit_code": 0,
-  "stdout": "device\ncomposer='Сообщение'\n",
+  "stdout": "text= desc=Папа. Вчера в 20:01 bounds=[0,120][1080,312]\ntext= desc=Назад bounds=[12,156][132,276]\ntext=Папа desc= bounds=[288,163][407,222]\ntext=Вчера в 20:01 desc= bounds=[288,222][544,268]\ntext= desc=Аудиозвонок bounds=[660,156][780,276]\ntext= desc=Видеозвонок bounds=[804,156][924,276]\ntext= desc=Ваше сообщение. Посмотрите до конца.. Отправлено 18 ноября в 17:07. Прочитано. bounds=[0,312][1080,346]\ntext= desc=Ваше сообщение. Только что наткнулся на потрясающее видео в Likee!\nhttps://l.likee.video/v/TWKtPk\n\nНажмите на ссылку ниже, чтобы скачать Likee и открыть для себя больше интересных видео👇👇👇\n https://likee.onelink.me/FvnB/max. Отправлено 18 ноября в 17:07. Прочитано. bounds=[0,346][1080,1434]\ntext= desc=https://l.likee.video/v/TWKtPk bounds=[288,497][966,556]\n",
   "stderr": "",
   "error": null
 }
