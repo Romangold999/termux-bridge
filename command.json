@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261127-bridge-graceful-stop-fix-006",
   "sequence": 6,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nfrom pathlib import Path\np=Path.home()/\"termux-bridge.py\"\ns=p.read_text(encoding=\"utf-8\")\nlines=s.splitlines()\nprint(\"--- execute body ---\")\nfor i in range(188,min(228,len(lines))): print(\"%4d %s\"%(i+1,lines[i]))\nPY",
   "approval": "not_required",
   "created_at": "2026-11-27T00:56:40Z",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "acknowledged_at": "2026-11-27T00:56:55Z"
 }
