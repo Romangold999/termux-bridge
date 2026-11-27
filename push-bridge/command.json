@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-max-papa-verify-header-149",
   "sequence": 149,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 20,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-header.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-header.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib; b=a.get(\"bounds\",\"\");\n if b and int(b.split(\",\")[1].split(\"][\")[0])<500 and (a.get(\"text\") or a.get(\"content-desc\")): print(\"text=\"+a.get(\"text\",\"\")+\" desc=\"+a.get(\"content-desc\",\"\")+\" bounds=\"+b)' | head -25"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-header.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-header.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib; b=a.get(\"bounds\",\"\");\n if b and int(b.split(\",\")[1].split(\"][\")[0])<500 and (a.get(\"text\") or a.get(\"content-desc\")): print(\"text=\"+a.get(\"text\",\"\")+\" desc=\"+a.get(\"content-desc\",\"\")+\" bounds=\"+b)' | head -25",
+  "completed_at": "2026-11-27T23:11:34.008640+00:00"
 }
