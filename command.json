@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-termux-ca-certs-026",
-  "sequence": 26,
-  "status": "acknowledged",
+  "id": "20261127-bridge-cloudflared-ca-bundle-027",
+  "sequence": 27,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\necho \"TERMUX_CERT_FILES\"\nfor p in \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/ssl/cert.pem\" \"$PREFIX/etc/ssl/certs/ca-certificates.crt\" \"$PREFIX/etc/tls/certificates\"; do\n if [ -f \"$p\" ]; then ls -l \"$p\"; head -2 \"$p\" 2>/dev/null || true; fi\ndone\necho \"TERMUX_CA_PACKAGES\"\npkg list-installed 2>/dev/null | grep -E 'ca-certificates|openssl' || true\necho \"PROOT_BINDS_TEST\"\nproot -b \"$PREFIX/etc/tls/cert.pem:/etc/ssl/cert.pem\" /system/bin/sh -c 'test -s /etc/ssl/cert.pem && echo CERT_BIND_OK || echo CERT_BIND_FAILED' 2>&1 || true\necho \"CERT_DIAGNOSTIC_DONE\"",
+  "command": "set -eu\nBASE=\"$HOME/.config/termux-bridge/tunnel-test\"\nTOKEN=\"$(cat \"$BASE/path-token\")\"\nif ! curl -fsS --max-time 3 \"http://127.0.0.1:18765/health/$TOKEN\" >/dev/null 2>&1; then\n echo \"LOCAL_SERVER_NOT_RESPONDING\"\n exit 4\nfi\necho \"LOCAL_SERVER_OK\"\necho \"Starting cloudflared with Termux DNS and trusted CA bundle...\"\nnohup env SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\" SSL_CERT_DIR=\"$PREFIX/etc/tls\" proot -b \"$PREFIX/etc/resolv.conf:/etc/resolv.conf\" -b \"$PREFIX/etc/hosts:/etc/hosts\" \"$HOME/.local/bin/cloudflared\" tunnel --no-autoupdate --url http://127.0.0.1:18765 > \"$BASE/cloudflared.log\" 2>&1 < /dev/null &\nCPID=$!\nsleep 12\nif ! kill -0 \"$CPID\" 2>/dev/null; then\n echo \"CLOUDFLARED_PROCESS_DIED\"\n tail -60 \"$BASE/cloudflared.log\"\n exit 2\nfi\nURL=\"$(grep -Eo 'https://[a-zA-Z0-9-]+\\.trycloudflare\\.com' \"$BASE/cloudflared.log\" | head -1 || true)\"\nif [ -z \"$URL\" ]; then\n echo \"TUNNEL_URL_NOT_FOUND\"\n tail -60 \"$BASE/cloudflared.log\"\n exit 3\nfi\nprintf '{\"cloudflared_pid\":%s,\"url\":\"%s\"}\\n' \"$CPID\" \"$URL\" > \"$BASE/pids.json\"\nchmod 600 \"$BASE/pids.json\"\necho \"CLOUDFLARED_PID=$CPID\"\necho \"PUBLIC_TEST_URL=$URL/health/$TOKEN\"\necho \"QUICK_TUNNEL_CREATED\"",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:27:49.146Z",
-  "timeout_seconds": 30
+  "created_at": "2026-11-27T01:28:22.505Z",
+  "timeout_seconds": 50
 }
