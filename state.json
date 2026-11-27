@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "received",
   "command_id": "20261127-bridge-process-tree-014",
   "sequence": 14,
-  "detail": "command_started",
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:06:32.258141+00:00",
+  "heartbeat_at": "2026-11-27T01:06:31.294202+00:00",
   "last_completed_sequence": 13,
   "last_completed_id": "20261127-bridge-process-audit-013"
 }
