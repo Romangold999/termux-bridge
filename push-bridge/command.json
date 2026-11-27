@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-retry-adb-offline-192-168-0-113-108",
   "sequence": 108,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nTARGET=192.168.0.113:42013\necho '=== RECONNECT OFFLINE ==='\n$ADB reconnect offline\nsleep 3\necho '=== DEVICE STATE ==='\n$ADB -s $TARGET get-state\necho '=== SHELL TEST ==='\n$ADB -s $TARGET shell getprop ro.build.version.release\necho '=== DEVICE LIST ==='\n$ADB devices -l\necho '=== SERVER TRACKING ==='\n$ADB server-status 2>&1\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nTARGET=192.168.0.113:42013\necho '=== RECONNECT OFFLINE ==='\n$ADB reconnect offline\nsleep 3\necho '=== DEVICE STATE ==='\n$ADB -s $TARGET get-state\necho '=== SHELL TEST ==='\n$ADB -s $TARGET shell getprop ro.build.version.release\necho '=== DEVICE LIST ==='\n$ADB devices -l\necho '=== SERVER TRACKING ==='\n$ADB server-status 2>&1\n",
+  "completed_at": "2026-11-27T22:22:04.793317+00:00"
 }
