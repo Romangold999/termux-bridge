@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-test-adb-open-ports-192-168-0-113-107",
   "sequence": 107,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\necho '=== ADB CONNECT 35103 ==='\n$ADB connect 192.168.0.113:35103\necho '=== ADB CONNECT 42013 ==='\n$ADB connect 192.168.0.113:42013\necho '=== DEVICE LIST ==='\n$ADB devices -l\necho '=== TCP SERVICE BANNERS ==='\npython - <<'PY'\nimport socket\nfor p in (35103,42013):\n try:\n  s=socket.create_connection(('192.168.0.113',p),timeout=3)\n  s.settimeout(3)\n  print(p,'connected; initial=',repr(s.recv(256)))\n  s.close()\n except Exception as e: print(p,type(e).__name__,str(e))\nPY\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\necho '=== ADB CONNECT 35103 ==='\n$ADB connect 192.168.0.113:35103\necho '=== ADB CONNECT 42013 ==='\n$ADB connect 192.168.0.113:42013\necho '=== DEVICE LIST ==='\n$ADB devices -l\necho '=== TCP SERVICE BANNERS ==='\npython - <<'PY'\nimport socket\nfor p in (35103,42013):\n try:\n  s=socket.create_connection(('192.168.0.113',p),timeout=3)\n  s.settimeout(3)\n  print(p,'connected; initial=',repr(s.recv(256)))\n  s.close()\n except Exception as e: print(p,type(e).__name__,str(e))\nPY\n",
+  "completed_at": "2026-11-27T22:19:52.988087+00:00"
 }
