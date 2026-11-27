@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-inspect-old-bridge-process-002",
   "sequence": 2,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "echo '=== PROCESS MATCHES ==='\npgrep -af 'termux-bridge|bridge.py|pushbridge' || true\necho '=== PYTHON PROCESSES ==='\nps -A -o PID,PPID,ARGS | grep -E 'python|bridge' | grep -v grep || true\necho '=== BOOT FILES ==='\nfind ~/.termux/boot ~/.config/systemd ~/.config/autostart -maxdepth 2 -type f 2>/dev/null | sort || true\necho '=== SERVICES ==='\ncommand -v sv >/dev/null 2>&1 && sv status ~/.config/service/* 2>/dev/null || true\necho '=== PROCESS MANAGER ==='\nls -la ~/.termux/boot 2>/dev/null || true\n",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:10:10.637896+00:00"
 }
