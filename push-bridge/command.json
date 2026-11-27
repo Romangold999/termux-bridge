@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-infinix-max-search-papa-133",
   "sequence": 133,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 35,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== TAP SEARCH ==='\n$ADB -s \"$D\" shell input tap 852 198\nsleep 2\necho '=== SEARCH UI ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-search.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-search.xml | tr '>' '>\\n' | grep -E 'text=|content-desc=|EditText|bounds=' | head -55"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== TAP SEARCH ==='\n$ADB -s \"$D\" shell input tap 852 198\nsleep 2\necho '=== SEARCH UI ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-search.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-search.xml | tr '>' '>\\n' | grep -E 'text=|content-desc=|EditText|bounds=' | head -55",
+  "completed_at": "2026-11-27T23:00:47.058089+00:00"
 }
