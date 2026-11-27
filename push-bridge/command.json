@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-check-termux-link-033",
   "sequence": 33,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "echo '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== LOCAL LISTENER ==='\ncurl -sS --max-time 3 http://127.0.0.1:18766/health 2>&1 || true\necho\necho '=== DAEMON PROCESS ==='\nps -A 2>/dev/null | grep -E '[b]ridge.py|[p]ushbridge' | head -10 || true\n"
+  "command": "echo '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== LOCAL LISTENER ==='\ncurl -sS --max-time 3 http://127.0.0.1:18766/health 2>&1 || true\necho\necho '=== DAEMON PROCESS ==='\nps -A 2>/dev/null | grep -E '[b]ridge.py|[p]ushbridge' | head -10 || true\n",
+  "completed_at": "2026-11-27T08:29:01.929788+00:00"
 }
