@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-tv-anoki-state-066",
-  "sequence": 66,
-  "status": "completed",
+  "id": "20261127-tv-anoki-menu-067",
+  "sequence": 67,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== PACKAGE ENABLED/DISABLED LIST ==='\n$A shell pm list packages -d 2>&1 | grep -i -E 'anoki|package:'\necho '=== PACKAGE ENABLED LIST CHECK ==='\n$A shell pm list packages -e 2>&1 | grep -i anoki\necho '=== PACKAGE ENABLED SETTING ==='\n$A shell cmd package get-application-enabled-setting tv.anoki.acr.controller 2>&1\necho '=== ACR PROCESS STILL RUNNING ==='\n$A shell ps -A 2>&1 | grep -i 'tv.anoki.acr.controller'\necho '=== PRECISE UID 10070 NETSTATS BLOCKS ==='\n$A shell dumpsys netstats detail 2>&1 | awk '/uid=10070 /{p=1; print; next} p && /uid=[0-9]+ /{p=0} p{print}' | head -n 260\necho '=== UID 10070 TRAFFIC TOTALS FROM HISTORY ==='\n$A shell dumpsys netstats detail 2>&1 | awk '/uid=10070 /{p=1; next} p && /uid=[0-9]+ /{p=0} p && /rb=[0-9]+/ {for(i=1;i<=NF;i++){if($i ~ /^rb=/){x=$i;sub(\"rb=\",\"\",x);rx+=x} if($i ~ /^tb=/){x=$i;sub(\"tb=\",\"\",x);tx+=x} if($i ~ /^rp=/){x=$i;sub(\"rp=\",\"\",x);rp+=x} if($i ~ /^tp=/){x=$i;sub(\"tp=\",\"\",x);tp+=x}}} END{printf \"RX=%d bytes (%.2f MiB), TX=%d bytes (%.2f MiB), RX packets=%d, TX packets=%d\\n\",rx,rx/1048576,tx,tx/1048576,rp,tp}'\necho '=== UID 10070 APP OPS ==='\n$A shell cmd appops get tv.anoki.acr.controller 2>&1 | head -n 120\n",
-  "completed_at": "2026-11-27T19:35:22.221576+00:00"
+  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== CURRENT UI ==='\n$A shell dumpsys window 2>&1 | grep -E 'mCurrentFocus|mFocusedApp' | head -n 10\necho '=== LAUNCH SETTINGS ==='\n$A shell am start -a android.settings.SETTINGS 2>&1\nsleep 2\necho '=== FOCUSED WINDOW ==='\n$A shell dumpsys window 2>&1 | grep -E 'mCurrentFocus|mFocusedApp' | head -n 10\necho '=== UI HIERARCHY ==='\n$A shell uiautomator dump /sdcard/window.xml 2>&1\n$A shell cat /sdcard/window.xml 2>&1 | head -c 14000\necho\necho '=== SETTINGS ACTIVITIES MATCHING LEGAL/PRIVACY/ABOUT ==='\n$A shell dumpsys package com.android.tv.settings 2>&1 | grep -i -C 2 -E 'Legal|Privacy|AboutActivity|DeviceInfo|SettingsActivity' | head -n 160\n"
 }
