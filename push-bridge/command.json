@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-filesystem-roundtrip-test-005",
   "sequence": 5,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\nD=\"$(mktemp -d \"$HOME/.cache/pushbridge-fs-test.XXXXXX\")\"\ntrap 'rm -rf \"$D\"' EXIT\nprintf 'PUSH_BRIDGE_FILESYSTEM_OK\\nAndroid Termux file round-trip verified\\n' > \"$D/test.txt\"\necho '=== FILE CONTENT ==='\ncat \"$D/test.txt\"\nprintf 'PUSH_BRIDGE_FILESYSTEM_OK\\nAndroid Termux file round-trip verified\\n' | cmp - \"$D/test.txt\"\necho '=== READ/COMPARE ==='\necho 'CONTENT_MATCH=YES'\nrm \"$D/test.txt\"\ntest ! -e \"$D/test.txt\"\necho '=== DELETE ==='\necho 'FILE_DELETED=YES'\nrmdir \"$D\"\ntrap - EXIT\necho 'FILESYSTEM_TEST=PASSED'",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:16:11.347046+00:00"
 }
