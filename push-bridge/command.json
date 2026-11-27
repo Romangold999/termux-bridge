@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-check-gh-cli-041",
-  "sequence": 41,
-  "status": "completed",
+  "id": "20261127-rename-public-project-042",
+  "sequence": 42,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '%s\\n' '=== GH CLI ==='\ncommand -v gh || true\nif command -v gh >/dev/null 2>&1; then gh --version | head -n 1; printf '%s\\n' '=== GH AUTH ==='; gh auth status 2>&1; else echo 'GH_NOT_INSTALLED'; fi\nprintf '%s\\n' '=== PYTHON ==='\npython --version 2>&1 || python3 --version 2>&1 || true",
-  "completed_at": "2026-11-27T14:21:38.715645+00:00"
+  "command": "set -eu\nprintf '%s\\n' '=== RENAMING REPOSITORY ==='\ngh api --method PATCH repos/Romangold999/Android-Remote-Bridge -f name='ChatGPT-Remote-Hands' -f description='Give ChatGPT remote access to your personal Android device through a secure, self-hosted Termux bridge.' --jq '{full_name, name, description, html_url}'\nprintf '%s\\n' '=== VERIFYING NEW REPOSITORY ==='\ngh api repos/Romangold999/ChatGPT-Remote-Hands --jq '{full_name, name, description, html_url, default_branch, private}'"
 }
