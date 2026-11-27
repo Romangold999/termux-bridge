@@ -4,10 +4,10 @@
   "phase": "idle",
   "command_id": null,
   "sequence": null,
-  "detail": "waiting_for_ready_command",
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:03:17.765039+00:00",
+  "heartbeat_at": "2026-11-27T01:03:19.936446+00:00",
   "last_completed_sequence": 12,
   "last_completed_id": "20261127-bridge-single-instance-recovery-012"
 }
