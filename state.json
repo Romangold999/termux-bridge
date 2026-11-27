@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-tunnl-hostkey-preflight-038",
-  "sequence": 38,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:45:39.306701+00:00",
-  "last_completed_sequence": 37,
-  "last_completed_id": "20261127-bridge-localhostrun-public-probe-037"
+  "heartbeat_at": "2026-11-27T01:45:42.731487+00:00",
+  "last_completed_sequence": 38,
+  "last_completed_id": "20261127-tunnl-hostkey-preflight-038"
 }
