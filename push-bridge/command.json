@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-open-leps-via-termux-url-171",
-  "sequence": 171,
-  "status": "completed",
+  "id": "20261128-local-tank2-only-open-youtube-172",
+  "sequence": 172,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 25,
-  "command": "set -e\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\nprintf 'HOST='; getprop ro.product.model\nprintf '%s\\n' '=== termux-open-url implementation ==='\nhead -n 80 \"$(command -v termux-open-url)\" 2>&1 || true\nprintf '%s\\n' '=== OPEN URL ==='\ntermux-open-url \"$URL\"\nprintf '%s\\n' 'termux-open-url returned successfully'\nsleep 2\nprintf '%s\\n' '=== RECENT LOGCAT ==='\nlogcat -d -t 800 2>/dev/null | grep -iE 'Background activity start|BackgroundActivityStart|START u[0-9]|youtube|ActivityTaskManager' | tail -n 50 || true\n",
-  "completed_at": "2026-11-27T23:41:48.310588+00:00"
+  "timeout_seconds": 30,
+  "command": "set +e\nprintf '%s\\n' '=== LOCAL TERMUX HOST ==='\nprintf 'MODEL='; getprop ro.product.model\nprintf 'DEVICE='; getprop ro.product.device\nprintf '%s\\n' '=== DISCONNECT ALL EXTERNAL ADB TARGETS ==='\nif command -v adb >/dev/null 2>&1; then adb disconnect 2>&1; adb devices -l 2>&1; else echo 'adb command not installed in Termux; no ADB targets to disconnect from this shell'; fi\nprintf '%s\\n' '=== OPEN EXACT VIDEO IN YOUTUBE APP ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\ntermux-open-url \"$URL\" com.google.android.youtube 2>&1\nRC=$?\nprintf 'OPEN_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== RESOLVE YOUTUBE HANDLER ==='\npm resolve-activity --brief -a android.intent.action.VIEW -d \"$URL\" 2>&1 | tail -n 12\nexit \"$RC\"\n"
 }
