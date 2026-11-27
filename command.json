@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-cloudflared-availability-019",
-  "sequence": 19,
-  "status": "acknowledged",
+  "id": "20261127-bridge-cloudflared-release-020",
+  "sequence": 20,
+  "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport subprocess, shutil\nprint(\"CLOUDFLARED_INSTALLABILITY_BEGIN\")\ndef run(args,timeout=25):\n    try:\n        p=subprocess.run(args,capture_output=True,text=True,timeout=timeout)\n        out=(p.stdout+\"\\n\"+p.stderr).strip()\n        print(\"CMD\", \" \".join(args), \"EXIT\",p.returncode)\n        print(out[:3000] if out else \"(no output)\")\n    except Exception as e: print(\"CMD_ERROR\", \" \".join(args), type(e).__name__,str(e))\nif shutil.which(\"pkg\"):\n    run([\"pkg\",\"search\",\"cloudflared\"],30)\nelse: print(\"pkg: NOT_FOUND\")\nif shutil.which(\"curl\"):\n    run([\"curl\",\"-ILsS\",\"--max-time\",\"15\",\"https://github.com/cloudflare/cloudflared/releases/latest\"],18)\n    run([\"curl\",\"-ILsS\",\"--max-time\",\"15\",\"https://pkg.cloudflare.com\"],18)\nprint(\"CLOUDFLARED_INSTALLABILITY_END\")\nPY",
+  "command": "python - <<'PY'\nimport json, urllib.request\nurl=\"https://api.github.com/repos/cloudflare/cloudflared/releases/latest\"\nreq=urllib.request.Request(url,headers={\"User-Agent\":\"TermuxBridge\",\"Accept\":\"application/vnd.github+json\"})\ntry:\n with urllib.request.urlopen(req,timeout=20) as r: data=json.load(r)\n print(\"RELEASE_TAG:\",data.get(\"tag_name\"))\n for a in data.get(\"assets\",[]):\n  n=a.get(\"name\",\"\")\n  if \"linux-arm64\" in n.lower() or \"checksums\" in n.lower() or \"sha256\" in n.lower():\n   print(\"ASSET:\",n)\n   print(\"URL:\",a.get(\"browser_download_url\"))\n   print(\"SIZE:\",a.get(\"size\"))\n   print(\"DIGEST:\",a.get(\"digest\"))\nexcept Exception as e: print(\"ERROR:\",type(e).__name__,str(e))\nPY",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:19:57.642Z",
-  "timeout_seconds": 75
+  "created_at": "2026-11-27T01:21:37.658Z",
+  "timeout_seconds": 35
 }
