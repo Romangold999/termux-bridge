@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-inspect-pushbridge-launcher-042",
-  "sequence": 42,
+  "id": "20261127-run-pushbridge-register-via-reserve-043",
+  "sequence": 43,
   "status": "ready",
   "operation": "shell",
-  "command": "echo '--- PUSHBRIDGE LAUNCHER ---'\nsed -n '1,240p' \"$HOME/.local/bin/pushbridge\"\necho '--- END ---'",
+  "command": "set +e\npushbridge register\nRC=$?\necho \"REGISTER_EXIT_CODE=$RC\"\necho '--- PUSHBRIDGE STATUS ---'\npushbridge status\nexit 0",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 45
 }
