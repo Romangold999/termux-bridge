@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261127-probe-esdk-tv107-028",
-  "sequence": 28,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 55,
-  "command": "set -u\necho '=== PORT 8081 ROOT ==='\ncurl -sS --max-time 5 -i http://192.168.0.107:8081/ 2>&1 | head -60\necho '=== PORT 20101 HTTP PROBE ==='\ncurl -sS --max-time 5 -i http://192.168.0.107:20101/ 2>&1 | head -60\necho '=== PORT 20101 TLS PROBE ==='\ntimeout 6 openssl s_client -connect 192.168.0.107:20101 -servername 192.168.0.107 </dev/null 2>&1 | head -35\necho '=== ESDK COMMON READ-ONLY PATHS ==='\nfor p in /info /deviceInfo /device/info /api /api/info /status /version /description.xml /web /index.html /favicon.ico; do\n  echo \"--- $p\"\n  curl -sS --max-time 2 -i \"http://192.168.0.107:8081$p\" 2>&1 | head -12\ndone\necho '=== PORT 20101 SERVICE BANNER ==='\ntimeout 5 bash -c 'exec 3<>/dev/tcp/192.168.0.107/20101; printf \"\\r\\n\" >&3; timeout 3 cat <&3' 2>&1 | head -35\n",
-  "completed_at": "2026-11-27T02:54:03.824514+00:00"
-}
+{"version":1,"id":"20261127-discover-tv107-protocols-029","sequence":29,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":55,"command":"set -u\necho '=== DEVICE INFO ==='\ncurl -sS --max-time 4 -i http://192.168.0.107/info 2>&1 | head -50\necho '=== SERVICE DETECTION ==='\nnmap -sT -sV --version-all -Pn -n -p80,8081,20101 192.168.0.107 2>&1 | head -100\necho '=== SSDP DISCOVERY ==='\npython - <<'PY'\nimport socket\nmsg='M-SEARCH * HTTP/1.1\\r\\nHOST: 239.255.255.250:1900\\r\\nMAN: \"ssdp:discover\"\\r\\nMX: 3\\r\\nST: ssdp:all\\r\\n\\r\\n'.encode()\ns=socket.socket(socket.AF_INET,socket.SOCK_DGRAM,socket.IPPROTO_UDP)\ns.settimeout(1.5)\ntry:\n s.setsockopt(socket.IPPROTO_IP,socket.IP_MULTICAST_TTL,2)\n s.sendto(msg,('239.255.255.250',1900))\n end=__import__('time').time()+8\n while __import__('time').time()<end:\n  try:\n   d,a=s.recvfrom(8192)\n   print('FROM',a,'\\n',d.decode('utf-8','replace')[:3000])\n  except socket.timeout: pass\nexcept Exception as e: print(type(e).__name__,e)\nfinally: s.close()\nPY\necho '=== ROUTER UPNP DESCRIPTION ==='\nfor p in / /description.xml /rootDesc.xml /upnp/description.xml; do\n echo \"--- $p\"\n curl -sS --max-time 3 -i \"http://192.168.0.1$p\" 2>&1 | head -15\ndone\n"}
