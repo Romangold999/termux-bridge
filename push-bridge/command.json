@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-test-physical-keys-144",
-  "sequence": 144,
-  "status": "completed",
+  "id": "20261128-max-papa-capture-keyboard-145",
+  "sequence": 145,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 25,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input tap 380 1505\nsleep 1\necho '=== TYPE KEY EVENTS AS UNSENT TEST ==='\nfor k in 35 36 30 32 48 42 55 62 35 34 35 33 39 41; do $ADB -s \"$D\" shell input keyevent \"$k\"; done\nsleep 1\necho '=== VERIFY COMPOSER TEXT ONLY ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-physical-test.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-physical-test.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib\n if a.get(\"resource-id\")==\"ru.oneme.app:id/oneme_message_input_edit_text\": print(\"draft=\"+a.get(\"text\", \"\"))'",
-  "completed_at": "2026-11-27T23:08:30.749012+00:00"
+  "timeout_seconds": 35,
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input keyevent 123\nfor i in $(seq 1 40); do $ADB -s \"$D\" shell input keyevent 67; done\n$ADB -s \"$D\" shell input tap 380 1505\nsleep 1\n$ADB -s \"$D\" shell screencap -p /sdcard/max-screen.png\n$ADB -s \"$D\" pull /sdcard/max-screen.png /data/data/com.termux/files/usr/tmp/max-screen.png >/dev/null\nif command -v ffmpeg >/dev/null 2>&1; then ffmpeg -loglevel error -i /data/data/com.termux/files/usr/tmp/max-screen.png -vf 'crop=1080:1100:0:1360,scale=540:550' -frames:v 1 -q:v 7 -f image2pipe -vcodec mjpeg - | base64 -w0; else echo 'FFMPEG_NOT_INSTALLED'; fi"
 }
