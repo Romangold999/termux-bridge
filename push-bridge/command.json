@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-inspect-old-bridge-process-002",
-  "sequence": 2,
-  "status": "completed",
+  "id": "20261127-disable-old-test-new-bridge-003",
+  "sequence": 3,
+  "status": "ready",
   "operation": "shell",
-  "command": "echo '=== PROCESS MATCHES ==='\npgrep -af 'termux-bridge|bridge.py|pushbridge' || true\necho '=== PYTHON PROCESSES ==='\nps -A -o PID,PPID,ARGS | grep -E 'python|bridge' | grep -v grep || true\necho '=== BOOT FILES ==='\nfind ~/.termux/boot ~/.config/systemd ~/.config/autostart -maxdepth 2 -type f 2>/dev/null | sort || true\necho '=== SERVICES ==='\ncommand -v sv >/dev/null 2>&1 && sv status ~/.config/service/* 2>/dev/null || true\necho '=== PROCESS MANAGER ==='\nls -la ~/.termux/boot 2>/dev/null || true\n",
+  "command": "echo '=== STOP OLD POLLING BRIDGE ==='\nif kill -0 24103 2>/dev/null; then kill -TERM 24103; fi\nsleep 2\nif kill -0 24103 2>/dev/null; then echo 'OLD_BRIDGE_STILL_RUNNING'; else echo 'OLD_BRIDGE_STOPPED'; fi\necho '=== VERIFY OLD PROCESS ABSENT ==='\npgrep -af 'python.*termux-bridge.py' || echo 'NO_OLD_BRIDGE_PROCESS'\necho '=== VERIFY NEW PUSH BRIDGE ==='\npushbridge status\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health\necho\necho '=== VERIFY NEW PROCESS ==='\npgrep -af 'termux-push-bridge/bridge.py' || true",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "completed_at": "2026-11-27T02:10:10.637896+00:00"
+  "timeout_seconds": 30
 }
