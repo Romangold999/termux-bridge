@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "stopped",
-  "command_id": null,
-  "sequence": null,
-  "detail": "user_pressed_ctrl_c",
+  "phase": "running",
+  "command_id": "20261127-bridge-stop-orphan-015",
+  "sequence": 15,
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:07:18.883505+00:00",
-  "last_completed_sequence": 15,
-  "last_completed_id": "20261127-bridge-stop-orphan-015"
+  "heartbeat_at": "2026-11-27T01:07:15.973329+00:00",
+  "last_completed_sequence": 14,
+  "last_completed_id": "20261127-bridge-process-tree-014"
 }
