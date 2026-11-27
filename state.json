@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-process-audit-013",
   "sequence": 13,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:06:04.441159+00:00",
+  "heartbeat_at": "2026-11-27T01:06:02.268611+00:00",
   "last_completed_sequence": 12,
   "last_completed_id": "20261127-bridge-single-instance-recovery-012"
 }
