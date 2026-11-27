@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-set-alarm-0730-031",
   "sequence": 31,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 45,
-  "command": "set -u\n echo '=== SET ANDROID ALARM 07:30 ==='\n am start -a android.intent.action.SET_ALARM --ei android.intent.extra.hour 7 --ei android.intent.extra.minutes 30 --ez android.intent.extra.skip_ui true 2>&1\n sleep 2\n echo '=== CLOCK PACKAGE / ALARM HANDOFF ==='\n dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | tail -3 || true\n"
+  "command": "set -u\n echo '=== SET ANDROID ALARM 07:30 ==='\n am start -a android.intent.action.SET_ALARM --ei android.intent.extra.hour 7 --ei android.intent.extra.minutes 30 --ez android.intent.extra.skip_ui true 2>&1\n sleep 2\n echo '=== CLOCK PACKAGE / ALARM HANDOFF ==='\n dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | tail -3 || true\n",
+  "completed_at": "2026-11-27T03:00:22.068643+00:00"
 }
