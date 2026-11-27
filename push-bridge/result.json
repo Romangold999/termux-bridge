@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-new-push-bridge-post-disable-test-004",
-  "sequence": 4,
+  "id": "20261127-filesystem-roundtrip-test-005",
+  "sequence": 5,
   "status": "completed",
-  "started_at": "2026-11-27T02:11:01.644476+00:00",
-  "finished_at": "2026-11-27T02:11:02.699114+00:00",
+  "started_at": "2026-11-27T02:16:11.199140+00:00",
+  "finished_at": "2026-11-27T02:16:11.347046+00:00",
   "exit_code": 0,
-  "stdout": "NEW_PUSH_BRIDGE_WORKS\nDEVICE=TANK2\nANDROID=14\nOLD_BRIDGE=STOPPED\nNEW_BRIDGE=RUNNING\n{\"status\": \"ok\", \"bridge\": \"push\"}",
+  "stdout": "=== FILE CONTENT ===\nPUSH_BRIDGE_FILESYSTEM_OK\nAndroid Termux file round-trip verified\n=== READ/COMPARE ===\nCONTENT_MATCH=YES\n=== DELETE ===\nFILE_DELETED=YES\nFILESYSTEM_TEST=PASSED\n",
   "stderr": "",
   "error": null
 }
