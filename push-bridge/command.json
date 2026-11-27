@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-identify-tv-hosts-024",
   "sequence": 24,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\necho '=== IDENTIFY DEVICES 192.168.0.103 AND .107 ==='\nnmap -sT -sV --version-light -Pn -n --open -T4 -p 80,443,554,7000,8008,8009,8080,8443,9000,9080,10001 192.168.0.103 192.168.0.107 2>&1 || true\necho '=== HOSTNAME LOOKUP ==='\nfor ip in 192.168.0.103 192.168.0.107; do getent hosts \"$ip\" 2>/dev/null || true; done",
   "approval": "not_required",
-  "timeout_seconds": 100
+  "timeout_seconds": 100,
+  "completed_at": "2026-11-27T02:47:45.784529+00:00"
 }
