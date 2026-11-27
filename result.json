@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "",
-  "sequence": 0,
-  "status": "idle",
-  "started_at": null,
-  "finished_at": null,
-  "exit_code": null,
-  "stdout": "",
+  "id": "20261127-bridge-check-001",
+  "sequence": 1,
+  "status": "completed",
+  "started_at": "2026-11-27T00:39:41.916782+00:00",
+  "finished_at": "2026-11-27T00:39:42.021884+00:00",
+  "exit_code": 0,
+  "stdout": "BRIDGE_OK\nDEVICE: Linux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\nPOLL_INTERVAL: 2\n",
   "stderr": "",
   "error": null
 }
