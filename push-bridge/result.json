@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-check-and-launch-youtube-package-173",
-  "sequence": 173,
+  "id": "20261128-tank2-system-specs-174",
+  "sequence": 174,
   "status": "completed",
-  "started_at": "2026-11-27T23:43:26.785718+00:00",
-  "finished_at": "2026-11-27T23:43:28.028461+00:00",
+  "started_at": "2026-11-27T23:44:24.666616+00:00",
+  "finished_at": "2026-11-27T23:44:25.227808+00:00",
   "exit_code": 0,
-  "stdout": "DEVICE=TANK2\n=== YOUTUBE PACKAGE INSTALLED ===\npackage:com.google.android.apps.youtube.music\npackage:com.google.android.youtube.pro\npackage:app.morphe.android.youtube\npackage:com.google.android.youtube\n=== LAUNCH USING ANDROID PACKAGE RESTRICTION ===\nStarting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\nAM_START_EXIT_CODE=0\n=== CHECK TOP ACTIVITY (if permitted) ===\n",
+  "stdout": "=== DEVICE ===\nro.product.manufacturer=OBLUE\nro.product.brand=8849\nro.product.model=TANK2\nro.product.device=TANK2\nro.product.name=TANK2-EEA\nro.build.version.release=14\nro.build.version.sdk=34\nro.build.version.security_patch=2024-09-05\nro.build.display.id=TANK2_EEA_20241017\nro.build.type=user\n=== KERNEL / ARCH ===\nLinux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\nABI=arm64-v8a\nSUPPORTED_ABIS=arm64-v8a,armeabi-v7a,armeabi\nCPU_CORES=8\n=== CPU DETAILS ===\nprocessor\t: 0\nBogoMIPS\t: 26.00\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU part\t: 0xd05\nprocessor\t: 1\nBogoMIPS\t: 26.00\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU part\t: 0xd05\nprocessor\t: 2\nBogoMIPS\t: 26.00\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU part\t: 0xd05\nprocessor\t: 3\nBogoMIPS\t: 26.00\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU part\t: 0xd05\nprocessor\t: 4\nBogoMIPS\t: 26.00\nCPU implementer\t: 0x41\nCPU architecture: 8\n=== MEMORY ===\nMemTotal:       12075520 kB\nMemFree:          329336 kB\nMemAvailable:    5462104 kB\nBuffers:            1168 kB\nCached:          5059440 kB\nSwapTotal:       6624248 kB\nSwapFree:        3137992 kB\n=== STORAGE ===\nFilesystem       Size Used Avail Use% Mounted on\n/dev/block/dm-54 466G 366G  100G  79% /storage/emulated/0/Android/obb\n/dev/fuse        466G 366G  100G  79% /storage/emulated\n=== DISPLAY ===\nbash: line 17: wm: command not found\nbash: line 18: wm: command not found\n=== BATTERY ===\n=== THERMAL STATUS ===\nbash: line 22: dumpsys: command not found\n=== UPTIME ===\n 02:44:25 up 26 days,  7:33,  0 users,  load average: 24.23, 23.93, 24.06\n=== TERMUX ===\nPREFIX=/data/data/com.termux/files/usr\nTERMUX_VERSION=14\n",
   "stderr": "",
   "error": null
 }
