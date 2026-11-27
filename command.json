@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-read-oidc-reason-049",
-  "sequence": 49,
+  "id": "20261127-inspect-post-oidc-logs-050",
+  "sequence": 50,
   "status": "ready",
   "operation": "shell",
-  "command": "tail -n 30 ~/.config/termux-push-bridge/bridge.log\nexit 0",
+  "command": "tail -n 18 ~/.config/termux-push-bridge/bridge.log\nexit 0",
   "approval": "not_required",
   "timeout_seconds": 25
 }
