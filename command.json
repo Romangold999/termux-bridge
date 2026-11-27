@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-cloudflared-availability-019",
   "sequence": 19,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport subprocess, shutil\nprint(\"CLOUDFLARED_INSTALLABILITY_BEGIN\")\ndef run(args,timeout=25):\n    try:\n        p=subprocess.run(args,capture_output=True,text=True,timeout=timeout)\n        out=(p.stdout+\"\\n\"+p.stderr).strip()\n        print(\"CMD\", \" \".join(args), \"EXIT\",p.returncode)\n        print(out[:3000] if out else \"(no output)\")\n    except Exception as e: print(\"CMD_ERROR\", \" \".join(args), type(e).__name__,str(e))\nif shutil.which(\"pkg\"):\n    run([\"pkg\",\"search\",\"cloudflared\"],30)\nelse: print(\"pkg: NOT_FOUND\")\nif shutil.which(\"curl\"):\n    run([\"curl\",\"-ILsS\",\"--max-time\",\"15\",\"https://github.com/cloudflare/cloudflared/releases/latest\"],18)\n    run([\"curl\",\"-ILsS\",\"--max-time\",\"15\",\"https://pkg.cloudflare.com\"],18)\nprint(\"CLOUDFLARED_INSTALLABILITY_END\")\nPY",
   "approval": "not_required",
