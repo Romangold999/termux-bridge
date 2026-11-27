@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-honor-ssh-authcheck-078",
-  "sequence": 78,
+  "id": "20261127-honor-ssh-keygen-079",
+  "sequence": 79,
   "status": "completed",
-  "started_at": "2026-11-27T21:02:32.310845+00:00",
-  "finished_at": "2026-11-27T21:02:32.554521+00:00",
+  "started_at": "2026-11-27T21:03:18.310974+00:00",
+  "finished_at": "2026-11-27T21:03:18.494811+00:00",
   "exit_code": 0,
-  "stdout": "=== EXISTING SSH PUBLIC KEY ===\nNO_DEFAULT_PUBLIC_KEY\n=== TEST KEY AUTH TO HONOR ===\nWarning: Permanently added '[192.168.0.106]:8022' (ED25519) to the list of known hosts.\nu0_a242@192.168.0.106: Permission denied (publickey,password,keyboard-interactive).\nSSH_EXIT:255\n=== BRIDGE STILL ALIVE ===\nbridge-alive\n",
+  "stdout": "=== TANK2 SSH PUBLIC KEY ===\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIApSScRDJXqNUsCOO6Qx79tyu8dND9I6z7A/VTTFlf2c tank2-to-honor-termux\n=== BRIDGE CHECK ===\nbridge-alive\n",
   "stderr": "",
   "error": null
 }
