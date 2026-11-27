@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-infinix-max-relaunch-check-134",
   "sequence": 134,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== DEVICE ==='\n$ADB -s \"$D\" get-state\necho '=== LAUNCH MAX ==='\n$ADB -s \"$D\" shell monkey -p ru.oneme.app 1 >/dev/null\nsleep 3\necho '=== FOCUS ==='\n$ADB -s \"$D\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tail -3\necho '=== UI DUMP ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-now.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-now.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"|resource-id=\"[^\"]+\"' | head -65"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== DEVICE ==='\n$ADB -s \"$D\" get-state\necho '=== LAUNCH MAX ==='\n$ADB -s \"$D\" shell monkey -p ru.oneme.app 1 >/dev/null\nsleep 3\necho '=== FOCUS ==='\n$ADB -s \"$D\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tail -3\necho '=== UI DUMP ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-now.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-now.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"|resource-id=\"[^\"]+\"' | head -65",
+  "completed_at": "2026-11-27T23:01:17.068068+00:00"
 }
