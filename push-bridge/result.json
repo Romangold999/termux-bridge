@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-create-android-remote-bridge-036",
-  "sequence": 36,
+  "id": "20261127-sanitize-public-history-037",
+  "sequence": 37,
   "status": "completed",
-  "started_at": "2026-11-27T11:58:35.331737+00:00",
-  "finished_at": "2026-11-27T11:58:45.197806+00:00",
+  "started_at": "2026-11-27T12:01:37.525952+00:00",
+  "finished_at": "2026-11-27T12:01:46.299245+00:00",
   "exit_code": 0,
-  "stdout": "https://github.com/Romangold999/Android-Remote-Bridge\nREPOSITORY_CREATED\n{\"defaultBranchRef\":{\"name\":\"\"},\"nameWithOwner\":\"Romangold999/Android-Remote-Bridge\",\"url\":\"https://github.com/Romangold999/Android-Remote-Bridge\",\"visibility\":\"PUBLIC\"}\n",
-  "stderr": "Flag --confirm has been deprecated, Pass any argument to skip confirmation prompt\n",
+  "stdout": "Initialized empty Git repository in /data/data/com.termux/files/home/.cache/android-remote-bridge-clean.fyBr9a/repo/.git/\n[main (root-commit) 817ea7d] Initial sanitized Android Remote Bridge documentation\n 11 files changed, 517 insertions(+)\n create mode 100644 CHATGPT_PROMPT_RU.md\n create mode 100644 README.md\n create mode 100644 SECURITY.md\n create mode 100644 docs/ARCHITECTURE.md\n create mode 100644 docs/COMMAND_PROTOCOL.md\n create mode 100644 docs/DECISIONS.md\n create mode 100644 docs/GITHUB_AUTH.md\n create mode 100644 docs/INSTALLATION_PLAN.md\n create mode 100644 docs/REFERENCE_ENVIRONMENT.md\n create mode 100644 docs/TROUBLESHOOTING.md\n create mode 100644 docs/TUNNEL.md\nbranch 'main' set up to track 'origin/main'.\n=== VERIFY REMOTE HISTORY ===\nvisible_commits=1\nhead_parent_count=0\n=== VERIFY FILES ===\nCHATGPT_PROMPT_RU.md\nREADME.md\nSECURITY.md\ndocs/ARCHITECTURE.md\ndocs/COMMAND_PROTOCOL.md\ndocs/DECISIONS.md\ndocs/GITHUB_AUTH.md\ndocs/INSTALLATION_PLAN.md\ndocs/REFERENCE_ENVIRONMENT.md\ndocs/TROUBLESHOOTING.md\ndocs/TUNNEL.md\n",
+  "stderr": "Cloning into '/data/data/com.termux/files/home/.cache/android-remote-bridge-clean.fyBr9a/repo'...\nTo https://github.com/Romangold999/Android-Remote-Bridge.git\n + ce9df06...817ea7d main -> main (forced update)\n",
   "error": null
 }
