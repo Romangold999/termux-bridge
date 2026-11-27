@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-honor-install-termux-api-cli-102",
   "sequence": 102,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 \"echo '=== TERMUX INSTALLER ==='; cmd package list packages -i 2>&1 | grep -i termux || true; echo '=== TERMUX PACKAGE ==='; pkg install -y termux-api 2>&1; rc=$?; echo PKG_INSTALL_EXIT:$rc; echo '=== API COMMANDS ==='; command -v termux-torch || true; ls -l \\\"$PREFIX/bin/termux-torch\\\" 2>&1 || true; echo '=== ANDROID APP CHECK ==='; pm path com.termux.api 2>&1 || true; exit 0\""
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 \"echo '=== TERMUX INSTALLER ==='; cmd package list packages -i 2>&1 | grep -i termux || true; echo '=== TERMUX PACKAGE ==='; pkg install -y termux-api 2>&1; rc=$?; echo PKG_INSTALL_EXIT:$rc; echo '=== API COMMANDS ==='; command -v termux-torch || true; ls -l \\\"$PREFIX/bin/termux-torch\\\" 2>&1 || true; echo '=== ANDROID APP CHECK ==='; pm path com.termux.api 2>&1 || true; exit 0\"",
+  "completed_at": "2026-11-27T22:06:06.442930+00:00"
 }
