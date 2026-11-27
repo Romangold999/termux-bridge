@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:24:56.297957+00:00",
+  "heartbeat_at": "2026-11-27T01:25:30.873401+00:00",
   "last_completed_sequence": 23,
   "last_completed_id": "20261127-bridge-dns-diagnostic-023"
 }
