@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-open-leps-lake-165",
-  "sequence": 165,
+  "id": "20261128-identify-phone-166",
+  "sequence": 166,
   "status": "completed",
-  "started_at": "2026-11-27T23:35:49.796743+00:00",
-  "finished_at": "2026-11-27T23:35:52.250480+00:00",
+  "started_at": "2026-11-27T23:36:50.502958+00:00",
+  "finished_at": "2026-11-27T23:36:50.882366+00:00",
   "exit_code": 0,
-  "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\n",
+  "stdout": "List of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n192.168.0.113:35103    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:6\n192.168.0.113:42013    offline transport_id:7\n192.168.0.113:64660    offline transport_id:8\n\n\nMODEL=Infinix X6882\nBRAND=Infinix\nDEVICE=Infinix-X6882\n",
   "stderr": "",
   "error": null
 }
