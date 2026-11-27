@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-adb-connect-192-168-0-102-058",
-  "sequence": 58,
+  "id": "20261127-tv-home-screen-059",
+  "sequence": 59,
   "status": "completed",
-  "started_at": "2026-11-27T19:18:08.463335+00:00",
-  "finished_at": "2026-11-27T19:18:08.859318+00:00",
+  "started_at": "2026-11-27T19:19:41.187373+00:00",
+  "finished_at": "2026-11-27T19:19:44.808565+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB version ===\nAndroid Debug Bridge version 1.0.41\nVersion 37.0.0p1-android-tools\nInstalled as /data/data/com.termux/files/usr/bin/adb\nRunning on Linux 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 (aarch64)\n=== Connect attempt ===\n* daemon not running; starting now at tcp:5037\n* daemon started successfully\nconnected to 192.168.0.102:5555\n=== ADB devices ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
+  "stdout": "=== Ensure ADB connection ===\nalready connected to 192.168.0.102:5555\n=== Send HOME key ===\n=== Current focused window ===\n  mCurrentFocus=Window{f1c2254 u0 io.romgold.freemytv.blue.standalone/io.romgold.freemytv.blue.standalone.HomeActivity}\n  mFocusedApp=ActivityRecord{76577a u0 io.romgold.freemytv.blue.standalone/.HomeActivity t15112}\n",
   "stderr": "",
   "error": null
 }
