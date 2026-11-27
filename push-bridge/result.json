@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-identify-phone-166",
-  "sequence": 166,
+  "id": "20261128-disconnect-wrong-phone-167",
+  "sequence": 167,
   "status": "completed",
-  "started_at": "2026-11-27T23:36:50.502958+00:00",
-  "finished_at": "2026-11-27T23:36:50.882366+00:00",
+  "started_at": "2026-11-27T23:37:45.733507+00:00",
+  "finished_at": "2026-11-27T23:37:45.884797+00:00",
   "exit_code": 0,
-  "stdout": "List of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n192.168.0.113:35103    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:6\n192.168.0.113:42013    offline transport_id:7\n192.168.0.113:64660    offline transport_id:8\n\n\nMODEL=Infinix X6882\nBRAND=Infinix\nDEVICE=Infinix-X6882\n",
+  "stdout": "disconnected 192.168.0.113:35103\ndisconnected 192.168.0.113:42013\ndisconnected 192.168.0.113:64660\n\nRemaining ADB devices:\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
   "stderr": "",
   "error": null
 }
