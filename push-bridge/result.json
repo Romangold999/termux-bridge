@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-honor-adb-075",
-  "sequence": 75,
+  "id": "20261127-honor-wifi-scan-076",
+  "sequence": 76,
   "status": "completed",
-  "started_at": "2026-11-27T20:14:07.972512+00:00",
-  "finished_at": "2026-11-27T20:14:10.170083+00:00",
+  "started_at": "2026-11-27T20:18:58.518587+00:00",
+  "finished_at": "2026-11-27T20:19:27.114165+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB DEVICES BEFORE ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== WIFI CONNECT ===\nfailed to connect to '192.168.0.106:5555': Connection refused\n=== ADB DEVICES AFTER ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== USB PERMISSION LIST ===\n[]\n",
+  "stdout": "=== ROUTE/NEIGHBOR ===\nCannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n=== ADB MDNS ===\nadb: mdns is not supported by this version of adb.\n=== HONOR TCP PORT SCAN ===\nOPEN_PORTS: [34535, 38755, 39427, 62110]\n=== ADB CONNECT DEFAULT ===\nfailed to connect to '192.168.0.106:5555': Connection refused\n=== ADB DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
   "stderr": "",
   "error": null
 }
