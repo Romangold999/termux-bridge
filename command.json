@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-cloudflare-public-http-test-028",
   "sequence": 28,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -eu\nBASE=\"$HOME/.config/termux-bridge/tunnel-test\"\nTOKEN=\"$(cat \"$BASE/path-token\")\"\nURL=\"$(python -c 'import json,pathlib; print(json.loads(pathlib.Path(\"'\"$BASE\"'/pids.json\").read_text())[\"url\"])')\"\necho \"CHECK_TUNNEL_PROCESS\"\nif ! kill -0 \"$(python -c 'import json,pathlib; print(json.loads(pathlib.Path(\"'\"$BASE\"'/pids.json\").read_text())[\"cloudflared_pid\"])')\" 2>/dev/null; then\n echo \"CLOUDFLARED_PROCESS_NOT_RUNNING\"\n tail -50 \"$BASE/cloudflared.log\"\n exit 2\nfi\necho \"CLOUDFLARED_PROCESS_RUNNING\"\necho \"PUBLIC_URL=$URL/health/$TOKEN\"\necho \"PUBLIC_HTTP_TEST\"\ncurl -i -fsS --connect-timeout 10 --max-time 25 \"$URL/health/$TOKEN\"\necho\necho \"PUBLIC_TUNNEL_HTTP_OK\"",
   "approval": "not_required",
