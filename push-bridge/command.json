@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-lan-host-scan-057",
   "sequence": 57,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -u\nprintf '%s\\n' 'Scanning Wi-Fi subnet 192.168.0.0/24 for responsive hosts...'\nnmap -sn -n -T4 --reason 192.168.0.0/24 2>&1\n"
+  "command": "set -u\nprintf '%s\\n' 'Scanning Wi-Fi subnet 192.168.0.0/24 for responsive hosts...'\nnmap -sn -n -T4 --reason 192.168.0.0/24 2>&1\n",
+  "completed_at": "2026-11-27T19:15:38.779710+00:00"
 }
