@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-cloudflare-port-check-cleanup-030",
   "sequence": 30,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:30:13.441119+00:00",
+  "heartbeat_at": "2026-11-27T01:30:19.761096+00:00",
   "last_completed_sequence": 29,
   "last_completed_id": "20261127-bridge-cloudflare-530-diagnostic-029"
 }
