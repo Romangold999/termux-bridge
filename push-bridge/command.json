@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-honor-usb-073",
   "sequence": 73,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "echo '=== USB STATE ==='\ngetprop sys.usb.state; getprop sys.usb.config\necho '=== USB DEVICES ==='\nfor d in /sys/bus/usb/devices/*; do\n [ -d \"$d\" ] || continue\n echo \"--- $d\"\n for x in idVendor idProduct manufacturer product bDeviceClass; do [ -r \"$d/$x\" ] && printf '%s=' \"$x\" && cat \"$d/$x\"; done\ndone\necho '=== ADB USB ==='\nadb devices -l"
+  "command": "echo '=== USB STATE ==='\ngetprop sys.usb.state; getprop sys.usb.config\necho '=== USB DEVICES ==='\nfor d in /sys/bus/usb/devices/*; do\n [ -d \"$d\" ] || continue\n echo \"--- $d\"\n for x in idVendor idProduct manufacturer product bDeviceClass; do [ -r \"$d/$x\" ] && printf '%s=' \"$x\" && cat \"$d/$x\"; done\ndone\necho '=== ADB USB ==='\nadb devices -l",
+  "completed_at": "2026-11-27T20:10:12.314436+00:00"
 }
