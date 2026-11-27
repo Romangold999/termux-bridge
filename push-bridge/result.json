@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-open-fdroid-termux-api-103",
-  "sequence": 103,
+  "id": "20261128-adb-connect-192-168-0-113-104",
+  "sequence": 104,
   "status": "completed",
-  "started_at": "2026-11-27T22:06:55.831432+00:00",
-  "finished_at": "2026-11-27T22:06:58.783755+00:00",
+  "started_at": "2026-11-27T22:12:40.482495+00:00",
+  "finished_at": "2026-11-27T22:12:40.676079+00:00",
   "exit_code": 0,
-  "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=https://f-droid.org/... }\nWarning: Activity not started, intent has been delivered to currently running top-most instance.\n",
+  "stdout": "=== ADB CLIENT ===\n/data/data/com.termux/files/usr/bin/adb\n=== CONNECT ===\nfailed to connect to '192.168.0.113:5555': Connection refused\n=== DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== DONE ===\n",
   "stderr": "",
   "error": null
 }
