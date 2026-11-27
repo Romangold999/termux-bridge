@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-check-pushbridge-registration-044",
-  "sequence": 44,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:59:34.435743+00:00",
-  "last_completed_sequence": 43,
-  "last_completed_id": "20261127-run-pushbridge-register-via-reserve-043"
+  "heartbeat_at": "2026-11-27T01:59:44.276538+00:00",
+  "last_completed_sequence": 44,
+  "last_completed_id": "20261127-check-pushbridge-registration-044"
 }
