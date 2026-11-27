@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-verify-alarm-0730-032",
   "sequence": 32,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 35,
-  "command": "echo '=== ALARM MANAGER ENTRIES ==='\ndumpsys alarm 2>/dev/null | grep -i -E '07:30|7:30|alarmclock|showintent|com.android.deskclock|com.google.android.deskclock' | head -100\n echo '=== CLOCK APP PACKAGES ==='\npm list packages 2>/dev/null | grep -i -E 'deskclock|clock' | head -30\n"
+  "command": "echo '=== ALARM MANAGER ENTRIES ==='\ndumpsys alarm 2>/dev/null | grep -i -E '07:30|7:30|alarmclock|showintent|com.android.deskclock|com.google.android.deskclock' | head -100\n echo '=== CLOCK APP PACKAGES ==='\npm list packages 2>/dev/null | grep -i -E 'deskclock|clock' | head -30\n",
+  "completed_at": "2026-11-27T03:01:14.086352+00:00"
 }
