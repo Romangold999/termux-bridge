@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-host-honor-fix-087",
-  "sequence": 87,
+  "id": "20261128-honor-ssh-login-088",
+  "sequence": 88,
   "status": "completed",
-  "started_at": "2026-11-27T21:29:05.949765+00:00",
-  "finished_at": "2026-11-27T21:29:09.093761+00:00",
+  "started_at": "2026-11-27T21:37:12.665832+00:00",
+  "finished_at": "2026-11-27T21:37:14.060171+00:00",
   "exit_code": 0,
-  "stdout": "=== SCRIPT SIZE ===\n748 /data/data/com.termux/files/home/.cache/honor-setup/fix_honor_ssh_key.sh\n=== TANK2 WIFI IP ===\n\n\n=== START HTTP SERVER ===\n=== HTTP CHECK ===\n#!/data/data/com.termux/files/usr/bin/bash\nset -eu\n",
+  "stdout": "=== HONOR SSH LOGIN ===\nHONOR_TERMUX_REACHED\nu0_a242\nHOME=/data/data/com.termux/files/home\nLinux localhost 4.14.116 #1 SMP PREEMPT Thu Aug 11 02:30:30 CST 2022 aarch64 Android\nssh_exit_code=0\n",
   "stderr": "",
   "error": null
 }
