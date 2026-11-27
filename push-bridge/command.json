@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-inspect-tunnl-runtime-041",
-  "sequence": 41,
-  "status": "ready",
+  "id": "20261127-sync-updated-knowledge-040",
+  "sequence": 40,
+  "status": "completed",
   "operation": "shell",
-  "command": "set +e\necho '=== PUSHBRIDGE HELP ==='\npushbridge --help 2>&1 | head -80\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1\necho '=== INSTALLED TUNNEL EXECUTABLES ==='\nfor x in tunnl tunnlgg tunnl.gg cloudflared; do\n  command -v \"$x\" 2>/dev/null || true\ndone\necho '=== RELEVANT PROCESS NAMES ==='\nfor p in /proc/[0-9]*; do\n  [ -r \"$p/comm\" ] || continue\n  n=$(cat \"$p/comm\" 2>/dev/null)\n  case \"$n\" in *tunnl*|*cloudflared*|*pushbridge*) printf '%s %s\\n' \"${p##*/}\" \"$n\";; esac\ndone\necho '=== LOCAL CONFIG FIELD NAMES ONLY ==='\npython - <<'PY'\nimport json, pathlib\np=pathlib.Path.home()/'.config/termux-push-bridge/config.json'\nif p.exists():\n d=json.loads(p.read_text())\n print('\\n'.join(sorted(k for k in d if not any(x in k.lower() for x in ('secret','token','key','password','credential','private')))))\n for k in ('repository','branch','audience','host','port','tunnel_provider','provider','service'):\n  if k in d and not any(x in k.lower() for x in ('url','secret','token','key','password','credential','private')):\n   print(f'{k}={d[k]}')\nelse:\n print('config not found')\nPY\necho '=== TUNNEL SOURCE REFERENCES (SAFE MATCHES) ==='\ngrep -nEi 'tunnl|cloudflare|cloudflared|tunnel|ed25519|service' \"$HOME/.local/share/termux-push-bridge/bridge.py\" 2>/dev/null | head -80\nexit 0",
   "approval": "not_required",
-  "timeout_seconds": 60
+  "timeout_seconds": 120,
+  "command": "set -eu\nDEST=\"$HOME/storage/downloads/Android-Remote-Bridge-Knowledge\"\ntest -d \"$DEST/.git\"\ngit -c safe.directory=\"$DEST\" -C \"$DEST\" pull --ff-only\necho === UPDATED FILES ===\ngit -c safe.directory=\"$DEST\" -C \"$DEST\" log -1 --format='%h %s'\ngit -c safe.directory=\"$DEST\" -C \"$DEST\" status --short\necho FILE_COUNT=$(find \"$DEST\" -type f -not -path '*/.git/*' | wc -l)",
+  "completed_at": "2026-11-27T12:06:27.373734+00:00"
 }
