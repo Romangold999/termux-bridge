@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-filesystem-roundtrip-test-005",
-  "sequence": 5,
+  "id": "20261127-visible-downloads-test-006",
+  "sequence": 6,
   "status": "completed",
-  "started_at": "2026-11-27T02:16:11.199140+00:00",
-  "finished_at": "2026-11-27T02:16:11.347046+00:00",
+  "started_at": "2026-11-27T02:18:47.127358+00:00",
+  "finished_at": "2026-11-27T02:18:47.302221+00:00",
   "exit_code": 0,
-  "stdout": "=== FILE CONTENT ===\nPUSH_BRIDGE_FILESYSTEM_OK\nAndroid Termux file round-trip verified\n=== READ/COMPARE ===\nCONTENT_MATCH=YES\n=== DELETE ===\nFILE_DELETED=YES\nFILESYSTEM_TEST=PASSED\n",
+  "stdout": "CREATED=/data/data/com.termux/files/home/storage/shared/Download/ТЕСТ НОВОГО МОСТА/РЕЗУЛЬТАТ.txt\n=== FILE CONTENT ===\nНОВЫЙ МОСТ РАБОТАЕТ!\nЭтот файл создан ChatGPT непосредственно на телефоне через Termux.\nPUSH BRIDGE OK\n=== FILE DETAILS ===\n-rw-rw----. 1 u0_a208 media_rw 164 Nov 27 05:18 /data/data/com.termux/files/home/storage/shared/Download/ТЕСТ НОВОГО МОСТА/РЕЗУЛЬТАТ.txt\nVISIBLE_DOWNLOADS_TEST=PASSED\n",
   "stderr": "",
   "error": null
 }
