@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-stop-orphan-015",
   "sequence": 15,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport os,signal,time\npid=23770\ntry:\n    raw=open('/proc/%d/cmdline'%pid,'rb').read().split(bytes([0]))\n    args=[x.decode(errors='replace') for x in raw if x]\n    if len(args)>=2 and args[-1].endswith('/termux-bridge.py'):\n        os.kill(pid,signal.SIGINT)\n        print('OLD_ORPHAN_SIGINT_SENT',pid)\n        for _ in range(10):\n            try: os.kill(pid,0)\n            except ProcessLookupError:\n                print('OLD_ORPHAN_STOPPED',pid); break\n            time.sleep(.5)\n        else: print('OLD_ORPHAN_STILL_PRESENT',pid)\n    else:\n        print('PID_COMMAND_MISMATCH_NO_SIGNAL',pid,args)\nexcept ProcessLookupError:\n    print('OLD_ORPHAN_ALREADY_STOPPED',pid)\nPY",
   "approval": "not_required",
