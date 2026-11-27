@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-local-tank2-only-open-youtube-172",
   "sequence": 172,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set +e\nprintf '%s\\n' '=== LOCAL TERMUX HOST ==='\nprintf 'MODEL='; getprop ro.product.model\nprintf 'DEVICE='; getprop ro.product.device\nprintf '%s\\n' '=== DISCONNECT ALL EXTERNAL ADB TARGETS ==='\nif command -v adb >/dev/null 2>&1; then adb disconnect 2>&1; adb devices -l 2>&1; else echo 'adb command not installed in Termux; no ADB targets to disconnect from this shell'; fi\nprintf '%s\\n' '=== OPEN EXACT VIDEO IN YOUTUBE APP ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\ntermux-open-url \"$URL\" com.google.android.youtube 2>&1\nRC=$?\nprintf 'OPEN_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== RESOLVE YOUTUBE HANDLER ==='\npm resolve-activity --brief -a android.intent.action.VIEW -d \"$URL\" 2>&1 | tail -n 12\nexit \"$RC\"\n"
+  "command": "set +e\nprintf '%s\\n' '=== LOCAL TERMUX HOST ==='\nprintf 'MODEL='; getprop ro.product.model\nprintf 'DEVICE='; getprop ro.product.device\nprintf '%s\\n' '=== DISCONNECT ALL EXTERNAL ADB TARGETS ==='\nif command -v adb >/dev/null 2>&1; then adb disconnect 2>&1; adb devices -l 2>&1; else echo 'adb command not installed in Termux; no ADB targets to disconnect from this shell'; fi\nprintf '%s\\n' '=== OPEN EXACT VIDEO IN YOUTUBE APP ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\ntermux-open-url \"$URL\" com.google.android.youtube 2>&1\nRC=$?\nprintf 'OPEN_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== RESOLVE YOUTUBE HANDLER ==='\npm resolve-activity --brief -a android.intent.action.VIEW -d \"$URL\" 2>&1 | tail -n 12\nexit \"$RC\"\n",
+  "completed_at": "2026-11-27T23:42:39.502596+00:00"
 }
