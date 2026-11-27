@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-dns-diagnostic-023",
   "sequence": 23,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:24:29.219155+00:00",
+  "heartbeat_at": "2026-11-27T01:24:52.789925+00:00",
   "last_completed_sequence": 22,
   "last_completed_id": "20261127-bridge-cloudflare-quick-tunnel-022"
 }
