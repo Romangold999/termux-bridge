@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-oidc-roundtrip-test-001",
+  "id": "20261127-oidc-roundtrip-test-002",
   "sequence": 1,
   "status": "ready",
   "operation": "shell",
-  "command": "echo PUSH_OIDC_ROUNDTRIP_OK\n date -u '+%Y-%m-%dT%H:%M:%SZ'\necho 'PHONE_EXECUTION_CONFIRMED'",
+  "command": "echo PUSH_OIDC_ROUNDTRIP_OK\necho PHONE_EXECUTION_CONFIRMED",
   "approval": "not_required",
   "timeout_seconds": 30
 }
