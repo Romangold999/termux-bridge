@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-turn-off-flashlight-021",
   "sequence": 21,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\ntermux-torch off\necho 'FLASHLIGHT_OFF_COMMAND_SENT'\npushbridge status",
   "approval": "not_required",
-  "timeout_seconds": 25
+  "timeout_seconds": 25,
+  "completed_at": "2026-11-27T02:45:02.205108+00:00"
 }
