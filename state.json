@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "idle",
-  "command_id": null,
-  "sequence": null,
-  "detail": "polling",
+  "phase": "completed",
+  "command_id": "20261127-bridge-process-check-009",
+  "sequence": 9,
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T00:59:45.930983+00:00",
-  "last_completed_sequence": 9,
-  "last_completed_id": "20261127-bridge-process-check-009"
+  "heartbeat_at": "2026-11-27T00:59:46.563380+00:00",
+  "last_completed_sequence": 8,
+  "last_completed_id": "20261127-bridge-self-restart-008"
 }
