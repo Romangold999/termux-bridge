@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-fix-tunnel-url-rotation-009",
   "sequence": 9,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\nAPP=\"$HOME/.local/share/termux-push-bridge\"\nFILE=\"$APP/bridge.py\"\ncp \"$FILE\" \"$FILE.backup-20261127-autoreconnect\"\npython - <<'PY'\nfrom pathlib import Path\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\ns=p.read_text()\nstart=s.index('def set_workflow_url(url):')\nend=s.index('def tunnel_loop():',start)\nnew='''def set_workflow_url(url):\n try:\n  s,sha=getfile(WORKFLOW,BRANCH)\n  lines=s.splitlines()\n  found=False\n  for i,line in enumerate(lines):\n   if line.strip().startswith(\"PUSH_BRIDGE_URL:\"):\n    indent=line[:len(line)-len(line.lstrip())]\n    lines[i]=indent+\"PUSH_BRIDGE_URL: \"+url.rstrip(\"/\")\n    found=True\n    break\n  if not found:\n   if url.rstrip(\"/\") in s:return\n   raise RuntimeError(\"PUSH_BRIDGE_URL setting not found in workflow.\")\n  updated=\"\\\\n\".join(lines)+\"\\\\n\"\n  if updated==s:return\n  api(\"PUT\",f\"/repos/{REPO}/contents/{WORKFLOW}\",{\"message\":\"Update push bridge tunnel URL\",\"content\":base64.b64encode(updated.encode()).decode(),\"sha\":sha,\"branch\":BRANCH})\n  log(\"GitHub Actions tunnel URL updated to \"+url)\n except Exception as e:log(\"Workflow URL update failed: \"+str(e)[:700])\n'''\np.write_text(s[:start]+new+s[end:])\nPY\npython -m py_compile \"$FILE\"\necho 'PATCH=OK'\necho '=== UPDATED FUNCTION ==='\ngrep -n -A24 '^def set_workflow_url' \"$FILE\"\necho '=== SCHEDULE RESTART AFTER THIS COMMAND FINISHES ==='\nnohup bash -c 'sleep 10; pushbridge stop; sleep 2; pushbridge start' >> \"$HOME/.config/termux-push-bridge/bridge.log\" 2>&1 </dev/null &\necho \"RESTART_SCHEDULED_PID=$!\"\n",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:29:18.104833+00:00"
 }
