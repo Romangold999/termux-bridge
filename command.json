@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-stop-orphan-015",
-  "sequence": 15,
-  "status": "acknowledged",
+  "id": "20261127-bridge-process-audit-016",
+  "sequence": 16,
+  "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport os,signal,time\npid=23770\ntry:\n    raw=open('/proc/%d/cmdline'%pid,'rb').read().split(bytes([0]))\n    args=[x.decode(errors='replace') for x in raw if x]\n    if len(args)>=2 and args[-1].endswith('/termux-bridge.py'):\n        os.kill(pid,signal.SIGINT)\n        print('OLD_ORPHAN_SIGINT_SENT',pid)\n        for _ in range(10):\n            try: os.kill(pid,0)\n            except ProcessLookupError:\n                print('OLD_ORPHAN_STOPPED',pid); break\n            time.sleep(.5)\n        else: print('OLD_ORPHAN_STILL_PRESENT',pid)\n    else:\n        print('PID_COMMAND_MISMATCH_NO_SIGNAL',pid,args)\nexcept ProcessLookupError:\n    print('OLD_ORPHAN_ALREADY_STOPPED',pid)\nPY",
+  "command": "python - <<'PY'\nimport os\nfound=[]\nfor n in os.listdir('/proc'):\n    if not n.isdigit(): continue\n    pid=int(n)\n    try:\n        args=[x.decode(errors='replace') for x in open('/proc/%s/cmdline'%pid,'rb').read().split(bytes([0])) if x]\n        if any(x.endswith('/termux-bridge.py') for x in args):\n            found.append((pid,args))\n    except Exception: pass\nprint('BRIDGE_PROCESS_COUNT',len(found))\nfor pid,args in found: print('PID',pid,'ARGS',args)\nPY",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:07:00Z",
+  "created_at": "2026-11-27T01:07:40Z",
   "timeout_seconds": 15
 }
