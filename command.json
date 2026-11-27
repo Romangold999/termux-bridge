@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-cloudflared-install-021",
   "sequence": 21,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -eu\nmkdir -p \"$HOME/.local/bin\" \"$HOME/.cache/termux-bridge\"\ntmp=\"$HOME/.cache/termux-bridge/cloudflared-linux-arm64.tmp\"\nurl=\"https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-arm64\"\nexpected=\"04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281\"\necho \"Downloading official Cloudflare cloudflared 2026.11.2 ARM64...\"\ncurl -fL --retry 2 --connect-timeout 15 --max-time 180 \"$url\" -o \"$tmp\"\nactual=\"$(sha256sum \"$tmp\" | awk '{print $1}')\"\necho \"SHA256=$actual\"\nif [ \"$actual\" != \"$expected\" ]; then\n  rm -f \"$tmp\"\n  echo \"CHECKSUM_MISMATCH_ABORTED\"\n  exit 20\nfi\ninstall -m 700 \"$tmp\" \"$HOME/.local/bin/cloudflared\"\nrm -f \"$tmp\"\necho \"INSTALLED_BINARY=$HOME/.local/bin/cloudflared\"\n\"$HOME/.local/bin/cloudflared\" --version\necho \"CLOUDFLARED_INSTALL_OK\"",
   "approval": "not_required",
