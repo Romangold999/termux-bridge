@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-capture-keyboard-147",
-  "sequence": 147,
-  "status": "failed",
-  "started_at": "2026-11-27T23:10:17.840231+00:00",
-  "finished_at": "2026-11-27T23:10:18.079966+00:00",
-  "exit_code": 1,
-  "stdout": "=== CAPTURE ===\n",
+  "id": "20261128-max-papa-clean-draft-148",
+  "sequence": 148,
+  "status": "completed",
+  "started_at": "2026-11-27T23:10:59.442903+00:00",
+  "finished_at": "2026-11-27T23:11:09.907995+00:00",
+  "exit_code": 0,
+  "stdout": "device\ncomposer='Сообщение'\n",
   "stderr": "",
   "error": null
 }
