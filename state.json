@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-cloudflare-public-http-test-028",
   "sequence": 28,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:29:09.383806+00:00",
+  "heartbeat_at": "2026-11-27T01:29:16.386032+00:00",
   "last_completed_sequence": 27,
   "last_completed_id": "20261127-bridge-cloudflared-ca-bundle-027"
 }
