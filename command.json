@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-process-audit-016",
-  "sequence": 16,
-  "status": "acknowledged",
+  "id": "20261127-bridge-network-diagnostic-017",
+  "sequence": 17,
+  "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport os\nfound=[]\nfor n in os.listdir('/proc'):\n    if not n.isdigit(): continue\n    pid=int(n)\n    try:\n        args=[x.decode(errors='replace') for x in open('/proc/%s/cmdline'%pid,'rb').read().split(bytes([0])) if x]\n        if any(x.endswith('/termux-bridge.py') for x in args):\n            found.append((pid,args))\n    except Exception: pass\nprint('BRIDGE_PROCESS_COUNT',len(found))\nfor pid,args in found: print('PID',pid,'ARGS',args)\nPY",
+  "command": "python - <<'PY'\nimport os, socket, subprocess, urllib.request, ipaddress\nprint(\"BRIDGE_NETWORK_DIAGNOSTICS_BEGIN\")\ndef run(args):\n    try:\n        p=subprocess.run(args, capture_output=True, text=True, timeout=5)\n        return p.stdout.strip() or p.stderr.strip() or \"(no output)\"\n    except Exception as e:\n        return \"UNAVAILABLE: \"+type(e).__name__+\": \"+str(e)\nprint(\"IP_ADDR:\")\nprint(run([\"ip\",\"-4\",\"-o\",\"addr\",\"show\"]))\nprint(\"IP_ROUTE:\")\nprint(run([\"ip\",\"-4\",\"route\",\"show\"]))\nprint(\"DEFAULT_ROUTE:\")\nroute=run([\"ip\",\"-4\",\"route\",\"get\",\"1.1.1.1\"])\nprint(route)\nlocal=[]\nfor info in socket.getaddrinfo(socket.gethostname(),None,socket.AF_INET):\n    local.append(info[4][0])\nprint(\"HOST_IPV4:\", sorted(set(local)))\ntry:\n    s=socket.socket()\n    s.bind((\"0.0.0.0\",0))\n    port=s.getsockname()[1]\n    s.listen(1)\n    c=socket.create_connection((\"127.0.0.1\",port),timeout=2)\n    c.close(); s.close()\n    print(\"LOCAL_HTTP_BIND_TEST: OK (0.0.0.0, ephemeral port)\")\nexcept Exception as e:\n    print(\"LOCAL_HTTP_BIND_TEST: FAILED\",type(e).__name__,str(e))\ntry:\n    req=urllib.request.Request(\"https://api.ipify.org\",headers={\"User-Agent\":\"TermuxBridge-Diagnostic/1.0\"})\n    with urllib.request.urlopen(req,timeout=8) as r:\n        public=r.read(100).decode().strip()\n    try:\n        ip=ipaddress.ip_address(public)\n        if ip.version==4:\n            print(\"OUTBOUND_IPV4: OK\")\n            print(\"PUBLIC_IPV4_MASKED: \"+ \".\".join(public.split(\".\")[:3]) + \".x\")\n        else: print(\"OUTBOUND_IP: IPv6\")\n    except Exception: print(\"OUTBOUND_IP: response received but not parsed\")\nexcept Exception as e:\n    print(\"OUTBOUND_IPV4: FAILED\",type(e).__name__,str(e))\nprint(\"ANDROID_NETWORK_PROPERTIES:\")\nfor key in (\"net.dns1\",\"net.dns2\",\"gsm.network.type\",\"gsm.operator.alpha\"):\n    try:\n        value=subprocess.run([\"getprop\",key],capture_output=True,text=True,timeout=3).stdout.strip()\n        if value: print(key+\"=\"+value)\n    except Exception: pass\nprint(\"BRIDGE_NETWORK_DIAGNOSTICS_END\")\nPY",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:07:40Z",
-  "timeout_seconds": 15
+  "created_at": "2026-11-27T01:17:59.565Z",
+  "timeout_seconds": 25
 }
