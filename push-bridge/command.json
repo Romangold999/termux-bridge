@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-infinix-torch-enable-115",
   "sequence": 115,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 45,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CAMERA COMMAND HELP ==='\n$ADB -s \"$D\" shell 'cmd camera help 2>&1 | head -n 60'\necho '=== FLASHLIGHT SERVICE ==='\n$ADB -s \"$D\" shell 'cmd -l | grep -iE \"camera|flash|torch\"'\necho '=== CAMERA IDS ==='\n$ADB -s \"$D\" shell 'dumpsys media.camera 2>/dev/null | grep -iE \"camera id|flash|torch\" | head -n 40'\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CAMERA COMMAND HELP ==='\n$ADB -s \"$D\" shell 'cmd camera help 2>&1 | head -n 60'\necho '=== FLASHLIGHT SERVICE ==='\n$ADB -s \"$D\" shell 'cmd -l | grep -iE \"camera|flash|torch\"'\necho '=== CAMERA IDS ==='\n$ADB -s \"$D\" shell 'dumpsys media.camera 2>/dev/null | grep -iE \"camera id|flash|torch\" | head -n 40'\n",
+  "completed_at": "2026-11-27T22:34:28.080116+00:00"
 }
