@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-enter-greeting-draft-141",
-  "sequence": 141,
-  "status": "completed",
+  "id": "20261128-max-papa-switch-russian-layout-142",
+  "sequence": 142,
+  "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== SWITCH KEYBOARD LANGUAGE ==='\n$ADB -s \"$D\" shell input keyevent 204\nsleep 1\necho '=== TYPE ASCII KEY SEQUENCE AS DRAFT ONLY ==='\n$ADB -s \"$D\" shell input text 'ghbdtn,%sgfgekm'\nsleep 1\necho '=== VERIFY COMPOSER DRAFT; DO NOT SEND ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-draft.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-draft.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib\n if a.get(\"resource-id\")==\"ru.oneme.app:id/oneme_message_input_edit_text\": print(\"draft=\"+a.get(\"text\", \"\")+\" bounds=\"+a.get(\"bounds\", \"\"))'",
-  "completed_at": "2026-11-27T23:06:35.346757+00:00"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CLEAR UNSENT TEST DRAFT ==='\n$ADB -s \"$D\" shell input keyevent 123\nfor i in $(seq 1 24); do $ADB -s \"$D\" shell input keyevent 67; done\nsleep 1\necho '=== LONG PRESS SPACE FOR LANGUAGE MENU ==='\n$ADB -s \"$D\" shell input keyevent --longpress 62\nsleep 1\necho '=== DIALOG / KEYBOARD UI TEXT ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-layout-menu.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-layout-menu.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"|resource-id=\"[^\"]+\"|bounds=\"[^\"]+\"' | tail -65\necho '=== VERIFY COMPOSER CLEARED ==='\n$ADB -s \"$D\" shell cat /sdcard/max-layout-menu.xml | grep -o 'text=\"[^\"]*\"' | head -15"
 }
