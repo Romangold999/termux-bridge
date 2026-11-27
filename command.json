@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-process-tree-014",
-  "sequence": 14,
-  "status": "acknowledged",
+  "id": "20261127-bridge-stop-orphan-015",
+  "sequence": 15,
+  "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport os\nfor n in os.listdir('/proc'):\n    if not n.isdigit(): continue\n    pid=int(n)\n    try:\n        raw=open('/proc/%s/cmdline'%pid,'rb').read().split(bytes([0]))\n        args=[x.decode(errors='replace') for x in raw if x]\n        if any(x.endswith('termux-bridge.py') for x in args):\n            status=open('/proc/%s/status'%pid).read().splitlines()\n            ppid=next((x.split()[1] for x in status if x.startswith('PPid:')),'?')\n            print('BRIDGE PID',pid,'PPID',ppid,'ARGS',args)\n            try:\n                par=int(ppid)\n                pr=open('/proc/%s/cmdline'%par,'rb').read().split(bytes([0]))\n                print(' PARENT',par,[x.decode(errors='replace') for x in pr if x])\n            except Exception: pass\n    except Exception: pass\nPY",
+  "command": "python - <<'PY'\nimport os,signal,time\npid=23770\ntry:\n    raw=open('/proc/%d/cmdline'%pid,'rb').read().split(bytes([0]))\n    args=[x.decode(errors='replace') for x in raw if x]\n    if len(args)>=2 and args[-1].endswith('/termux-bridge.py'):\n        os.kill(pid,signal.SIGINT)\n        print('OLD_ORPHAN_SIGINT_SENT',pid)\n        for _ in range(10):\n            try: os.kill(pid,0)\n            except ProcessLookupError:\n                print('OLD_ORPHAN_STOPPED',pid); break\n            time.sleep(.5)\n        else: print('OLD_ORPHAN_STILL_PRESENT',pid)\n    else:\n        print('PID_COMMAND_MISMATCH_NO_SIGNAL',pid,args)\nexcept ProcessLookupError:\n    print('OLD_ORPHAN_ALREADY_STOPPED',pid)\nPY",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:06:20Z",
-  "timeout_seconds": 20
+  "created_at": "2026-11-27T01:07:00Z",
+  "timeout_seconds": 15
 }
