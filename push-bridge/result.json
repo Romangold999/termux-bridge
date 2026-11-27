@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-honor-ssh-keygen-079",
-  "sequence": 79,
+  "id": "20261128-honor-ssh-check-080",
+  "sequence": 80,
   "status": "completed",
-  "started_at": "2026-11-27T21:03:18.310974+00:00",
-  "finished_at": "2026-11-27T21:03:18.494811+00:00",
+  "started_at": "2026-11-27T21:06:15.756298+00:00",
+  "finished_at": "2026-11-27T21:06:16.135402+00:00",
   "exit_code": 0,
-  "stdout": "=== TANK2 SSH PUBLIC KEY ===\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIApSScRDJXqNUsCOO6Qx79tyu8dND9I6z7A/VTTFlf2c tank2-to-honor-termux\n=== BRIDGE CHECK ===\nbridge-alive\n",
+  "stdout": "=== BRIDGE EXECUTION ===\ntank2-user: u0_a564\n=== HONOR SSH TEST (key only; no password sent) ===\nu0_a242@192.168.0.106: Permission denied (publickey,password,keyboard-interactive).\nssh_exit_code=255\n",
   "stderr": "",
   "error": null
 }
