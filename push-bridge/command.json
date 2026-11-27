@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-identify-daewoo-sharp-027",
   "sequence": 27,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -u\necho '=== NEIGHBORS ==='\nip neigh show 2>&1 || true\narp -an 2>&1 || true\necho '=== MDNS BROWSE ==='\nif command -v avahi-browse >/dev/null 2>&1; then timeout 12 avahi-browse -art 2>&1 | head -160; else echo 'avahi-browse not installed'; fi\necho '=== NMAP ALL TCP .107 ==='\nnmap -sT -sV --version-light -Pn -n --open -T4 -p- --min-rate 500 192.168.0.107 2>&1 | head -100\necho '=== HTTP ROOT BODY AND OPTIONS ==='\ncurl -sS --max-time 4 -i http://192.168.0.107/ 2>&1 | head -50\ncurl -sS --max-time 4 -i -X OPTIONS http://192.168.0.107/ 2>&1 | head -40\necho '=== HOSTNAME LOOKUP ==='\ngetent hosts 192.168.0.107 2>&1 || true\n",
   "approval": "not_required",
-  "timeout_seconds": 70
+  "timeout_seconds": 70,
+  "completed_at": "2026-11-27T02:53:19.086488+00:00"
 }
