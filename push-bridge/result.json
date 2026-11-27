@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-open-leps-via-termux-url-171",
-  "sequence": 171,
+  "id": "20261128-local-tank2-only-open-youtube-172",
+  "sequence": 172,
   "status": "completed",
-  "started_at": "2026-11-27T23:41:45.115013+00:00",
-  "finished_at": "2026-11-27T23:41:48.310588+00:00",
+  "started_at": "2026-11-27T23:42:38.297458+00:00",
+  "finished_at": "2026-11-27T23:42:39.502596+00:00",
   "exit_code": 0,
-  "stdout": "HOST=TANK2\n=== termux-open-url implementation ===\n#!/data/data/com.termux/files/usr/bin/sh\n\nif [ $# != 1 ] && [ $# != 2 ]; then\n\techo 'usage: termux-open-url <url> [app_package_or_component]'\n\techo 'Open an URL for viewing.'\n\texit 1\nfi\n\ncase \"${TERMUX__USER_ID:-}\" in ''|*[!0-9]*|0[0-9]*) TERMUX__USER_ID=0;; esac\n\nam start --user \"$TERMUX__USER_ID\" -a android.intent.action.VIEW -d \"$@\" > /dev/null\n=== OPEN URL ===\ntermux-open-url returned successfully\n=== RECENT LOGCAT ===\n",
+  "stdout": "=== LOCAL TERMUX HOST ===\nMODEL=TANK2\nDEVICE=TANK2\n=== DISCONNECT ALL EXTERNAL ADB TARGETS ===\ndisconnected everything\nList of devices attached\n\n=== OPEN EXACT VIDEO IN YOUTUBE APP ===\nOPEN_EXIT_CODE=0\n=== RESOLVE YOUTUBE HANDLER ===\n\tat com.android.server.pm.PackageManagerShellCommand.parseIntentAndUser(PackageManagerShellCommand.java:1346)\n\tat com.android.server.pm.PackageManagerShellCommand.runResolveActivity(PackageManagerShellCommand.java:1382)\n\tat com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:228)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6468)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4352)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6452)\n\tat android.os.Binder.execTransactInternal(Binder.java:1344)\n\tat android.os.Binder.execTransact(Binder.java:1275)\n",
   "stderr": "",
   "error": null
 }
