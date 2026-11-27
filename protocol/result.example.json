@@ -1,0 +1,10 @@
+{
+  "task_id": "task-0001",
+  "version": 1,
+  "status": "completed",
+  "started_at": "2026-11-27T00:00:00Z",
+  "finished_at": "2026-11-27T00:00:01Z",
+  "summary": "Example result",
+  "data": {},
+  "error": null
+}
