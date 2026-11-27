@@ -2,11 +2,11 @@
   "version": 2,
   "id": "20261127-bridge-single-instance-recovery-012",
   "sequence": 12,
-  "status": "completed",
-  "started_at": "2026-11-27T01:01:14.669464+00:00",
-  "finished_at": "2026-11-27T01:01:18.388391+00:00",
-  "exit_code": 0,
-  "stdout": "SINGLE_INSTANCE_RECOVERY_STARTED\n",
+  "status": "interrupted",
+  "started_at": "2026-11-27T01:01:09.965525+00:00",
+  "finished_at": "2026-11-27T01:01:20.568089+00:00",
+  "exit_code": -2,
+  "stdout": "RECOVERY_SUPERVISOR_ALREADY_ACTIVE\n",
   "stderr": "",
-  "error": null
+  "error": "Пользователь нажал Ctrl+C; дочерний процесс остановлен."
 }
