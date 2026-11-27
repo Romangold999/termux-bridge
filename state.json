@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "received",
+  "phase": "running",
   "command_id": "20261127-verify-push-bridge-install-040",
   "sequence": 40,
-  "detail": "command_received",
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:46:40.077511+00:00",
+  "heartbeat_at": "2026-11-27T01:46:43.009125+00:00",
   "last_completed_sequence": 39,
   "last_completed_id": "20261127-install-push-bridge-039"
 }
