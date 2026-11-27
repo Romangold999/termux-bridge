@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-install-oidc-diagnostics-048",
   "sequence": 48,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T02:05:11.646940+00:00",
+  "heartbeat_at": "2026-11-27T02:05:26.841065+00:00",
   "last_completed_sequence": 47,
   "last_completed_id": "20261127-inspect-oidc-reject-logs-047"
 }
