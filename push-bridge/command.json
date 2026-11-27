@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-max-papa-capture-keyboard-147",
   "sequence": 147,
-  "status": "ready",
+  "status": "failed",
   "approval": "not_required",
   "timeout_seconds": 35,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\nmkdir -p \"$HOME/tmp\"\necho '=== CAPTURE ==='\n$ADB -s \"$D\" shell screencap -p /sdcard/max-screen.png\n$ADB -s \"$D\" pull /sdcard/max-screen.png \"$HOME/tmp/max-screen.png\"\necho '=== CONVERT CROP ==='\nffmpeg -y -loglevel error -i \"$HOME/tmp/max-screen.png\" -vf 'crop=1080:900:0:1500,scale=540:450' -frames:v 1 -q:v 8 \"$HOME/tmp/max-keyboard.jpg\"\nls -l \"$HOME/tmp/max-keyboard.jpg\"\necho '=== BASE64 ==='\nbase64 -w0 \"$HOME/tmp/max-keyboard.jpg\""
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\nmkdir -p \"$HOME/tmp\"\necho '=== CAPTURE ==='\n$ADB -s \"$D\" shell screencap -p /sdcard/max-screen.png\n$ADB -s \"$D\" pull /sdcard/max-screen.png \"$HOME/tmp/max-screen.png\"\necho '=== CONVERT CROP ==='\nffmpeg -y -loglevel error -i \"$HOME/tmp/max-screen.png\" -vf 'crop=1080:900:0:1500,scale=540:450' -frames:v 1 -q:v 8 \"$HOME/tmp/max-keyboard.jpg\"\nls -l \"$HOME/tmp/max-keyboard.jpg\"\necho '=== BASE64 ==='\nbase64 -w0 \"$HOME/tmp/max-keyboard.jpg\"",
+  "completed_at": "2026-11-27T23:10:18.079966+00:00"
 }
