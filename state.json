@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "idle",
-  "command_id": null,
-  "sequence": null,
-  "detail": "polling",
+  "phase": "received",
+  "command_id": "20261127-inspect-oidc-reject-logs-047",
+  "sequence": 47,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T02:04:27.048831+00:00",
+  "heartbeat_at": "2026-11-27T02:04:35.633293+00:00",
   "last_completed_sequence": 46,
   "last_completed_id": "20261127-install-oidc-push-bridge-046"
 }
