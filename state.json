@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "received",
+  "phase": "running",
   "command_id": "20261127-bridge-localhostrun-retest-036",
   "sequence": 36,
-  "detail": "command_received",
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:35:28.185997+00:00",
+  "heartbeat_at": "2026-11-27T01:35:30.822837+00:00",
   "last_completed_sequence": 35,
   "last_completed_id": "20261127-bridge-localhostrun-ssh-tunnel-test-035"
 }
