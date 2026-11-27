@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-cloudflared-release-020",
-  "sequence": 20,
+  "id": "20261127-bridge-cloudflared-install-021",
+  "sequence": 21,
   "status": "completed",
-  "started_at": "2026-11-27T01:21:43.755593+00:00",
-  "finished_at": "2026-11-27T01:21:48.426770+00:00",
+  "started_at": "2026-11-27T01:22:15.241300+00:00",
+  "finished_at": "2026-11-27T01:22:24.929642+00:00",
   "exit_code": 0,
-  "stdout": "RELEASE_TAG: 2026.11.2\nASSET: cloudflared-linux-arm64\nURL: https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-arm64\nSIZE: 37820665\nDIGEST: sha256:04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281\nASSET: cloudflared-linux-arm64.deb\nURL: https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-arm64.deb\nSIZE: 18324922\nDIGEST: sha256:85bb532501cadec4bcbca2468004afbd0428f7c40d91b6065ad293ab73db6f91\n",
-  "stderr": "",
+  "stdout": "Downloading official Cloudflare cloudflared 2026.11.2 ARM64...\nSHA256=04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281\nINSTALLED_BINARY=/data/data/com.termux/files/home/.local/bin/cloudflared\ncloudflared version 2026.11.2 (built 2026-11-23-13:03 UTC)\nCLOUDFLARED_INSTALL_OK\n",
+  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n\n  0      0   0      0   0      0      0      0           00:02              0\n 12 36.06M  12  4.43M   0      0  1.40M      0   00:25   00:03   00:22  4.40M\n 34 36.06M  34 12.32M   0      0  2.95M      0   00:12   00:04   00:08  6.10M\n 57 36.06M  57 20.84M   0      0  4.02M      0   00:08   00:05   00:03  6.90M\n 86 36.06M  86 31.15M   0      0  5.04M      0   00:07   00:06   00:01  7.74M\n100 36.06M 100 36.06M   0      0  5.41M      0   00:06   00:06          7.74M\n100 36.06M 100 36.06M   0      0  5.41M      0   00:06   00:06          7.74M\n100 36.06M 100 36.06M   0      0  5.41M      0   00:06   00:06          7.74M\n",
   "error": null
 }
