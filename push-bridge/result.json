@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-install-gpt-prompt-049",
-  "sequence": 49,
-  "status": "completed",
-  "started_at": "2026-11-27T18:34:21.060318+00:00",
-  "finished_at": "2026-11-27T18:34:23.104199+00:00",
-  "exit_code": 0,
-  "stdout": "REPLACED=/data/data/com.termux/files/home/storage/downloads/CHATGPT_PROMPT_RU.md\nBYTES=31828\nSHA256=991f9cec6aca74328864813b3b2fe7b46b7e93fcfe1cbe7ddd18c4ebfdf9cf43\nPOLLING_RULE=1\n",
-  "stderr": "",
+  "id": "20261127-create-prompt-download-050",
+  "sequence": 50,
+  "status": "failed",
+  "started_at": "2026-11-27T18:44:45.845370+00:00",
+  "finished_at": "2026-11-27T18:44:46.919902+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "cp: '/storage/emulated/0/Download/CHATGPT_PROMPT_RU.md' and '/data/data/com.termux/files/home/storage/downloads/CHATGPT_PROMPT_RU.md' are the same file\n",
   "error": null
 }
