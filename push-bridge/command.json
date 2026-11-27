@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-torch-final-attempt-119",
-  "sequence": 119,
+  "id": "20261128-infinix-torch-tap-120",
+  "sequence": 120,
   "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CONNECTIVITY ==='\n$ADB devices -l\n$ADB -s \"$D\" get-state 2>&1\necho '=== WAKE / UI STATE ==='\n$ADB -s \"$D\" shell input keyevent 224\nsleep 1\n$ADB -s \"$D\" shell dumpsys power | grep -E 'mWakefulness=|Display Power: state=' | head -n 8\necho '=== QUICK SETTINGS TILE LABELS ==='\n$ADB -s \"$D\" shell cmd statusbar expand-settings 2>&1\nsleep 2\n$ADB -s \"$D\" shell uiautomator dump /sdcard/qs3.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/qs3.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"' | grep -vE 'text=\"\"|content-desc=\"\"' | sort -u | head -n 80\necho '=== FLASHLIGHT TILE MATCH ==='\n$ADB -s \"$D\" shell cat /sdcard/qs3.xml | grep -oE '.{0,120}(Фонарик|фонарик|Flashlight|flashlight|Torch|torch).{0,180}' | head -n 10\n"
+  "timeout_seconds": 45,
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== BEFORE ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-before.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/torch-before.xml | grep -oE '<node[^>]*content-desc=\"Фонарик\"[^>]*/?>' | head -n 2\necho '=== TAP FLASHLIGHT TILE ==='\n$ADB -s \"$D\" shell input tap 651 1216\nsleep 3\necho '=== AFTER ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-after.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/torch-after.xml | grep -oE '<node[^>]*content-desc=\"Фонарик\"[^>]*/?>' | head -n 2\necho '=== TORCH SERVICE STATE ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE 'torch|flash.*(on|active)|client.*torch' | head -n 25\n"
 }
