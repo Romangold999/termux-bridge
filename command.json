@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-termux-ca-certs-026",
   "sequence": 26,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -eu\necho \"TERMUX_CERT_FILES\"\nfor p in \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/ssl/cert.pem\" \"$PREFIX/etc/ssl/certs/ca-certificates.crt\" \"$PREFIX/etc/tls/certificates\"; do\n if [ -f \"$p\" ]; then ls -l \"$p\"; head -2 \"$p\" 2>/dev/null || true; fi\ndone\necho \"TERMUX_CA_PACKAGES\"\npkg list-installed 2>/dev/null | grep -E 'ca-certificates|openssl' || true\necho \"PROOT_BINDS_TEST\"\nproot -b \"$PREFIX/etc/tls/cert.pem:/etc/ssl/cert.pem\" /system/bin/sh -c 'test -s /etc/ssl/cert.pem && echo CERT_BIND_OK || echo CERT_BIND_FAILED' 2>&1 || true\necho \"CERT_DIAGNOSTIC_DONE\"",
   "approval": "not_required",
