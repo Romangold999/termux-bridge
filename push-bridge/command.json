@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-diagnose-youtube-launch-tank2-170",
-  "sequence": 170,
-  "status": "completed",
+  "id": "20261128-open-leps-via-termux-url-171",
+  "sequence": 171,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "command": "set +e\nprintf '%s\\n' '=== DEVICE ==='\ngetprop ro.product.model; getprop ro.build.version.release\nprintf '%s\\n' '=== YOUTUBE PACKAGE ==='\ncmd package resolve-activity --brief -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=-JEYkgqTbZM' 2>&1 | tail -n 8\nprintf '%s\\n' '=== RECENT ACTIVITY / BACKGROUND START LOGS ==='\nlogcat -d -t 1800 2>/dev/null | grep -iE 'Background activity start|BackgroundActivityStart|START u[0-9]|youtube|ActivityTaskManager' | tail -n 100\nprintf '%s\\n' '=== TERMUX OPEN COMMAND ==='\ncommand -v termux-open-url || true\n",
-  "completed_at": "2026-11-27T23:41:20.272957+00:00"
+  "timeout_seconds": 25,
+  "command": "set -e\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\nprintf 'HOST='; getprop ro.product.model\nprintf '%s\\n' '=== termux-open-url implementation ==='\nhead -n 80 \"$(command -v termux-open-url)\" 2>&1 || true\nprintf '%s\\n' '=== OPEN URL ==='\ntermux-open-url \"$URL\"\nprintf '%s\\n' 'termux-open-url returned successfully'\nsleep 2\nprintf '%s\\n' '=== RECENT LOGCAT ==='\nlogcat -d -t 800 2>/dev/null | grep -iE 'Background activity start|BackgroundActivityStart|START u[0-9]|youtube|ActivityTaskManager' | tail -n 50 || true\n"
 }
