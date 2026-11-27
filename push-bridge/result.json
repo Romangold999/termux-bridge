@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-infinix-check-ime-options-137",
-  "sequence": 137,
+  "id": "20261128-infinix-open-papa-visible-chat-138",
+  "sequence": 138,
   "status": "completed",
-  "started_at": "2026-11-27T23:02:56.946117+00:00",
-  "finished_at": "2026-11-27T23:02:57.566330+00:00",
+  "started_at": "2026-11-27T23:03:53.336099+00:00",
+  "finished_at": "2026-11-27T23:03:59.357619+00:00",
   "exit_code": 0,
-  "stdout": "=== INPUT METHODS ===\ncom.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService\nru.yandex.androidkeyboard/com.android.inputmethod.latin.LatinIME\ncom.transsion.sk/.inputservice.TInputMethodService\n=== KEYBOARD PACKAGES ===\npackage:ru.yandex.androidkeyboard\npackage:com.google.android.onetimeinitializer\n=== CLIPBOARD SERVICE HELP ===\nNo shell command implementation.\n=== SEARCH FIELD FOCUS ===\n  mCurrentFocus=Window{3e44c27 u0 ru.oneme.app/one.me.android.MainActivity}\n  mFocusedApp=ActivityRecord{996d692 u0 ru.oneme.app/one.me.android.MainActivity t383}\n",
+  "stdout": "=== RETURN TO CHAT LIST ===\n=== OPEN VISIBLE PAPA CONTACT ===\n=== VERIFY ONLY CHAT HEADER ===\ntext= desc=Папа. Вчера в 20:01 id=ru.oneme.app:id/chat__toolbar bounds=[0,120][1080,312]\ntext= desc=Назад id=ru.oneme.app:id/oneme_left_icon_button bounds=[12,156][132,276]\ntext= desc= id=ru.oneme.app:id/oneme_toolbar_title_avatar bounds=[144,156][264,276]\ntext=Папа desc= id=ru.oneme.app:id/oneme_toolbar_title bounds=[288,163][407,222]\ntext=Вчера в 20:01 desc= id=ru.oneme.app:id/oneme_toolbar_subtitle bounds=[288,222][544,268]\ntext= desc=Аудиозвонок id=ru.oneme.app:id/oneme_right_third_icon_button bounds=[660,156][780,276]\ntext= desc=Видеозвонок id=ru.oneme.app:id/oneme_right_secondary_icon_button bounds=[804,156][924,276]\n=== FOCUSED APP ===\n  mCurrentFocus=Window{3e44c27 u0 ru.oneme.app/one.me.android.MainActivity}\n  mFocusedApp=ActivityRecord{996d692 u0 ru.oneme.app/one.me.android.MainActivity t383}\n",
   "stderr": "",
   "error": null
 }
