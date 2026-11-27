@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-cloudflare-quick-tunnel-022",
   "sequence": 22,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:23:37.074913+00:00",
+  "heartbeat_at": "2026-11-27T01:23:56.441626+00:00",
   "last_completed_sequence": 21,
   "last_completed_id": "20261127-bridge-cloudflared-install-021"
 }
