@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-detect-termux-installer-016",
-  "sequence": 16,
+  "id": "20261127-check-termux-source-017",
+  "sequence": 17,
   "status": "completed",
-  "started_at": "2026-11-27T02:37:36.984871+00:00",
-  "finished_at": "2026-11-27T02:37:37.341326+00:00",
+  "started_at": "2026-11-27T02:38:59.309516+00:00",
+  "finished_at": "2026-11-27T02:38:59.509542+00:00",
   "exit_code": 0,
-  "stdout": "=== PACKAGE INSTALLER INFO ===\n=== PACKAGE PATH ===\npackage:/data/app/~~VaHmuB2gVAEaqklgk7DC3w==/com.termux-eenIe8xlishLMR0JT8jvsw==/base.apk\n=== APP DETAILS ===\n=== APP STORE PACKAGES ===\npackage:zed.rainxch.githubstore\npackage:io.github.xororz.localdream\npackage:io.github.romanvht.byedpi\npackage:org.fdroid.fdroid\npackage:com.github.android\n=== TERMUX BOOT PREPARED ===\nYES\n=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "stdout": "=== INSTALL SOURCE ===\nUnknown command: get-install-source\nUnknown command: get-install-source\n=== TERMUX PACKAGE INFO ===\n=== BRIDGE ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
