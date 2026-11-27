@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-process-check-009",
   "sequence": 9,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T00:59:40.289911+00:00",
+  "heartbeat_at": "2026-11-27T00:59:39.023811+00:00",
   "last_completed_sequence": 8,
   "last_completed_id": "20261127-bridge-self-restart-008"
 }
