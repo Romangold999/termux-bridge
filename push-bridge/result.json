@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-search-cyrillic-vikulya-156",
-  "sequence": 156,
-  "status": "failed",
-  "started_at": "2026-11-27T23:17:40.089594+00:00",
-  "finished_at": "2026-11-27T23:17:41.923835+00:00",
-  "exit_code": 255,
-  "stdout": "=== SEARCH EXACT CYRILLIC NAME ===\n",
-  "stderr": "\nException occurred while executing 'text':\njava.lang.NullPointerException: Attempt to get length of null array\n\tat com.android.server.input.InputShellCommand.sendText(InputShellCommand.java:325)\n\tat com.android.server.input.InputShellCommand.runText(InputShellCommand.java:297)\n\tat com.android.server.input.InputShellCommand.onCommand(InputShellCommand.java:238)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.input.InputManagerService.onShellCommand(InputManagerService.java:3577)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:1427)\n\tat android.os.Binder.execTransactInternal(Binder.java:1348)\n\tat android.os.Binder.execTransact(Binder.java:1275)\n",
+  "id": "20261128-max-check-clipboard-157",
+  "sequence": 157,
+  "status": "completed",
+  "started_at": "2026-11-27T23:18:10.317870+00:00",
+  "finished_at": "2026-11-27T23:18:10.705550+00:00",
+  "exit_code": 0,
+  "stdout": "=== CLIPBOARD COMMAND HELP ===\nNo shell command implementation.\n=== CLIPBOARD RELATED PACKAGES ===\npackage:ru.yandex.androidkeyboard\npackage:com.google.android.onetimeinitializer\n=== INPUT METHODS ===\ncom.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService\nru.yandex.androidkeyboard/com.android.inputmethod.latin.LatinIME\ncom.transsion.sk/.inputservice.TInputMethodService\n",
+  "stderr": "",
   "error": null
 }
