@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-tunnel-readiness-018",
-  "sequence": 18,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:19:37.701129+00:00",
-  "last_completed_sequence": 17,
-  "last_completed_id": "20261127-bridge-network-diagnostic-017"
+  "heartbeat_at": "2026-11-27T01:19:41.171232+00:00",
+  "last_completed_sequence": 18,
+  "last_completed_id": "20261127-bridge-tunnel-readiness-018"
 }
