@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "20261127-bridge-self-restart-008",
   "sequence": 8,
   "status": "completed",
-  "started_at": "2026-11-27T00:58:51.009105+00:00",
-  "finished_at": "2026-11-27T00:58:51.127812+00:00",
+  "started_at": "2026-11-27T00:59:00.322052+00:00",
+  "finished_at": "2026-11-27T00:59:03.964498+00:00",
   "exit_code": 0,
-  "stdout": "RESTART_SUPERVISOR_STARTED\nOLD_BRIDGE_PID 21838\nSUPERVISOR_WILL_SEND_CTRL_C_AND_RELAUNCH\n",
+  "stdout": "RESTART_SUPERVISOR_STARTED\nOLD_BRIDGE_PID 21889\nSUPERVISOR_WILL_SEND_CTRL_C_AND_RELAUNCH\n",
   "stderr": "",
   "error": null
 }
