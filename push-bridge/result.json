@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-adb-pair-connect-192-168-0-113-109",
-  "sequence": 109,
-  "status": "completed",
-  "started_at": "2026-11-27T22:24:48.039654+00:00",
-  "finished_at": "2026-11-27T22:25:02.346295+00:00",
-  "exit_code": 0,
-  "stdout": "=== PAIR DEVICE ===\nerror: protocol fault (couldn't read status message): Success\nPAIR_EXIT=1\n=== CONNECT DEVICE ===\nfailed to connect to 192.168.0.113:38303\nCONNECT_EXIT=0\n=== DEVICE LIST ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n192.168.0.113:38303    offline transport_id:5\n\n=== SHARP CHECK ===\ndevice\n",
+  "id": "20261128-adb-status-check-192-168-0-113-110",
+  "sequence": 110,
+  "status": "failed",
+  "started_at": "2026-11-27T22:29:05.347221+00:00",
+  "finished_at": "2026-11-27T22:29:05.507278+00:00",
+  "exit_code": 1,
+  "stdout": "=== DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== MDNS SERVICES ===\nadb: mdns is not supported by this version of adb.\n=== SHARP CHECK ===\ndevice\n=== TARGET CHECK ===\nerror: device '192.168.0.113:38303' not found\n",
   "stderr": "",
   "error": null
 }
