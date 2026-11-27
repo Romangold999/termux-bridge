@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-open-ime-language-menu-143",
-  "sequence": 143,
-  "status": "completed",
+  "id": "20261128-max-papa-test-physical-keys-144",
+  "sequence": 144,
+  "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input tap 380 1505\nsleep 1\necho '=== IME VISIBLE ==='\n$ADB -s \"$D\" shell dumpsys input_method | grep -E 'mInputShown|mCurMethodId' | head -5\necho '=== LONG PRESS SPACE KEY ==='\n$ADB -s \"$D\" shell input keyevent --longpress 62\nsleep 1\necho '=== ACCESSIBLE KEYBOARD MENU ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-ime-menu.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-ime-menu.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"|resource-id=\"[^\"]+\"|bounds=\"[^\"]+\"' | tail -50",
-  "completed_at": "2026-11-27T23:07:51.121911+00:00"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input tap 380 1505\nsleep 1\necho '=== TYPE KEY EVENTS AS UNSENT TEST ==='\nfor k in 35 36 30 32 48 42 55 62 35 34 35 33 39 41; do $ADB -s \"$D\" shell input keyevent \"$k\"; done\nsleep 1\necho '=== VERIFY COMPOSER TEXT ONLY ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-physical-test.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-physical-test.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib\n if a.get(\"resource-id\")==\"ru.oneme.app:id/oneme_message_input_edit_text\": print(\"draft=\"+a.get(\"text\", \"\"))'"
 }
