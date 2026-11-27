@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-turn-off-flashlight-054",
-  "sequence": 54,
+  "id": "20261127-lan-discovery-055",
+  "sequence": 55,
   "status": "completed",
-  "started_at": "2026-11-27T19:13:32.180243+00:00",
-  "finished_at": "2026-11-27T19:13:34.250967+00:00",
+  "started_at": "2026-11-27T19:14:38.379144+00:00",
+  "finished_at": "2026-11-27T19:14:38.465935+00:00",
   "exit_code": 0,
-  "stdout": "TORCH_COMMAND=off\nRESULT=termux-torch command completed successfully\n",
-  "stderr": "",
+  "stdout": "=== IPv4 interfaces ===\n=== IPv4 routes ===\n=== Neighbor cache ===\n=== Available scan tools ===\n/data/data/com.termux/files/usr/bin/nmap\n/data/data/com.termux/files/usr/bin/ping\n/data/data/com.termux/files/usr/bin/python\n/data/data/com.termux/files/usr/bin/python3\n",
+  "stderr": "Cannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n",
   "error": null
 }
