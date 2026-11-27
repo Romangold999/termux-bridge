@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-check-and-launch-youtube-package-173",
-  "sequence": 173,
-  "status": "completed",
+  "id": "20261128-tank2-system-specs-174",
+  "sequence": 174,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "command": "set +e\nprintf 'DEVICE='; getprop ro.product.model\nprintf '%s\\n' '=== YOUTUBE PACKAGE INSTALLED ==='\npm list packages 2>/dev/null | grep -i youtube\nprintf '%s\\n' '=== LAUNCH USING ANDROID PACKAGE RESTRICTION ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\nam start --user 0 -a android.intent.action.VIEW -d \"$URL\" -p com.google.android.youtube 2>&1\nRC=$?\nprintf 'AM_START_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== CHECK TOP ACTIVITY (if permitted) ==='\n/system/bin/dumpsys activity activities 2>&1 | grep -E 'mResumedActivity|topResumedActivity' | tail -n 5\nexit 0\n",
-  "completed_at": "2026-11-27T23:43:28.028461+00:00"
+  "timeout_seconds": 40,
+  "command": "set +e\necho '=== DEVICE ==='\nfor p in ro.product.manufacturer ro.product.brand ro.product.model ro.product.device ro.product.name ro.build.version.release ro.build.version.sdk ro.build.version.security_patch ro.build.display.id ro.build.type; do printf '%s=' \"$p\"; getprop \"$p\"; done\necho '=== KERNEL / ARCH ==='\nuname -a\necho \"ABI=$(getprop ro.product.cpu.abi)\"\necho \"SUPPORTED_ABIS=$(getprop ro.product.cpu.abilist)\"\necho \"CPU_CORES=$(nproc)\"\necho '=== CPU DETAILS ==='\ngrep -m 1 -E 'Hardware|model name|Processor' /proc/cpuinfo\ngrep -E '^(processor|CPU architecture|CPU implementer|CPU part|BogoMIPS)' /proc/cpuinfo | head -n 24\necho '=== MEMORY ==='\ngrep -E '^(MemTotal|MemAvailable|MemFree|SwapTotal|SwapFree|Cached|Buffers):' /proc/meminfo\necho '=== STORAGE ==='\ndf -h /data /storage/emulated/0 2>/dev/null\necho '=== DISPLAY ==='\nwm size 2>&1\nwm density 2>&1\necho '=== BATTERY ==='\ndumpsys battery 2>&1 | grep -E 'AC powered|USB powered|Wireless powered|status:|health:|level:|scale:|voltage:|temperature:|technology:'\necho '=== THERMAL STATUS ==='\ndumpsys thermalservice 2>&1 | head -n 45\necho '=== UPTIME ==='\nuptime\necho '=== TERMUX ==='\nprintf 'PREFIX=%s\\n' \"$PREFIX\"\nprintf 'TERMUX_VERSION=%s\\n' \"$(getprop ro.build.version.release)\"\n"
 }
