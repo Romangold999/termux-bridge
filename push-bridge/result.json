@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-lan-host-scan-057",
-  "sequence": 57,
+  "id": "20261127-adb-connect-192-168-0-102-058",
+  "sequence": 58,
   "status": "completed",
-  "started_at": "2026-11-27T19:15:30.306800+00:00",
-  "finished_at": "2026-11-27T19:15:38.779710+00:00",
+  "started_at": "2026-11-27T19:18:08.463335+00:00",
+  "finished_at": "2026-11-27T19:18:08.859318+00:00",
   "exit_code": 0,
-  "stdout": "Scanning Wi-Fi subnet 192.168.0.0/24 for responsive hosts...\nStarting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 22:15 +0300\nNmap scan report for 192.168.0.1\nHost is up, received syn-ack (0.026s latency).\nNmap scan report for 192.168.0.100\nHost is up, received conn-refused (0.00028s latency).\nNmap scan report for 192.168.0.102\nHost is up, received conn-refused (0.11s latency).\nNmap scan report for 192.168.0.103\nHost is up, received conn-refused (0.13s latency).\nNmap scan report for 192.168.0.106\nHost is up, received conn-refused (0.55s latency).\nNmap scan report for 192.168.0.107\nHost is up, received syn-ack (0.076s latency).\nNmap scan report for 192.168.0.109\nHost is up, received conn-refused (0.012s latency).\nNmap scan report for 192.168.0.112\nHost is up, received conn-refused (0.12s latency).\nNmap scan report for 192.168.0.113\nHost is up, received conn-refused (0.010s latency).\nNmap done: 256 IP addresses (9 hosts up) scanned in 8.37 seconds\n",
+  "stdout": "=== ADB version ===\nAndroid Debug Bridge version 1.0.41\nVersion 37.0.0p1-android-tools\nInstalled as /data/data/com.termux/files/usr/bin/adb\nRunning on Linux 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 (aarch64)\n=== Connect attempt ===\n* daemon not running; starting now at tcp:5037\n* daemon started successfully\nconnected to 192.168.0.102:5555\n=== ADB devices ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
   "stderr": "",
   "error": null
 }
