@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:44:22.455786+00:00",
+  "heartbeat_at": "2026-11-27T01:44:56.372985+00:00",
   "last_completed_sequence": 37,
   "last_completed_id": "20261127-bridge-localhostrun-public-probe-037"
 }
