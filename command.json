@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-process-audit-013",
   "sequence": 13,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "command": "python - <<'PY'\nimport os\nfound=[]\nfor n in os.listdir('/proc'):\n    if not n.isdigit():\n        continue\n    pid=int(n)\n    if pid==os.getpid():\n        continue\n    try:\n        args=open('/proc/%s/cmdline'%pid,'rb').read().split(bytes([0]))\n        if any(a.endswith(b'termux-bridge.py') for a in args):\n            found.append((pid,[a.decode(errors='replace') for a in args if a]))\n    except Exception:\n        pass\nprint('BRIDGE_PROCESS_COUNT',len(found))\nfor pid,args in found:\n    print('PID',pid,'ARGS',args)\nPY",
   "approval": "not_required",
