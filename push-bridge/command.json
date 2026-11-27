@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261128-honor-ssh-key-test-081",
-  "sequence": 81,
-  "status": "completed",
+  "id": "20261128-honor-ssh-debug-082",
+  "sequence": 82,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "echo '=== BRIDGE EXECUTION ==='\nprintf 'tank2-user: '; whoami\nprintf '=== HONOR SSH KEY TEST ===\\n'\nssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'printf \"HONOR_TERMUX_REACHED\\\\n\"; printf \"user=\"; whoami; printf \"HOME=%s\\\\n\" \"$HOME\"; uname -a' 2>&1\nrc=$?\nprintf 'ssh_exit_code=%s\\n' \"$rc\"\nexit 0",
-  "completed_at": "2026-11-27T21:16:07.181508+00:00"
+  "command": "echo '=== TANK2 KEY ==='\ncat ~/.ssh/id_ed25519.pub\nprintf '\\n=== KEY FINGERPRINT ===\\n'\nssh-keygen -lf ~/.ssh/id_ed25519.pub\nprintf '\\n=== SSH VERBOSE TEST ===\\n'\nssh -vv -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'whoami' 2>&1 | tail -45\nprintf 'ssh_pipeline_exit=%s\\n' \"$?\"\nexit 0"
 }
