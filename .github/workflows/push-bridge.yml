@@ -37,7 +37,7 @@ jobs:
           event = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF"],
                    "after": os.environ["GITHUB_SHA"], "timestamp": int(time.time()), "nonce": secrets.token_hex(16)}
           body = json.dumps(event, separators=(",", ":")).encode()
-          signature = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+          signature = "sha256=" + hmac.new(bytes.fromhex(secret), body, hashlib.sha256).hexdigest()
           req = urllib.request.Request(os.environ["PUSH_BRIDGE_URL"].rstrip("/") + "/webhook", data=body,
               method="POST", headers={"Content-Type":"application/json","X-Push-Bridge-Signature":signature,
               "User-Agent":"GitHub-Actions-Termux-Push-Bridge"})
