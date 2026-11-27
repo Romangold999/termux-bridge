@@ -67,42 +67,47 @@ _seen_jti={}
 def b64u(s):
  return base64.urlsafe_b64decode(s+"="*((4-len(s)%4)%4))
 def verify_oidc(raw_token):
+ def reject(reason):
+  log("OIDC rejected: "+reason)
+  return False
  try:
   parts=raw_token.split(".")
-  if len(parts)!=3:return False
+  if len(parts)!=3:return reject("malformed JWT")
   head=json.loads(b64u(parts[0]));claims=json.loads(b64u(parts[1]))
-  if head.get("alg")!="RS256" or not head.get("kid"):return False
+  if head.get("alg")!="RS256" or not head.get("kid"):return reject("unexpected JWT header")
   now=int(time.time())
-  if claims.get("iss")!=OIDC_ISSUER:return False
+  if claims.get("iss")!=OIDC_ISSUER:return reject("issuer mismatch")
   aud=claims.get("aud")
-  if OIDC_AUDIENCE not in (aud if isinstance(aud,list) else [aud]):return False
-  if int(claims.get("exp",0))<now or int(claims.get("iat",now+999))>now+60:return False
-  if int(claims.get("nbf",0))>now+30:return False
-  if claims.get("repository")!=REPO or claims.get("ref")!="refs/heads/"+BRANCH:return False
-  if claims.get("event_name")!="push":return False
+  if OIDC_AUDIENCE not in (aud if isinstance(aud,list) else [aud]):return reject("audience mismatch: "+repr(aud))
+  if int(claims.get("exp",0))<now or int(claims.get("iat",now+999))>now+60:return reject("token time invalid")
+  if int(claims.get("nbf",0))>now+30:return reject("token not yet valid")
+  if claims.get("repository")!=REPO:return reject("repository mismatch: "+repr(claims.get("repository")))
+  if claims.get("ref")!="refs/heads/"+BRANCH:return reject("ref mismatch: "+repr(claims.get("ref")))
+  if claims.get("event_name")!="push":return reject("event mismatch: "+repr(claims.get("event_name")))
   jti=claims.get("jti")
-  if not isinstance(jti,str) or not jti:return False
-  if jti in _seen_jti:return False
+  if not isinstance(jti,str) or not jti:return reject("missing jti")
+  if jti in _seen_jti:return reject("replayed jti")
   if now-_jwks_cache["at"]>3600:
    with urllib.request.urlopen(OIDC_ISSUER+"/.well-known/jwks",timeout=15) as r:
     data=json.loads(r.read().decode())
    _jwks_cache["keys"]={x["kid"]:x for x in data.get("keys",[])}
    _jwks_cache["at"]=now
   jwk=_jwks_cache["keys"].get(head["kid"])
-  if not jwk or jwk.get("kty")!="RSA":return False
+  if not jwk or jwk.get("kty")!="RSA":return reject("signing key not found")
   n=int.from_bytes(b64u(jwk["n"]),"big");e=int.from_bytes(b64u(jwk["e"]),"big")
   sig=int.from_bytes(b64u(parts[2]),"big");k=(n.bit_length()+7)//8
   decoded=pow(sig,e,n).to_bytes(k,"big")
   digest=hashlib.sha256((parts[0]+"."+parts[1]).encode()).digest()
   prefix=bytes.fromhex("3031300d060960864801650304020105000420")
   expected=b"\x00\x01"+b"\xff"*(k-len(prefix)-len(digest)-3)+b"\x00"+prefix+digest
-  if not hmac.compare_digest(decoded,expected):return False
+  if not hmac.compare_digest(decoded,expected):return reject("RSA signature mismatch")
   _seen_jti[jti]=int(claims.get("exp",now+300))
   for key,expiry in list(_seen_jti.items()):
    if expiry<now:del _seen_jti[key]
+  log("OIDC accepted for "+REPO+" "+BRANCH)
   return True
  except Exception as ex:
-  log("OIDC verification error: "+type(ex).__name__)
+  log("OIDC verification error: "+type(ex).__name__+": "+str(ex)[:200])
   return False
 def getcmd(commit):
  s,_=getfile(CMD,commit);c=json.loads(s)
