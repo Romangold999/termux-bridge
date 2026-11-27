@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-check-termux-source-017",
-  "sequence": 17,
+  "id": "20261127-verify-termux-boot-install-018",
+  "sequence": 18,
   "status": "completed",
-  "started_at": "2026-11-27T02:38:59.309516+00:00",
-  "finished_at": "2026-11-27T02:38:59.509542+00:00",
+  "started_at": "2026-11-27T02:41:04.190315+00:00",
+  "finished_at": "2026-11-27T02:41:04.492516+00:00",
   "exit_code": 0,
-  "stdout": "=== INSTALL SOURCE ===\nUnknown command: get-install-source\nUnknown command: get-install-source\n=== TERMUX PACKAGE INFO ===\n=== BRIDGE ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "stdout": "=== TERMUX BOOT PACKAGE ===\npackage:com.termux.boot\npackage:/data/app/~~9KNmvRfN-GRK6csJnoRghg==/com.termux.boot-c_PWHRSSYaYx4E-SEfG6qw==/base.apk\n=== BOOT SCRIPT ===\n-rwx------. 1 u0_a564 u0_a564 224 Nov 27 05:36 /data/data/com.termux/files/home/.termux/boot/start-push-bridge\n=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
