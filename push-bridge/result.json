@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-local-tank2-only-open-youtube-172",
-  "sequence": 172,
+  "id": "20261128-check-and-launch-youtube-package-173",
+  "sequence": 173,
   "status": "completed",
-  "started_at": "2026-11-27T23:42:38.297458+00:00",
-  "finished_at": "2026-11-27T23:42:39.502596+00:00",
+  "started_at": "2026-11-27T23:43:26.785718+00:00",
+  "finished_at": "2026-11-27T23:43:28.028461+00:00",
   "exit_code": 0,
-  "stdout": "=== LOCAL TERMUX HOST ===\nMODEL=TANK2\nDEVICE=TANK2\n=== DISCONNECT ALL EXTERNAL ADB TARGETS ===\ndisconnected everything\nList of devices attached\n\n=== OPEN EXACT VIDEO IN YOUTUBE APP ===\nOPEN_EXIT_CODE=0\n=== RESOLVE YOUTUBE HANDLER ===\n\tat com.android.server.pm.PackageManagerShellCommand.parseIntentAndUser(PackageManagerShellCommand.java:1346)\n\tat com.android.server.pm.PackageManagerShellCommand.runResolveActivity(PackageManagerShellCommand.java:1382)\n\tat com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:228)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6468)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4352)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6452)\n\tat android.os.Binder.execTransactInternal(Binder.java:1344)\n\tat android.os.Binder.execTransact(Binder.java:1275)\n",
+  "stdout": "DEVICE=TANK2\n=== YOUTUBE PACKAGE INSTALLED ===\npackage:com.google.android.apps.youtube.music\npackage:com.google.android.youtube.pro\npackage:app.morphe.android.youtube\npackage:com.google.android.youtube\n=== LAUNCH USING ANDROID PACKAGE RESTRICTION ===\nStarting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\nAM_START_EXIT_CODE=0\n=== CHECK TOP ACTIVITY (if permitted) ===\n",
   "stderr": "",
   "error": null
 }
