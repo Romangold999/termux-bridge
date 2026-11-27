@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:20:45.451746+00:00",
+  "heartbeat_at": "2026-11-27T01:21:19.797107+00:00",
   "last_completed_sequence": 19,
   "last_completed_id": "20261127-bridge-cloudflared-availability-019"
 }
