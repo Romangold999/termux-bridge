@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-verify-restarted-bridge-010",
-  "sequence": 10,
-  "status": "completed",
+  "id": "20261127-test-url-rotation-011",
+  "sequence": 11,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\necho '=== STATUS AFTER RESTART ==='\npushbridge status\necho '=== ACTIVE PROCESSES ==='\nps -Aww | grep -E 'bridge.py|proxy.tunnl.gg' | grep -v grep || true\necho '=== PID FILE AND COMMAND ==='\nP=\"$(cat \"$HOME/.config/termux-push-bridge/daemon.pid\")\"\necho \"PID=$P\"\nif kill -0 \"$P\" 2>/dev/null; then tr '\\0' ' ' < \"/proc/$P/cmdline\"; echo; else echo 'DAEMON_NOT_RUNNING'; exit 4; fi\necho '=== TUNNEL LOG ==='\ntail -n 18 \"$HOME/.config/termux-push-bridge/bridge.log\"\necho '=== WORKFLOW URL ==='\ngrep -n 'PUSH_BRIDGE_URL:' \"$HOME/.config/termux-push-bridge/unused\" 2>/dev/null || true\necho 'RESTART_VERIFY=PASSED'",
+  "command": "set -eu\npython - <<'PY'\nimport importlib.util,base64\nfrom pathlib import Path\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\nspec=importlib.util.spec_from_file_location('pushbridge_rotation_test',p)\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.load()\nreal=m.cfg['tunnel_url']\ncontent,sha=m.getfile(m.WORKFLOW,m.BRANCH)\nlines=content.splitlines()\nfor i,line in enumerate(lines):\n if line.strip().startswith('PUSH_BRIDGE_URL:'):\n  indent=line[:len(line)-len(line.lstrip())]\n  lines[i]=indent+'PUSH_BRIDGE_URL: https://rotation-test.invalid'\n  break\nelse: raise RuntimeError('PUSH_BRIDGE_URL not found')\ntemporary='\\\\n'.join(lines)+'\\\\n'\nm.api('PUT',f'/repos/{m.REPO}/contents/{m.WORKFLOW}',{'message':'Temporarily test tunnel URL rotation','content':base64.b64encode(temporary.encode()).decode(),'sha':sha,'branch':m.BRANCH})\ntry:\n m.set_workflow_url(real)\nfinally:\n current,csha=m.getfile(m.WORKFLOW,m.BRANCH)\n if 'https://rotation-test.invalid' in current:\n  restored=[]\n  for line in current.splitlines():\n   if line.strip().startswith('PUSH_BRIDGE_URL:'):\n    indent=line[:len(line)-len(line.lstrip())]\n    line=indent+'PUSH_BRIDGE_URL: '+real\n   restored.append(line)\n  fixed='\\\\n'.join(restored)+'\\\\n'\n  m.api('PUT',f'/repos/{m.REPO}/contents/{m.WORKFLOW}',{'message':'Restore actual push bridge tunnel URL','content':base64.b64encode(fixed.encode()).decode(),'sha':csha,'branch':m.BRANCH})\ncurrent,_=m.getfile(m.WORKFLOW,m.BRANCH)\nassert real in current and 'rotation-test.invalid' not in current,current\nprint('URL_ROTATION_UPDATE_TEST=PASSED')\nprint('WORKFLOW_URL_RESTORED='+real)\nPY",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "completed_at": "2026-11-27T02:29:48.809582+00:00"
+  "timeout_seconds": 40
 }
