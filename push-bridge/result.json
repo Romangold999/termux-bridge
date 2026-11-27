@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-probe-esdk-tv107-028",
-  "sequence": 28,
-  "status": "completed",
-  "started_at": "2026-11-27T02:54:03.029680+00:00",
-  "finished_at": "2026-11-27T02:54:03.824514+00:00",
-  "exit_code": 0,
-  "stdout": "=== PORT 8081 ROOT ===\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n=== PORT 20101 HTTP PROBE ===\ncurl: (56) Recv failure: Connection reset by peer\n=== PORT 20101 TLS PROBE ===\nConnecting to 192.168.0.107\nwrite:errno=104\nCONNECTED(00000003)\n---\nno peer certificate available\n---\nNo client certificate CA names sent\nNegotiated TLS1.3 group: <NULL>\n---\nSSL handshake has read 0 bytes and written 1551 bytes\nVerification: OK\n---\nNew, (NONE), Cipher is (NONE)\nProtocol: TLSv1.3\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\nF824DB1C7D000000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:\n=== ESDK COMMON READ-ONLY PATHS ===\n--- /info\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /deviceInfo\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /device/info\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /api\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /api/info\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /status\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /version\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /description.xml\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /web\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /index.html\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n--- /favicon.ico\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n=== PORT 20101 SERVICE BANNER ===\n",
+  "id": "20261127-discover-tv107-protocols-029",
+  "sequence": 29,
+  "status": "timeout",
+  "started_at": "2026-11-27T02:55:37.122671+00:00",
+  "finished_at": "2026-11-27T02:56:32.183774+00:00",
+  "exit_code": 124,
+  "stdout": "b'=== DEVICE INFO ===\\nHTTP/1.1 200 status\\r\\nConnection: close\\r\\nContent-Type: application/json\\r\\nContent-Length: 200\\r\\n\\r\\n{\\n    \"bt_mac\": \"CA:57:C5:55:22:22\",\\n    \"device_id\": \":c:d:rockchip:218b0e9655af74ea4edb6e19311b977d\",\\n    \"serial\": \"010046FA060B4FC3\",\\n    \"version\": \"44.90\",\\n    \"wifi_mac\": \"30:95:87:61:2F:8A\"\\n}\\n=== SERVICE DETECTION ===\\n'",
   "stderr": "",
-  "error": null
+  "error": "Timeout after 55 seconds"
 }
