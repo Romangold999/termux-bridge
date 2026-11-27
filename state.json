@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-install-push-bridge-039",
   "sequence": 39,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:46:25.572640+00:00",
+  "heartbeat_at": "2026-11-27T01:46:33.275436+00:00",
   "last_completed_sequence": 38,
   "last_completed_id": "20261127-tunnl-hostkey-preflight-038"
 }
