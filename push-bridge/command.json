@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-verify-tv-candidates-026",
   "sequence": 26,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -u\necho '=== DEVICE .103 PORTS AND HTTP ==='\nnmap -sT -sV --version-light -Pn -n --open -T4 -p 80,443,554,8008,8009,8080,8443,9000,9080,1900,5555,7000,10001,3000,5000,8000,8888 192.168.0.103 2>&1 || true\nfor ip in 192.168.0.103 192.168.0.107; do\n  echo \"=== $ip INFO ===\"\n  curl -sS --max-time 3 -i \"http://$ip/info\" 2>&1 | head -30\n  echo \"=== $ip SERVER ===\"\n  curl -sS --max-time 3 -I \"http://$ip/\" 2>&1 | head -15\ndone\necho '=== COMMON TV SERVICE PROBES .107 ==='\nfor port in 8008 8009 5555 6466 9080 3000 5000; do\n  echo -n \"$port \"\n  timeout 2 bash -c \"echo >/dev/tcp/192.168.0.107/$port\" >/dev/null 2>&1 && echo open || echo closed\ndone",
   "approval": "not_required",
-  "timeout_seconds": 70
+  "timeout_seconds": 70,
+  "completed_at": "2026-11-27T02:50:45.158036+00:00"
 }
