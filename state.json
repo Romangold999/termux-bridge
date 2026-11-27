@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "completed",
-  "last_sequence": 6,
-  "last_id": "20261127-bridge-graceful-stop-fix-006",
-  "last_result_id": "20261127-bridge-graceful-stop-fix-006",
-  "updated_at": "2026-11-27T00:56:45.022843+00:00"
+  "last_sequence": 7,
+  "last_id": "20261127-bridge-graceful-stop-apply-007",
+  "last_result_id": "20261127-bridge-graceful-stop-apply-007",
+  "updated_at": "2026-11-27T00:57:14.924450+00:00"
 }
