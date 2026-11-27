@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-verify-push-bridge-install-040",
-  "sequence": 40,
+  "id": "20261127-diagnose-pushbridge-register-041",
+  "sequence": 41,
   "status": "ready",
   "operation": "shell",
-  "command": "set -e\necho '--- NEW BRIDGE ---'\npushbridge status\necho '--- SSH PUBLIC KEY ---'\ncat \"$HOME/.ssh/termux-push-bridge_ed25519.pub\"\necho '--- FILE PERMISSIONS ---'\nls -ld \"$HOME/.config/termux-push-bridge\" \"$HOME/.local/share/termux-push-bridge\"\nls -l \"$HOME/.config/termux-push-bridge/config.json\" \"$HOME/.config/termux-push-bridge/known_hosts\" \"$HOME/.ssh/termux-push-bridge_ed25519\" \"$HOME/.local/bin/pushbridge\"\necho '--- OLD BRIDGE PROCESS ---'\npgrep -af 'termux-bridge.py' || true\necho 'VERIFY_FINISHED'",
+  "command": "set +e\necho '--- COMMAND LOOKUP ---'\ncommand -v pushbridge || true\nls -l \"$HOME/.local/bin/pushbridge\" 2>&1\necho '--- PUSHBRIDGE STATUS ---'\npushbridge status 2>&1\necho '--- RELATED PROCESSES ---'\npgrep -af 'pushbridge|termux-push-bridge|ssh.*tunnl.gg' || true\necho '--- RECENT LOGS ---'\npushbridge logs 2>&1\necho '--- REGISTRATION FILES ---'\nls -la \"$HOME/.config/termux-push-bridge\" \"$HOME/.local/share/termux-push-bridge\" 2>&1\necho '--- DIAGNOSTIC COMPLETE ---'",
   "approval": "not_required",
   "timeout_seconds": 30
 }
