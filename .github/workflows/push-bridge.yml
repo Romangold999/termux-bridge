@@ -23,8 +23,6 @@ jobs:
       - name: Send authenticated GitHub OIDC event to Termux
         env:
           PUSH_BRIDGE_URL: https://fresh-valley-b07ff48b.tunnl.gg
-          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
-          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.parse, urllib.request
