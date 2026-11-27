@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-final-process-audit-011",
-  "sequence": 11,
-  "detail": "result_published",
+  "phase": "stopping",
+  "command_id": null,
+  "sequence": null,
+  "detail": "ctrl_c_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:01:09.267779+00:00",
-  "last_completed_sequence": 10,
-  "last_completed_id": "20261127-bridge-consolidate-010"
+  "heartbeat_at": "2026-11-27T01:01:20.569016+00:00",
+  "last_completed_sequence": 11,
+  "last_completed_id": "20261127-bridge-final-process-audit-011"
 }
