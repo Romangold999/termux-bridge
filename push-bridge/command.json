@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-check-and-launch-youtube-package-173",
   "sequence": 173,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set +e\nprintf 'DEVICE='; getprop ro.product.model\nprintf '%s\\n' '=== YOUTUBE PACKAGE INSTALLED ==='\npm list packages 2>/dev/null | grep -i youtube\nprintf '%s\\n' '=== LAUNCH USING ANDROID PACKAGE RESTRICTION ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\nam start --user 0 -a android.intent.action.VIEW -d \"$URL\" -p com.google.android.youtube 2>&1\nRC=$?\nprintf 'AM_START_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== CHECK TOP ACTIVITY (if permitted) ==='\n/system/bin/dumpsys activity activities 2>&1 | grep -E 'mResumedActivity|topResumedActivity' | tail -n 5\nexit 0\n"
+  "command": "set +e\nprintf 'DEVICE='; getprop ro.product.model\nprintf '%s\\n' '=== YOUTUBE PACKAGE INSTALLED ==='\npm list packages 2>/dev/null | grep -i youtube\nprintf '%s\\n' '=== LAUNCH USING ANDROID PACKAGE RESTRICTION ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\nam start --user 0 -a android.intent.action.VIEW -d \"$URL\" -p com.google.android.youtube 2>&1\nRC=$?\nprintf 'AM_START_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== CHECK TOP ACTIVITY (if permitted) ==='\n/system/bin/dumpsys activity activities 2>&1 | grep -E 'mResumedActivity|topResumedActivity' | tail -n 5\nexit 0\n",
+  "completed_at": "2026-11-27T23:43:28.028461+00:00"
 }
