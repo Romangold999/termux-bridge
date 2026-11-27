@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-check-termux-link-033",
-  "sequence": 33,
+  "id": "20261127-check-termux-link-034",
+  "sequence": 34,
   "status": "completed",
-  "started_at": "2026-11-27T08:29:01.519189+00:00",
-  "finished_at": "2026-11-27T08:29:01.929788+00:00",
+  "started_at": "2026-11-27T11:16:49.928513+00:00",
+  "finished_at": "2026-11-27T11:16:50.302647+00:00",
   "exit_code": 0,
-  "stdout": "=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== LOCAL LISTENER ===\n{\"status\": \"ok\", \"bridge\": \"push\"}\n=== DAEMON PROCESS ===\n",
+  "stdout": "=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== LOCAL HEALTH ===\n{\"status\": \"ok\", \"bridge\": \"push\"}\n=== DAEMON PROCESS ===\n",
   "stderr": "",
   "error": null
 }
