@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-cloudflared-ca-bundle-027",
-  "sequence": 27,
-  "status": "completed",
-  "started_at": "2026-11-27T01:28:28.461662+00:00",
-  "finished_at": "2026-11-27T01:28:44.632846+00:00",
-  "exit_code": 0,
-  "stdout": "LOCAL_SERVER_OK\nStarting cloudflared with Termux DNS and trusted CA bundle...\nCLOUDFLARED_PID=1474\nPUBLIC_TEST_URL=https://recognize-oils-cet-arbitration.trycloudflare.com/health/R1ePs6W5N7UN4IP1jOP8DUNw2Y2y122n\nQUICK_TUNNEL_CREATED\n",
-  "stderr": "",
+  "id": "20261127-bridge-cloudflare-public-http-test-028",
+  "sequence": 28,
+  "status": "failed",
+  "started_at": "2026-11-27T01:29:09.379303+00:00",
+  "finished_at": "2026-11-27T01:29:13.833066+00:00",
+  "exit_code": 22,
+  "stdout": "CHECK_TUNNEL_PROCESS\nCLOUDFLARED_PROCESS_RUNNING\nPUBLIC_URL=https://recognize-oils-cet-arbitration.trycloudflare.com/health/R1ePs6W5N7UN4IP1jOP8DUNw2Y2y122n\nPUBLIC_HTTP_TEST\nHTTP/2 530 \ndate: Fri, 27 Nov 2026 01:29:14 GMT\ncontent-type: text/html; charset=UTF-8\ncontent-length: 7735\ncf-ray: a60d5c5baebf66ce-AMS\ncache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0\nexpires: Thu, 01 Jan 1970 00:00:01 GMT\nretry-after: 120\nserver: cloudflare\nreferrer-policy: same-origin\nx-frame-options: SAMEORIGIN\nx-robots-tag: none\nx-robots-tag: none\n\n",
+  "stderr": "curl: (22) The requested URL returned error: 530\n",
   "error": null
 }
