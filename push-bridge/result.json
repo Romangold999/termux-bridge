@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-show-keyboard-140",
-  "sequence": 140,
+  "id": "20261128-max-papa-enter-greeting-draft-141",
+  "sequence": 141,
   "status": "completed",
-  "started_at": "2026-11-27T23:05:48.345009+00:00",
-  "finished_at": "2026-11-27T23:05:52.550434+00:00",
+  "started_at": "2026-11-27T23:06:30.292199+00:00",
+  "finished_at": "2026-11-27T23:06:35.346757+00:00",
   "exit_code": 0,
-  "stdout": "=== KEYBOARD UI ===\n=== KEYBOARD WINDOW ===\n  mCurMethodId=ru.yandex.androidkeyboard/com.android.inputmethod.latin.LatinIME\n  mInputShown=true\n",
+  "stdout": "=== SWITCH KEYBOARD LANGUAGE ===\n=== TYPE ASCII KEY SEQUENCE AS DRAFT ONLY ===\n=== VERIFY COMPOSER DRAFT; DO NOT SEND ===\ndraft=ghbdtn, gfgekm bounds=[132,1477][780,1534]\n",
   "stderr": "",
   "error": null
 }
