@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-open-leps-lake-on-tank2-169",
   "sequence": 169,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -e\nMODEL=$(getprop ro.product.model)\nDEVICE=$(getprop ro.product.device)\nprintf 'HOST_MODEL=%s DEVICE=%s\\n' \"$MODEL\" \"$DEVICE\"\nif [ \"$MODEL\" != 'TANK2' ] || [ \"$DEVICE\" != 'TANK2' ]; then echo 'ABORT: this is not the Tank 2 host'; exit 20; fi\nam start -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=-JEYkgqTbZM' com.google.android.youtube\nsleep 3\nprintf '\\nFOREGROUND_ACTIVITY:\\n'\ndumpsys activity activities | grep -m 2 'mResumedActivity\\|topResumedActivity' || true\n"
+  "command": "set -e\nMODEL=$(getprop ro.product.model)\nDEVICE=$(getprop ro.product.device)\nprintf 'HOST_MODEL=%s DEVICE=%s\\n' \"$MODEL\" \"$DEVICE\"\nif [ \"$MODEL\" != 'TANK2' ] || [ \"$DEVICE\" != 'TANK2' ]; then echo 'ABORT: this is not the Tank 2 host'; exit 20; fi\nam start -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=-JEYkgqTbZM' com.google.android.youtube\nsleep 3\nprintf '\\nFOREGROUND_ACTIVITY:\\n'\ndumpsys activity activities | grep -m 2 'mResumedActivity\\|topResumedActivity' || true\n",
+  "completed_at": "2026-11-27T23:39:49.507079+00:00"
 }
