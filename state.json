@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "received",
+  "phase": "running",
   "command_id": "20261127-bridge-cloudflared-release-020",
   "sequence": 20,
-  "detail": "command_received",
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:21:41.183869+00:00",
+  "heartbeat_at": "2026-11-27T01:21:43.760285+00:00",
   "last_completed_sequence": 19,
   "last_completed_id": "20261127-bridge-cloudflared-availability-019"
 }
