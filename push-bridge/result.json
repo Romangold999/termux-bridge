@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-termux-boot-inspect-014",
-  "sequence": 14,
+  "id": "20261127-prepare-termux-boot-script-015",
+  "sequence": 15,
   "status": "completed",
-  "started_at": "2026-11-27T02:36:06.610265+00:00",
-  "finished_at": "2026-11-27T02:36:06.872732+00:00",
+  "started_at": "2026-11-27T02:36:32.749337+00:00",
+  "finished_at": "2026-11-27T02:36:33.199280+00:00",
   "exit_code": 0,
-  "stdout": "=== TERMUX BOOT PACKAGE ===\npackage:com.termux\n=== BOOT DIRECTORY ===\nNO_BOOT_DIRECTORY\n=== TERMUX API COMMANDS ===\n/data/data/com.termux/files/usr/bin/termux-wake-lock\n/data/data/com.termux/files/usr/bin/termux-notification\n=== LAUNCHER ===\n#!/usr/bin/env bash\nAPP=\"$HOME/.local/share/termux-push-bridge\"\nCFG=\"$HOME/.config/termux-push-bridge/config.json\"\nPID=\"$HOME/.config/termux-push-bridge/daemon.pid\"\nLOG=\"$HOME/.config/termux-push-bridge/bridge.log\"\nKEY=\"$HOME/.ssh/termux-push-bridge_ed25519\"\nKNOWN=\"$HOME/.config/termux-push-bridge/known_hosts\"\nif [ $# -eq 0 ]; then set -- status; fi\ncase \"$1\" in\n register)\n   ssh -tt -i \"$KEY\" -o IdentitiesOnly=yes -o UserKnownHostsFile=\"$KNOWN\" -o StrictHostKeyChecking=yes link@proxy.tunnl.gg\n   ;;\n start)\n   if [ -f \"$PID\" ] && kill -0 \"$(cat \"$PID\")\" 2>/dev/null; then echo \"Push bridge уже запущен, PID $(cat \"$PID\")\"; exit 0; fi\n   command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock\n   nohup python \"$APP/bridge.py\" >> \"$LOG\" 2>&1 </dev/null &\n   echo $! > \"$PID\"; chmod 600 \"$PID\"\n   sleep 2\n   if kill -0 \"$(cat \"$PID\")\" 2>/dev/null; then echo \"Push bridge запущен. PID $(cat \"$PID\")\"; else echo \"Не удалось запустить. Лог:\"; tail -n 35 \"$LOG\"; exit 1; fi\n   ;;\n stop)\n   if [ -f \"$PID\" ]; then kill -TERM \"$(cat \"$PID\")\" 2>/dev/null || true; rm -f \"$PID\"; fi\n   command -v termux-wake-unlock >/dev/null 2>&1 && termux-wake-unlock\n   echo \"Команда остановки отправлена.\"\n   ;;\n status)\n   if [ -f \"$PID\" ] && kill -0 \"$(cat \"$PID\")\" 2>/dev/null; then echo \"Push bridge: RUNNING (PID $(cat \"$PID\"))\"; else echo \"Push bridge: STOPPED\"; fi\n   python - \"$CFG\" <<'PY'\nimport json,sys\ntry:\n d=json.load(open(sys.argv[1]));print(\"Tunnel URL:\",d.get(\"tunnel_url\") or \"ещё не получен\")\nexcept Exception:pass\nPY\n   ;;\n logs) tail -n 80 \"$LOG\" 2>/dev/null || echo \"Лог пока пуст.\" ;;\n secret) python - \"$CFG\" <<'PY'\nimport json,sys\nprint(json.load(open(sys.argv[1]))[\"hmac_secret\"])\nPY\n   ;;\n *) echo \"Использование: pushbridge {register|start|stop|status|logs|secret}\"; exit 2 ;;\nesac\n=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== TUNNEL PROCESS ===\n17555 ?        00:00:00 ssh\n",
+  "stdout": "BOOT_SCRIPT_CREATED\n-rwx------. 1 u0_a564 u0_a564 224 Nov 27 05:36 /data/data/com.termux/files/home/.termux/boot/start-push-bridge\n=== INSTALL SOURCE ===\n=== COMPANION PACKAGES ===\npackage:com.termux.api\n=== BRIDGE STILL RUNNING ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
