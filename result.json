@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-inspect-post-oidc-logs-050",
-  "sequence": 50,
+  "id": "20261127-final-pushbridge-status-051",
+  "sequence": 51,
   "status": "completed",
-  "started_at": "2026-11-27T02:06:49.448777+00:00",
-  "finished_at": "2026-11-27T02:06:53.359860+00:00",
+  "started_at": "2026-11-27T02:07:47.852192+00:00",
+  "finished_at": "2026-11-27T02:07:52.598423+00:00",
   "exit_code": 0,
-  "stdout": "[2026-11-27T02:05:20.732459+00:00] Tunnel URL https://fresh-valley-b07ff48b.tunnl.gg\n[2026-11-27T02:05:20.732459+00:00] Tunnel URL https://fresh-valley-b07ff48b.tunnl.gg\n[2026-11-27T02:05:40.357992+00:00] HTTP \"GET / HTTP/1.1\" 404 -\n[2026-11-27T02:05:40.357992+00:00] HTTP \"GET / HTTP/1.1\" 404 -\n[2026-11-27T02:05:40.471304+00:00] Request GET / => 404\n[2026-11-27T02:05:40.471304+00:00] Request GET / => 404\n[2026-11-27T02:05:48.795380+00:00] OIDC accepted for Romangold999/termux-bridge push-bridge\n[2026-11-27T02:05:48.795380+00:00] OIDC accepted for Romangold999/termux-bridge push-bridge\n[2026-11-27T02:05:48.796863+00:00] HTTP \"POST /webhook HTTP/1.1\" 401 -\n[2026-11-27T02:05:48.796863+00:00] HTTP \"POST /webhook HTTP/1.1\" 401 -\n[2026-11-27T02:05:48.910172+00:00] Request POST /webhook => 401\n[2026-11-27T02:05:48.910172+00:00] Request POST /webhook => 401\n[2026-11-27T02:06:33.887926+00:00] OIDC accepted for Romangold999/termux-bridge push-bridge\n[2026-11-27T02:06:33.887926+00:00] OIDC accepted for Romangold999/termux-bridge push-bridge\n[2026-11-27T02:06:33.888298+00:00] HTTP \"POST /webhook HTTP/1.1\" 401 -\n[2026-11-27T02:06:33.888298+00:00] HTTP \"POST /webhook HTTP/1.1\" 401 -\n[2026-11-27T02:06:34.002831+00:00] Request POST /webhook => 401\n[2026-11-27T02:06:34.002831+00:00] Request POST /webhook => 401\n",
+  "stdout": "Push bridge: RUNNING (PID 11154)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n{\"status\": \"ok\", \"bridge\": \"push\"}",
   "stderr": "",
   "error": null
 }
