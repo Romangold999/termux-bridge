@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-set-alarm-0730-031",
-  "sequence": 31,
+  "id": "20261127-verify-alarm-0730-032",
+  "sequence": 32,
   "status": "completed",
-  "started_at": "2026-11-27T03:00:18.939321+00:00",
-  "finished_at": "2026-11-27T03:00:22.068643+00:00",
+  "started_at": "2026-11-27T03:01:13.962021+00:00",
+  "finished_at": "2026-11-27T03:01:14.086352+00:00",
   "exit_code": 0,
-  "stdout": "=== SET ANDROID ALARM 07:30 ===\nStarting: Intent { act=android.intent.action.SET_ALARM (has extras) }\n=== CLOCK PACKAGE / ALARM HANDOFF ===\n",
+  "stdout": "=== ALARM MANAGER ENTRIES ===\n=== CLOCK APP PACKAGES ===\npackage:com.google.android.deskclock\n",
   "stderr": "",
   "error": null
 }
