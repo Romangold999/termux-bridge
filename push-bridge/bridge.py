@@ -3,7 +3,7 @@ import base64,hashlib,hmac,http.server,json,os,re,signal,subprocess,threading,ti
 from datetime import datetime,timezone
 ROOT=os.path.expanduser("~/.config/termux-push-bridge"); CONFIG=ROOT+"/config.json"; JOURNAL=ROOT+"/journal.json"; LOG=ROOT+"/bridge.log"
 REPO="Romangold999/termux-bridge"; BRANCH="push-bridge"; CMD="push-bridge/command.json"; RESULT="push-bridge/result.json"; WORKFLOW=".github/workflows/push-bridge.yml"; PORT=18766
-stop=threading.Event(); busy=threading.Lock(); cfg={}; token=""
+stop=threading.Event(); busy=threading.Lock(); cfg={}; token=""; tunnel_proc=None
 def log(s):
  line="["+datetime.now(timezone.utc).isoformat()+"] "+str(s); print(line,flush=True)
  try:
@@ -81,7 +81,7 @@ def finish(c,commit):
  status="completed";rc=1;out="";err="";error=None
  try:
   p=subprocess.run(["bash","-lc",c["command"]],cwd=os.path.expanduser("~"),capture_output=True,text=True,timeout=c["timeout_seconds"])
-  rc=p.returncode;out=p.stdout[-100000:];err=p.stderr[-100000:]
+  rc=p.returncode;status="completed" if rc==0 else "failed";out=p.stdout[-100000:];err=p.stderr[-100000:]
  except subprocess.TimeoutExpired as e:
   status="timeout";rc=124;out=str(e.stdout or "")[-100000:];err=str(e.stderr or "")[-100000:];error="Timeout after "+str(c["timeout_seconds"])+" seconds"
  except Exception as e:status="error";error=type(e).__name__+": "+str(e)[:1000]
@@ -141,12 +141,14 @@ def set_workflow_url(url):
   log("Workflow URL configured.")
  except Exception as e:log("Workflow URL update failed: "+str(e)[:700])
 def tunnel_loop():
+ global tunnel_proc
  key=cfg["ssh_key"];kh=cfg["known_hosts"]
  args=["ssh","-n","-T","-i",key,"-o","IdentitiesOnly=yes","-o","UserKnownHostsFile="+kh,"-o","StrictHostKeyChecking=yes","-o","ServerAliveInterval=30","-o","ServerAliveCountMax=3","-o","ExitOnForwardFailure=yes","-R",f"80:127.0.0.1:{PORT}","stable@proxy.tunnl.gg","output=json"]
  while not stop.is_set():
   log("Starting stable tunnl.gg SSH tunnel")
   try:
    p=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
+   tunnel_proc=p
    cfg["ssh_pid"]=p.pid;writej(CONFIG,cfg)
    for line in p.stdout:
     line=line.strip()
@@ -162,7 +164,7 @@ def tunnel_loop():
      elif x.get("event")=="notice":log("tunnl notice "+json.dumps(x)[:500])
      else:log("tunnl "+line[:500])
     except json.JSONDecodeError:log("ssh "+line[:500])
-   rc=p.wait();log("Tunnel exited "+str(rc))
+   rc=p.wait();tunnel_proc=None;log("Tunnel exited "+str(rc))
   except Exception as e:log("Tunnel error "+str(e)[:700])
   if not stop.is_set():stop.wait(8)
 def keepalive():
@@ -185,7 +187,11 @@ def main():
   log("Interrupted command recorded; not replayed.")
  server=http.server.ThreadingHTTPServer(("127.0.0.1",PORT),H);server.daemon_threads=True
  def shutdown(*_):
+  global tunnel_proc
   stop.set()
+  try:
+   if tunnel_proc and tunnel_proc.poll() is None:tunnel_proc.terminate()
+  except Exception:pass
   threading.Thread(target=server.shutdown,daemon=True).start()
  signal.signal(signal.SIGTERM,shutdown);signal.signal(signal.SIGINT,shutdown)
  threading.Thread(target=tunnel_loop,daemon=True).start();threading.Thread(target=keepalive,daemon=True).start()
