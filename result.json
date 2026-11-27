@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-cloudflare-test-cleanup-032",
-  "sequence": 32,
+  "id": "20261127-bridge-proxy-and-network-diagnostic-033",
+  "sequence": 33,
   "status": "completed",
-  "started_at": "2026-11-27T01:31:18.003001+00:00",
-  "finished_at": "2026-11-27T01:31:21.587214+00:00",
+  "started_at": "2026-11-27T01:33:00.113420+00:00",
+  "finished_at": "2026-11-27T01:33:04.883356+00:00",
   "exit_code": 0,
-  "stdout": "STOPPED_PID 2198\nSTOPPED_PID 2180\nSTOPPED_PID 2125\nTEST_TUNNEL_CLEANUP_DONE\n",
+  "stdout": "PROXY_ENVIRONMENT\nHTTP_PROXY NOT_SET\nHTTPS_PROXY NOT_SET\nALL_PROXY NOT_SET\nhttp_proxy NOT_SET\nhttps_proxy NOT_SET\nall_proxy NOT_SET\nPYTHON_PROXY_SCHEMES NONE\nNETWORK_INTERFACES\nINTERFACE_ERROR PermissionError\nANDROID_VPN_SETTINGS\nalways_on_vpn_app UNAVAILABLE\nalways_on_vpn_lockdown UNAVAILABLE\nHTTPS_443_TEST\nHTTPS_443_OK 200\n",
   "stderr": "",
   "error": null
 }
