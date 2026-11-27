@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-tv-remove-cleanmaster-062",
-  "sequence": 62,
+  "id": "20261127-tv-memory-after-cleanmaster-063",
+  "sequence": 63,
   "status": "completed",
-  "started_at": "2026-11-27T19:27:45.132826+00:00",
-  "finished_at": "2026-11-27T19:27:49.812724+00:00",
+  "started_at": "2026-11-27T19:28:54.011995+00:00",
+  "finished_at": "2026-11-27T19:28:55.436309+00:00",
   "exit_code": 0,
-  "stdout": "=== ACTIVE DEVICE ADMINS BEFORE REMOVAL ===\n=== PACKAGE PRESENCE BEFORE ===\npackage:/data/app/~~Kps6Spo9nV0Me1TKqdEydQ==/com.cleanmaster.mguard-yKl3rduui-YFRChoAOVTqg==/base.apk\n=== UNINSTALL CLEAN MASTER ===\nSuccess\nUNINSTALL_EXIT=0\n=== VERIFY PACKAGE REMOVED FOR USER 0 ===\nClean Master not present in third-party package list\n",
-  "stderr": "",
+  "stdout": "=== MEMORY INFO ===\nMemTotal:        1381984 kB\nMemFree:           33080 kB\nMemAvailable:     149720 kB\nBuffers:            6668 kB\nCached:           170820 kB\nSwapTotal:        511996 kB\nSwapFree:         111564 kB\n=== USED RAM CALCULATION ===\n=== TOP SNAPSHOT ===\nTasks: 401 total,   6 running, 382 sleeping,   0 stopped,  13 zombie\n  Mem:  1381984K total,  1341900K used,  41046016 free,   6049792 buffers\n Swap:   511996K total,   366016K used,   145980K free,   158796K cached\n400%cpu  40%user  24%nice 133%sys 189%idle  13%iow   0%irq   0%sirq   0%host\n   PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS\n   837 root         20   0    0    0    0 R 46.6   0.0 597:47.41 [kswapd0]\n 13852 u0_a70       20   0 3.1G    0    0 S 42.2   0.0   1:57.71 tv.anoki.acr.controller\n 15292 shell        20   0 9.0M 3.4M 2.7M R 31.1   0.2   0:00.21 top -b -n 1\n 10805 u0_a40       12  -8 1.4G  48M 4.1M R 28.8   3.5  13:40.21 com.google.android.youtube.tv\n  2723 mediacodec   20   0 562M 2.3M 2.1M S 17.7   0.1 8865:48.10 media.codec hw/android.hardware.media.omx@1.0-service\n  2562 system       -3  -8 390M 2.3M 1.3M S  8.8   0.1 2901:50.11 surfaceflinger\n 14800 root         20   0    0    0    0 S  6.6   0.0   0:03.78 [kworker/0:0]\n  2837 system       18  -2 2.0G  44M 4.2M S  6.6   3.2 3637:06.64 system_server\n  1177 root         -2   0    0    0    0 S  6.6   0.0 345:15.94 [mmcqd/0]\n  5700 u0_a9        20   0 1.5G  35M 6.5M S  4.4   2.6   3:05.05 com.google.android.gms\n  7563 u0_a7        20   0 2.0G  12M 224K S  4.4   0.8   0:28.47 com.google.android.katniss:search\n  2382 root         RT   0    0    0    0 S  4.4   0.0 1042:15.98 [irq/42-scaler]\n 14681 root         20   0    0    0    0 S  2.2   0.0   0:00.78 [kworker/1:0]\n=== CLEANMASTER PROCESS CHECK ===\nNo Clean Master processes\n=== STORAGE ===\nFilesystem            Size  Used Avail Use% Mounted on\n/dev/block/mmcblk0p31 4.2G  3.6G  573M  87% /data/user/0\n",
+  "stderr": "awk: division by zero\n source line number 1\n",
   "error": null
 }
