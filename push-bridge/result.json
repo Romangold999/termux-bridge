@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-honor-ssh-check-080",
-  "sequence": 80,
+  "id": "20261128-honor-ssh-key-test-081",
+  "sequence": 81,
   "status": "completed",
-  "started_at": "2026-11-27T21:06:15.756298+00:00",
-  "finished_at": "2026-11-27T21:06:16.135402+00:00",
+  "started_at": "2026-11-27T21:16:06.849823+00:00",
+  "finished_at": "2026-11-27T21:16:07.181508+00:00",
   "exit_code": 0,
-  "stdout": "=== BRIDGE EXECUTION ===\ntank2-user: u0_a564\n=== HONOR SSH TEST (key only; no password sent) ===\nu0_a242@192.168.0.106: Permission denied (publickey,password,keyboard-interactive).\nssh_exit_code=255\n",
+  "stdout": "=== BRIDGE EXECUTION ===\ntank2-user: u0_a564\n=== HONOR SSH KEY TEST ===\nu0_a242@192.168.0.106: Permission denied (publickey,password,keyboard-interactive).\nssh_exit_code=255\n",
   "stderr": "",
   "error": null
 }
