@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-honor-ssh-check-077",
   "sequence": 77,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== SSH CLIENT ==='\ncommand -v ssh || true\necho '=== SSHPASS ==='\ncommand -v sshpass || true\necho '=== HONOR SSH PORT 8022 ==='\npython3 - <<'PY'\nimport socket\ns=socket.socket(); s.settimeout(3)\nr=s.connect_ex(('192.168.0.106',8022))\nprint('TCP_8022_OPEN' if r==0 else 'TCP_8022_CLOSED_OR_UNREACHABLE', 'code='+str(r))\ns.close()\nPY\necho '=== BRIDGE CHECK ==='\nprintf 'bridge-shell-alive\\n'"
+  "command": "echo '=== SSH CLIENT ==='\ncommand -v ssh || true\necho '=== SSHPASS ==='\ncommand -v sshpass || true\necho '=== HONOR SSH PORT 8022 ==='\npython3 - <<'PY'\nimport socket\ns=socket.socket(); s.settimeout(3)\nr=s.connect_ex(('192.168.0.106',8022))\nprint('TCP_8022_OPEN' if r==0 else 'TCP_8022_CLOSED_OR_UNREACHABLE', 'code='+str(r))\ns.close()\nPY\necho '=== BRIDGE CHECK ==='\nprintf 'bridge-shell-alive\\n'",
+  "completed_at": "2026-11-27T21:01:34.779888+00:00"
 }
