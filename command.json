@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-cloudflared-resolver-options-024",
   "sequence": 24,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -u\necho \"TERMUX_PREFIX=$PREFIX\"\necho \"PROOT_BIN=$(command -v proot || true)\"\necho \"PROOT_DISTRO_BIN=$(command -v proot-distro || true)\"\necho \"ETC_HOSTS:\"\nif [ -r /etc/hosts ]; then cat /etc/hosts; else echo \"NO /etc/hosts\"; fi\necho \"PREFIX_HOSTS:\"\ncat \"$PREFIX/etc/hosts\" 2>/dev/null || true\necho \"CLOUDFLARED_HELP_RESOLVER:\"\n\"$HOME/.local/bin/cloudflared\" tunnel --help 2>&1 | grep -i -C 2 -E 'resolver|dns|proxy|edge-ip' | head -100 || true\necho \"PROOT_VERSION:\"\nif command -v proot >/dev/null 2>&1; then proot --version 2>&1 | head -3; fi\necho \"DIAGNOSTIC_24_DONE\"",
   "approval": "not_required",
