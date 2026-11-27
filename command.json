@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-cloudflared-release-020",
   "sequence": 20,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport json, urllib.request\nurl=\"https://api.github.com/repos/cloudflare/cloudflared/releases/latest\"\nreq=urllib.request.Request(url,headers={\"User-Agent\":\"TermuxBridge\",\"Accept\":\"application/vnd.github+json\"})\ntry:\n with urllib.request.urlopen(req,timeout=20) as r: data=json.load(r)\n print(\"RELEASE_TAG:\",data.get(\"tag_name\"))\n for a in data.get(\"assets\",[]):\n  n=a.get(\"name\",\"\")\n  if \"linux-arm64\" in n.lower() or \"checksums\" in n.lower() or \"sha256\" in n.lower():\n   print(\"ASSET:\",n)\n   print(\"URL:\",a.get(\"browser_download_url\"))\n   print(\"SIZE:\",a.get(\"size\"))\n   print(\"DIGEST:\",a.get(\"digest\"))\nexcept Exception as e: print(\"ERROR:\",type(e).__name__,str(e))\nPY",
   "approval": "not_required",
