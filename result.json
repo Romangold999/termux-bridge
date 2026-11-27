@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-termux-ca-certs-026",
-  "sequence": 26,
+  "id": "20261127-bridge-cloudflared-ca-bundle-027",
+  "sequence": 27,
   "status": "completed",
-  "started_at": "2026-11-27T01:27:54.904592+00:00",
-  "finished_at": "2026-11-27T01:27:59.086398+00:00",
+  "started_at": "2026-11-27T01:28:28.461662+00:00",
+  "finished_at": "2026-11-27T01:28:44.632846+00:00",
   "exit_code": 0,
-  "stdout": "TERMUX_CERT_FILES\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n##\n## Bundle of CA Root Certificates\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n##\n## Bundle of CA Root Certificates\nTERMUX_CA_PACKAGES\nca-certificates-java/stable,now 1:2026.11.05-1 all [installed,automatic]\nca-certificates/stable,now 1:2026.11.05-1 all [installed]\nopenssl-tool/stable,now 1:3.6.5 aarch64 [installed]\nopenssl/stable,now 1:3.6.5 aarch64 [installed]\nPROOT_BINDS_TEST\nCERT_BIND_OK\nCERT_DIAGNOSTIC_DONE\n",
+  "stdout": "LOCAL_SERVER_OK\nStarting cloudflared with Termux DNS and trusted CA bundle...\nCLOUDFLARED_PID=1474\nPUBLIC_TEST_URL=https://recognize-oils-cet-arbitration.trycloudflare.com/health/R1ePs6W5N7UN4IP1jOP8DUNw2Y2y122n\nQUICK_TUNNEL_CREATED\n",
   "stderr": "",
   "error": null
 }
