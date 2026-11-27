@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-tv-health-060",
   "sequence": 60,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\nADB=\"adb -s 192.168.0.102:5555\"\necho '=== DEVICE ==='\n$ADB get-state 2>&1\n$ADB shell getprop ro.product.manufacturer\n$ADB shell getprop ro.product.model\n$ADB shell getprop ro.build.version.release\n$ADB shell getprop ro.build.version.sdk\necho '=== STORAGE ==='\n$ADB shell df -h /data /storage/emulated/0 2>&1\necho '=== MEMORY ==='\n$ADB shell cat /proc/meminfo | grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree|SReclaimable|Shmem):'\necho '=== MEMORY SUMMARY ==='\n$ADB shell dumpsys meminfo 2>&1 | head -n 24\necho '=== CPU SNAPSHOT ==='\n$ADB shell dumpsys cpuinfo 2>&1 | head -n 22\necho '=== TOP PROCESSES ==='\n$ADB shell top -b -n 1 -m 8 2>&1 | head -n 18\necho '=== UPTIME / LOAD ==='\n$ADB shell cat /proc/uptime\n$ADB shell cat /proc/loadavg\necho '=== THERMAL ==='\n$ADB shell dumpsys thermalservice 2>&1 | head -n 35\necho '=== DISK LATENCY / FREE ==='\n$ADB shell dumpsys diskstats 2>&1 | grep -E 'Latency:|Data-Free:|Cache-Free:|Error:' | head -n 12\n"
+  "command": "set +e\nADB=\"adb -s 192.168.0.102:5555\"\necho '=== DEVICE ==='\n$ADB get-state 2>&1\n$ADB shell getprop ro.product.manufacturer\n$ADB shell getprop ro.product.model\n$ADB shell getprop ro.build.version.release\n$ADB shell getprop ro.build.version.sdk\necho '=== STORAGE ==='\n$ADB shell df -h /data /storage/emulated/0 2>&1\necho '=== MEMORY ==='\n$ADB shell cat /proc/meminfo | grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree|SReclaimable|Shmem):'\necho '=== MEMORY SUMMARY ==='\n$ADB shell dumpsys meminfo 2>&1 | head -n 24\necho '=== CPU SNAPSHOT ==='\n$ADB shell dumpsys cpuinfo 2>&1 | head -n 22\necho '=== TOP PROCESSES ==='\n$ADB shell top -b -n 1 -m 8 2>&1 | head -n 18\necho '=== UPTIME / LOAD ==='\n$ADB shell cat /proc/uptime\n$ADB shell cat /proc/loadavg\necho '=== THERMAL ==='\n$ADB shell dumpsys thermalservice 2>&1 | head -n 35\necho '=== DISK LATENCY / FREE ==='\n$ADB shell dumpsys diskstats 2>&1 | grep -E 'Latency:|Data-Free:|Cache-Free:|Error:' | head -n 12\n",
+  "completed_at": "2026-11-27T19:21:27.102278+00:00"
 }
