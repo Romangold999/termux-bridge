@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-network-diagnostic-017",
   "sequence": 17,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:18:05.403014+00:00",
+  "heartbeat_at": "2026-11-27T01:18:13.118245+00:00",
   "last_completed_sequence": 16,
   "last_completed_id": "20261127-bridge-process-audit-016"
 }
