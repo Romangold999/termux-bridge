@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-cloudflare-port-check-cleanup-030",
   "sequence": 30,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport os,signal,socket\nprint(\"PROXY_ENVIRONMENT\")\nfor k in (\"HTTP_PROXY\",\"HTTPS_PROXY\",\"ALL_PROXY\",\"http_proxy\",\"https_proxy\",\"all_proxy\"):\n if k in os.environ: print(k+\"=SET\")\nprint(\"PORT_7844_TCP_TEST\")\nfor ip in (\"198.41.192.107\",\"198.41.200.73\"):\n s=socket.socket(socket.AF_INET,socket.SOCK_STREAM); s.settimeout(3)\n try: s.connect((ip,7844)); print(ip,\"TCP_7844_CONNECTED\")\n except Exception as e: print(ip,\"TCP_7844_FAILED\",type(e).__name__,str(e))\n finally: s.close()\nprint(\"CLEANUP_TEST_PROCESSES\")\nkilled=[]\nfor ent in os.listdir(\"/proc\"):\n if not ent.isdigit(): continue\n try:\n  pid=int(ent)\n  raw=open(\"/proc/\"+ent+\"/cmdline\",\"rb\").read().replace(b\"\\0\",b\" \").decode(errors=\"replace\")\n  if (\"cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18765\" in raw) or (\"python \" in raw and \".config/termux-bridge/tunnel-test/server.py\" in raw):\n   os.kill(pid,signal.SIGTERM); killed.append((pid,raw[:180]))\n except (FileNotFoundError,PermissionError,ProcessLookupError): pass\nprint(\"STOPPED=\"+repr(killed))\nprint(\"BRIDGE_PROCESS_NOT_MATCHED\")\nPY",
   "approval": "not_required",
