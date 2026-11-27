@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "received",
+  "phase": "running",
   "command_id": "20261127-bridge-cloudflare-530-diagnostic-029",
   "sequence": 29,
-  "detail": "command_received",
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:29:31.571785+00:00",
+  "heartbeat_at": "2026-11-27T01:29:34.278740+00:00",
   "last_completed_sequence": 28,
   "last_completed_id": "20261127-bridge-cloudflare-public-http-test-028"
 }
