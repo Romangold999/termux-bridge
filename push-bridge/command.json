@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-lan-discovery-055",
   "sequence": 55,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -euo pipefail\nprintf '%s\\n' '=== IPv4 interfaces ==='\nip -o -4 addr show scope global || true\nprintf '%s\\n' '=== IPv4 routes ==='\nip -4 route show || true\nprintf '%s\\n' '=== Neighbor cache ==='\nip neigh show || true\nprintf '%s\\n' '=== Available scan tools ==='\nfor x in nmap arp-scan ping busybox python python3; do command -v \"$x\" || true; done\n"
+  "command": "set -euo pipefail\nprintf '%s\\n' '=== IPv4 interfaces ==='\nip -o -4 addr show scope global || true\nprintf '%s\\n' '=== IPv4 routes ==='\nip -4 route show || true\nprintf '%s\\n' '=== Neighbor cache ==='\nip neigh show || true\nprintf '%s\\n' '=== Available scan tools ==='\nfor x in nmap arp-scan ping busybox python python3; do command -v \"$x\" || true; done\n",
+  "completed_at": "2026-11-27T19:14:38.465935+00:00"
 }
