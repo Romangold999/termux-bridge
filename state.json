@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "stopping",
+  "phase": "stopped",
   "command_id": null,
   "sequence": null,
-  "detail": "ctrl_c_received",
+  "detail": "user_pressed_ctrl_c",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:01:20.569016+00:00",
+  "heartbeat_at": "2026-11-27T01:01:23.149333+00:00",
   "last_completed_sequence": 11,
   "last_completed_id": "20261127-bridge-final-process-audit-011"
 }
