@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-tv-memory-068",
   "sequence": 68,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== ADB ==='\n$A get-state 2>&1\necho '=== MEMINFO ==='\n$A shell cat /proc/meminfo 2>&1 | grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree|Slab|SReclaimable|SUnreclaim):'\necho '=== TOP SNAPSHOT ==='\n$A shell top -b -n 1 2>&1 | head -n 55\necho '=== TOP RSS PROCESSES ==='\n$A shell ps -A -o PID,PPID,RSS,NAME 2>&1 | sort -k3 -nr | head -n 30\necho '=== CPUINFO ==='\n$A shell dumpsys cpuinfo 2>&1 | head -n 35\necho '=== DISK FREE ==='\n$A shell df -h /data 2>&1\n"
+  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== ADB ==='\n$A get-state 2>&1\necho '=== MEMINFO ==='\n$A shell cat /proc/meminfo 2>&1 | grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree|Slab|SReclaimable|SUnreclaim):'\necho '=== TOP SNAPSHOT ==='\n$A shell top -b -n 1 2>&1 | head -n 55\necho '=== TOP RSS PROCESSES ==='\n$A shell ps -A -o PID,PPID,RSS,NAME 2>&1 | sort -k3 -nr | head -n 30\necho '=== CPUINFO ==='\n$A shell dumpsys cpuinfo 2>&1 | head -n 35\necho '=== DISK FREE ==='\n$A shell df -h /data 2>&1\n",
+  "completed_at": "2026-11-27T19:44:59.187681+00:00"
 }
