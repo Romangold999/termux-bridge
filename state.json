@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "received",
+  "phase": "running",
   "command_id": "20261127-bridge-stop-orphan-015",
   "sequence": 15,
-  "detail": "command_received",
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:07:05.468120+00:00",
+  "heartbeat_at": "2026-11-27T01:07:08.114204+00:00",
   "last_completed_sequence": 14,
   "last_completed_id": "20261127-bridge-process-tree-014"
 }
