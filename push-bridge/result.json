@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-identify-created-repo-folders-045",
-  "sequence": 45,
+  "id": "20261127-delete-created-knowledge-repo-046",
+  "sequence": 46,
   "status": "completed",
-  "started_at": "2026-11-27T14:38:50.173548+00:00",
-  "finished_at": "2026-11-27T14:38:53.039329+00:00",
+  "started_at": "2026-11-27T14:39:38.651833+00:00",
+  "finished_at": "2026-11-27T14:39:41.945545+00:00",
   "exit_code": 0,
-  "stdout": "=== GIT REPOSITORIES IN DOWNLOAD ===\n\nREPO_DIR=/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge\n\n=== ANDROID REMOTE BRIDGE KNOWLEDGE FOLDER ===\ntotal 39K\ndrwxrws---. 7 u0_a208 media_rw 3.4K Nov 27 15:06 .git\n-rw-rw----. 1 u0_a208 media_rw  13K Nov 27 15:06 CHATGPT_PROMPT_RU.md\n-rw-rw----. 1 u0_a208 media_rw 8.9K Nov 27 15:06 README.md\n-rw-rw----. 1 u0_a208 media_rw 2.6K Nov 27 15:06 SECURITY.md\ndrwxrws---. 2 u0_a208 media_rw 3.4K Nov 27 15:06 docs\n\n=== TOP-LEVEL FILES ===\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/CHATGPT_PROMPT_RU.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/README.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/SECURITY.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/ARCHITECTURE.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/COMMAND_PROTOCOL.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/DECISIONS.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/GITHUB_AUTH.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/INSTALLATION_PLAN.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/REFERENCE_ENVIRONMENT.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/TROUBLESHOOTING.md\n/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge/docs/TUNNEL.md\n",
+  "stdout": "PROMPT_BEFORE=a8cb099712832d5eef5c8738cce5c4cb6256e6e2ddc1d3e72126b2f242f6d587\nDELETED=/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge\nPROMPT_AFTER=a8cb099712832d5eef5c8738cce5c4cb6256e6e2ddc1d3e72126b2f242f6d587\nPROMPT_BYTES=31127\nREMAINING_GIT_REPOSITORIES_IN_DOWNLOAD:\nVERIFY_DELETE_OK\n",
   "stderr": "",
   "error": null
 }
