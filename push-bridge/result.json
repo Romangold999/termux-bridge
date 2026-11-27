@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-check-termux-boot-compat-019",
-  "sequence": 19,
+  "id": "20261127-turn-on-flashlight-020",
+  "sequence": 20,
   "status": "completed",
-  "started_at": "2026-11-27T02:41:59.371230+00:00",
-  "finished_at": "2026-11-27T02:41:59.470558+00:00",
+  "started_at": "2026-11-27T02:44:21.003956+00:00",
+  "finished_at": "2026-11-27T02:44:23.455768+00:00",
   "exit_code": 0,
-  "stdout": "=== TERMUX VERSION ===\n=== TERMUX BOOT VERSION ===\n=== PACKAGE INSTALL SOURCE ===\n=== AVAILABLE SIGNATURE TOOLS ===\n/data/data/com.termux/files/usr/bin/keytool\n/data/data/com.termux/files/usr/bin/openssl\n/data/data/com.termux/files/usr/bin/unzip\n=== APP PACKAGE ===\npackage:com.termux\npackage:com.termux.boot\n",
+  "stdout": "=== CHECK TORCH COMMAND ===\n/data/data/com.termux/files/usr/bin/termux-torch\n=== CHECK TERMUX API PACKAGE ===\npackage:com.termux.api\n=== TURNING FLASHLIGHT ON ===\n=== COMMAND FINISHED ===\n",
   "stderr": "",
   "error": null
 }
