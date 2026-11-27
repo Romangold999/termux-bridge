@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-verify-restarted-bridge-010",
   "sequence": 10,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\necho '=== STATUS AFTER RESTART ==='\npushbridge status\necho '=== ACTIVE PROCESSES ==='\nps -Aww | grep -E 'bridge.py|proxy.tunnl.gg' | grep -v grep || true\necho '=== PID FILE AND COMMAND ==='\nP=\"$(cat \"$HOME/.config/termux-push-bridge/daemon.pid\")\"\necho \"PID=$P\"\nif kill -0 \"$P\" 2>/dev/null; then tr '\\0' ' ' < \"/proc/$P/cmdline\"; echo; else echo 'DAEMON_NOT_RUNNING'; exit 4; fi\necho '=== TUNNEL LOG ==='\ntail -n 18 \"$HOME/.config/termux-push-bridge/bridge.log\"\necho '=== WORKFLOW URL ==='\ngrep -n 'PUSH_BRIDGE_URL:' \"$HOME/.config/termux-push-bridge/unused\" 2>/dev/null || true\necho 'RESTART_VERIFY=PASSED'",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:29:48.809582+00:00"
 }
