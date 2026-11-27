@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-download-knowledge-base-038",
-  "sequence": 38,
-  "status": "completed",
-  "started_at": "2026-11-27T12:02:14.668358+00:00",
-  "finished_at": "2026-11-27T12:02:18.878310+00:00",
-  "exit_code": 0,
-  "stdout": "=== VERIFY ===\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/CHATGPT_PROMPT_RU.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/README.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/SECURITY.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/ARCHITECTURE.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/COMMAND_PROTOCOL.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/DECISIONS.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/GITHUB_AUTH.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/INSTALLATION_PLAN.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/REFERENCE_ENVIRONMENT.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/TROUBLESHOOTING.md\n/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge/docs/TUNNEL.md\nFILE_COUNT=11\nDESTINATION=/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge\n",
-  "stderr": "Cloning into '/data/data/com.termux/files/home/storage/downloads/Android-Remote-Bridge-Knowledge'...\n",
+  "id": "20261127-sync-updated-knowledge-039",
+  "sequence": 39,
+  "status": "failed",
+  "started_at": "2026-11-27T12:06:01.049141+00:00",
+  "finished_at": "2026-11-27T12:06:01.098214+00:00",
+  "exit_code": 128,
+  "stdout": "",
+  "stderr": "fatal: detected dubious ownership in repository at '/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge'\nTo add an exception for this directory, call:\n\n\tgit config --global --add safe.directory /storage/emulated/0/Download/Android-Remote-Bridge-Knowledge\n",
   "error": null
 }
