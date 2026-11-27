@@ -2,11 +2,11 @@
   "version": 2,
   "id": "20261127-bridge-stop-orphan-015",
   "sequence": 15,
-  "status": "interrupted",
-  "started_at": "2026-11-27T01:07:08.109661+00:00",
-  "finished_at": "2026-11-27T01:07:10.831413+00:00",
-  "exit_code": -2,
+  "status": "failed",
+  "started_at": "2026-11-27T01:07:15.969325+00:00",
+  "finished_at": "2026-11-27T01:07:27.625066+00:00",
+  "exit_code": 1,
   "stdout": "",
-  "stderr": "",
-  "error": "Пользователь нажал Ctrl+C; дочерний процесс остановлен."
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '/proc/23770/cmdline'\n",
+  "error": null
 }
