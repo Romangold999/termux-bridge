@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-verify-termux-boot-install-018",
-  "sequence": 18,
+  "id": "20261127-check-termux-boot-compat-019",
+  "sequence": 19,
   "status": "completed",
-  "started_at": "2026-11-27T02:41:04.190315+00:00",
-  "finished_at": "2026-11-27T02:41:04.492516+00:00",
+  "started_at": "2026-11-27T02:41:59.371230+00:00",
+  "finished_at": "2026-11-27T02:41:59.470558+00:00",
   "exit_code": 0,
-  "stdout": "=== TERMUX BOOT PACKAGE ===\npackage:com.termux.boot\npackage:/data/app/~~9KNmvRfN-GRK6csJnoRghg==/com.termux.boot-c_PWHRSSYaYx4E-SEfG6qw==/base.apk\n=== BOOT SCRIPT ===\n-rwx------. 1 u0_a564 u0_a564 224 Nov 27 05:36 /data/data/com.termux/files/home/.termux/boot/start-push-bridge\n=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "stdout": "=== TERMUX VERSION ===\n=== TERMUX BOOT VERSION ===\n=== PACKAGE INSTALL SOURCE ===\n=== AVAILABLE SIGNATURE TOOLS ===\n/data/data/com.termux/files/usr/bin/keytool\n/data/data/com.termux/files/usr/bin/openssl\n/data/data/com.termux/files/usr/bin/unzip\n=== APP PACKAGE ===\npackage:com.termux\npackage:com.termux.boot\n",
   "stderr": "",
   "error": null
 }
