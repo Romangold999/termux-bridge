@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-final-pushbridge-status-051",
-  "sequence": 51,
-  "status": "acknowledged",
+  "id": "20261128-max-find-papa-052",
+  "sequence": 52,
+  "status": "ready",
   "operation": "shell",
-  "command": "pushbridge status\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health\nexit 0",
+  "command": "set -e\nadb -s 192.168.0.113:35103 get-state\nadb -s 192.168.0.113:35103 shell wm size\nadb -s 192.168.0.113:35103 shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tail -5\nadb -s 192.168.0.113:35103 shell uiautomator dump /sdcard/window.xml >/dev/null 2>&1\nadb -s 192.168.0.113:35103 shell cat /sdcard/window.xml",
   "approval": "not_required",
-  "timeout_seconds": 25
+  "timeout_seconds": 60
 }
