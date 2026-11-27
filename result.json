@@ -1,12 +1,12 @@
 {
-  "version": 2,
-  "id": "20261127-bridge-consolidate-010",
-  "sequence": 10,
+  "version": 1,
+  "id": "20261127-bridge-final-process-audit-011",
+  "sequence": 11,
   "status": "completed",
-  "started_at": "2026-11-27T01:00:08.448900+00:00",
-  "finished_at": "2026-11-27T01:00:20.617705+00:00",
+  "started_at": "2026-11-27T01:00:37.587385+00:00",
+  "finished_at": "2026-11-27T01:00:37.683087+00:00",
   "exit_code": 0,
-  "stdout": "CONSOLIDATION_SUPERVISOR_STARTED\nIt will stop duplicate bridge processes and launch exactly one.\n",
+  "stdout": "BRIDGE PIDS:\n12873 python /data/data/com.termux/files/home/termux-bridge.py\n21848 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n21927 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22669 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22772 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22828 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22944 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n23018 /data/data/com.termux/files/usr/bin/bash -c echo 'BRIDGE PIDS:'; pgrep -af 'termux-bridge.py' || true; echo 'RESTART LOG:'; cat \"$HOME/.config/termux-bridge/restart.log\" 2>/dev/null || true; echo 'LOCK:'; ls -l \"$HOME/.config/termux-bridge/restart-supervisor.lock\" 2>/dev/null || echo absent\nRESTART LOG:\n2026-11-27 03:58:53 restarting bridge\\n2026-11-27 03:59:05 restarting bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nLOCK:\nabsent\n",
   "stderr": "",
   "error": null
 }
