@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-test-physical-keys-144",
-  "sequence": 144,
-  "status": "completed",
-  "started_at": "2026-11-27T23:08:24.098593+00:00",
-  "finished_at": "2026-11-27T23:08:30.749012+00:00",
-  "exit_code": 0,
-  "stdout": "=== TYPE KEY EVENTS AS UNSENT TEST ===\n=== VERIFY COMPOSER TEXT ONLY ===\ndraft=     ghbdtn, gfgekm\n",
+  "id": "20261128-max-papa-capture-keyboard-145",
+  "sequence": 145,
+  "status": "failed",
+  "started_at": "2026-11-27T23:09:11.098601+00:00",
+  "finished_at": "2026-11-27T23:09:19.039452+00:00",
+  "exit_code": 1,
+  "stdout": "",
   "stderr": "",
   "error": null
 }
