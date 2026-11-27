@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-switch-url-file-012",
-  "sequence": 12,
+  "id": "20261127-verify-url-rotation-013",
+  "sequence": 13,
   "status": "completed",
-  "started_at": "2026-11-27T02:31:42.946540+00:00",
-  "finished_at": "2026-11-27T02:31:43.261890+00:00",
+  "started_at": "2026-11-27T02:32:14.254885+00:00",
+  "finished_at": "2026-11-27T02:32:25.078568+00:00",
   "exit_code": 0,
-  "stdout": "PATCH=OK\n5:REPO=\"Romangold999/termux-bridge\"; BRANCH=\"push-bridge\"; CMD=\"push-bridge/command.json\"; RESULT=\"push-bridge/result.json\"; WORKFLOW=\".github/workflows/push-bridge.yml\"; TUNNEL_FILE=\"push-bridge/tunnel-url.txt\"; PORT=18766\n179:def set_workflow_url(url):\n183:   current,_=getfile(TUNNEL_FILE,BRANCH)\n185:   putfile(TUNNEL_FILE,target+\"\\n\",\"Update push bridge tunnel URL\")\n186:   check,_=getfile(TUNNEL_FILE,BRANCH)\nRESTART_SCHEDULED_PID=17491\n",
+  "stdout": "=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n[2026-11-27T02:32:18.913078+00:00] GitHub Actions tunnel URL updated to https://rotation-test.tunnl.gg\n[2026-11-27T02:32:24.142892+00:00] GitHub Actions tunnel URL updated to https://fresh-valley-b07ff48b.tunnl.gg\nURL_ROTATION_UPDATE_TEST=PASSED\nRESTORED_URL=https://fresh-valley-b07ff48b.tunnl.gg\n=== CURRENT DAEMON PID ===\n17549\n=== RECENT LOG ===\n[2026-11-27T02:31:58.843357+00:00] Tunnel URL https://fresh-valley-b07ff48b.tunnl.gg\nPush bridge запущен. PID 17549\n[2026-11-27T02:32:13.244008+00:00] OIDC accepted for Romangold999/termux-bridge push-bridge\n[2026-11-27T02:32:13.244008+00:00] OIDC accepted for Romangold999/termux-bridge push-bridge\n[2026-11-27T02:32:14.255314+00:00] HTTP \"POST /webhook HTTP/1.1\" 202 -\n[2026-11-27T02:32:14.255314+00:00] HTTP \"POST /webhook HTTP/1.1\" 202 -\n[2026-11-27T02:32:14.260493+00:00] Executing #13 20261127-verify-url-rotation-013\n[2026-11-27T02:32:14.260493+00:00] Executing #13 20261127-verify-url-rotation-013\n[2026-11-27T02:32:14.364443+00:00] Request POST /webhook => 202\n[2026-11-27T02:32:14.364443+00:00] Request POST /webhook => 202\n[2026-11-27T02:32:18.913078+00:00] GitHub Actions tunnel URL updated to https://rotation-test.tunnl.gg\n[2026-11-27T02:32:24.142892+00:00] GitHub Actions tunnel URL updated to https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
