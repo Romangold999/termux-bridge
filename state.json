@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "idle",
-  "command_id": null,
-  "sequence": null,
-  "detail": "polling",
+  "phase": "received",
+  "command_id": "20261127-bridge-cloudflared-resolver-options-024",
+  "sequence": 24,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:25:30.873401+00:00",
+  "heartbeat_at": "2026-11-27T01:25:51.258356+00:00",
   "last_completed_sequence": 23,
   "last_completed_id": "20261127-bridge-dns-diagnostic-023"
 }
