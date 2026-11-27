@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-bridge-cloudflared-install-021",
   "sequence": 21,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:22:15.245163+00:00",
+  "heartbeat_at": "2026-11-27T01:22:44.683942+00:00",
   "last_completed_sequence": 20,
   "last_completed_id": "20261127-bridge-cloudflared-release-020"
 }
