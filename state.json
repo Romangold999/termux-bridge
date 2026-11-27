@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "bridge": "online",
-  "phase": "idle",
+  "bridge": "offline",
+  "phase": "stopped",
   "command_id": null,
   "sequence": null,
-  "detail": "polling",
+  "detail": "manually stopped; push bridge is active",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
   "heartbeat_at": "2026-11-27T02:10:26.345624+00:00",
