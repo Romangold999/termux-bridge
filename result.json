@@ -1,12 +1,12 @@
 {
-  "version": 2,
+  "version": 1,
   "id": "20261127-bridge-consolidate-010",
   "sequence": 10,
-  "status": "interrupted",
-  "started_at": "2026-11-27T01:00:08.448900+00:00",
-  "finished_at": "2026-11-27T01:00:09.171850+00:00",
-  "exit_code": null,
-  "stdout": "",
+  "status": "completed",
+  "started_at": "2026-11-27T01:00:13.494535+00:00",
+  "finished_at": "2026-11-27T01:00:13.591769+00:00",
+  "exit_code": 0,
+  "stdout": "CONSOLIDATION_SUPERVISOR_STARTED\nIt will stop duplicate bridge processes and launch exactly one.\n",
   "stderr": "",
-  "error": "Termux остановился во время выполнения. Команда автоматически не повторялась."
+  "error": null
 }
