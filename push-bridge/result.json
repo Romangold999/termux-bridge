@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-scan-lan-for-tv-023",
-  "sequence": 23,
+  "id": "20261127-identify-tv-hosts-024",
+  "sequence": 24,
   "status": "completed",
-  "started_at": "2026-11-27T02:46:52.180068+00:00",
-  "finished_at": "2026-11-27T02:46:55.405368+00:00",
+  "started_at": "2026-11-27T02:47:18.809359+00:00",
+  "finished_at": "2026-11-27T02:47:45.784529+00:00",
   "exit_code": 0,
-  "stdout": "=== ACTIVE DEVICES ON 192.168.0.0/24 ===\nStarting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 05:46 +0300\nNmap scan report for 192.168.0.1\nHost is up, received syn-ack (0.0079s latency).\nNmap scan report for 192.168.0.103\nHost is up, received conn-refused (0.072s latency).\nNmap scan report for 192.168.0.107\nHost is up, received syn-ack (0.011s latency).\nNmap scan report for 192.168.0.110\nHost is up, received conn-refused (0.00022s latency).\nNmap done: 256 IP addresses (4 hosts up) scanned in 3.12 seconds\n=== NEIGHBOR TABLE ===\n",
+  "stdout": "=== IDENTIFY DEVICES 192.168.0.103 AND .107 ===\nStarting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 05:47 +0300\nNmap scan report for 192.168.0.107\nHost is up (0.0063s latency).\nNot shown: 10 closed tcp ports (conn-refused)\nPORT   STATE SERVICE VERSION\n80/tcp open  http?\n1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :\nSF-Port80-TCP:V=7.993%I=2%D=11/27%Time=6B08EF42%P=aarch64-unknown-linux-an\nSF:droid%r(GetRequest,6A,\"HTTP/1\\.1\\x20404\\x20status\\r\\nConnection:\\x20clo\nSF:se\\r\\nContent-Type:\\x20text/plain\\r\\nContent-Length:\\x2018\\r\\n\\r\\ncomma\nSF:nd\\x20not\\x20found\\n\")%r(HTTPOptions,6A,\"HTTP/1\\.1\\x20404\\x20status\\r\\n\nSF:Connection:\\x20close\\r\\nContent-Type:\\x20text/plain\\r\\nContent-Length:\\\nSF:x2018\\r\\n\\r\\ncommand\\x20not\\x20found\\n\")%r(FourOhFourRequest,6A,\"HTTP/1\nSF:\\.1\\x20404\\x20status\\r\\nConnection:\\x20close\\r\\nContent-Type:\\x20text/p\nSF:lain\\r\\nContent-Length:\\x2018\\r\\n\\r\\ncommand\\x20not\\x20found\\n\");\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 2 IP addresses (2 hosts up) scanned in 26.86 seconds\n=== HOSTNAME LOOKUP ===\n",
   "stderr": "",
   "error": null
 }
