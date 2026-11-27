@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-verify-termux-boot-install-018",
   "sequence": 18,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\necho '=== TERMUX BOOT PACKAGE ==='\npm list packages 2>/dev/null | grep -i 'com.termux.boot' || true\npm path com.termux.boot 2>/dev/null || true\necho '=== BOOT SCRIPT ==='\nls -l \"$HOME/.termux/boot/start-push-bridge\" 2>/dev/null || true\necho '=== BRIDGE STATUS ==='\npushbridge status",
   "approval": "not_required",
-  "timeout_seconds": 40
+  "timeout_seconds": 40,
+  "completed_at": "2026-11-27T02:41:04.492516+00:00"
 }
