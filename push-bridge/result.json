@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-infinix-max-open-search-135",
-  "sequence": 135,
-  "status": "completed",
-  "started_at": "2026-11-27T23:01:39.765470+00:00",
-  "finished_at": "2026-11-27T23:01:43.775438+00:00",
-  "exit_code": 0,
-  "stdout": "=== TAP SEARCH ICON ===\n=== CURRENT FOCUS ===\n  mCurrentFocus=Window{3e44c27 u0 ru.oneme.app/one.me.android.MainActivity}\n  mFocusedApp=ActivityRecord{996d692 u0 ru.oneme.app/one.me.android.MainActivity t383}\n=== SEARCH SCREEN TEXT ===\nclass=\"android.widget.FrameLayout\"\nclass=\"android.widget.LinearLayout\"\nclass=\"android.widget.FrameLayout\"\nresource-id=\"ru.oneme.app:id/action_bar_root\"\nclass=\"android.widget.LinearLayout\"\nresource-id=\"android:id/content\"\nclass=\"android.widget.FrameLayout\"\nresource-id=\"ru.oneme.app:id/root\"\nclass=\"android.widget.FrameLayout\"\nresource-id=\"ru.oneme.app:id/root_view_group\"\nclass=\"android.view.ViewGroup\"\nresource-id=\"ru.oneme.app:id/root_dialogs_container\"\nclass=\"android.widget.FrameLayout\"\nresource-id=\"ru.oneme.app:id/root_screen\"\nclass=\"android.widget.FrameLayout\"\nresource-id=\"ru.oneme.app:id/chats_list_search_root_view\"\nclass=\"android.widget.LinearLayout\"\nresource-id=\"ru.oneme.app:id/chats_list_search_toolbar\"\nclass=\"android.widget.Button\"\nresource-id=\"ru.oneme.app:id/oneme_right_secondary_icon_button\"\nclass=\"android.widget.FrameLayout\"\nresource-id=\"ru.oneme.app:id/oneme_search_view_back_button\"\nclass=\"android.widget.ImageView\"\ntext=\"Люди, чаты и сообщения\"\nresource-id=\"ru.oneme.app:id/oneme_search_view_edit_text\"\nclass=\"android.widget.EditText\"\nresource-id=\"ru.oneme.app:id/chats_list_search_recycler_view\"\nclass=\"androidx.recyclerview.widget.RecyclerView\"\nclass=\"androidx.recyclerview.widget.RecyclerView\"\nclass=\"android.widget.LinearLayout\"\nclass=\"android.view.View\"\ntext=\"Каналы\"\nclass=\"android.widget.TextView\"\nclass=\"android.widget.FrameLayout\"\ntext=\"НЕДАВНО ИСКАЛИ\"\nclass=\"android.widget.TextView\"\ntext=\"Очистить\"\nclass=\"android.widget.TextView\"\nclass=\"android.view.ViewGroup\"\nresource-id=\"ru.oneme.app:id/oneme_cell_simple_avatar\"\nclass=\"android.view.View\"\ntext=\"Снежана\"\nresource-id=\"ru.oneme.app:id/oneme_cell_simple_name\"\nclass=\"android.widget.TextView\"\ntext=\"Вчера в 23:20\"\nresource-id=\"ru.oneme.app:id/oneme_cell_simple_message\"\nclass=\"android.view.View\"\nclass=\"android.view.ViewGroup\"\nresource-id=\"ru.oneme.app:id/oneme_cell_simple_avatar\"\nclass=\"android.view.View\"\ntext=\"Андраник\"\nresource-id=\"ru.oneme.app:id/oneme_cell_simple_name\"\nclass=\"android.widget.TextView\"\ntext=\"Был(-а) недавно\"\nresource-id=\"ru.oneme.app:id/oneme_cell_simple_message\"\n",
-  "stderr": "",
+  "id": "20261128-infinix-max-search-type-papa-136",
+  "sequence": 136,
+  "status": "failed",
+  "started_at": "2026-11-27T23:02:22.819172+00:00",
+  "finished_at": "2026-11-27T23:02:24.100710+00:00",
+  "exit_code": 255,
+  "stdout": "=== FOCUS SEARCH FIELD ===\n=== TYPE PAPA ===\n",
+  "stderr": "\nException occurred while executing 'text':\njava.lang.NullPointerException: Attempt to get length of null array\n\tat com.android.server.input.InputShellCommand.sendText(InputShellCommand.java:325)\n\tat com.android.server.input.InputShellCommand.runText(InputShellCommand.java:297)\n\tat com.android.server.input.InputShellCommand.onCommand(InputShellCommand.java:238)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.input.InputManagerService.onShellCommand(InputManagerService.java:3577)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:1427)\n\tat android.os.Binder.execTransactInternal(Binder.java:1348)\n\tat android.os.Binder.execTransact(Binder.java:1275)\n",
   "error": null
 }
