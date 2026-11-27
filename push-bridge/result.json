@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-honor-adb-070",
-  "sequence": 70,
+  "id": "20261127-honor-adb-071",
+  "sequence": 71,
   "status": "failed",
-  "started_at": "2026-11-27T19:52:42.919150+00:00",
-  "finished_at": "2026-11-27T19:52:43.385693+00:00",
+  "started_at": "2026-11-27T19:57:54.612409+00:00",
+  "finished_at": "2026-11-27T19:57:55.894127+00:00",
   "exit_code": 1,
-  "stdout": "=== PING ===\nPING 192.168.0.106 (192.168.0.106) 56(84) bytes of data.\n64 bytes from 192.168.0.106: icmp_seq=1 ttl=64 time=5.19 ms\n\n--- 192.168.0.106 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 5.192/5.192/5.192/0.000 ms\n=== TCP 5555 ===\n5555_exit=2\n=== TCP COMMON WIRELESS ADB ===\n37099 exit=2\n37100 exit=2\n5555 exit=2\n5556 exit=2\n5037 exit=2\n=== ADB CONNECT ===\nfailed to connect to '192.168.0.106:5555': Connection refused\n=== ADB DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== DEVICE STATE ===\nerror: device '192.168.0.106:5555' not found\n",
+  "stdout": "=== HONOR PING ===\nPING 192.168.0.106 (192.168.0.106) 56(84) bytes of data.\n64 bytes from 192.168.0.106: icmp_seq=1 ttl=64 time=40.5 ms\n\n--- 192.168.0.106 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 40.501/40.501/40.501/0.000 ms\n=== TCP 5555 ===\n5555_exit=2\n=== ADB CONNECT ===\nfailed to connect to '192.168.0.106:5555': Connection refused\n=== ADB DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== DEVICE IDENTITY ===\nadb: device '192.168.0.106:5555' not found\n",
   "stderr": "",
   "error": null
 }
