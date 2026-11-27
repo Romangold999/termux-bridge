@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-tv-anoki-menu-067",
   "sequence": 67,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== CURRENT UI ==='\n$A shell dumpsys window 2>&1 | grep -E 'mCurrentFocus|mFocusedApp' | head -n 10\necho '=== LAUNCH SETTINGS ==='\n$A shell am start -a android.settings.SETTINGS 2>&1\nsleep 2\necho '=== FOCUSED WINDOW ==='\n$A shell dumpsys window 2>&1 | grep -E 'mCurrentFocus|mFocusedApp' | head -n 10\necho '=== UI HIERARCHY ==='\n$A shell uiautomator dump /sdcard/window.xml 2>&1\n$A shell cat /sdcard/window.xml 2>&1 | head -c 14000\necho\necho '=== SETTINGS ACTIVITIES MATCHING LEGAL/PRIVACY/ABOUT ==='\n$A shell dumpsys package com.android.tv.settings 2>&1 | grep -i -C 2 -E 'Legal|Privacy|AboutActivity|DeviceInfo|SettingsActivity' | head -n 160\n"
+  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== CURRENT UI ==='\n$A shell dumpsys window 2>&1 | grep -E 'mCurrentFocus|mFocusedApp' | head -n 10\necho '=== LAUNCH SETTINGS ==='\n$A shell am start -a android.settings.SETTINGS 2>&1\nsleep 2\necho '=== FOCUSED WINDOW ==='\n$A shell dumpsys window 2>&1 | grep -E 'mCurrentFocus|mFocusedApp' | head -n 10\necho '=== UI HIERARCHY ==='\n$A shell uiautomator dump /sdcard/window.xml 2>&1\n$A shell cat /sdcard/window.xml 2>&1 | head -c 14000\necho\necho '=== SETTINGS ACTIVITIES MATCHING LEGAL/PRIVACY/ABOUT ==='\n$A shell dumpsys package com.android.tv.settings 2>&1 | grep -i -C 2 -E 'Legal|Privacy|AboutActivity|DeviceInfo|SettingsActivity' | head -n 160\n",
+  "completed_at": "2026-11-27T19:39:19.929602+00:00"
 }
