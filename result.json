@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-bridge-v2-install-003",
-  "sequence": 3,
+  "id": "20261127-bridge-graceful-stop-004",
+  "sequence": 4,
   "status": "completed",
-  "started_at": "2026-11-27T00:50:31.118338+00:00",
-  "finished_at": "2026-11-27T00:50:31.587160+00:00",
+  "started_at": "2026-11-27T00:53:45.003826+00:00",
+  "finished_at": "2026-11-27T00:53:45.317984+00:00",
   "exit_code": 0,
-  "stdout": "BRIDGE_V2_INSTALL_OK\nSYNTAX_OK\n",
-  "stderr": "",
+  "stdout": "SYNTAX_OK\n",
+  "stderr": "PATCH_ABORT: expected one match, got 0 for '    except KeyboardInterrupt:\\n        print(\"\\\\\\\\nМост остановлен. Если команда выполнялась, при следу'\n",
   "error": null
 }
