@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-disconnect-wrong-phone-167",
-  "sequence": 167,
+  "id": "20261128-check-termux-host-168",
+  "sequence": 168,
   "status": "completed",
-  "started_at": "2026-11-27T23:37:45.733507+00:00",
-  "finished_at": "2026-11-27T23:37:45.884797+00:00",
+  "started_at": "2026-11-27T23:39:22.311886+00:00",
+  "finished_at": "2026-11-27T23:39:22.422214+00:00",
   "exit_code": 0,
-  "stdout": "disconnected 192.168.0.113:35103\ndisconnected 192.168.0.113:42013\ndisconnected 192.168.0.113:64660\n\nRemaining ADB devices:\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
+  "stdout": "TERMUX_HOST_MODEL=TANK2\nTERMUX_HOST_BRAND=8849\nTERMUX_HOST_DEVICE=TANK2\nTERMUX_HOST_MANUFACTURER=OBLUE\n\nADB_TARGETS:\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
   "stderr": "",
   "error": null
 }
