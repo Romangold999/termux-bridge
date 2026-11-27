@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "20261127-oidc-roundtrip-test-004",
+  "sequence": 1,
+  "status": "completed",
+  "started_at": "2026-11-27T02:07:20.442808+00:00",
+  "finished_at": "2026-11-27T02:07:20.471457+00:00",
+  "exit_code": 0,
+  "stdout": "PUSH_OIDC_ROUNDTRIP_OK\nPHONE_EXECUTION_CONFIRMED\n",
+  "stderr": "",
+  "error": null
+}
