@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-process-check-008",
   "sequence": 8,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== PROCESS LIST ==='\nps -Aww | grep -E 'bridge.py|proxy.tunnl.gg' | grep -v grep || true\necho '=== PID CHECK ==='\nfor p in 11154 11174; do if kill -0 \"$p\" 2>/dev/null; then echo \"$p alive\"; if [ -r \"/proc/$p/cmdline\" ]; then tr '\\0' ' ' < \"/proc/$p/cmdline\"; echo; fi; else echo \"$p not-running\"; fi; done\necho '=== WAKELOCK CHECK ==='\ntermux-wake-lock 2>&1 || true\necho 'WAKELOCK_COMMAND_CALLED'\necho '=== CURRENT URL HEALTH ==='\npython - <<'PY'\nimport json,urllib.request,os\nd=json.load(open(os.path.expanduser('~/.config/termux-push-bridge/config.json')))\nu=d.get('tunnel_url','')\nprint('URL=',u)\ntry:\n r=urllib.request.urlopen(u+'/health',timeout=12)\n print('HTTP=',r.status,'BODY=',r.read().decode())\nexcept Exception as e: print('HEALTH_ERROR=',repr(e))\nPY",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:28:34.228154+00:00"
 }
