@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-infinix-torch-tile-summary-117",
   "sequence": 117,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 40,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CURRENT QUICK SETTINGS TILES ==='\n$ADB -s \"$D\" shell 'cat /sdcard/qs.xml' | grep -oE 'text=\"[^\"]*\"|content-desc=\"[^\"]*\"|bounds=\"\\[[0-9,]+\\]\\[[0-9,]+\\]\"' | paste - - - | head -n 40\necho '=== KEYGUARD ==='\n$ADB -s \"$D\" shell dumpsys window | grep -E 'mDreamingLockscreen|mShowingLockscreen|isStatusBarKeyguard|mKeyguardShowing' | head -n 12\necho '=== SCREEN STATE ==='\n$ADB -s \"$D\" shell dumpsys power | grep -E 'mWakefulness=|Display Power: state=' | head -n 8\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CURRENT QUICK SETTINGS TILES ==='\n$ADB -s \"$D\" shell 'cat /sdcard/qs.xml' | grep -oE 'text=\"[^\"]*\"|content-desc=\"[^\"]*\"|bounds=\"\\[[0-9,]+\\]\\[[0-9,]+\\]\"' | paste - - - | head -n 40\necho '=== KEYGUARD ==='\n$ADB -s \"$D\" shell dumpsys window | grep -E 'mDreamingLockscreen|mShowingLockscreen|isStatusBarKeyguard|mKeyguardShowing' | head -n 12\necho '=== SCREEN STATE ==='\n$ADB -s \"$D\" shell dumpsys power | grep -E 'mWakefulness=|Display Power: state=' | head -n 8\n",
+  "completed_at": "2026-11-27T22:35:58.913975+00:00"
 }
