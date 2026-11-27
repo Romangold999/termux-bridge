@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-verify-header-149",
-  "sequence": 149,
+  "id": "20261128-max-papa-type-hi-papa-150",
+  "sequence": 150,
   "status": "completed",
-  "started_at": "2026-11-27T23:11:31.365498+00:00",
-  "finished_at": "2026-11-27T23:11:34.008640+00:00",
+  "started_at": "2026-11-27T23:12:03.682711+00:00",
+  "finished_at": "2026-11-27T23:12:08.731370+00:00",
   "exit_code": 0,
-  "stdout": "text= desc=Папа. Вчера в 20:01 bounds=[0,120][1080,312]\ntext= desc=Назад bounds=[12,156][132,276]\ntext=Папа desc= bounds=[288,163][407,222]\ntext=Вчера в 20:01 desc= bounds=[288,222][544,268]\ntext= desc=Аудиозвонок bounds=[660,156][780,276]\ntext= desc=Видеозвонок bounds=[804,156][924,276]\ntext= desc=Ваше сообщение. Посмотрите до конца.. Отправлено 18 ноября в 17:07. Прочитано. bounds=[0,312][1080,346]\ntext= desc=Ваше сообщение. Только что наткнулся на потрясающее видео в Likee!\nhttps://l.likee.video/v/TWKtPk\n\nНажмите на ссылку ниже, чтобы скачать Likee и открыть для себя больше интересных видео👇👇👇\n https://likee.onelink.me/FvnB/max. Отправлено 18 ноября в 17:07. Прочитано. bounds=[0,346][1080,1434]\ntext= desc=https://l.likee.video/v/TWKtPk bounds=[288,497][966,556]\n",
+  "stdout": "=== VERIFY EXACT DRAFT AND SEND CONTROL ===\nid=ru.oneme.app:id/oneme_message_input_view_id text='' desc= bounds=[0,1434][1080,1578]\nid=ru.oneme.app:id/oneme_message_input_left_inner_icon text='' desc= bounds=[30,1464][114,1548]\nid=ru.oneme.app:id/oneme_message_input_edit_text text='hi papa' desc= bounds=[132,1477][780,1534]\nid=ru.oneme.app:id/oneme_message_input_right_inner_icon text='' desc=Прикрепить вложение bounds=[822,1452][930,1560]\nid=ru.oneme.app:id/oneme_message_input_right_outer_icon text='' desc=Отправить bounds=[954,1452][1062,1560]\n",
   "stderr": "",
   "error": null
 }
