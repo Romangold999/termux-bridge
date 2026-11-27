@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-identify-tv103-030",
-  "sequence": 30,
+  "id": "20261127-set-alarm-0730-031",
+  "sequence": 31,
   "status": "completed",
-  "started_at": "2026-11-27T02:58:14.688453+00:00",
-  "finished_at": "2026-11-27T02:58:16.507904+00:00",
+  "started_at": "2026-11-27T03:00:18.939321+00:00",
+  "finished_at": "2026-11-27T03:00:22.068643+00:00",
   "exit_code": 0,
-  "stdout": "=== PING 103 ===\nPING 192.168.0.103 (192.168.0.103) 56(84) bytes of data.\n64 bytes from 192.168.0.103: icmp_seq=1 ttl=64 time=82.5 ms\n64 bytes from 192.168.0.103: icmp_seq=2 ttl=64 time=106 ms\n\n--- 192.168.0.103 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1001ms\nrtt min/avg/max/mdev = 82.536/94.711/106.886/12.175 ms\n=== COMMON TCP PORTS 103 ===\nStarting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 05:58 +0300\nNmap done: 1 IP address (1 host up) scanned in 0.19 seconds\n=== HTTP PROBES 103 ===\n--- port 80\ncurl: (7) Failed to connect to 192.168.0.103:80 after 9 ms: Could not connect to server\n--- port 8080\ncurl: (7) Failed to connect to 192.168.0.103:8080 after 20 ms: Could not connect to server\n--- port 8081\ncurl: (7) Failed to connect to 192.168.0.103:8081 after 16 ms: Could not connect to server\n--- port 8008\ncurl: (7) Failed to connect to 192.168.0.103:8008 after 80 ms: Could not connect to server\n--- port 9000\ncurl: (7) Failed to connect to 192.168.0.103:9000 after 19 ms: Could not connect to server\n=== CHECK 107 ID ===\n{\n    \"bt_mac\": \"CA:57:C5:55:22:22\",\n    \"device_id\": \":c:d:rockchip:218b0e9655af74ea4edb6e19311b977d\",\n    \"serial\": \"010046FA060B4FC3\",\n    \"version\": \"44.90\",\n    \"wifi_mac\": \"30:95:87:61:2F:8A\"\n}\n",
+  "stdout": "=== SET ANDROID ALARM 07:30 ===\nStarting: Intent { act=android.intent.action.SET_ALARM (has extras) }\n=== CLOCK PACKAGE / ALARM HANDOFF ===\n",
   "stderr": "",
   "error": null
 }
