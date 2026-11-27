@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "completed",
-  "last_sequence": 2,
-  "last_id": "20261127-bridge-audit-002",
-  "last_result_id": "20261127-bridge-audit-002",
-  "updated_at": "2026-11-27T00:44:11.774841+00:00"
+  "last_sequence": 3,
+  "last_id": "20261127-bridge-v2-install-003",
+  "last_result_id": "20261127-bridge-v2-install-003",
+  "updated_at": "2026-11-27T00:50:34.166802+00:00"
 }
