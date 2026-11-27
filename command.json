@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-cloudflared-proot-dns-025",
-  "sequence": 25,
-  "status": "acknowledged",
+  "id": "20261127-bridge-termux-ca-certs-026",
+  "sequence": 26,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\nBASE=\"$HOME/.config/termux-bridge/tunnel-test\"\nmkdir -p \"$BASE\"\nchmod 700 \"$BASE\"\nif [ ! -s \"$BASE/path-token\" ]; then\n python -c 'import secrets; print(secrets.token_urlsafe(24),end=\"\")' > \"$BASE/path-token\"\n chmod 600 \"$BASE/path-token\"\nfi\nTOKEN=\"$(cat \"$BASE/path-token\")\"\nif ! curl -fsS --max-time 2 \"http://127.0.0.1:18765/health/$TOKEN\" >/dev/null 2>&1; then\n cat > \"$BASE/server.py\" <<'PY'\nfrom http.server import BaseHTTPRequestHandler,HTTPServer\nfrom pathlib import Path\nbase=Path.home()/\".config/termux-bridge/tunnel-test\"\ntoken=(base/\"path-token\").read_text()\nclass H(BaseHTTPRequestHandler):\n def do_GET(self):\n  if self.path != \"/health/\"+token:\n   self.send_response(404); self.end_headers(); self.wfile.write(b\"not found\"); return\n  body=b\"TERMUX_TUNNEL_TEST_OK\"\n  self.send_response(200); self.send_header(\"Content-Type\",\"text/plain\"); self.send_header(\"Content-Length\",str(len(body))); self.end_headers(); self.wfile.write(body)\n def log_message(self,*a): pass\nHTTPServer((\"127.0.0.1\",18765),H).serve_forever()\nPY\n chmod 600 \"$BASE/server.py\"\n nohup python \"$BASE/server.py\" > \"$BASE/server.log\" 2>&1 < /dev/null &\n sleep 1\nfi\ncurl -fsS --max-time 3 \"http://127.0.0.1:18765/health/$TOKEN\"\necho\necho \"Starting cloudflared with Termux resolv.conf and hosts bound into /etc...\"\nnohup proot -b \"$PREFIX/etc/resolv.conf:/etc/resolv.conf\" -b \"$PREFIX/etc/hosts:/etc/hosts\" \"$HOME/.local/bin/cloudflared\" tunnel --no-autoupdate --url http://127.0.0.1:18765 > \"$BASE/cloudflared.log\" 2>&1 < /dev/null &\nCPID=$!\nsleep 12\nif ! kill -0 \"$CPID\" 2>/dev/null; then\n echo \"PROOT_CLOUDFLARED_PROCESS_DIED\"\n tail -50 \"$BASE/cloudflared.log\"\n exit 2\nfi\nURL=\"$(grep -Eo 'https://[a-zA-Z0-9-]+\\.trycloudflare\\.com' \"$BASE/cloudflared.log\" | head -1 || true)\"\nif [ -z \"$URL\" ]; then\n echo \"TUNNEL_URL_NOT_FOUND\"\n tail -60 \"$BASE/cloudflared.log\"\n exit 3\nfi\nprintf '{\"cloudflared_pid\":%s,\"url\":\"%s\"}\\n' \"$CPID\" \"$URL\" > \"$BASE/pids.json\"\nchmod 600 \"$BASE/pids.json\"\necho \"CLOUDFLARED_PID=$CPID\"\necho \"PUBLIC_TEST_URL=$URL/health/$TOKEN\"\necho \"QUICK_TUNNEL_CREATED\"",
+  "command": "set -eu\necho \"TERMUX_CERT_FILES\"\nfor p in \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/ssl/cert.pem\" \"$PREFIX/etc/ssl/certs/ca-certificates.crt\" \"$PREFIX/etc/tls/certificates\"; do\n if [ -f \"$p\" ]; then ls -l \"$p\"; head -2 \"$p\" 2>/dev/null || true; fi\ndone\necho \"TERMUX_CA_PACKAGES\"\npkg list-installed 2>/dev/null | grep -E 'ca-certificates|openssl' || true\necho \"PROOT_BINDS_TEST\"\nproot -b \"$PREFIX/etc/tls/cert.pem:/etc/ssl/cert.pem\" /system/bin/sh -c 'test -s /etc/ssl/cert.pem && echo CERT_BIND_OK || echo CERT_BIND_FAILED' 2>&1 || true\necho \"CERT_DIAGNOSTIC_DONE\"",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:26:31.273Z",
-  "timeout_seconds": 50
+  "created_at": "2026-11-27T01:27:49.146Z",
+  "timeout_seconds": 30
 }
