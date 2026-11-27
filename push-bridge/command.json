@@ -1,1 +1,10 @@
-{"version":1,"id":"20261128-identify-phone-166","sequence":166,"status":"ready","approval":"not_required","timeout_seconds":60,"command":"set -e\nADB=/data/data/com.termux/files/usr/bin/adb\n$ADB devices -l\nD=192.168.0.113:35103\nprintf '\\nMODEL='; $ADB -s \"$D\" shell getprop ro.product.model\nprintf 'BRAND='; $ADB -s \"$D\" shell getprop ro.product.brand\nprintf 'DEVICE='; $ADB -s \"$D\" shell getprop ro.product.device\n"}
+{
+  "version": 1,
+  "id": "20261128-identify-phone-166",
+  "sequence": 166,
+  "status": "completed",
+  "approval": "not_required",
+  "timeout_seconds": 60,
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\n$ADB devices -l\nD=192.168.0.113:35103\nprintf '\\nMODEL='; $ADB -s \"$D\" shell getprop ro.product.model\nprintf 'BRAND='; $ADB -s \"$D\" shell getprop ro.product.brand\nprintf 'DEVICE='; $ADB -s \"$D\" shell getprop ro.product.device\n",
+  "completed_at": "2026-11-27T23:36:50.882366+00:00"
+}
