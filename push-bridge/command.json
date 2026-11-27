@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-tv-remove-cleanmaster-062",
   "sequence": 62,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== ACTIVE DEVICE ADMINS BEFORE REMOVAL ==='\n$A shell dumpsys device_policy 2>&1 | grep -i -C 3 'cleanmaster\\|mguard\\|Active admin' | head -n 80\necho '=== PACKAGE PRESENCE BEFORE ==='\n$A shell pm path com.cleanmaster.mguard 2>&1\necho '=== UNINSTALL CLEAN MASTER ==='\n$A shell pm uninstall --user 0 com.cleanmaster.mguard 2>&1\nU=$?\necho \"UNINSTALL_EXIT=$U\"\necho '=== VERIFY PACKAGE REMOVED FOR USER 0 ==='\n$A shell pm list packages -3 | grep -i cleanmaster || echo 'Clean Master not present in third-party package list'\n$A shell dumpsys package com.cleanmaster.mguard 2>&1 | grep -E 'Package \\[|installed=|enabled=' | head -n 20\nexit $U\n"
+  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== ACTIVE DEVICE ADMINS BEFORE REMOVAL ==='\n$A shell dumpsys device_policy 2>&1 | grep -i -C 3 'cleanmaster\\|mguard\\|Active admin' | head -n 80\necho '=== PACKAGE PRESENCE BEFORE ==='\n$A shell pm path com.cleanmaster.mguard 2>&1\necho '=== UNINSTALL CLEAN MASTER ==='\n$A shell pm uninstall --user 0 com.cleanmaster.mguard 2>&1\nU=$?\necho \"UNINSTALL_EXIT=$U\"\necho '=== VERIFY PACKAGE REMOVED FOR USER 0 ==='\n$A shell pm list packages -3 | grep -i cleanmaster || echo 'Clean Master not present in third-party package list'\n$A shell dumpsys package com.cleanmaster.mguard 2>&1 | grep -E 'Package \\[|installed=|enabled=' | head -n 20\nexit $U\n",
+  "completed_at": "2026-11-27T19:27:49.812724+00:00"
 }
