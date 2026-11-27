@@ -7,6 +7,7 @@ on:
       - 'push-bridge/command.json'
 permissions:
   contents: read
+  id-token: write
 concurrency:
   group: termux-push-bridge-dispatch
   cancel-in-progress: false
@@ -19,27 +20,30 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
-      - name: Send signed event to Termux
+      - name: Send authenticated GitHub OIDC event to Termux
         env:
-          PUSH_BRIDGE_HMAC: ${{ secrets.PUSH_BRIDGE_HMAC }}
           PUSH_BRIDGE_URL: https://fresh-valley-b07ff48b.tunnl.gg
+          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
         run: |
           python3 - <<'PY'
-          import hashlib, hmac, json, os, secrets, time, urllib.request
+          import json, os, urllib.parse, urllib.request
           with open("push-bridge/command.json", encoding="utf-8") as f:
               command = json.load(f)
           if command.get("status") != "ready":
               print("No ready command; event ignored.")
               raise SystemExit(0)
-          secret = os.environ.get("PUSH_BRIDGE_HMAC", "")
-          if len(secret) < 32:
-              raise SystemExit("Repository Actions secret PUSH_BRIDGE_HMAC is missing or too short.")
+          endpoint = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          query = urllib.parse.urlencode({"audience": "termux-push-bridge"})
+          req = urllib.request.Request(endpoint + ("&" if "?" in endpoint else "?") + query,
+              headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          with urllib.request.urlopen(req, timeout=20) as response:
+              oidc = json.load(response)["value"]
           event = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF"],
-                   "after": os.environ["GITHUB_SHA"], "timestamp": int(time.time()), "nonce": secrets.token_hex(16)}
+                   "after": os.environ["GITHUB_SHA"]}
           body = json.dumps(event, separators=(",", ":")).encode()
-          signature = "sha256=" + hmac.new(bytes.fromhex(secret), body, hashlib.sha256).hexdigest()
           req = urllib.request.Request(os.environ["PUSH_BRIDGE_URL"].rstrip("/") + "/webhook", data=body,
-              method="POST", headers={"Content-Type":"application/json","X-Push-Bridge-Signature":signature,
+              method="POST", headers={"Content-Type":"application/json","Authorization":"Bearer "+oidc,
               "User-Agent":"GitHub-Actions-Termux-Push-Bridge"})
           with urllib.request.urlopen(req, timeout=30) as response:
               answer=response.read(2000).decode("utf-8","replace")
