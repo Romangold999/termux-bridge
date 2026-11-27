@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-inspect-post-oidc-logs-050",
   "sequence": 50,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T02:06:49.454984+00:00",
+  "heartbeat_at": "2026-11-27T02:06:55.911250+00:00",
   "last_completed_sequence": 49,
   "last_completed_id": "20261127-read-oidc-reason-049"
 }
