@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-check-screenshot-tools-146",
-  "sequence": 146,
-  "status": "completed",
+  "id": "20261128-max-papa-capture-keyboard-147",
+  "sequence": 147,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 20,
-  "command": "echo HOME=$HOME; command -v ffmpeg || true; python -c 'import PIL; print(\"PIL_OK\")' 2>&1 || true; ls -ld \"$HOME\" \"$HOME/tmp\" /data/data/com.termux/files/usr/tmp 2>&1 || true; /data/data/com.termux/files/usr/bin/adb -s 192.168.0.113:35103 get-state",
-  "completed_at": "2026-11-27T23:09:52.907423+00:00"
+  "timeout_seconds": 35,
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\nmkdir -p \"$HOME/tmp\"\necho '=== CAPTURE ==='\n$ADB -s \"$D\" shell screencap -p /sdcard/max-screen.png\n$ADB -s \"$D\" pull /sdcard/max-screen.png \"$HOME/tmp/max-screen.png\"\necho '=== CONVERT CROP ==='\nffmpeg -y -loglevel error -i \"$HOME/tmp/max-screen.png\" -vf 'crop=1080:900:0:1500,scale=540:450' -frames:v 1 -q:v 8 \"$HOME/tmp/max-keyboard.jpg\"\nls -l \"$HOME/tmp/max-keyboard.jpg\"\necho '=== BASE64 ==='\nbase64 -w0 \"$HOME/tmp/max-keyboard.jpg\""
 }
