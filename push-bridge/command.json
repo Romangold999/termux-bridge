@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-infinix-torch-adb-direct-123",
   "sequence": 123,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 50,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CAMERA SERVICES ==='\n$ADB -s \"$D\" shell service list | grep -iE 'camera|flash|torch'\necho '=== AVAILABLE CMD SERVICES ==='\n$ADB -s \"$D\" shell cmd -l | grep -iE 'camera|flash|torch'\necho '=== CAMERA DUMP TORCH ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE -C 2 'torch|flash'\necho '=== LED CLASS ==='\n$ADB -s \"$D\" shell 'ls -la /sys/class/leds 2>&1'\necho '=== LED DEVICE NAMES ==='\n$ADB -s \"$D\" shell 'for x in /sys/class/leds/*; do [ -e \"$x\" ] && echo \"$x: $(cat \"$x/brightness\" 2>/dev/null) / max=$(cat \"$x/max_brightness\" 2>/dev/null)\"; done'\necho '=== TORCH NODES ==='\n$ADB -s \"$D\" shell 'find /sys -maxdepth 6 -iname \"*torch*\" -o -iname \"*flash*\" 2>/dev/null | head -n 80'\necho '=== CAMERA SERVICE HELP ==='\n$ADB -s \"$D\" shell 'cmd media.camera help 2>&1; service call media.camera 2>&1 | head -n 10'\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CAMERA SERVICES ==='\n$ADB -s \"$D\" shell service list | grep -iE 'camera|flash|torch'\necho '=== AVAILABLE CMD SERVICES ==='\n$ADB -s \"$D\" shell cmd -l | grep -iE 'camera|flash|torch'\necho '=== CAMERA DUMP TORCH ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE -C 2 'torch|flash'\necho '=== LED CLASS ==='\n$ADB -s \"$D\" shell 'ls -la /sys/class/leds 2>&1'\necho '=== LED DEVICE NAMES ==='\n$ADB -s \"$D\" shell 'for x in /sys/class/leds/*; do [ -e \"$x\" ] && echo \"$x: $(cat \"$x/brightness\" 2>/dev/null) / max=$(cat \"$x/max_brightness\" 2>/dev/null)\"; done'\necho '=== TORCH NODES ==='\n$ADB -s \"$D\" shell 'find /sys -maxdepth 6 -iname \"*torch*\" -o -iname \"*flash*\" 2>/dev/null | head -n 80'\necho '=== CAMERA SERVICE HELP ==='\n$ADB -s \"$D\" shell 'cmd media.camera help 2>&1; service call media.camera 2>&1 | head -n 10'\n",
+  "completed_at": "2026-11-27T22:40:43.352830+00:00"
 }
