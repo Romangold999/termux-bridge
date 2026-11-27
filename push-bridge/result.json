@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-scan-adb-ports-192-168-0-113-106",
-  "sequence": 106,
+  "id": "20261128-test-adb-open-ports-192-168-0-113-107",
+  "sequence": 107,
   "status": "completed",
-  "started_at": "2026-11-27T22:17:25.450607+00:00",
-  "finished_at": "2026-11-27T22:18:22.343975+00:00",
+  "started_at": "2026-11-27T22:19:36.058059+00:00",
+  "finished_at": "2026-11-27T22:19:52.988087+00:00",
   "exit_code": 0,
-  "stdout": "OPEN_PORTS=35103,42013\nPORT 35103 no banner timed out\nPORT 42013 no banner timed out\n",
+  "stdout": "=== ADB CONNECT 35103 ===\nfailed to connect to 192.168.0.113:35103\n=== ADB CONNECT 42013 ===\nfailed to connect to 192.168.0.113:42013\n=== DEVICE LIST ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n192.168.0.113:42013    offline transport_id:4\n\n=== TCP SERVICE BANNERS ===\n35103 TimeoutError timed out\n42013 TimeoutError timed out\n",
   "stderr": "",
   "error": null
 }
