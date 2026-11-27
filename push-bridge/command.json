@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-identify-created-repo-folders-045",
-  "sequence": 45,
-  "status": "completed",
+  "id": "20261127-delete-created-knowledge-repo-046",
+  "sequence": 46,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -eu\nD=\"/storage/emulated/0/Download\"\nprintf '%s\\n' '=== GIT REPOSITORIES IN DOWNLOAD ==='\nfind \"$D\" -mindepth 2 -maxdepth 5 -type d -name .git -print 2>/dev/null | while IFS= read -r g; do\n  p=\"${g%/.git}\"\n  printf '\\nREPO_DIR=%s\\n' \"$p\"\n  git -C \"$p\" remote get-url origin 2>/dev/null || true\n  git -C \"$p\" log -1 --format='LAST_COMMIT=%h %cs %s' 2>/dev/null || true\ndone\nprintf '\\n%s\\n' '=== ANDROID REMOTE BRIDGE KNOWLEDGE FOLDER ==='\nls -lah \"$D/Android-Remote-Bridge-Knowledge\"\nprintf '\\n%s\\n' '=== TOP-LEVEL FILES ==='\nfind \"$D/Android-Remote-Bridge-Knowledge\" -mindepth 1 -maxdepth 2 -type f -not -path '*/.git/*' -printf '%p\\n' 2>/dev/null | head -80",
-  "completed_at": "2026-11-27T14:38:53.039329+00:00"
+  "command": "set -eu\nD=\"/storage/emulated/0/Download\"\nTARGET=\"$D/Android-Remote-Bridge-Knowledge\"\nPROMPT=\"$D/CHATGPT_PROMPT_RU.md\"\ntest -d \"$TARGET\"\ntest -s \"$PROMPT\"\nprintf 'PROMPT_BEFORE=%s\\n' \"$(sha256sum \"$PROMPT\" | cut -d' ' -f1)\"\nrm -rf -- \"$TARGET\"\ntest ! -e \"$TARGET\"\nprintf '%s\\n' 'DELETED=/storage/emulated/0/Download/Android-Remote-Bridge-Knowledge'\nprintf 'PROMPT_AFTER=%s\\n' \"$(sha256sum \"$PROMPT\" | cut -d' ' -f1)\"\nprintf 'PROMPT_BYTES=%s\\n' \"$(wc -c < \"$PROMPT\")\"\nprintf '%s\\n' 'REMAINING_GIT_REPOSITORIES_IN_DOWNLOAD:'\nfind \"$D\" -mindepth 2 -maxdepth 5 -type d -name .git -print 2>/dev/null | sort\nprintf '%s\\n' 'VERIFY_DELETE_OK'"
 }
