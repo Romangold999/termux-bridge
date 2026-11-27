@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-search-cyrillic-vikulya-156",
-  "sequence": 156,
-  "status": "failed",
+  "id": "20261128-max-check-clipboard-157",
+  "sequence": 157,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 40,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== SEARCH EXACT CYRILLIC NAME ==='\n$ADB -s \"$D\" shell input tap 500 190\nsleep 1\n$ADB -s \"$D\" shell input text 'Викуля'\nsleep 3\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-screen.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-screen.xml",
-  "completed_at": "2026-11-27T23:17:41.923835+00:00"
+  "timeout_seconds": 30,
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CLIPBOARD COMMAND HELP ==='\n$ADB -s \"$D\" shell cmd clipboard help 2>&1 || true\necho '=== CLIPBOARD RELATED PACKAGES ==='\n$ADB -s \"$D\" shell pm list packages | grep -iE 'clip|keyboard|gboard|ime' || true\necho '=== INPUT METHODS ==='\n$ADB -s \"$D\" shell ime list -s"
 }
