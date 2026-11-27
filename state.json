@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-cloudflare-port-check-cleanup-030",
-  "sequence": 30,
-  "detail": "result_published",
+  "phase": "received",
+  "command_id": "20261127-bridge-cloudflare-http2-tunnel-031",
+  "sequence": 31,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:30:19.761096+00:00",
-  "last_completed_sequence": 29,
-  "last_completed_id": "20261127-bridge-cloudflare-530-diagnostic-029"
+  "heartbeat_at": "2026-11-27T01:30:33.384078+00:00",
+  "last_completed_sequence": 30,
+  "last_completed_id": "20261127-bridge-cloudflare-port-check-cleanup-030"
 }
