@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-host-debug-086",
-  "sequence": 86,
+  "id": "20261128-host-honor-fix-087",
+  "sequence": 87,
   "status": "completed",
-  "started_at": "2026-11-27T21:28:32.479485+00:00",
-  "finished_at": "2026-11-27T21:28:32.656946+00:00",
+  "started_at": "2026-11-27T21:29:05.949765+00:00",
+  "finished_at": "2026-11-27T21:29:09.093761+00:00",
   "exit_code": 0,
-  "stdout": "=== FILE SIZE/CONTENTS ===\n198 /data/data/com.termux/files/home/.cache/honor-setup/fix_honor_ssh_key.sh\n#!/data/data/com.termux/files/usr/bin/bash\nset -eu\nKEY_FILE=\"$HOME/.ssh/id_ed25519.pub\"\nif [ ! -f \"$KEY_FILE\" ]; then echo 'No Tank2 public key file found'; exit 1; fi\nKEY=\"$(dr '' < \"$KEY_FILE\")\"\n\n=== NETWORK ===\nCannot bind netlink socket: Permission denied\n=== PYTHON ===\n/data/data/com.termux/files/usr/bin/python\nPython 3.14.10\n=== LISTENER ===\nCannot open netlink socket: Permission denied\nState Recv-Q Send-Q Local Address:Port Peer Address:Port\n",
+  "stdout": "=== SCRIPT SIZE ===\n748 /data/data/com.termux/files/home/.cache/honor-setup/fix_honor_ssh_key.sh\n=== TANK2 WIFI IP ===\n\n\n=== START HTTP SERVER ===\n=== HTTP CHECK ===\n#!/data/data/com.termux/files/usr/bin/bash\nset -eu\n",
   "stderr": "",
   "error": null
 }
