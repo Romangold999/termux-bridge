@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-process-tree-014",
   "sequence": 14,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport os\nfor n in os.listdir('/proc'):\n    if not n.isdigit(): continue\n    pid=int(n)\n    try:\n        raw=open('/proc/%s/cmdline'%pid,'rb').read().split(bytes([0]))\n        args=[x.decode(errors='replace') for x in raw if x]\n        if any(x.endswith('termux-bridge.py') for x in args):\n            status=open('/proc/%s/status'%pid).read().splitlines()\n            ppid=next((x.split()[1] for x in status if x.startswith('PPid:')),'?')\n            print('BRIDGE PID',pid,'PPID',ppid,'ARGS',args)\n            try:\n                par=int(ppid)\n                pr=open('/proc/%s/cmdline'%par,'rb').read().split(bytes([0]))\n                print(' PARENT',par,[x.decode(errors='replace') for x in pr if x])\n            except Exception: pass\n    except Exception: pass\nPY",
   "approval": "not_required",
