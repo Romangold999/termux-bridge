@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-torch-tap-120",
-  "sequence": 120,
-  "status": "completed",
+  "id": "20261128-infinix-torch-verify-121",
+  "sequence": 121,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 45,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== BEFORE ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-before.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/torch-before.xml | grep -oE '<node[^>]*content-desc=\"Фонарик\"[^>]*/?>' | head -n 2\necho '=== TAP FLASHLIGHT TILE ==='\n$ADB -s \"$D\" shell input tap 651 1216\nsleep 3\necho '=== AFTER ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-after.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/torch-after.xml | grep -oE '<node[^>]*content-desc=\"Фонарик\"[^>]*/?>' | head -n 2\necho '=== TORCH SERVICE STATE ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE 'torch|flash.*(on|active)|client.*torch' | head -n 25\n",
-  "completed_at": "2026-11-27T22:37:53.470906+00:00"
+  "timeout_seconds": 40,
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== FLASHLIGHT TILE CURRENT STATE ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-check.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/torch-check.xml | grep -oE '.{0,100}content-desc=\"Фонарик\".{0,280}' | head -n 3\necho '=== CAMERA TORCH CLIENTS ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE 'torch mode|torch status|torch client|torch enabled|torch strength' | head -n 30\necho '=== FLASHLIGHT GLOBAL SETTINGS ==='\n$ADB -s \"$D\" shell settings get secure flashlight_enabled 2>&1\n"
 }
