@@ -21,8 +21,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
       - name: Send authenticated GitHub OIDC event to Termux
-        env:
-          PUSH_BRIDGE_URL: https://fresh-valley-b07ff48b.tunnl.gg
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.parse, urllib.request
@@ -31,6 +29,10 @@ jobs:
           if command.get("status") != "ready":
               print("No ready command; event ignored.")
               raise SystemExit(0)
+          with open("push-bridge/tunnel-url.txt", encoding="utf-8") as f:
+              tunnel_url = f.read().strip()
+          if not tunnel_url.startswith("https://") or not tunnel_url.endswith(".tunnl.gg"):
+              raise SystemExit("Invalid push bridge tunnel URL.")
           endpoint = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
           query = urllib.parse.urlencode({"audience": "termux-push-bridge"})
           req = urllib.request.Request(endpoint + ("&" if "?" in endpoint else "?") + query,
@@ -40,7 +42,7 @@ jobs:
           event = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF"],
                    "after": os.environ["GITHUB_SHA"], "timestamp": int(time.time())}
           body = json.dumps(event, separators=(",", ":")).encode()
-          req = urllib.request.Request(os.environ["PUSH_BRIDGE_URL"].rstrip("/") + "/webhook", data=body,
+          req = urllib.request.Request(tunnel_url.rstrip("/") + "/webhook", data=body,
               method="POST", headers={"Content-Type":"application/json","Authorization":"Bearer "+oidc,
               "User-Agent":"GitHub-Actions-Termux-Push-Bridge"})
           with urllib.request.urlopen(req, timeout=30) as response:
