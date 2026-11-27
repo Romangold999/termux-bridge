@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-cloudflared-ca-bundle-027",
-  "sequence": 27,
-  "status": "acknowledged",
+  "id": "20261127-bridge-cloudflare-public-http-test-028",
+  "sequence": 28,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\nBASE=\"$HOME/.config/termux-bridge/tunnel-test\"\nTOKEN=\"$(cat \"$BASE/path-token\")\"\nif ! curl -fsS --max-time 3 \"http://127.0.0.1:18765/health/$TOKEN\" >/dev/null 2>&1; then\n echo \"LOCAL_SERVER_NOT_RESPONDING\"\n exit 4\nfi\necho \"LOCAL_SERVER_OK\"\necho \"Starting cloudflared with Termux DNS and trusted CA bundle...\"\nnohup env SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\" SSL_CERT_DIR=\"$PREFIX/etc/tls\" proot -b \"$PREFIX/etc/resolv.conf:/etc/resolv.conf\" -b \"$PREFIX/etc/hosts:/etc/hosts\" \"$HOME/.local/bin/cloudflared\" tunnel --no-autoupdate --url http://127.0.0.1:18765 > \"$BASE/cloudflared.log\" 2>&1 < /dev/null &\nCPID=$!\nsleep 12\nif ! kill -0 \"$CPID\" 2>/dev/null; then\n echo \"CLOUDFLARED_PROCESS_DIED\"\n tail -60 \"$BASE/cloudflared.log\"\n exit 2\nfi\nURL=\"$(grep -Eo 'https://[a-zA-Z0-9-]+\\.trycloudflare\\.com' \"$BASE/cloudflared.log\" | head -1 || true)\"\nif [ -z \"$URL\" ]; then\n echo \"TUNNEL_URL_NOT_FOUND\"\n tail -60 \"$BASE/cloudflared.log\"\n exit 3\nfi\nprintf '{\"cloudflared_pid\":%s,\"url\":\"%s\"}\\n' \"$CPID\" \"$URL\" > \"$BASE/pids.json\"\nchmod 600 \"$BASE/pids.json\"\necho \"CLOUDFLARED_PID=$CPID\"\necho \"PUBLIC_TEST_URL=$URL/health/$TOKEN\"\necho \"QUICK_TUNNEL_CREATED\"",
+  "command": "set -eu\nBASE=\"$HOME/.config/termux-bridge/tunnel-test\"\nTOKEN=\"$(cat \"$BASE/path-token\")\"\nURL=\"$(python -c 'import json,pathlib; print(json.loads(pathlib.Path(\"'\"$BASE\"'/pids.json\").read_text())[\"url\"])')\"\necho \"CHECK_TUNNEL_PROCESS\"\nif ! kill -0 \"$(python -c 'import json,pathlib; print(json.loads(pathlib.Path(\"'\"$BASE\"'/pids.json\").read_text())[\"cloudflared_pid\"])')\" 2>/dev/null; then\n echo \"CLOUDFLARED_PROCESS_NOT_RUNNING\"\n tail -50 \"$BASE/cloudflared.log\"\n exit 2\nfi\necho \"CLOUDFLARED_PROCESS_RUNNING\"\necho \"PUBLIC_URL=$URL/health/$TOKEN\"\necho \"PUBLIC_HTTP_TEST\"\ncurl -i -fsS --connect-timeout 10 --max-time 25 \"$URL/health/$TOKEN\"\necho\necho \"PUBLIC_TUNNEL_HTTP_OK\"",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:28:22.505Z",
-  "timeout_seconds": 50
+  "created_at": "2026-11-27T01:29:05.531Z",
+  "timeout_seconds": 40
 }
