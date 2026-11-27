@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-consolidate-010",
-  "sequence": 10,
+  "id": "20261127-bridge-final-process-audit-011",
+  "sequence": 11,
   "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport os, subprocess, sys\nlock=os.path.expanduser(\"~/.config/termux-bridge/restart-supervisor.lock\")\ntry:\n fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600); os.write(fd,b\"active\"); os.close(fd)\nexcept FileExistsError:\n print(\"RESTART_SUPERVISOR_ALREADY_RUNNING\"); raise SystemExit(0)\nscript=r'''import os, signal, subprocess, sys, time\nhome=os.path.expanduser(\"~\")\nlog=os.path.join(home,\".config/termux-bridge/restart.log\")\ndef bridges():\n out=[]\n for name in os.listdir(\"/proc\"):\n  if not name.isdigit(): continue\n  pid=int(name)\n  if pid==os.getpid(): continue\n  try:\n   args=open(\"/proc/%s/cmdline\"%pid,\"rb\").read().split(b\"\\\\0\")\n   if any(a.endswith(b\"/termux-bridge.py\") or a==b\"termux-bridge.py\" for a in args): out.append(pid)\n  except Exception: pass\n return out\ntime.sleep(3)\nps=bridges()\nwith open(log,\"a\") as f: f.write(\"consolidate: stopping %r\\\\n\"%ps)\nfor pid in ps:\n try: os.kill(pid,signal.SIGINT)\n except ProcessLookupError: pass\nfor _ in range(30):\n ps=bridges()\n if not ps: break\n time.sleep(.5)\nif ps:\n with open(log,\"a\") as f: f.write(\"consolidate: SIGTERM remaining %r\\\\n\"%ps)\n for pid in ps:\n  try: os.kill(pid,signal.SIGTERM)\n  except ProcessLookupError: pass\n time.sleep(2)\nps=bridges()\nif ps:\n with open(log,\"a\") as f: f.write(\"consolidate aborted; still running %r\\\\n\"%ps)\n raise SystemExit(3)\nwith open(log,\"a\") as f: f.write(\"consolidate: launching one bridge\\\\n\")\nwith open(log,\"a\") as f:\n subprocess.Popen([sys.executable,os.path.join(home,\"termux-bridge.py\")],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,close_fds=True)\ntry: os.unlink(os.path.expanduser(\"~/.config/termux-bridge/restart-supervisor.lock\"))\nexcept Exception: pass\n'''\nsubprocess.Popen([sys.executable,\"-c\",script],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True,close_fds=True)\nprint(\"CONSOLIDATION_SUPERVISOR_STARTED\")\nprint(\"It will stop duplicate bridge processes and launch exactly one.\")\nPY",
+  "command": "echo 'BRIDGE PIDS:'; pgrep -af 'termux-bridge.py' || true; echo 'RESTART LOG:'; cat \"$HOME/.config/termux-bridge/restart.log\" 2>/dev/null || true; echo 'LOCK:'; ls -l \"$HOME/.config/termux-bridge/restart-supervisor.lock\" 2>/dev/null || echo absent",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:00:05Z",
+  "created_at": "2026-11-27T01:01:00Z",
   "timeout_seconds": 30
 }
