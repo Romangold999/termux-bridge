@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:03:53.093354+00:00",
+  "heartbeat_at": "2026-11-27T01:03:54.472874+00:00",
   "last_completed_sequence": 12,
   "last_completed_id": "20261127-bridge-single-instance-recovery-012"
 }
