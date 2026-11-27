@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-check-termux-host-168",
-  "sequence": 168,
+  "id": "20261128-open-leps-lake-on-tank2-169",
+  "sequence": 169,
   "status": "completed",
-  "started_at": "2026-11-27T23:39:22.311886+00:00",
-  "finished_at": "2026-11-27T23:39:22.422214+00:00",
+  "started_at": "2026-11-27T23:39:44.902125+00:00",
+  "finished_at": "2026-11-27T23:39:49.507079+00:00",
   "exit_code": 0,
-  "stdout": "TERMUX_HOST_MODEL=TANK2\nTERMUX_HOST_BRAND=8849\nTERMUX_HOST_DEVICE=TANK2\nTERMUX_HOST_MANUFACTURER=OBLUE\n\nADB_TARGETS:\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
-  "stderr": "",
+  "stdout": "HOST_MODEL=TANK2 DEVICE=TANK2\nStarting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\n\nFOREGROUND_ACTIVITY:\n",
+  "stderr": "bash: line 9: dumpsys: command not found\n",
   "error": null
 }
