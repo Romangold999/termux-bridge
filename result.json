@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-verify-push-bridge-install-040",
-  "sequence": 40,
+  "id": "20261127-diagnose-pushbridge-register-041",
+  "sequence": 41,
   "status": "completed",
-  "started_at": "2026-11-27T01:46:43.004307+00:00",
-  "finished_at": "2026-11-27T01:46:46.879933+00:00",
+  "started_at": "2026-11-27T01:52:23.320119+00:00",
+  "finished_at": "2026-11-27T01:52:26.942219+00:00",
   "exit_code": 0,
-  "stdout": "--- NEW BRIDGE ---\nPush bridge: STOPPED\nTunnel URL: ещё не получен\n--- SSH PUBLIC KEY ---\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHgSZ0zH5fD7cGFDHJwJbOC7ASmc0pcopzXH5sGVbpOl u0_a564@localhost\n--- FILE PERMISSIONS ---\ndrwx------. 2 u0_a564 u0_a564 3452 Nov 27 04:46 /data/data/com.termux/files/home/.config/termux-push-bridge\ndrwx------. 2 u0_a564 u0_a564 3452 Nov 27 04:46 /data/data/com.termux/files/home/.local/share/termux-push-bridge\n-rw-------. 1 u0_a564 u0_a564  343 Nov 27 04:46 /data/data/com.termux/files/home/.config/termux-push-bridge/config.json\n-rw-------. 1 u0_a564 u0_a564   96 Nov 27 04:46 /data/data/com.termux/files/home/.config/termux-push-bridge/known_hosts\n-rwx------. 1 u0_a564 u0_a564 1901 Nov 27 04:46 /data/data/com.termux/files/home/.local/bin/pushbridge\n-rw-------. 1 u0_a564 u0_a564  411 Nov 27 04:46 /data/data/com.termux/files/home/.ssh/termux-push-bridge_ed25519\n--- OLD BRIDGE PROCESS ---\n6559 /data/data/com.termux/files/usr/bin/bash -c set -e echo '--- NEW BRIDGE ---' pushbridge status echo '--- SSH PUBLIC KEY ---' cat \"$HOME/.ssh/termux-push-bridge_ed25519.pub\" echo '--- FILE PERMISSIONS ---' ls -ld \"$HOME/.config/termux-push-bridge\" \"$HOME/.local/share/termux-push-bridge\" ls -l \"$HOME/.config/termux-push-bridge/config.json\" \"$HOME/.config/termux-push-bridge/known_hosts\" \"$HOME/.ssh/termux-push-bridge_ed25519\" \"$HOME/.local/bin/pushbridge\" echo '--- OLD BRIDGE PROCESS ---' pgrep -af 'termux-bridge.py' || true echo 'VERIFY_FINISHED'\n24103 python /data/data/com.termux/files/home/termux-bridge.py\nVERIFY_FINISHED\n",
+  "stdout": "--- COMMAND LOOKUP ---\n/data/data/com.termux/files/home/.local/bin/pushbridge\n-rwx------. 1 u0_a564 u0_a564 1901 Nov 27 04:46 /data/data/com.termux/files/home/.local/bin/pushbridge\n--- PUSHBRIDGE STATUS ---\nPush bridge: STOPPED\nTunnel URL: ещё не получен\n--- RELATED PROCESSES ---\n7669 /data/data/com.termux/files/usr/bin/bash -c set +e echo '--- COMMAND LOOKUP ---' command -v pushbridge || true ls -l \"$HOME/.local/bin/pushbridge\" 2>&1 echo '--- PUSHBRIDGE STATUS ---' pushbridge status 2>&1 echo '--- RELATED PROCESSES ---' pgrep -af 'pushbridge|termux-push-bridge|ssh.*tunnl.gg' || true echo '--- RECENT LOGS ---' pushbridge logs 2>&1 echo '--- REGISTRATION FILES ---' ls -la \"$HOME/.config/termux-push-bridge\" \"$HOME/.local/share/termux-push-bridge\" 2>&1 echo '--- DIAGNOSTIC COMPLETE ---'\n--- RECENT LOGS ---\nЛог пока пуст.\n--- REGISTRATION FILES ---\n/data/data/com.termux/files/home/.config/termux-push-bridge:\ntotal 15\ndrwx------.  2 u0_a564 u0_a564 3452 Nov 27 04:46 .\ndrwx------. 12 u0_a564 u0_a564 3452 Nov 27 04:46 ..\n-rw-------.  1 u0_a564 u0_a564  343 Nov 27 04:46 config.json\n-rw-------.  1 u0_a564 u0_a564   96 Nov 27 04:46 known_hosts\n\n/data/data/com.termux/files/home/.local/share/termux-push-bridge:\ntotal 19\ndrwx------. 2 u0_a564 u0_a564  3452 Nov 27 04:46 .\ndrwx------. 4 u0_a564 u0_a564  3452 Nov 27 04:46 ..\n-rwx------. 1 u0_a564 u0_a564 12024 Nov 27 04:46 bridge.py\n--- DIAGNOSTIC COMPLETE ---\n",
   "stderr": "",
   "error": null
 }
