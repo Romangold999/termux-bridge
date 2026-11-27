@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261127-bridge-single-instance-recovery-012",
   "sequence": 12,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport os,subprocess,sys\nbase=os.path.expanduser(\"~/.config/termux-bridge\")\nos.makedirs(base,exist_ok=True)\nlock=os.path.join(base,\"single-instance.lock\")\ntry:\n fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600); os.close(fd)\nexcept FileExistsError:\n print(\"RECOVERY_SUPERVISOR_ALREADY_ACTIVE\"); raise SystemExit(0)\ncode='''import os,signal,subprocess,sys,time\\nhome=os.path.expanduser(\"~\"); base=os.path.join(home,\".config/termux-bridge\"); log=os.path.join(base,\"restart.log\"); lock=os.path.join(base,\"single-instance.lock\")\\ndef find():\\n p=[]\\n for n in os.listdir(\"/proc\"):\\n  if not n.isdigit(): continue\\n  pid=int(n)\\n  if pid==os.getpid(): continue\\n  try:\\n   a=open(\"/proc/%s/cmdline\"%pid,\"rb\").read().split(bytes([0]))\\n   if any(x.endswith(b\"termux-bridge.py\") for x in a): p.append(pid)\\n  except Exception: pass\\n return p\\ntime.sleep(3)\\np=find()\\nwith open(log,\"a\") as f: f.write(\"single-instance: stopping %r\\\\n\"%p)\\nfor pid in p:\\n try: os.kill(pid,signal.SIGINT)\\n except ProcessLookupError: pass\\nfor _ in range(40):\\n p=find()\\n if not p: break\\n time.sleep(.5)\\nif p:\\n with open(log,\"a\") as f: f.write(\"single-instance: force stop %r\\\\n\"%p)\\n for pid in p:\\n  try: os.kill(pid,signal.SIGTERM)\\n  except ProcessLookupError: pass\\n time.sleep(2)\\np=find()\\nif p:\\n with open(log,\"a\") as f: f.write(\"single-instance: ABORT still active %r\\\\n\"%p)\\n raise SystemExit(4)\\nwith open(log,\"a\") as f: f.write(\"single-instance: starting one clean bridge\\\\n\")\\nwith open(log,\"a\") as f: subprocess.Popen([sys.executable,os.path.join(home,\"termux-bridge.py\")],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,start_new_session=True,close_fds=True)\\ntry: os.unlink(lock)\\nexcept Exception: pass\\n'''\nsubprocess.Popen([sys.executable,\"-c\",code],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True,close_fds=True)\nprint(\"SINGLE_INSTANCE_RECOVERY_STARTED\")\nPY",
   "approval": "not_required",
   "created_at": "2026-11-27T01:02:00Z",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "acknowledged_at": "2026-11-27T01:03:10Z"
 }
