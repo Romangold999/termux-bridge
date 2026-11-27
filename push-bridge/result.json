@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-save-sticker-downloads-163",
-  "sequence": 163,
-  "status": "failed",
-  "started_at": "2026-11-27T23:29:18.904053+00:00",
-  "finished_at": "2026-11-27T23:29:19.306176+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "adb: error: cannot stat '/tmp/sticker_vikulya.webp': No such file or directory\n",
+  "id": "20261128-save-sticker-downloads-164",
+  "sequence": 164,
+  "status": "completed",
+  "started_at": "2026-11-27T23:31:28.094260+00:00",
+  "finished_at": "2026-11-27T23:31:28.500430+00:00",
+  "exit_code": 0,
+  "stdout": "-rw-rw---- 1 u0_a213 media_rw 10840 2026-11-28 02:31 /sdcard/Download/Стикер_Викуля.webp\n",
+  "stderr": "/data/data/com.termux/files/home/sticker_vikulya.webp: 1 file pushed, 0 skipped. 19.1 MB/s (10840 bytes in 0.001s)\n",
   "error": null
 }
