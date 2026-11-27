@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-new-push-bridge-post-disable-test-004",
   "sequence": 4,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "echo NEW_PUSH_BRIDGE_WORKS\nprintf 'DEVICE='; getprop ro.product.model\nprintf 'ANDROID='; getprop ro.build.version.release\nprintf 'OLD_BRIDGE='; if pgrep -f '^python .*termux-bridge.py$' >/dev/null; then echo RUNNING; else echo STOPPED; fi\nprintf 'NEW_BRIDGE='; if kill -0 11154 2>/dev/null; then echo RUNNING; else echo STOPPED; fi\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:11:02.699114+00:00"
 }
