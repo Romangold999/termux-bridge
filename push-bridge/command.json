@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-tv-memory-after-cleanmaster-063",
-  "sequence": 63,
-  "status": "completed",
+  "id": "20261127-tv-ram-investigation-064",
+  "sequence": 64,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== MEMORY INFO ==='\n$A shell cat /proc/meminfo | grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree):'\necho '=== USED RAM CALCULATION ==='\n$A shell sh -c 'T=$(awk \"/^MemTotal:/ {print \\$2}\" /proc/meminfo); A=$(awk \"/^MemAvailable:/ {print \\$2}\" /proc/meminfo); U=$((T-A)); awk -v t=$T -v a=$A -v u=$U \"BEGIN {printf \\\"Total: %.1f MB\\\\nAvailable: %.1f MB\\\\nUsed: %.1f MB (%.1f%%)\\\\n\\\",t/1024,a/1024,u/1024,u*100/t}\"'\necho '=== TOP SNAPSHOT ==='\n$A shell top -b -n 1 2>&1 | head -n 18\necho '=== CLEANMASTER PROCESS CHECK ==='\n$A shell ps -A 2>&1 | grep -i cleanmaster || echo 'No Clean Master processes'\necho '=== STORAGE ==='\n$A shell df -h /data\n",
-  "completed_at": "2026-11-27T19:28:55.436309+00:00"
+  "timeout_seconds": 90,
+  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== GLOBAL MEMINFO TOP PROCESSES ==='\n$A shell dumpsys meminfo 2>&1 | head -n 115\necho '=== ACR PACKAGE PATH ==='\n$A shell pm path tv.anoki.acr.controller 2>&1\necho '=== ACR PACKAGE DETAILS ==='\n$A shell dumpsys package tv.anoki.acr.controller 2>&1 | grep -E -i -C 2 'versionName|versionCode|firstInstallTime|lastUpdateTime|codePath|flags=|SYSTEM|PRIVILEGED|enabled=|pkgFlags|requested permissions|userId=' | head -n 100\necho '=== ACR PROCESS AND MEMORY ==='\n$A shell ps -A 2>&1 | grep -i -E 'anoki|acr.controller'\n$A shell dumpsys meminfo tv.anoki.acr.controller 2>&1 | head -n 90\necho '=== ACR SERVICES ==='\n$A shell dumpsys activity services 2>&1 | grep -i -C 3 'anoki\\|acr.controller' | head -n 100\necho '=== ACR JOBS ==='\n$A shell dumpsys jobscheduler 2>&1 | grep -i -C 2 'anoki\\|acr.controller' | head -n 70\necho '=== TOP TWO SAMPLES ==='\n$A shell top -b -n 2 -d 3 2>&1 | grep -E 'Tasks:|cpu |CPU|kswapd0|anoki|youtube.tv|system_server|google.android.gms|katniss|freemytv|llc.itdev|byedpi' | tail -n 45\necho '=== THIRD PARTY PACKAGE LIST ==='\n$A shell pm list packages -3 2>&1\n"
 }
