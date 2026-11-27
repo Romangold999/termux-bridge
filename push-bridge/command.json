@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-honor-package-details-direct-095",
   "sequence": 95,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'for p in com.hd.live.wallpaper.hd.parallax com.csasecurity.app com.idol.video.call.chat.prank com.free.tiptop.vpn.proxy app.jumpjumpvpn.jumpjumpvpn com.boost.chromecast com.apkpure.aegon app.source.getcontact video.like com.phs.global com.sdkit.search.app; do echo \"=== PACKAGE $p ===\"; cmd package dump \"$p\" 2>&1 | grep -iE \"Package \\[|versionName=|versionCode=|firstInstallTime|lastUpdateTime|installerPackageName|requested permissions:|install permissions:|runtime permissions:|android.permission.(INTERNET|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|QUERY_ALL_PACKAGES|RECEIVE_BOOT_COMPLETED|BIND_ACCESSIBILITY_SERVICE|READ_CONTACTS|READ_PHONE_STATE|READ_CALL_LOG|READ_SMS|ACCESS_FINE_LOCATION|CAMERA|RECORD_AUDIO)|granted=true|enabled=\" | head -35; echo \"--- APPOPS ---\"; cmd appops get --user 0 \"$p\" 2>&1 | head -25; done'"
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'for p in com.hd.live.wallpaper.hd.parallax com.csasecurity.app com.idol.video.call.chat.prank com.free.tiptop.vpn.proxy app.jumpjumpvpn.jumpjumpvpn com.boost.chromecast com.apkpure.aegon app.source.getcontact video.like com.phs.global com.sdkit.search.app; do echo \"=== PACKAGE $p ===\"; cmd package dump \"$p\" 2>&1 | grep -iE \"Package \\[|versionName=|versionCode=|firstInstallTime|lastUpdateTime|installerPackageName|requested permissions:|install permissions:|runtime permissions:|android.permission.(INTERNET|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|QUERY_ALL_PACKAGES|RECEIVE_BOOT_COMPLETED|BIND_ACCESSIBILITY_SERVICE|READ_CONTACTS|READ_PHONE_STATE|READ_CALL_LOG|READ_SMS|ACCESS_FINE_LOCATION|CAMERA|RECORD_AUDIO)|granted=true|enabled=\" | head -35; echo \"--- APPOPS ---\"; cmd appops get --user 0 \"$p\" 2>&1 | head -25; done'",
+  "completed_at": "2026-11-27T21:49:51.109634+00:00"
 }
