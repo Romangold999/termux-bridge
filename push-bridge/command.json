@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-torch-verify-121",
-  "sequence": 121,
-  "status": "completed",
+  "id": "20261128-infinix-torch-final-confirm-122",
+  "sequence": 122,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 40,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== FLASHLIGHT TILE CURRENT STATE ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-check.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/torch-check.xml | grep -oE '.{0,100}content-desc=\"Фонарик\".{0,280}' | head -n 3\necho '=== CAMERA TORCH CLIENTS ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE 'torch mode|torch status|torch client|torch enabled|torch strength' | head -n 30\necho '=== FLASHLIGHT GLOBAL SETTINGS ==='\n$ADB -s \"$D\" shell settings get secure flashlight_enabled 2>&1\n",
-  "completed_at": "2026-11-27T22:38:26.780730+00:00"
+  "timeout_seconds": 50,
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input keyevent 224\nsleep 1\n$ADB -s \"$D\" shell cmd statusbar expand-settings\nsleep 2\n$ADB -s \"$D\" shell input swipe 540 500 540 1900 450\nsleep 2\n$ADB -s \"$D\" shell uiautomator dump /sdcard/torch-final.xml >/dev/null 2>&1\necho '=== FLASHLIGHT SWITCH XML ==='\n$ADB -s \"$D\" shell cat /sdcard/torch-final.xml | grep -oE '<node[^>]*content-desc=\"Фонарик\"[^>]*>' | head -n 3\necho '=== STATE VIA CAMERA SERVICE ==='\n$ADB -s \"$D\" shell dumpsys media.camera 2>/dev/null | grep -iE 'torch mode|torch status|torch client|torch enabled' | head -n 20\n"
 }
