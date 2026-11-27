@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-process-tree-014",
-  "sequence": 14,
-  "status": "completed",
-  "started_at": "2026-11-27T01:06:37.823554+00:00",
-  "finished_at": "2026-11-27T01:06:41.522919+00:00",
-  "exit_code": 0,
-  "stdout": "BRIDGE PID 23770 PPID 1 ARGS ['/data/data/com.termux/files/usr/bin/python', '/data/data/com.termux/files/home/termux-bridge.py']\nBRIDGE PID 24103 PPID 24101 ARGS ['python', '/data/data/com.termux/files/home/termux-bridge.py']\n PARENT 24101 ['/data/data/com.termux/files/usr/bin/bash', '/data/data/com.termux/files/home/.local/bin/bridge']\n",
+  "id": "20261127-bridge-stop-orphan-015",
+  "sequence": 15,
+  "status": "interrupted",
+  "started_at": "2026-11-27T01:07:08.109661+00:00",
+  "finished_at": "2026-11-27T01:07:10.831413+00:00",
+  "exit_code": -2,
+  "stdout": "",
   "stderr": "",
-  "error": null
+  "error": "Пользователь нажал Ctrl+C; дочерний процесс остановлен."
 }
