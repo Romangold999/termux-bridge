@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-inspect-autoreconnect-007",
   "sequence": 7,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\necho '=== LAUNCHER ==='\nsed -n '1,220p' \"$HOME/.local/bin/pushbridge\"\necho '=== PROCESS ==='\nps -A -o PID,PPID,STAT,ARGS | grep -E 'bridge.py|ssh .*proxy.tunnl.gg|pushbridge|termux-wake-lock' | grep -v grep || true\necho '=== PID FILE ==='\ncat \"$HOME/.config/termux-push-bridge/daemon.pid\" 2>/dev/null || true\necho\necho '=== CONFIG (secrets redacted) ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser('~/.config/termux-push-bridge/config.json')\ntry:\n d=json.load(open(p))\n for k,v in d.items():\n  if any(x in k.lower() for x in ('key','token','secret','password')): v='[REDACTED]'\n  print(f'{k}={v}')\nexcept Exception as e: print(type(e).__name__,e)\nPY\necho '=== BOOT DIRECTORY ==='\nif [ -d \"$HOME/.termux/boot\" ]; then ls -la \"$HOME/.termux/boot\"; else echo 'NO_TERMUX_BOOT_DIRECTORY'; fi\necho '=== TERMUX COMMANDS ==='\nfor x in termux-wake-lock termux-wake-unlock ssh python; do command -v \"$x\" || true; done\necho '=== TUNNEL LOG TAIL ==='\ntail -n 30 \"$HOME/.config/termux-push-bridge/bridge.log\" 2>/dev/null || true\necho '=== INSPECTION_DONE ==='",
   "approval": "not_required",
-  "timeout_seconds": 30
+  "timeout_seconds": 30,
+  "completed_at": "2026-11-27T02:27:56.598155+00:00"
 }
