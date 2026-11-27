@@ -25,7 +25,7 @@ jobs:
           PUSH_BRIDGE_URL: https://fresh-valley-b07ff48b.tunnl.gg
         run: |
           python3 - <<'PY'
-          import json, os, urllib.parse, urllib.request
+          import json, os, time, urllib.parse, urllib.request
           with open("push-bridge/command.json", encoding="utf-8") as f:
               command = json.load(f)
           if command.get("status") != "ready":
