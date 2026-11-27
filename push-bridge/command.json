@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261128-honor-appops-091",
   "sequence": 91,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'sh -s' <<'HONOR_APPOPS'\nset +e\necho '=== PACKAGE DUMP: SEARCH APP ==='\ndumpsys package com.sdkit.search.app 2>&1 | head -90\nfor p in com.sdkit.search.app com.free.tiptop.vpn.proxy app.jumpjumpvpn.jumpjumpvpn com.boost.chromecast com.hd.live.wallpaper.hd.parallax com.apkpure.aegon video.like com.phs.global com.csasecurity.app app.source.getcontact com.idol.video.call.chat.prank; do\n echo \"=== APPOPS $p ===\"\n cmd appops get \"$p\" 2>&1 | head -45\ndone\necho '=== DONE ==='\nHONOR_APPOPS\nrc=$?\necho \"ssh_exit_code=$rc\"\nexit 0"
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'sh -s' <<'HONOR_APPOPS'\nset +e\necho '=== PACKAGE DUMP: SEARCH APP ==='\ndumpsys package com.sdkit.search.app 2>&1 | head -90\nfor p in com.sdkit.search.app com.free.tiptop.vpn.proxy app.jumpjumpvpn.jumpjumpvpn com.boost.chromecast com.hd.live.wallpaper.hd.parallax com.apkpure.aegon video.like com.phs.global com.csasecurity.app app.source.getcontact com.idol.video.call.chat.prank; do\n echo \"=== APPOPS $p ===\"\n cmd appops get \"$p\" 2>&1 | head -45\ndone\necho '=== DONE ==='\nHONOR_APPOPS\nrc=$?\necho \"ssh_exit_code=$rc\"\nexit 0",
+  "completed_at": "2026-11-27T21:39:32.157682+00:00"
 }
