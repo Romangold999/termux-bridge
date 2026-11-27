@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-honor-usb-073",
-  "sequence": 73,
+  "id": "20261127-honor-usb-074",
+  "sequence": 74,
   "status": "completed",
-  "started_at": "2026-11-27T20:10:12.210294+00:00",
-  "finished_at": "2026-11-27T20:10:12.314436+00:00",
+  "started_at": "2026-11-27T20:11:40.697630+00:00",
+  "finished_at": "2026-11-27T20:11:43.680778+00:00",
   "exit_code": 0,
-  "stdout": "=== USB STATE ===\nmtp\nmtp\n=== USB DEVICES ===\n=== ADB USB ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
+  "stdout": "=== USB ROLE/STATE ===\nmtp\nmtp\n=== TERMUX USB ===\n/data/data/com.termux/files/usr/bin/termux-usb\n[]\n=== USB SYSFS ===\n=== ADB USB DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== HONOR WIFI PORT ===\ntcp5555_exit=2\nfailed to connect to '192.168.0.106:5555': Connection refused\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
   "stderr": "",
   "error": null
 }
