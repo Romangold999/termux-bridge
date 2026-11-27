@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-infinix-launch-roblox-128",
-  "sequence": 128,
+  "id": "20261128-infinix-play-holybaam-129",
+  "sequence": 129,
   "status": "completed",
-  "started_at": "2026-11-27T22:50:20.039904+00:00",
-  "finished_at": "2026-11-27T22:50:24.016487+00:00",
+  "started_at": "2026-11-27T22:53:52.920139+00:00",
+  "finished_at": "2026-11-27T22:53:58.528341+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB DEVICE ===\n192.168.0.113:35103    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:6\n=== LAUNCH ROBLOX THROUGH BRIDGE ===\n  bash arg: -p\n  bash arg: com.roblox.client\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\nEvents injected: 1\n## Network stats: elapsed time=38ms (0ms mobile, 0ms wifi, 38ms not connected)\n=== VERIFY FOREGROUND ACTIVITY ===\n    topResumedActivity=ActivityRecord{15977d1 u0 com.roblox.client/.ActivityNativeMain t371}\n=== VERIFY PROCESS ===\n7178\n",
-  "stderr": "args: [-p, com.roblox.client, -c, android.intent.category.LAUNCHER, 1]\n arg: \"-p\"\n arg: \"com.roblox.client\"\n arg: \"-c\"\n arg: \"android.intent.category.LAUNCHER\"\n arg: \"1\"\ndata=\"com.roblox.client\"\ndata=\"android.intent.category.LAUNCHER\"\n",
+  "stdout": "=== CHECK TARGET ===\n192.168.0.113:35103    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:6\n=== WAKE DISPLAY ===\n=== CHECK YOUTUBE ===\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/base.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.arm64_v8a.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.ru.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.xxhdpi.apk\n=== OPEN HOLY BAAM LATEST VIDEO IN YOUTUBE ===\nStarting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\n=== FOREGROUND ACTIVITY ===\n    topResumedActivity=ActivityRecord{2b992f5 u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity t379}\n=== MEDIA SESSION STATE ===\n    metadata: null\n      package=com.google.android.youtube\n      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=43900324, actions=6, custom actions=[], active item id=-1, error=null}\n      metadata: size=6, description=Кузбасс Скулбой (ВСЕ ГЛАВЫ), Holy Baam, Holy Baam\n",
+  "stderr": "",
   "error": null
 }
