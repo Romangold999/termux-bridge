@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-dns-diagnostic-023",
-  "sequence": 23,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:24:52.789925+00:00",
-  "last_completed_sequence": 22,
-  "last_completed_id": "20261127-bridge-cloudflare-quick-tunnel-022"
+  "heartbeat_at": "2026-11-27T01:24:56.297957+00:00",
+  "last_completed_sequence": 23,
+  "last_completed_id": "20261127-bridge-dns-diagnostic-023"
 }
