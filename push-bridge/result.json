@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-disable-old-test-new-bridge-003",
-  "sequence": 3,
+  "id": "20261127-new-push-bridge-post-disable-test-004",
+  "sequence": 4,
   "status": "completed",
-  "started_at": "2026-11-27T02:10:33.615510+00:00",
-  "finished_at": "2026-11-27T02:10:36.733036+00:00",
+  "started_at": "2026-11-27T02:11:01.644476+00:00",
+  "finished_at": "2026-11-27T02:11:02.699114+00:00",
   "exit_code": 0,
-  "stdout": "=== STOP OLD POLLING BRIDGE ===\nOLD_BRIDGE_STOPPED\n=== VERIFY OLD PROCESS ABSENT ===\n12219 bash -lc echo '=== STOP OLD POLLING BRIDGE ===' if kill -0 24103 2>/dev/null; then kill -TERM 24103; fi sleep 2 if kill -0 24103 2>/dev/null; then echo 'OLD_BRIDGE_STILL_RUNNING'; else echo 'OLD_BRIDGE_STOPPED'; fi echo '=== VERIFY OLD PROCESS ABSENT ===' pgrep -af 'python.*termux-bridge.py' || echo 'NO_OLD_BRIDGE_PROCESS' echo '=== VERIFY NEW PUSH BRIDGE ===' pushbridge status curl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health echo echo '=== VERIFY NEW PROCESS ===' pgrep -af 'termux-push-bridge/bridge.py' || true\n=== VERIFY NEW PUSH BRIDGE ===\nPush bridge: RUNNING (PID 11154)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n{\"status\": \"ok\", \"bridge\": \"push\"}\n=== VERIFY NEW PROCESS ===\n11154 python /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n12219 bash -lc echo '=== STOP OLD POLLING BRIDGE ===' if kill -0 24103 2>/dev/null; then kill -TERM 24103; fi sleep 2 if kill -0 24103 2>/dev/null; then echo 'OLD_BRIDGE_STILL_RUNNING'; else echo 'OLD_BRIDGE_STOPPED'; fi echo '=== VERIFY OLD PROCESS ABSENT ===' pgrep -af 'python.*termux-bridge.py' || echo 'NO_OLD_BRIDGE_PROCESS' echo '=== VERIFY NEW PUSH BRIDGE ===' pushbridge status curl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health echo echo '=== VERIFY NEW PROCESS ===' pgrep -af 'termux-push-bridge/bridge.py' || true\n",
+  "stdout": "NEW_PUSH_BRIDGE_WORKS\nDEVICE=TANK2\nANDROID=14\nOLD_BRIDGE=STOPPED\nNEW_BRIDGE=RUNNING\n{\"status\": \"ok\", \"bridge\": \"push\"}",
   "stderr": "",
   "error": null
 }
