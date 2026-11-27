@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-torch-sysfs-inspect-124",
-  "sequence": 124,
-  "status": "completed",
+  "id": "20261128-infinix-wake-screen-125",
+  "sequence": 125,
+  "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 50,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== SYSFS TORCH ==='\n$ADB -s \"$D\" shell 'for f in /sys/class/torch/torch/* /sys/class/sub_torch/sub_torch/* /sys/class/flashlight_core/flashlight/*; do [ -e \"$f\" ] && { ls -l \"$f\"; printf \"  value=\"; cat \"$f\" 2>&1; }; done'\necho '=== ATTRIBUTES UNDER DRIVER ==='\n$ADB -s \"$D\" shell 'for d in /sys/devices/platform/odm/odm:flashlights_aw36515 /sys/devices/platform/odm/odm:flashlights_ocp81375 /sys/devices/platform/flashlight_core/flashlight /sys/devices/virtual/torch/torch; do echo \"--- $d\"; ls -la \"$d\" 2>&1; done'\necho '=== DEVICE NODES ==='\n$ADB -s \"$D\" shell 'ls -l /dev | grep -iE \"flash|torch|camera\"; ls -l /dev/*flash* /dev/*torch* 2>&1'\necho '=== ACCESS CHECK ==='\n$ADB -s \"$D\" shell 'id; for f in /sys/class/torch/torch/torch_level /sys/class/sub_torch/sub_torch/sub_torch_level; do echo \"--- $f\"; test -r \"$f\"; echo readable=$?; test -w \"$f\"; echo writable=$?; done'\necho '=== SELINUX ==='\n$ADB -s \"$D\" shell getenforce\n",
-  "completed_at": "2026-11-27T22:41:58.560459+00:00"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== WAKE DISPLAY ==='\n$ADB -s \"$D\" shell input keyevent KEYCODE_WAKEUP\nsleep 2\necho '=== POWER STATE ==='\n$ADB -s \"$D\" shell dumpsys power | grep -E 'Display Power: state=|mWakefulness=|Wakefulness Session|mHoldingDisplaySuspendBlocker='\necho '=== KEYGUARD STATE (NOT UNLOCKING) ==='\n$ADB -s \"$D\" shell dumpsys window | grep -E 'mDreamingLockscreen|mShowingLockscreen|isStatusBarKeyguard|mKeyguardShowing' | head -10\n"
 }
