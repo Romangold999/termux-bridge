@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-rename-public-project-042",
-  "sequence": 42,
+  "id": "20261127-download-prompt-inspect-download-folders-043",
+  "sequence": 43,
   "status": "completed",
-  "started_at": "2026-11-27T14:22:27.947791+00:00",
-  "finished_at": "2026-11-27T14:22:30.699202+00:00",
+  "started_at": "2026-11-27T14:36:55.801183+00:00",
+  "finished_at": "2026-11-27T14:36:57.178512+00:00",
   "exit_code": 0,
-  "stdout": "=== RENAMING REPOSITORY ===\n{\"description\":\"Give ChatGPT remote access to your personal Android device through a secure, self-hosted Termux bridge.\",\"full_name\":\"Romangold999/ChatGPT-Remote-Hands\",\"html_url\":\"https://github.com/Romangold999/ChatGPT-Remote-Hands\",\"name\":\"ChatGPT-Remote-Hands\"}\n=== VERIFYING NEW REPOSITORY ===\n{\"default_branch\":\"main\",\"description\":\"Give ChatGPT remote access to your personal Android device through a secure, self-hosted Termux bridge.\",\"full_name\":\"Romangold999/ChatGPT-Remote-Hands\",\"html_url\":\"https://github.com/Romangold999/ChatGPT-Remote-Hands\",\"name\":\"ChatGPT-Remote-Hands\",\"private\":false}\n",
+  "stdout": "DOWNLOADED_FILE=/data/data/com.termux/files/home/storage/downloads/CHATGPT_PROMPT_RU.md\nFILE_BYTES=31127\nFILE_SHA256=a8cb099712832d5eef5c8738cce5c4cb6256e6e2ddc1d3e72126b2f242f6d587\n=== DOWNLOAD FOLDERS (review before deletion) ===\n=== TOP-LEVEL DOWNLOADS ===\nlrwxrwxrwx. 1 u0_a564 u0_a564 28 Nov 24 22:58 /data/data/com.termux/files/home/storage/downloads -> /storage/emulated/0/Download\n",
   "stderr": "",
   "error": null
 }
