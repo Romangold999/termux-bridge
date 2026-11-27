@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-honor-adb-071",
   "sequence": 71,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\n echo '=== HONOR PING ==='; ping -c 1 -W 2 192.168.0.106 2>&1\n echo '=== TCP 5555 ==='; timeout 3 sh -c '</dev/tcp/192.168.0.106/5555' >/dev/null 2>&1; echo \"5555_exit=$?\"\n echo '=== ADB CONNECT ==='; adb connect 192.168.0.106:5555 2>&1\n sleep 1\n echo '=== ADB DEVICES ==='; adb devices -l 2>&1\n echo '=== DEVICE IDENTITY ==='; adb -s 192.168.0.106:5555 shell 'getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk' 2>&1\n"
+  "command": "set +e\n echo '=== HONOR PING ==='; ping -c 1 -W 2 192.168.0.106 2>&1\n echo '=== TCP 5555 ==='; timeout 3 sh -c '</dev/tcp/192.168.0.106/5555' >/dev/null 2>&1; echo \"5555_exit=$?\"\n echo '=== ADB CONNECT ==='; adb connect 192.168.0.106:5555 2>&1\n sleep 1\n echo '=== ADB DEVICES ==='; adb devices -l 2>&1\n echo '=== DEVICE IDENTITY ==='; adb -s 192.168.0.106:5555 shell 'getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk' 2>&1\n",
+  "completed_at": "2026-11-27T19:57:55.894127+00:00"
 }
