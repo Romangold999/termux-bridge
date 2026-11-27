@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-cloudflared-install-021",
-  "sequence": 21,
-  "status": "acknowledged",
+  "id": "20261127-bridge-cloudflare-quick-tunnel-022",
+  "sequence": 22,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\nmkdir -p \"$HOME/.local/bin\" \"$HOME/.cache/termux-bridge\"\ntmp=\"$HOME/.cache/termux-bridge/cloudflared-linux-arm64.tmp\"\nurl=\"https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-arm64\"\nexpected=\"04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281\"\necho \"Downloading official Cloudflare cloudflared 2026.11.2 ARM64...\"\ncurl -fL --retry 2 --connect-timeout 15 --max-time 180 \"$url\" -o \"$tmp\"\nactual=\"$(sha256sum \"$tmp\" | awk '{print $1}')\"\necho \"SHA256=$actual\"\nif [ \"$actual\" != \"$expected\" ]; then\n  rm -f \"$tmp\"\n  echo \"CHECKSUM_MISMATCH_ABORTED\"\n  exit 20\nfi\ninstall -m 700 \"$tmp\" \"$HOME/.local/bin/cloudflared\"\nrm -f \"$tmp\"\necho \"INSTALLED_BINARY=$HOME/.local/bin/cloudflared\"\n\"$HOME/.local/bin/cloudflared\" --version\necho \"CLOUDFLARED_INSTALL_OK\"",
+  "command": "set -eu\nBASE=\"$HOME/.config/termux-bridge/tunnel-test\"\nmkdir -p \"$BASE\"\nchmod 700 \"$BASE\"\nif [ -f \"$BASE/pids.json\" ]; then\n  echo \"TEST_ALREADY_CONFIGURED\"\n  cat \"$BASE/pids.json\"\n  exit 0\nfi\nTOKEN=\"$(python -c 'import secrets; print(secrets.token_urlsafe(24))')\"\nmkdir -p \"$BASE\"\nprintf '%s' \"$TOKEN\" > \"$BASE/path-token\"\nchmod 600 \"$BASE/path-token\"\ncat > \"$BASE/server.py\" <<'PY'\nfrom http.server import BaseHTTPRequestHandler,HTTPServer\nfrom pathlib import Path\nbase=Path.home()/\".config/termux-bridge/tunnel-test\"\ntoken=(base/\"path-token\").read_text()\nclass H(BaseHTTPRequestHandler):\n def do_GET(self):\n  if self.path != \"/health/\"+token:\n   self.send_response(404); self.end_headers(); self.wfile.write(b\"not found\"); return\n  body=b\"TERMUX_TUNNEL_TEST_OK\"\n  self.send_response(200); self.send_header(\"Content-Type\",\"text/plain\"); self.send_header(\"Content-Length\",str(len(body))); self.end_headers(); self.wfile.write(body)\n def log_message(self,*a): pass\nHTTPServer((\"127.0.0.1\",18765),H).serve_forever()\nPY\nchmod 600 \"$BASE/server.py\"\nnohup python \"$BASE/server.py\" > \"$BASE/server.log\" 2>&1 < /dev/null &\nSPID=$!\nsleep 1\nkill -0 \"$SPID\"\nnohup \"$HOME/.local/bin/cloudflared\" tunnel --no-autoupdate --url http://127.0.0.1:18765 > \"$BASE/cloudflared.log\" 2>&1 < /dev/null &\nCPID=$!\nsleep 12\nif ! kill -0 \"$CPID\" 2>/dev/null; then\n echo \"CLOUDFLARED_PROCESS_DIED\"\n tail -40 \"$BASE/cloudflared.log\"\n exit 2\nfi\nURL=\"$(grep -Eo 'https://[a-zA-Z0-9-]+\\.trycloudflare\\.com' \"$BASE/cloudflared.log\" | head -1 || true)\"\nif [ -z \"$URL\" ]; then\n echo \"TUNNEL_URL_NOT_FOUND\"\n tail -60 \"$BASE/cloudflared.log\"\n exit 3\nfi\nprintf '{\"server_pid\":%s,\"cloudflared_pid\":%s,\"url\":\"%s\"}\\n' \"$SPID\" \"$CPID\" \"$URL\" > \"$BASE/pids.json\"\nchmod 600 \"$BASE/pids.json\"\necho \"LOCAL_SERVER_PID=$SPID\"\necho \"CLOUDFLARED_PID=$CPID\"\necho \"PUBLIC_TEST_URL=$URL/health/$TOKEN\"\necho \"LOCAL_TEST:\"\ncurl -fsS --max-time 5 \"http://127.0.0.1:18765/health/$TOKEN\"\necho\necho \"CLOUDFLARED_QUICK_TUNNEL_STARTED\"",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:22:09.766Z",
-  "timeout_seconds": 220
+  "created_at": "2026-11-27T01:23:33.134Z",
+  "timeout_seconds": 55
 }
