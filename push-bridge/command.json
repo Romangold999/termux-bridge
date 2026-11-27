@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-type-hi-papa-150",
-  "sequence": 150,
-  "status": "completed",
+  "id": "20261128-max-papa-send-hi-papa-151",
+  "sequence": 151,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 20,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input tap 380 2385\nsleep 1\n$ADB -s \"$D\" shell input text 'hi%spapa'\nsleep 1\necho '=== VERIFY EXACT DRAFT AND SEND CONTROL ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-hi-draft.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-hi-draft.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib; rid=a.get(\"resource-id\",\"\"); txt=a.get(\"text\",\"\"); desc=a.get(\"content-desc\",\"\");\n if \"message_input\" in rid or \"send\" in rid.lower() or \"send\" in desc.lower() or txt==\"hi papa\": print(\"id=\"+rid+\" text=\"+repr(txt)+\" desc=\"+desc+\" bounds=\"+a.get(\"bounds\",\"\"))'",
-  "completed_at": "2026-11-27T23:12:08.731370+00:00"
+  "timeout_seconds": 25,
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== SEND AUTHORIZED MESSAGE ==='\n$ADB -s \"$D\" shell input tap 1008 1506\nsleep 2\necho '=== VERIFY SENT MESSAGE IN PAPA CHAT ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-sent-check.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-sent-check.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib; t=a.get(\"text\",\"\"); d=a.get(\"content-desc\",\"\");\n if \"hi papa\" in t.lower() or \"hi papa\" in d.lower(): print(\"text=\"+t+\" desc=\"+d+\" bounds=\"+a.get(\"bounds\",\"\"))' \necho '=== COMPOSER AFTER SEND ==='\n$ADB -s \"$D\" shell cat /sdcard/max-sent-check.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib\n if a.get(\"resource-id\")==\"ru.oneme.app:id/oneme_message_input_edit_text\": print(\"composer=\"+repr(a.get(\"text\", \"\")))'"
 }
