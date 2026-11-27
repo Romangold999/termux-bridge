@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-process-audit-016",
-  "sequence": 16,
+  "id": "20261127-bridge-network-diagnostic-017",
+  "sequence": 17,
   "status": "completed",
-  "started_at": "2026-11-27T01:08:00.706205+00:00",
-  "finished_at": "2026-11-27T01:08:04.639467+00:00",
+  "started_at": "2026-11-27T01:18:05.399355+00:00",
+  "finished_at": "2026-11-27T01:18:10.312706+00:00",
   "exit_code": 0,
-  "stdout": "BRIDGE_PROCESS_COUNT 1\nPID 24103 ARGS ['python', '/data/data/com.termux/files/home/termux-bridge.py']\n",
+  "stdout": "BRIDGE_NETWORK_DIAGNOSTICS_BEGIN\nIP_ADDR:\nCannot bind netlink socket: Permission denied\nIP_ROUTE:\nCannot bind netlink socket: Permission denied\nDEFAULT_ROUTE:\nCannot bind netlink socket: Permission denied\nHOST_IPV4: ['127.0.0.1']\nLOCAL_HTTP_BIND_TEST: OK (0.0.0.0, ephemeral port)\nOUTBOUND_IPV4: FAILED URLError <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1085)>\nANDROID_NETWORK_PROPERTIES:\ngsm.network.type=LTE,Unknown\ngsm.operator.alpha=MegaFon #1,\nBRIDGE_NETWORK_DIAGNOSTICS_END\n",
   "stderr": "",
   "error": null
 }
