@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-bridge-graceful-stop-apply-007",
-  "sequence": 7,
+  "id": "20261127-bridge-self-restart-008",
+  "sequence": 8,
   "status": "completed",
-  "started_at": "2026-11-27T00:57:12.151762+00:00",
-  "finished_at": "2026-11-27T00:57:12.279154+00:00",
+  "started_at": "2026-11-27T00:58:51.009105+00:00",
+  "finished_at": "2026-11-27T00:58:51.127812+00:00",
   "exit_code": 0,
-  "stdout": "GRACEFUL_STOP_PATCH_APPLIED\nSYNTAX_OK\n",
+  "stdout": "RESTART_SUPERVISOR_STARTED\nOLD_BRIDGE_PID 21838\nSUPERVISOR_WILL_SEND_CTRL_C_AND_RELAUNCH\n",
   "stderr": "",
   "error": null
 }
