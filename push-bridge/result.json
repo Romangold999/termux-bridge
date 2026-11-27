@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-open-leps-lake-on-tank2-169",
-  "sequence": 169,
+  "id": "20261128-diagnose-youtube-launch-tank2-170",
+  "sequence": 170,
   "status": "completed",
-  "started_at": "2026-11-27T23:39:44.902125+00:00",
-  "finished_at": "2026-11-27T23:39:49.507079+00:00",
+  "started_at": "2026-11-27T23:41:20.048604+00:00",
+  "finished_at": "2026-11-27T23:41:20.272957+00:00",
   "exit_code": 0,
-  "stdout": "HOST_MODEL=TANK2 DEVICE=TANK2\nStarting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\n\nFOREGROUND_ACTIVITY:\n",
-  "stderr": "bash: line 9: dumpsys: command not found\n",
+  "stdout": "=== DEVICE ===\nTANK2\n14\n=== YOUTUBE PACKAGE ===\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6468)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4352)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6452)\n\tat android.os.Binder.execTransactInternal(Binder.java:1344)\n\tat android.os.Binder.execTransact(Binder.java:1275)\n=== RECENT ACTIVITY / BACKGROUND START LOGS ===\n=== TERMUX OPEN COMMAND ===\n/data/data/com.termux/files/usr/bin/termux-open-url\n",
+  "stderr": "",
   "error": null
 }
