@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-honor-usb-072",
-  "sequence": 72,
+  "id": "20261127-honor-usb-073",
+  "sequence": 73,
   "status": "completed",
-  "started_at": "2026-11-27T20:06:26.135383+00:00",
-  "finished_at": "2026-11-27T20:06:26.295784+00:00",
+  "started_at": "2026-11-27T20:10:12.210294+00:00",
+  "finished_at": "2026-11-27T20:10:12.314436+00:00",
   "exit_code": 0,
-  "stdout": "=== USB HOST ENUMERATION ===\nlsusb unavailable\n=== USB SYSFS ===\n=== USB PROPERTIES ===\nmtp\nmtp\n=== USB DUMPSYS ===\nbash: line 9: dumpsys: command not found\n=== ADB DEVICES ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
+  "stdout": "=== USB STATE ===\nmtp\nmtp\n=== USB DEVICES ===\n=== ADB USB ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n",
   "stderr": "",
   "error": null
 }
