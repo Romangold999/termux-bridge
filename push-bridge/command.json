@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261128-host-honor-fix-085",
   "sequence": 85,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "mkdir -p \"$HOME/.cache/honor-setup\"; printf '%s' 'IyEvZGF0YS9kYXRhL2NvbS50ZXJtdXgvZmlsZXMvdXNyL2Jpbi9iYXNoCnNldCAtZXUKS0VZX0ZJTEU9IiRIT01FLy5zc2gvaWRfZWQyNTUxOS5wdWIiCmlmIFsgISAtZiAiJEtFWV9GSUxFIiBdOyB0aGVuIGVjaG8gJ05vIFRhbmsyIHB1YmxpYyBrZXkgZmlsZSBmb3VuZCc7IGV4aXQgMTsgZmkKS0VZPSIkKGRyICcnIDwgIiRLRVlfRklMRSIpIgoK' | base64 -d > \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; chmod 644 \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; (nohup python -m http.server 8765 --bind 0.0.0.0 --directory \"$HOME/.cache/honor-setup\" >/dev/null 2>&1 </dev/null &); sleep 2; echo '=== TANK2 WIFI ADDRESS ==='; ip route get 192.168.0.106 2>/dev/null | sed -n 's/.* src \\([^ ]*\\).*/\\1/p' | head -1; echo '=== HTTP SERVER ==='; ss -ltn 2>/dev/null | grep ':8765' || true; echo '=== SCRIPT ==='; ls -l \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\""
+  "command": "mkdir -p \"$HOME/.cache/honor-setup\"; printf '%s' 'IyEvZGF0YS9kYXRhL2NvbS50ZXJtdXgvZmlsZXMvdXNyL2Jpbi9iYXNoCnNldCAtZXUKS0VZX0ZJTEU9IiRIT01FLy5zc2gvaWRfZWQyNTUxOS5wdWIiCmlmIFsgISAtZiAiJEtFWV9GSUxFIiBdOyB0aGVuIGVjaG8gJ05vIFRhbmsyIHB1YmxpYyBrZXkgZmlsZSBmb3VuZCc7IGV4aXQgMTsgZmkKS0VZPSIkKGRyICcnIDwgIiRLRVlfRklMRSIpIgoK' | base64 -d > \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; chmod 644 \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; (nohup python -m http.server 8765 --bind 0.0.0.0 --directory \"$HOME/.cache/honor-setup\" >/dev/null 2>&1 </dev/null &); sleep 2; echo '=== TANK2 WIFI ADDRESS ==='; ip route get 192.168.0.106 2>/dev/null | sed -n 's/.* src \\([^ ]*\\).*/\\1/p' | head -1; echo '=== HTTP SERVER ==='; ss -ltn 2>/dev/null | grep ':8765' || true; echo '=== SCRIPT ==='; ls -l \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"",
+  "completed_at": "2026-11-27T21:27:56.576924+00:00"
 }
