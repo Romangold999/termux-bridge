@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-network-diagnostic-017",
-  "sequence": 17,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:18:13.118245+00:00",
-  "last_completed_sequence": 16,
-  "last_completed_id": "20261127-bridge-process-audit-016"
+  "heartbeat_at": "2026-11-27T01:18:16.659239+00:00",
+  "last_completed_sequence": 17,
+  "last_completed_id": "20261127-bridge-network-diagnostic-017"
 }
