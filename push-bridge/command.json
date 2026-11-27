@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-bridge-and-honor-diagnostic-092",
   "sequence": 92,
-  "status": "ready",
+  "status": "completed",
   "command": "set +e\necho '=== TANK2 PUSH BRIDGE PROCESS ==='\nps -A 2>/dev/null | grep -E 'bridge.py|termux-push-bridge|python' | grep -v grep | head -30 || true\necho '=== LOCAL PUSH BRIDGE HEALTH ==='\nif command -v curl >/dev/null 2>&1; then curl -sS --max-time 5 http://127.0.0.1:18766/health || true; else echo 'curl_not_installed'; fi\necho\necho '=== HONOR SSH READ-ONLY CHECK ==='\nssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'echo HONOR_REACHED; id; getprop ro.product.model; getprop ro.build.version.release; echo === THIRD_PARTY_PACKAGE_LIST ===; cmd package list packages -3 2>&1 | head -160'\necho \"HONOR_SSH_EXIT=$?\"",
   "timeout_seconds": 60,
-  "approval": "not_required"
+  "approval": "not_required",
+  "completed_at": "2026-11-27T21:48:36.125009+00:00"
 }
