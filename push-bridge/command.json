@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-honor-usb-072",
   "sequence": 72,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "echo '=== USB HOST ENUMERATION ==='\ncommand -v lsusb >/dev/null 2>&1 && lsusb || echo 'lsusb unavailable'\necho '=== USB SYSFS ==='\nfor f in /sys/bus/usb/devices/*/idVendor /sys/bus/usb/devices/*/idProduct /sys/bus/usb/devices/*/manufacturer /sys/bus/usb/devices/*/product; do [ -r \"$f\" ] && echo \"$f: $(cat \"$f\")\"; done\necho '=== USB PROPERTIES ==='\ngetprop sys.usb.state\ngetprop sys.usb.config\necho '=== USB DUMPSYS ==='\ndumpsys usb 2>&1 | head -100\necho '=== ADB DEVICES ==='\nadb devices -l"
+  "command": "echo '=== USB HOST ENUMERATION ==='\ncommand -v lsusb >/dev/null 2>&1 && lsusb || echo 'lsusb unavailable'\necho '=== USB SYSFS ==='\nfor f in /sys/bus/usb/devices/*/idVendor /sys/bus/usb/devices/*/idProduct /sys/bus/usb/devices/*/manufacturer /sys/bus/usb/devices/*/product; do [ -r \"$f\" ] && echo \"$f: $(cat \"$f\")\"; done\necho '=== USB PROPERTIES ==='\ngetprop sys.usb.state\ngetprop sys.usb.config\necho '=== USB DUMPSYS ==='\ndumpsys usb 2>&1 | head -100\necho '=== ADB DEVICES ==='\nadb devices -l",
+  "completed_at": "2026-11-27T20:06:26.295784+00:00"
 }
