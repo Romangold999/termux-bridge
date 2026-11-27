@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-stop-diagnose-005",
-  "sequence": 5,
+  "id": "20261127-bridge-graceful-stop-fix-006",
+  "sequence": 6,
   "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nfrom pathlib import Path\np=Path.home()/\"termux-bridge.py\"\ns=p.read_text(encoding=\"utf-8\").splitlines()\nneedles=(\"def execute\", \"def publish_state\", \"KeyboardInterrupt\", \"def main\", \"while True:\", \"publish_pending()\")\nshown=set()\nfor i,line in enumerate(s):\n    if any(n in line for n in needles):\n        lo=max(0,i-8); hi=min(len(s),i+24)\n        key=(lo,hi)\n        if key in shown: continue\n        shown.add(key)\n        print(\"\\n--- lines %d-%d ---\"%(lo+1,hi))\n        for j in range(lo,hi): print(\"%4d %s\"%(j+1,s[j]))\nprint(\"\\nDIAGNOSTIC_COMPLETE lines=%d\"%len(s))\nPY",
+  "command": "python - <<'PY'\nfrom pathlib import Path\np=Path.home()/\"termux-bridge.py\"\ns=p.read_text(encoding=\"utf-8\")\nlines=s.splitlines()\nprint(\"--- execute body ---\")\nfor i in range(188,min(228,len(lines))): print(\"%4d %s\"%(i+1,lines[i]))\nPY",
   "approval": "not_required",
-  "created_at": "2026-11-27T00:55:20Z",
+  "created_at": "2026-11-27T00:56:40Z",
   "timeout_seconds": 30
 }
