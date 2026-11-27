@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "completed",
-  "last_sequence": 7,
-  "last_id": "20261127-bridge-graceful-stop-apply-007",
-  "last_result_id": "20261127-bridge-graceful-stop-apply-007",
-  "updated_at": "2026-11-27T00:57:14.924450+00:00"
+  "last_sequence": 8,
+  "last_id": "20261127-bridge-self-restart-008",
+  "last_result_id": "20261127-bridge-self-restart-008",
+  "updated_at": "2026-11-27T00:58:53.738511+00:00"
 }
