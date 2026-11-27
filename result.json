@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-proxy-and-network-diagnostic-033",
-  "sequence": 33,
+  "id": "20261127-bridge-alternative-tunnel-port-probe-034",
+  "sequence": 34,
   "status": "completed",
-  "started_at": "2026-11-27T01:33:00.113420+00:00",
-  "finished_at": "2026-11-27T01:33:04.883356+00:00",
+  "started_at": "2026-11-27T01:33:25.916417+00:00",
+  "finished_at": "2026-11-27T01:33:41.586728+00:00",
   "exit_code": 0,
-  "stdout": "PROXY_ENVIRONMENT\nHTTP_PROXY NOT_SET\nHTTPS_PROXY NOT_SET\nALL_PROXY NOT_SET\nhttp_proxy NOT_SET\nhttps_proxy NOT_SET\nall_proxy NOT_SET\nPYTHON_PROXY_SCHEMES NONE\nNETWORK_INTERFACES\nINTERFACE_ERROR PermissionError\nANDROID_VPN_SETTINGS\nalways_on_vpn_app UNAVAILABLE\nalways_on_vpn_lockdown UNAVAILABLE\nHTTPS_443_TEST\nHTTPS_443_OK 200\n",
+  "stdout": "TCP_OK localhost.run 22 35.171.254.69 BANNER b'SSH-2.0-russh_0.64.1\\r\\n'\nTCP_OK localhost.run 443 35.171.254.69 BANNER b''\nTCP_OK localtunnel.me 443 193.34.76.44 BANNER b''\nTCP_OK localtunnel.app 443 188.114.96.0 BANNER b''\nSSH_VERSION\nOpenSSH_10.6p2, OpenSSL 3.6.5 29 Sep 2026\nHTTPS_FAIL https://localhost.run HTTPError HTTP Error 403: Forbidden\nHTTPS_OK https://localtunnel.me 200 https://theboroer.github.io/localtunnel-www/\nHTTPS_FAIL https://localtunnel.app HTTPError HTTP Error 403: Forbidden\n",
   "stderr": "",
   "error": null
 }
