@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:55:09.816461+00:00",
+  "heartbeat_at": "2026-11-27T01:55:44.907756+00:00",
   "last_completed_sequence": 43,
   "last_completed_id": "20261127-run-pushbridge-register-via-reserve-043"
 }
