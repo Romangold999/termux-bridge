@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-lan-discovery-055",
-  "sequence": 55,
+  "id": "20261127-lan-interface-info-056",
+  "sequence": 56,
   "status": "completed",
-  "started_at": "2026-11-27T19:14:38.379144+00:00",
-  "finished_at": "2026-11-27T19:14:38.465935+00:00",
+  "started_at": "2026-11-27T19:15:05.428545+00:00",
+  "finished_at": "2026-11-27T19:15:06.557281+00:00",
   "exit_code": 0,
-  "stdout": "=== IPv4 interfaces ===\n=== IPv4 routes ===\n=== Neighbor cache ===\n=== Available scan tools ===\n/data/data/com.termux/files/usr/bin/nmap\n/data/data/com.termux/files/usr/bin/ping\n/data/data/com.termux/files/usr/bin/python\n/data/data/com.termux/files/usr/bin/python3\n",
-  "stderr": "Cannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n",
+  "stdout": "=== Wi-Fi connection info ===\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5200,\n  \"ip\": \"192.168.0.100\",\n  \"link_speed_mbps\": 390,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -44,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\n=== Interfaces ===\nccmni0: flags=193<UP,RUNNING,NOARP>  mtu 1500\n        inet 10.137.243.73  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\nccmni1: flags=193<UP,RUNNING,NOARP>  mtu 1500\n        inet 12.98.186.150  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\ntun0: flags=81<UP,POINTOPOINT,RUNNING>  mtu 1500\n        inet 26.26.26.1  netmask 255.255.255.252  destination 26.26.26.1\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 500  (UNSPEC)\n\nwlan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 192.168.0.100  netmask 255.255.255.0  broadcast 192.168.0.255\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 3000  (UNSPEC)\n\n=== Android Wi-Fi properties ===\n\n\n\n",
+  "stderr": "Warning: cannot open /proc/net/dev (Permission denied). Limited output.\n",
   "error": null
 }
