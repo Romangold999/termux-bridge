@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-launch-roblox-128",
-  "sequence": 128,
-  "status": "completed",
+  "id": "20261128-infinix-play-holybaam-129",
+  "sequence": 129,
+  "status": "ready",
   "approval": "not_required",
-  "timeout_seconds": 50,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== ADB DEVICE ==='\n$ADB devices -l | grep -F \"$D\"\necho '=== LAUNCH ROBLOX THROUGH BRIDGE ==='\n$ADB -s \"$D\" shell monkey -p com.roblox.client -c android.intent.category.LAUNCHER 1\nsleep 3\necho '=== VERIFY FOREGROUND ACTIVITY ==='\n$ADB -s \"$D\" shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | head -5\necho '=== VERIFY PROCESS ==='\n$ADB -s \"$D\" shell pidof com.roblox.client\n",
-  "completed_at": "2026-11-27T22:50:24.016487+00:00"
+  "timeout_seconds": 60,
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CHECK TARGET ==='\n$ADB devices -l | grep -F \"$D\"\necho '=== WAKE DISPLAY ==='\n$ADB -s \"$D\" shell input keyevent KEYCODE_WAKEUP\necho '=== CHECK YOUTUBE ==='\n$ADB -s \"$D\" shell pm path com.google.android.youtube\necho '=== OPEN HOLY BAAM LATEST VIDEO IN YOUTUBE ==='\n$ADB -s \"$D\" shell am start -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=UaM53r-h2qM' -p com.google.android.youtube\nsleep 5\necho '=== FOREGROUND ACTIVITY ==='\n$ADB -s \"$D\" shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | head -5\necho '=== MEDIA SESSION STATE ==='\n$ADB -s \"$D\" shell dumpsys media_session | grep -E 'package=com.google.android.youtube|state=PlaybackState|state=3|metadata:|description=' | head -20\n"
 }
