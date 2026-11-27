@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-turn-on-flashlight-053",
-  "sequence": 53,
+  "id": "20261127-turn-off-flashlight-054",
+  "sequence": 54,
   "status": "completed",
-  "started_at": "2026-11-27T19:12:54.928147+00:00",
-  "finished_at": "2026-11-27T19:12:57.529777+00:00",
+  "started_at": "2026-11-27T19:13:32.180243+00:00",
+  "finished_at": "2026-11-27T19:13:34.250967+00:00",
   "exit_code": 0,
-  "stdout": "TORCH_COMMAND=on\nRESULT=termux-torch command completed successfully\n",
+  "stdout": "TORCH_COMMAND=off\nRESULT=termux-torch command completed successfully\n",
   "stderr": "",
   "error": null
 }
