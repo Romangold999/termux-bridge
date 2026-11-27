@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-honor-package-dump-probe-096",
-  "sequence": 96,
+  "id": "20261128-honor-background-ssh-test-097",
+  "sequence": 97,
   "status": "completed",
-  "started_at": "2026-11-27T21:50:15.439920+00:00",
-  "finished_at": "2026-11-27T21:50:16.180936+00:00",
+  "started_at": "2026-11-27T21:58:53.669565+00:00",
+  "finished_at": "2026-11-27T21:58:54.291666+00:00",
   "exit_code": 0,
-  "stdout": "PACKAGE_DUMP\nDUMP OF SERVICE package:\nPermission Denial: can't dump PackageManager from from pid=25473, uid=10242 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE activity:\nPermission Denial: can't dump ActivityManager from from pid=25473, uid=10242 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE meminfo:\nPermission Denial: can't dump meminfo from from pid=25473, uid=10242 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE procstats:\nPermission Denial: can't dump ProcessStatsService from from pid=25473, uid=10242 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE usagestats:\nPermission Denial: can't dump UsageStatsService from from pid=25473, uid=10242 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE batterystats:\nPermission Denial: can't dump BatteryStatsService from from pid=25473, uid=10242 due to missing android.permission.DUMP permission\nPACKAGE_PATH\npackage:/data/app/com.hd.live.wallpaper.hd.parallax-f5HfPGwTmPi2kf96yS7rKg==/base.apk\nEND\n",
+  "stdout": "HONOR_TERMUX_BACKGROUND_TEST\nSat Nov 28 00:58:55 MSK 2026\n 00:58:55 up 1 day, 10:55,  0 users,  load average: 84.34, 82.99, 82.70\nPCT-L29\nSSH_BACKGROUND_OK\n",
   "stderr": "",
   "error": null
 }
