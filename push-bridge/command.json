@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-download-prompt-inspect-download-folders-043",
   "sequence": 43,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
