@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-infinix-play-holybaam-129",
-  "sequence": 129,
+  "id": "20261128-infinix-holybaam-play-verify-130",
+  "sequence": 130,
   "status": "completed",
-  "started_at": "2026-11-27T22:53:52.920139+00:00",
-  "finished_at": "2026-11-27T22:53:58.528341+00:00",
+  "started_at": "2026-11-27T22:54:22.690898+00:00",
+  "finished_at": "2026-11-27T22:54:27.163391+00:00",
   "exit_code": 0,
-  "stdout": "=== CHECK TARGET ===\n192.168.0.113:35103    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:6\n=== WAKE DISPLAY ===\n=== CHECK YOUTUBE ===\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/base.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.arm64_v8a.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.ru.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.xxhdpi.apk\n=== OPEN HOLY BAAM LATEST VIDEO IN YOUTUBE ===\nStarting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... pkg=com.google.android.youtube }\n=== FOREGROUND ACTIVITY ===\n    topResumedActivity=ActivityRecord{2b992f5 u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity t379}\n=== MEDIA SESSION STATE ===\n    metadata: null\n      package=com.google.android.youtube\n      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=43900324, actions=6, custom actions=[], active item id=-1, error=null}\n      metadata: size=6, description=Кузбасс Скулбой (ВСЕ ГЛАВЫ), Holy Baam, Holy Baam\n",
+  "stdout": "=== CURRENT YOUTUBE ACTIVITY ===\n      topResumedActivity=ActivityRecord{bdb2f9f u0 com.transsion.XOSLauncher/com.android.quickstep.src.com.android.launcher3.uioverrides.QuickstepLauncher t5}\n=== SEND MEDIA PLAY KEY ===\n=== MEDIA SESSION VERIFICATION ===\n    YouTube playerlib com.google.android.youtube/YouTube playerlib (userId=0)\n      ownerPid=17408, ownerUid=10194, userId=0\n      package=com.google.android.youtube\n      launchIntent=PendingIntent{301fa26: PendingIntentRecord{1734667 com.google.android.youtube startActivity}}\n      mediaButtonReceiver=MBR {pi=PendingIntent{f7ec168: PendingIntentRecord{6563981 com.google.android.youtube broadcastIntent}}, componentName=ComponentInfo{com.google.android.youtube/com.google.android.libraries.youtube.player.ui.mediasession.DisabledMediaButtonIntentReceiver_Receiver}, type=1, pkg=com.google.android.youtube}\n      active=true\n      flags=3\n      rating type=2\n      controllers: 2\n      state=PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=43915385, actions=0, custom actions=[], active item id=-1, error=null}\n      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null\n      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null\n      metadata: size=6, description=Кузбасс Скулбой (ВСЕ ГЛАВЫ), Holy Baam, Holy Baam\n      queueTitle=null, size=0\nAudio playback (lastly played comes first)\n  uid=10246 packages=com.roblox.client \n  uid=10194 packages=com.google.android.youtube \nMedia session config:\n  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n",
   "stderr": "",
   "error": null
 }
