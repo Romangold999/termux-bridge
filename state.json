@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:15:04.806373+00:00",
+  "heartbeat_at": "2026-11-27T01:15:50.678088+00:00",
   "last_completed_sequence": 16,
   "last_completed_id": "20261127-bridge-process-audit-016"
 }
