@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-torch-enable-ui-118",
-  "sequence": 118,
+  "id": "20261128-infinix-torch-final-attempt-119",
+  "sequence": 119,
   "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== WAKE DISPLAY ==='\n$ADB -s \"$D\" shell input keyevent 224\nsleep 2\n$ADB -s \"$D\" shell cmd statusbar expand-settings\nsleep 2\n$ADB -s \"$D\" shell input swipe 540 500 540 1900 450\nsleep 2\n$ADB -s \"$D\" shell uiautomator dump /sdcard/qs2.xml >/dev/null 2>&1\necho '=== QUICK SETTINGS LABELS ==='\n$ADB -s \"$D\" shell cat /sdcard/qs2.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"' | grep -vE 'text=\"\"|content-desc=\"\"' | sort -u | head -n 100\necho '=== FLASHLIGHT TILE MATCH ==='\n$ADB -s \"$D\" shell cat /sdcard/qs2.xml | grep -oE '.{0,180}(Фонарик|фонарик|Flashlight|flashlight|Torch|torch).{0,250}' | head -n 20\necho '=== DISPLAY STATE ==='\n$ADB -s \"$D\" shell dumpsys power | grep -E 'mWakefulness=|Display Power: state=' | head -n 8\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== CONNECTIVITY ==='\n$ADB devices -l\n$ADB -s \"$D\" get-state 2>&1\necho '=== WAKE / UI STATE ==='\n$ADB -s \"$D\" shell input keyevent 224\nsleep 1\n$ADB -s \"$D\" shell dumpsys power | grep -E 'mWakefulness=|Display Power: state=' | head -n 8\necho '=== QUICK SETTINGS TILE LABELS ==='\n$ADB -s \"$D\" shell cmd statusbar expand-settings 2>&1\nsleep 2\n$ADB -s \"$D\" shell uiautomator dump /sdcard/qs3.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/qs3.xml | grep -oE 'text=\"[^\"]+\"|content-desc=\"[^\"]+\"' | grep -vE 'text=\"\"|content-desc=\"\"' | sort -u | head -n 80\necho '=== FLASHLIGHT TILE MATCH ==='\n$ADB -s \"$D\" shell cat /sdcard/qs3.xml | grep -oE '.{0,120}(Фонарик|фонарик|Flashlight|flashlight|Torch|torch).{0,180}' | head -n 10\n"
 }
