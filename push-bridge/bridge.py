@@ -56,14 +56,54 @@ def load():
  global cfg,token
  os.makedirs(ROOT,mode=0o700,exist_ok=True);os.chmod(ROOT,0o700)
  cfg=readj(CONFIG,{})
- if not cfg.get("hmac_secret") or not cfg.get("ssh_key"):raise RuntimeError("Run setup first.")
+ if not cfg.get("ssh_key"):raise RuntimeError("Run setup first.")
  token=token_from_old()
 def send(h,n,o):
  b=json.dumps(o,ensure_ascii=False).encode();h.send_response(n);h.send_header("Content-Type","application/json");h.send_header("Content-Length",str(len(b)));h.end_headers();h.wfile.write(b)
-def verify(raw,sig):
- if not sig.startswith("sha256="):return False
- x="sha256="+hmac.new(bytes.fromhex(cfg["hmac_secret"]),raw,hashlib.sha256).hexdigest()
- return hmac.compare_digest(x,sig)
+OIDC_ISSUER="https://token.actions.githubusercontent.com"
+OIDC_AUDIENCE="termux-push-bridge"
+_jwks_cache={"at":0,"keys":{}}
+_seen_jti={}
+def b64u(s):
+ return base64.urlsafe_b64decode(s+"="*((4-len(s)%4)%4))
+def verify_oidc(raw_token):
+ try:
+  parts=raw_token.split(".")
+  if len(parts)!=3:return False
+  head=json.loads(b64u(parts[0]));claims=json.loads(b64u(parts[1]))
+  if head.get("alg")!="RS256" or not head.get("kid"):return False
+  now=int(time.time())
+  if claims.get("iss")!=OIDC_ISSUER:return False
+  aud=claims.get("aud")
+  if OIDC_AUDIENCE not in (aud if isinstance(aud,list) else [aud]):return False
+  if int(claims.get("exp",0))<now or int(claims.get("iat",now+999))>now+60:return False
+  if int(claims.get("nbf",0))>now+30:return False
+  if claims.get("repository")!=REPO or claims.get("ref")!="refs/heads/"+BRANCH:return False
+  if claims.get("event_name")!="push":return False
+  jti=claims.get("jti")
+  if not isinstance(jti,str) or not jti:return False
+  if jti in _seen_jti:return False
+  if now-_jwks_cache["at"]>3600:
+   with urllib.request.urlopen(OIDC_ISSUER+"/.well-known/jwks",timeout=15) as r:
+    data=json.loads(r.read().decode())
+   _jwks_cache["keys"]={x["kid"]:x for x in data.get("keys",[])}
+   _jwks_cache["at"]=now
+  jwk=_jwks_cache["keys"].get(head["kid"])
+  if not jwk or jwk.get("kty")!="RSA":return False
+  n=int.from_bytes(b64u(jwk["n"]),"big");e=int.from_bytes(b64u(jwk["e"]),"big")
+  sig=int.from_bytes(b64u(parts[2]),"big");k=(n.bit_length()+7)//8
+  decoded=pow(sig,e,n).to_bytes(k,"big")
+  digest=hashlib.sha256((parts[0]+"."+parts[1]).encode()).digest()
+  prefix=bytes.fromhex("3031300d060960864801650304020105000420")
+  expected=b"\\x00\\x01"+b"\\xff"*(k-len(prefix)-len(digest)-3)+b"\\x00"+prefix+digest
+  if not hmac.compare_digest(decoded,expected):return False
+  _seen_jti[jti]=int(claims.get("exp",now+300))
+  for key,expiry in list(_seen_jti.items()):
+   if expiry<now:del _seen_jti[key]
+  return True
+ except Exception as ex:
+  log("OIDC verification error: "+type(ex).__name__)
+  return False
 def getcmd(commit):
  s,_=getfile(CMD,commit);c=json.loads(s)
  if c.get("version")!=1 or c.get("status")!="ready":raise ValueError("No ready command at pushed commit.")
@@ -112,7 +152,7 @@ class H(http.server.BaseHTTPRequestHandler):
   except:n=0
   if n<1 or n>8192:send(self,413,{"error":"body_size"});return
   raw=self.rfile.read(n)
-  if not verify(raw,self.headers.get("X-Push-Bridge-Signature","")):send(self,401,{"error":"bad_signature"});return
+  auth=self.headers.get("Authorization","")\n  if not auth.startswith("Bearer ") or not verify_oidc(auth[7:]):send(self,401,{"error":"bad_oidc_token"});return
   try:e=json.loads(raw)
   except:send(self,400,{"error":"bad_json"});return
   if e.get("repository")!=REPO or e.get("ref")!="refs/heads/"+BRANCH:send(self,403,{"error":"wrong_repo_or_branch"});return
