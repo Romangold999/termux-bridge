@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "idle",
-  "command_id": null,
-  "sequence": null,
-  "detail": "polling",
+  "phase": "received",
+  "command_id": "20261127-inspect-pushbridge-launcher-042",
+  "sequence": 42,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:53:13.420751+00:00",
+  "heartbeat_at": "2026-11-27T01:53:27.924136+00:00",
   "last_completed_sequence": 41,
   "last_completed_id": "20261127-diagnose-pushbridge-register-041"
 }
