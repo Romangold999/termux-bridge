@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-infinix-installed-games-127",
   "sequence": 127,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 50,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== ADB DEVICE ==='\n$ADB devices -l | grep -F \"$D\"\necho '=== THIRD-PARTY INSTALLED PACKAGES ==='\n$ADB -s \"$D\" shell pm list packages -3\necho '=== LAUNCHABLE THIRD-PARTY APPS ==='\n$ADB -s \"$D\" shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER 2>/dev/null | head -200\necho '=== GAME CATEGORY PACKAGE METADATA ==='\n$ADB -s \"$D\" shell pm list packages | sed 's/^package://' | while read p; do $ADB -s \"$D\" shell dumpsys package \"$p\" 2>/dev/null | grep -m1 -E 'category=\\s*([0-9]+|GAME)|appCategory|category=' | sed \"s/^/$p /\"; done\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== ADB DEVICE ==='\n$ADB devices -l | grep -F \"$D\"\necho '=== THIRD-PARTY INSTALLED PACKAGES ==='\n$ADB -s \"$D\" shell pm list packages -3\necho '=== LAUNCHABLE THIRD-PARTY APPS ==='\n$ADB -s \"$D\" shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER 2>/dev/null | head -200\necho '=== GAME CATEGORY PACKAGE METADATA ==='\n$ADB -s \"$D\" shell pm list packages | sed 's/^package://' | while read p; do $ADB -s \"$D\" shell dumpsys package \"$p\" 2>/dev/null | grep -m1 -E 'category=\\s*([0-9]+|GAME)|appCategory|category=' | sed \"s/^/$p /\"; done\n",
+  "completed_at": "2026-11-27T22:47:31.457324+00:00"
 }
