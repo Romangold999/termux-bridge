@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-cloudflare-530-diagnostic-029",
-  "sequence": 29,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:29:40.474911+00:00",
-  "last_completed_sequence": 28,
-  "last_completed_id": "20261127-bridge-cloudflare-public-http-test-028"
+  "heartbeat_at": "2026-11-27T01:30:00.961737+00:00",
+  "last_completed_sequence": 29,
+  "last_completed_id": "20261127-bridge-cloudflare-530-diagnostic-029"
 }
