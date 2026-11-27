@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-adb-retry-192-168-0-113-105",
-  "sequence": 105,
+  "id": "20261128-scan-adb-ports-192-168-0-113-106",
+  "sequence": 106,
   "status": "completed",
-  "started_at": "2026-11-27T22:14:05.065409+00:00",
-  "finished_at": "2026-11-27T22:14:05.170669+00:00",
+  "started_at": "2026-11-27T22:17:25.450607+00:00",
+  "finished_at": "2026-11-27T22:18:22.343975+00:00",
   "exit_code": 0,
-  "stdout": "=== RETRY ADB CONNECT ===\nfailed to connect to '192.168.0.113:5555': Connection refused\n=== DEVICE LIST ===\nList of devices attached\n192.168.0.102:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== END ===\n",
+  "stdout": "OPEN_PORTS=35103,42013\nPORT 35103 no banner timed out\nPORT 42013 no banner timed out\n",
   "stderr": "",
   "error": null
 }
