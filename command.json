@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-cloudflared-release-020",
-  "sequence": 20,
-  "status": "acknowledged",
+  "id": "20261127-bridge-cloudflared-install-021",
+  "sequence": 21,
+  "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport json, urllib.request\nurl=\"https://api.github.com/repos/cloudflare/cloudflared/releases/latest\"\nreq=urllib.request.Request(url,headers={\"User-Agent\":\"TermuxBridge\",\"Accept\":\"application/vnd.github+json\"})\ntry:\n with urllib.request.urlopen(req,timeout=20) as r: data=json.load(r)\n print(\"RELEASE_TAG:\",data.get(\"tag_name\"))\n for a in data.get(\"assets\",[]):\n  n=a.get(\"name\",\"\")\n  if \"linux-arm64\" in n.lower() or \"checksums\" in n.lower() or \"sha256\" in n.lower():\n   print(\"ASSET:\",n)\n   print(\"URL:\",a.get(\"browser_download_url\"))\n   print(\"SIZE:\",a.get(\"size\"))\n   print(\"DIGEST:\",a.get(\"digest\"))\nexcept Exception as e: print(\"ERROR:\",type(e).__name__,str(e))\nPY",
+  "command": "set -eu\nmkdir -p \"$HOME/.local/bin\" \"$HOME/.cache/termux-bridge\"\ntmp=\"$HOME/.cache/termux-bridge/cloudflared-linux-arm64.tmp\"\nurl=\"https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-arm64\"\nexpected=\"04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281\"\necho \"Downloading official Cloudflare cloudflared 2026.11.2 ARM64...\"\ncurl -fL --retry 2 --connect-timeout 15 --max-time 180 \"$url\" -o \"$tmp\"\nactual=\"$(sha256sum \"$tmp\" | awk '{print $1}')\"\necho \"SHA256=$actual\"\nif [ \"$actual\" != \"$expected\" ]; then\n  rm -f \"$tmp\"\n  echo \"CHECKSUM_MISMATCH_ABORTED\"\n  exit 20\nfi\ninstall -m 700 \"$tmp\" \"$HOME/.local/bin/cloudflared\"\nrm -f \"$tmp\"\necho \"INSTALLED_BINARY=$HOME/.local/bin/cloudflared\"\n\"$HOME/.local/bin/cloudflared\" --version\necho \"CLOUDFLARED_INSTALL_OK\"",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:21:37.658Z",
-  "timeout_seconds": 35
+  "created_at": "2026-11-27T01:22:09.766Z",
+  "timeout_seconds": 220
 }
