@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-inspect-post-oidc-logs-050",
-  "sequence": 50,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T02:06:55.911250+00:00",
-  "last_completed_sequence": 49,
-  "last_completed_id": "20261127-read-oidc-reason-049"
+  "heartbeat_at": "2026-11-27T02:06:59.622012+00:00",
+  "last_completed_sequence": 50,
+  "last_completed_id": "20261127-inspect-post-oidc-logs-050"
 }
