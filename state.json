@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "running",
+  "phase": "completed",
   "command_id": "20261127-diagnose-pushbridge-register-041",
   "sequence": 41,
-  "detail": "command_started",
+  "detail": "result_published",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:52:23.324335+00:00",
+  "heartbeat_at": "2026-11-27T01:52:29.769336+00:00",
   "last_completed_sequence": 40,
   "last_completed_id": "20261127-verify-push-bridge-install-040"
 }
