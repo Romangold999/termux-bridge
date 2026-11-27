@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-turn-off-flashlight-021",
-  "sequence": 21,
+  "id": "20261127-find-tv-local-ip-022",
+  "sequence": 22,
   "status": "completed",
-  "started_at": "2026-11-27T02:45:01.044253+00:00",
-  "finished_at": "2026-11-27T02:45:02.205108+00:00",
+  "started_at": "2026-11-27T02:46:25.846304+00:00",
+  "finished_at": "2026-11-27T02:46:27.116702+00:00",
   "exit_code": 0,
-  "stdout": "FLASHLIGHT_OFF_COMMAND_SENT\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "stdout": "=== WIFI / INTERFACES ===\n=== ROUTES ===\n=== NEIGHBORS BEFORE SCAN ===\n=== NETWORK TOOLS ===\n/data/data/com.termux/files/usr/bin/nmap\n/data/data/com.termux/files/usr/bin/arp\n/data/data/com.termux/files/usr/bin/ping\n/data/data/com.termux/files/usr/bin/getprop\n=== WIFI CONNECTION INFO ===\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5200,\n  \"ip\": \"192.168.0.110\",\n  \"link_speed_mbps\": 433,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -61,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\n=== BRIDGE STATUS ===\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
