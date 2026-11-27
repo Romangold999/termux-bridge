@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261127-bridge-tunnel-readiness-018",
   "sequence": 18,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "python - <<'PY'\nimport os, shutil, subprocess, socket, time\nprint(\"TUNNEL_READINESS_CHECK_BEGIN\")\nprint(\"ARCH:\", subprocess.run([\"uname\",\"-m\"],capture_output=True,text=True).stdout.strip())\nfor name in (\"cloudflared\",\"curl\",\"wget\",\"ssh\",\"termux-wake-lock\"):\n    print(\"BIN_\"+name.upper()+\":\",shutil.which(name) or \"NOT_INSTALLED\")\ndef run(args, timeout=12):\n    try:\n        p=subprocess.run(args,capture_output=True,text=True,timeout=timeout)\n        out=(p.stdout+\"\\n\"+p.stderr).strip()\n        return \"exit=\"+str(p.returncode)+\" \"+out[:1600]\n    except Exception as e:\n        return \"ERROR \"+type(e).__name__+\": \"+str(e)\nif shutil.which(\"curl\"):\n    for url in (\"https://github.com\",\"https://api.github.com\",\"https://developers.cloudflare.com\"):\n        print(\"CURL_TEST\",url)\n        print(run([\"curl\",\"-ILsS\",\"--max-time\",\"10\",url],12))\nelse:\n    print(\"CURL_TEST: curl unavailable\")\nprint(\"TERMUX_PKG_PREFIX:\",os.environ.get(\"PREFIX\",\"\"))\nprint(\"TERMUX_HOME:\",os.environ.get(\"HOME\",\"\"))\nprint(\"TUNNEL_READINESS_CHECK_END\")\nPY",
   "approval": "not_required",
