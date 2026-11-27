@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "received",
+  "phase": "running",
   "command_id": "20261127-bridge-tunnel-readiness-018",
   "sequence": 18,
-  "detail": "command_received",
+  "detail": "command_started",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:19:26.883251+00:00",
+  "heartbeat_at": "2026-11-27T01:19:29.498377+00:00",
   "last_completed_sequence": 17,
   "last_completed_id": "20261127-bridge-network-diagnostic-017"
 }
