@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-detect-termux-installer-016",
-  "sequence": 16,
-  "status": "completed",
+  "id": "20261127-check-termux-source-017",
+  "sequence": 17,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\necho '=== PACKAGE INSTALLER INFO ==='\ndumpsys package com.termux 2>/dev/null | grep -iE 'installerPackageName|initiatingPackageName|originatingPackageName|installSource' | head -n 30 || true\necho '=== PACKAGE PATH ==='\npm path com.termux 2>/dev/null || true\necho '=== APP DETAILS ==='\ndumpsys package com.termux 2>/dev/null | grep -iE 'versionName=|versionCode=|firstInstallTime|lastUpdateTime' | head -n 15 || true\necho '=== APP STORE PACKAGES ==='\npm list packages | grep -Ei 'f.?droid|github|aurora' | head -n 30 || true\necho '=== TERMUX BOOT PREPARED ==='\ntest -x \"$HOME/.termux/boot/start-push-bridge\" && echo YES || echo NO\necho '=== BRIDGE STATUS ==='\npushbridge status",
+  "command": "set -eu\necho '=== INSTALL SOURCE ==='\ncmd package get-install-source com.termux 2>&1 || pm get-install-source com.termux 2>&1 || true\necho '=== TERMUX PACKAGE INFO ==='\ndumpsys package com.termux 2>/dev/null | grep -iE 'installer|initiating|originating|source' | head -n 40 || true\necho '=== BRIDGE ==='\npushbridge status",
   "approval": "not_required",
-  "timeout_seconds": 40,
-  "completed_at": "2026-11-27T02:37:37.341326+00:00"
+  "timeout_seconds": 40
 }
