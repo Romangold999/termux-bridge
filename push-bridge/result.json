@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-lan-interface-info-056",
-  "sequence": 56,
+  "id": "20261127-lan-host-scan-057",
+  "sequence": 57,
   "status": "completed",
-  "started_at": "2026-11-27T19:15:05.428545+00:00",
-  "finished_at": "2026-11-27T19:15:06.557281+00:00",
+  "started_at": "2026-11-27T19:15:30.306800+00:00",
+  "finished_at": "2026-11-27T19:15:38.779710+00:00",
   "exit_code": 0,
-  "stdout": "=== Wi-Fi connection info ===\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5200,\n  \"ip\": \"192.168.0.100\",\n  \"link_speed_mbps\": 390,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -44,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\n=== Interfaces ===\nccmni0: flags=193<UP,RUNNING,NOARP>  mtu 1500\n        inet 10.137.243.73  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\nccmni1: flags=193<UP,RUNNING,NOARP>  mtu 1500\n        inet 12.98.186.150  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\ntun0: flags=81<UP,POINTOPOINT,RUNNING>  mtu 1500\n        inet 26.26.26.1  netmask 255.255.255.252  destination 26.26.26.1\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 500  (UNSPEC)\n\nwlan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 192.168.0.100  netmask 255.255.255.0  broadcast 192.168.0.255\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 3000  (UNSPEC)\n\n=== Android Wi-Fi properties ===\n\n\n\n",
-  "stderr": "Warning: cannot open /proc/net/dev (Permission denied). Limited output.\n",
+  "stdout": "Scanning Wi-Fi subnet 192.168.0.0/24 for responsive hosts...\nStarting Nmap 7.993 ( https://nmap.org ) at 2026-11-27 22:15 +0300\nNmap scan report for 192.168.0.1\nHost is up, received syn-ack (0.026s latency).\nNmap scan report for 192.168.0.100\nHost is up, received conn-refused (0.00028s latency).\nNmap scan report for 192.168.0.102\nHost is up, received conn-refused (0.11s latency).\nNmap scan report for 192.168.0.103\nHost is up, received conn-refused (0.13s latency).\nNmap scan report for 192.168.0.106\nHost is up, received conn-refused (0.55s latency).\nNmap scan report for 192.168.0.107\nHost is up, received syn-ack (0.076s latency).\nNmap scan report for 192.168.0.109\nHost is up, received conn-refused (0.012s latency).\nNmap scan report for 192.168.0.112\nHost is up, received conn-refused (0.12s latency).\nNmap scan report for 192.168.0.113\nHost is up, received conn-refused (0.010s latency).\nNmap done: 256 IP addresses (9 hosts up) scanned in 8.37 seconds\n",
+  "stderr": "",
   "error": null
 }
