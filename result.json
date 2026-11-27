@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-run-pushbridge-register-via-reserve-043",
-  "sequence": 43,
+  "id": "20261127-check-pushbridge-registration-044",
+  "sequence": 44,
   "status": "completed",
-  "started_at": "2026-11-27T01:54:23.301018+00:00",
-  "finished_at": "2026-11-27T01:54:28.949343+00:00",
+  "started_at": "2026-11-27T01:59:22.187273+00:00",
+  "finished_at": "2026-11-27T01:59:31.824326+00:00",
   "exit_code": 0,
-  "stdout": "\n  Add this SSH key to your tunnl.gg account:\n\n    https://tunnl.gg/dashboard/claim/xffnoz5cog2ywm5tyc6rbbhtigckjyio?utm_source=ssh&utm_campaign=link\n\n  Key: ssh-ed25519 SHA256:iBFrs6Ux0dIzyjNO4JBPOGksexECQS724uK6KoKJJRI\n\n  Open the link within 10 minutes, in a browser where you're signed in\n  or can sign in. It adds the key to the account signed in there, so\n  don't share it.\n\nREGISTER_EXIT_CODE=0\n--- PUSHBRIDGE STATUS ---\nPush bridge: STOPPED\nTunnel URL: ещё не получен\n",
-  "stderr": "Connection to proxy.tunnl.gg closed.\n",
+  "stdout": "--- START PUSH BRIDGE ---\nPush bridge запущен. PID 9959\nSTART_EXIT_CODE=0\n--- STATUS ---\nPush bridge: RUNNING (PID 9959)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n--- LOGS ---\n[2026-11-27T01:59:26.582558+00:00] Starting stable tunnl.gg SSH tunnel\n[2026-11-27T01:59:26.582558+00:00] Starting stable tunnl.gg SSH tunnel\n[2026-11-27T01:59:26.585738+00:00] Listening on 127.0.0.1:18766; original polling bridge untouched.\n[2026-11-27T01:59:26.585738+00:00] Listening on 127.0.0.1:18766; original polling bridge untouched.\n[2026-11-27T01:59:28.529926+00:00] Tunnel URL https://fresh-valley-b07ff48b.tunnl.gg\n[2026-11-27T01:59:28.529926+00:00] Tunnel URL https://fresh-valley-b07ff48b.tunnl.gg\n[2026-11-27T01:59:31.109373+00:00] Workflow URL update failed: GitHub API HTTP 403: {\"message\":\"refusing to allow a Personal Access Token to create or update workflow `.github/workflows/push-bridge.yml` without `workflow` scope\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#create-or-update-file-contents\",\"status\":\"403\"}\n[2026-11-27T01:59:31.109373+00:00] Workflow URL update failed: GitHub API HTTP 403: {\"message\":\"refusing to allow a Personal Access Token to create or update workflow `.github/workflows/push-bridge.yml` without `workflow` scope\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#create-or-update-file-contents\",\"status\":\"403\"}\n",
+  "stderr": "",
   "error": null
 }
