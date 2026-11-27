@@ -1,0 +1,13 @@
+{
+  "task_id": "20261127-ping-001",
+  "version": 1,
+  "status": "completed",
+  "started_at": "2026-11-27T00:17:57+00:00",
+  "finished_at": "2026-11-27T00:17:57+00:00",
+  "summary": "Обработка завершена",
+  "data": {
+    "message": "Телефон на связи",
+    "device": "Termux"
+  },
+  "error": null
+}
