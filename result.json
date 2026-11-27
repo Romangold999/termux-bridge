@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-tunnl-hostkey-preflight-038",
-  "sequence": 38,
+  "id": "20261127-install-push-bridge-039",
+  "sequence": 39,
   "status": "completed",
-  "started_at": "2026-11-27T01:45:30.811431+00:00",
-  "finished_at": "2026-11-27T01:45:36.659593+00:00",
+  "started_at": "2026-11-27T01:46:25.567964+00:00",
+  "finished_at": "2026-11-27T01:46:30.368177+00:00",
   "exit_code": 0,
-  "stdout": "DNS_ADDRESSES ['46.62.160.120']\nTCP22 46.62.160.120 CONNECTED\nKEYSCAN_EXIT 0\nLIVE_HOSTKEY_FINGERPRINTS 256 SHA256:5uQ6VobmUpY4wyMmm5jnAwFtt3aX06WYDDM4ER+2WUw proxy.tunnl.gg (ED25519)\nPREFLIGHT_FINISHED\n",
+  "stdout": "INSTALL_OK\nRESERVE_BRIDGE_UNTOUCHED\nDAEMON_SYNTAX_OK\nTUNNL_HOSTKEY_VERIFIED 256 SHA256:5uQ6VobmUpY4wyMmm5jnAwFtt3aX06WYDDM4ER+2WUw proxy.tunnl.gg (ED25519)\nSSH_PUBLIC_KEY_PATH /data/data/com.termux/files/home/.ssh/termux-push-bridge_ed25519.pub\nLAUNCHER /data/data/com.termux/files/home/.local/bin/pushbridge\nNEXT: pushbridge register\n",
   "stderr": "",
   "error": null
 }
