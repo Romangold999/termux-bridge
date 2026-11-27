@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "",
+  "sequence": 0,
+  "status": "idle",
+  "operation": "shell",
+  "command": "",
+  "approval": "not_required",
+  "created_at": null,
+  "timeout_seconds": 120
+}
