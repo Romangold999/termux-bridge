@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-show-keyboard-140",
-  "sequence": 140,
-  "status": "completed",
+  "id": "20261128-max-papa-enter-greeting-draft-141",
+  "sequence": 141,
+  "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\n$ADB -s \"$D\" shell input tap 380 2385\nsleep 1\necho '=== KEYBOARD UI ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-keyboard.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-keyboard.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib; b=a.get(\"bounds\",\"\");\n if int(b.split(\",\")[1].split(\"][\")[0])>1700: print(\"text=\"+a.get(\"text\",\"\")+\" desc=\"+a.get(\"content-desc\",\"\")+\" id=\"+a.get(\"resource-id\",\"\")+\" class=\"+a.get(\"class\",\"\")+\" bounds=\"+b)' | head -65\necho '=== KEYBOARD WINDOW ==='\n$ADB -s \"$D\" shell dumpsys input_method | grep -E 'mInputShown|mCurMethodId|mShowRequested' | head -8",
-  "completed_at": "2026-11-27T23:05:52.550434+00:00"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== SWITCH KEYBOARD LANGUAGE ==='\n$ADB -s \"$D\" shell input keyevent 204\nsleep 1\necho '=== TYPE ASCII KEY SEQUENCE AS DRAFT ONLY ==='\n$ADB -s \"$D\" shell input text 'ghbdtn,%sgfgekm'\nsleep 1\necho '=== VERIFY COMPOSER DRAFT; DO NOT SEND ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-draft.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-draft.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib\n if a.get(\"resource-id\")==\"ru.oneme.app:id/oneme_message_input_edit_text\": print(\"draft=\"+a.get(\"text\", \"\")+\" bounds=\"+a.get(\"bounds\", \"\"))'"
 }
