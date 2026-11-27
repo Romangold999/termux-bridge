@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-cloudflared-install-021",
-  "sequence": 21,
-  "status": "completed",
-  "started_at": "2026-11-27T01:22:15.241300+00:00",
-  "finished_at": "2026-11-27T01:22:24.929642+00:00",
-  "exit_code": 0,
-  "stdout": "Downloading official Cloudflare cloudflared 2026.11.2 ARM64...\nSHA256=04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281\nINSTALLED_BINARY=/data/data/com.termux/files/home/.local/bin/cloudflared\ncloudflared version 2026.11.2 (built 2026-11-23-13:03 UTC)\nCLOUDFLARED_INSTALL_OK\n",
-  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n\n  0      0   0      0   0      0      0      0           00:02              0\n 12 36.06M  12  4.43M   0      0  1.40M      0   00:25   00:03   00:22  4.40M\n 34 36.06M  34 12.32M   0      0  2.95M      0   00:12   00:04   00:08  6.10M\n 57 36.06M  57 20.84M   0      0  4.02M      0   00:08   00:05   00:03  6.90M\n 86 36.06M  86 31.15M   0      0  5.04M      0   00:07   00:06   00:01  7.74M\n100 36.06M 100 36.06M   0      0  5.41M      0   00:06   00:06          7.74M\n100 36.06M 100 36.06M   0      0  5.41M      0   00:06   00:06          7.74M\n100 36.06M 100 36.06M   0      0  5.41M      0   00:06   00:06          7.74M\n",
+  "id": "20261127-bridge-cloudflare-quick-tunnel-022",
+  "sequence": 22,
+  "status": "failed",
+  "started_at": "2026-11-27T01:23:37.067043+00:00",
+  "finished_at": "2026-11-27T01:23:53.994015+00:00",
+  "exit_code": 2,
+  "stdout": "CLOUDFLARED_PROCESS_DIED\n2026-11-27T01:23:41Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps\n2026-11-27T01:23:41Z INF Requesting new quick Tunnel on trycloudflare.com...\nfailed to request quick Tunnel: Post \"https://api.trycloudflare.com/tunnel\": dial tcp: lookup api.trycloudflare.com on [::1]:53: read udp [::1]:59984->[::1]:53: read: connection refused\n",
+  "stderr": "",
   "error": null
 }
