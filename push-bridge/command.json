@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-tv-optimization-audit-061",
-  "sequence": 61,
-  "status": "completed",
+  "id": "20261127-tv-remove-cleanmaster-062",
+  "sequence": 62,
+  "status": "pending",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== STORAGE PER PACKAGE (PACKAGE MANAGER) ==='\n$A shell dumpsys diskstats 2>&1 | head -n 100\necho '=== THIRD PARTY PACKAGES ==='\n$A shell pm list packages -3 -f 2>&1\necho '=== CLEANMASTER PACKAGE DETAILS ==='\n$A shell dumpsys package com.cleanmaster.mguard 2>&1 | grep -E 'Package \\[|versionName=|versionCode=|firstInstallTime=|lastUpdateTime=|enabled=|stopped=|userId=|codePath=|dataDir=|installerPackageName=' | head -n 45\necho '=== CLEANMASTER APP SIZE ==='\n$A shell du -sh /data/user/0/com.cleanmaster.mguard /data/app/*cleanmaster* 2>&1\necho '=== APP STORAGE SUMMARY ==='\n$A shell pm list packages -3 | while read p; do p=${p#package:}; echo \"--- $p\"; $A shell dumpsys package \"$p\" 2>/dev/null | grep -m1 -E 'versionName=|versionCode='; done\necho '=== ENABLED SERVICES / ACCESSIBILITY ==='\n$A shell settings get secure enabled_accessibility_services\n$A shell settings get secure accessibility_enabled\necho '=== AUTOSTART / POWER SETTINGS ==='\n$A shell dumpsys deviceidle 2>&1 | head -n 40\necho '=== BOOT / UPTIME ==='\n$A shell uptime\n",
-  "completed_at": "2026-11-27T19:24:17.575052+00:00"
+  "command": "set +e\nA=\"adb -s 192.168.0.102:5555\"\necho '=== ACTIVE DEVICE ADMINS BEFORE REMOVAL ==='\n$A shell dumpsys device_policy 2>&1 | grep -i -C 3 'cleanmaster\\|mguard\\|Active admin' | head -n 80\necho '=== PACKAGE PRESENCE BEFORE ==='\n$A shell pm path com.cleanmaster.mguard 2>&1\necho '=== UNINSTALL CLEAN MASTER ==='\n$A shell pm uninstall --user 0 com.cleanmaster.mguard 2>&1\nU=$?\necho \"UNINSTALL_EXIT=$U\"\necho '=== VERIFY PACKAGE REMOVED FOR USER 0 ==='\n$A shell pm list packages -3 | grep -i cleanmaster || echo 'Clean Master not present in third-party package list'\n$A shell dumpsys package com.cleanmaster.mguard 2>&1 | grep -E 'Package \\[|installed=|enabled=' | head -n 20\nexit $U\n"
 }
