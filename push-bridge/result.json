@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-inspect-old-bridge-process-002",
-  "sequence": 2,
+  "id": "20261127-disable-old-test-new-bridge-003",
+  "sequence": 3,
   "status": "completed",
-  "started_at": "2026-11-27T02:10:10.528000+00:00",
-  "finished_at": "2026-11-27T02:10:10.637896+00:00",
+  "started_at": "2026-11-27T02:10:33.615510+00:00",
+  "finished_at": "2026-11-27T02:10:36.733036+00:00",
   "exit_code": 0,
-  "stdout": "=== PROCESS MATCHES ===\n11154 python /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n12070 bash -lc echo '=== PROCESS MATCHES ===' pgrep -af 'termux-bridge|bridge.py|pushbridge' || true echo '=== PYTHON PROCESSES ===' ps -A -o PID,PPID,ARGS | grep -E 'python|bridge' | grep -v grep || true echo '=== BOOT FILES ===' find ~/.termux/boot ~/.config/systemd ~/.config/autostart -maxdepth 2 -type f 2>/dev/null | sort || true echo '=== SERVICES ===' command -v sv >/dev/null 2>&1 && sv status ~/.config/service/* 2>/dev/null || true echo '=== PROCESS MANAGER ===' ls -la ~/.termux/boot 2>/dev/null || true \n24103 python /data/data/com.termux/files/home/termux-bridge.py\n=== PYTHON PROCESSES ===\n=== BOOT FILES ===\n=== SERVICES ===\n=== PROCESS MANAGER ===\n",
-  "stderr": "error: unknown user-defined format specifier \"PID\"\n\nUsage:\n ps [options]\n\n Try 'ps --help <simple|list|output|threads|misc|all>'\n  or 'ps --help <s|l|o|t|m|a>'\n for additional help text.\n\nFor more details see ps(1).\n",
+  "stdout": "=== STOP OLD POLLING BRIDGE ===\nOLD_BRIDGE_STOPPED\n=== VERIFY OLD PROCESS ABSENT ===\n12219 bash -lc echo '=== STOP OLD POLLING BRIDGE ===' if kill -0 24103 2>/dev/null; then kill -TERM 24103; fi sleep 2 if kill -0 24103 2>/dev/null; then echo 'OLD_BRIDGE_STILL_RUNNING'; else echo 'OLD_BRIDGE_STOPPED'; fi echo '=== VERIFY OLD PROCESS ABSENT ===' pgrep -af 'python.*termux-bridge.py' || echo 'NO_OLD_BRIDGE_PROCESS' echo '=== VERIFY NEW PUSH BRIDGE ===' pushbridge status curl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health echo echo '=== VERIFY NEW PROCESS ===' pgrep -af 'termux-push-bridge/bridge.py' || true\n=== VERIFY NEW PUSH BRIDGE ===\nPush bridge: RUNNING (PID 11154)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n{\"status\": \"ok\", \"bridge\": \"push\"}\n=== VERIFY NEW PROCESS ===\n11154 python /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n12219 bash -lc echo '=== STOP OLD POLLING BRIDGE ===' if kill -0 24103 2>/dev/null; then kill -TERM 24103; fi sleep 2 if kill -0 24103 2>/dev/null; then echo 'OLD_BRIDGE_STILL_RUNNING'; else echo 'OLD_BRIDGE_STOPPED'; fi echo '=== VERIFY OLD PROCESS ABSENT ===' pgrep -af 'python.*termux-bridge.py' || echo 'NO_OLD_BRIDGE_PROCESS' echo '=== VERIFY NEW PUSH BRIDGE ===' pushbridge status curl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health echo echo '=== VERIFY NEW PROCESS ===' pgrep -af 'termux-push-bridge/bridge.py' || true\n",
+  "stderr": "",
   "error": null
 }
