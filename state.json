@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-localhostrun-public-probe-037",
-  "sequence": 37,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:36:45.829442+00:00",
-  "last_completed_sequence": 36,
-  "last_completed_id": "20261127-bridge-localhostrun-retest-036"
+  "heartbeat_at": "2026-11-27T01:36:49.394316+00:00",
+  "last_completed_sequence": 37,
+  "last_completed_id": "20261127-bridge-localhostrun-public-probe-037"
 }
