@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-diagnose-pushbridge-register-041",
-  "sequence": 41,
+  "id": "20261127-inspect-pushbridge-launcher-042",
+  "sequence": 42,
   "status": "ready",
   "operation": "shell",
-  "command": "set +e\necho '--- COMMAND LOOKUP ---'\ncommand -v pushbridge || true\nls -l \"$HOME/.local/bin/pushbridge\" 2>&1\necho '--- PUSHBRIDGE STATUS ---'\npushbridge status 2>&1\necho '--- RELATED PROCESSES ---'\npgrep -af 'pushbridge|termux-push-bridge|ssh.*tunnl.gg' || true\necho '--- RECENT LOGS ---'\npushbridge logs 2>&1\necho '--- REGISTRATION FILES ---'\nls -la \"$HOME/.config/termux-push-bridge\" \"$HOME/.local/share/termux-push-bridge\" 2>&1\necho '--- DIAGNOSTIC COMPLETE ---'",
+  "command": "echo '--- PUSHBRIDGE LAUNCHER ---'\nsed -n '1,240p' \"$HOME/.local/bin/pushbridge\"\necho '--- END ---'",
   "approval": "not_required",
   "timeout_seconds": 30
 }
