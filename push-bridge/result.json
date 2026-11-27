@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-infinix-wake-screen-125",
-  "sequence": 125,
+  "id": "20261128-infinix-open-youtube-126",
+  "sequence": 126,
   "status": "completed",
-  "started_at": "2026-11-27T22:43:47.578690+00:00",
-  "finished_at": "2026-11-27T22:43:50.817408+00:00",
+  "started_at": "2026-11-27T22:45:07.907595+00:00",
+  "finished_at": "2026-11-27T22:45:10.333040+00:00",
   "exit_code": 0,
-  "stdout": "=== WAKE DISPLAY ===\n=== POWER STATE ===\n  mWakefulness=Awake\n  mHoldingDisplaySuspendBlocker=true\n=== KEYGUARD STATE (NOT UNLOCKING) ===\n    mShowingDream=false mDreamingLockscreen=true\n",
+  "stdout": "=== CHECK YOUTUBE PACKAGE ===\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/base.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.arm64_v8a.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.ru.apk\npackage:/data/app/~~ESNi7STBdwwMKkhEoxUVpQ==/com.google.android.youtube-ovhMwAB04dXSNCxHsnRO2w==/split_config.xxhdpi.apk\n=== LAUNCH YOUTUBE ===\nStarting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] pkg=com.google.android.youtube }\n=== FOREGROUND ACTIVITY ===\n    topResumedActivity=ActivityRecord{2b992f5 u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity t379}\n",
   "stderr": "",
   "error": null
 }
