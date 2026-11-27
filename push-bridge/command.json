@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-check-termux-host-168",
   "sequence": 168,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -e\nprintf 'TERMUX_HOST_MODEL='; getprop ro.product.model\nprintf 'TERMUX_HOST_BRAND='; getprop ro.product.brand\nprintf 'TERMUX_HOST_DEVICE='; getprop ro.product.device\nprintf 'TERMUX_HOST_MANUFACTURER='; getprop ro.product.manufacturer\nprintf '\\nADB_TARGETS:\\n'\n/data/data/com.termux/files/usr/bin/adb devices -l\n"
+  "command": "set -e\nprintf 'TERMUX_HOST_MODEL='; getprop ro.product.model\nprintf 'TERMUX_HOST_BRAND='; getprop ro.product.brand\nprintf 'TERMUX_HOST_DEVICE='; getprop ro.product.device\nprintf 'TERMUX_HOST_MANUFACTURER='; getprop ro.product.manufacturer\nprintf '\\nADB_TARGETS:\\n'\n/data/data/com.termux/files/usr/bin/adb devices -l\n",
+  "completed_at": "2026-11-27T23:39:22.422214+00:00"
 }
