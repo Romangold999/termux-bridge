@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261128-scan-adb-ports-192-168-0-113-111",
   "sequence": 111,
-  "status": "ready",
+  "status": "completed",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\npython3 - <<'PY'\nimport socket, concurrent.futures\nhost='192.168.0.113'\ndef test(p):\n s=socket.socket(); s.settimeout(.22)\n try:\n  if s.connect_ex((host,p))==0: return p\n except: pass\n finally: s.close()\nwith concurrent.futures.ThreadPoolExecutor(max_workers=300) as ex:\n ports=sorted(x for x in ex.map(test, range(1,65536)) if x)\nprint('OPEN_PORTS='+','.join(map(str,ports)))\nPY\necho '=== DEVICES BEFORE ==='\n$ADB devices -l\necho '=== SHARP CHECK ==='\n$ADB -s 192.168.0.102:5555 get-state 2>&1\n"
+  "command": "set +e\nADB=/data/data/com.termux/files/usr/bin/adb\npython3 - <<'PY'\nimport socket, concurrent.futures\nhost='192.168.0.113'\ndef test(p):\n s=socket.socket(); s.settimeout(.22)\n try:\n  if s.connect_ex((host,p))==0: return p\n except: pass\n finally: s.close()\nwith concurrent.futures.ThreadPoolExecutor(max_workers=300) as ex:\n ports=sorted(x for x in ex.map(test, range(1,65536)) if x)\nprint('OPEN_PORTS='+','.join(map(str,ports)))\nPY\necho '=== DEVICES BEFORE ==='\n$ADB devices -l\necho '=== SHARP CHECK ==='\n$ADB -s 192.168.0.102:5555 get-state 2>&1\n",
+  "completed_at": "2026-11-27T22:30:14.902198+00:00"
 }
