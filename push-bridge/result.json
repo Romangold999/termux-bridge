@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-save-sticker-downloads-162",
-  "sequence": 162,
+  "id": "20261128-save-sticker-downloads-163",
+  "sequence": 163,
   "status": "failed",
-  "started_at": "2026-11-27T23:28:58.268244+00:00",
-  "finished_at": "2026-11-27T23:28:58.337108+00:00",
+  "started_at": "2026-11-27T23:29:18.904053+00:00",
+  "finished_at": "2026-11-27T23:29:19.306176+00:00",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "bash: line 4: /tmp/sticker_vikulya.webp: No such file or directory\n",
+  "stderr": "adb: error: cannot stat '/tmp/sticker_vikulya.webp': No such file or directory\n",
   "error": null
 }
