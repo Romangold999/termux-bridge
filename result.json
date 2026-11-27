@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-single-instance-recovery-012",
-  "sequence": 12,
-  "status": "interrupted",
-  "started_at": "2026-11-27T01:01:09.965525+00:00",
-  "finished_at": "2026-11-27T01:01:20.568089+00:00",
-  "exit_code": -2,
-  "stdout": "RECOVERY_SUPERVISOR_ALREADY_ACTIVE\n",
+  "id": "20261127-bridge-process-audit-013",
+  "sequence": 13,
+  "status": "completed",
+  "started_at": "2026-11-27T01:05:55.827919+00:00",
+  "finished_at": "2026-11-27T01:05:59.332106+00:00",
+  "exit_code": 0,
+  "stdout": "BRIDGE_PROCESS_COUNT 2\nPID 23770 ARGS ['/data/data/com.termux/files/usr/bin/python', '/data/data/com.termux/files/home/termux-bridge.py']\nPID 24103 ARGS ['python', '/data/data/com.termux/files/home/termux-bridge.py']\n",
   "stderr": "",
-  "error": "Пользователь нажал Ctrl+C; дочерний процесс остановлен."
+  "error": null
 }
