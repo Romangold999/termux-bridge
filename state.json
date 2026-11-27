@@ -7,7 +7,7 @@
   "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:33:47.704931+00:00",
+  "heartbeat_at": "2026-11-27T01:34:22.047165+00:00",
   "last_completed_sequence": 34,
   "last_completed_id": "20261127-bridge-alternative-tunnel-port-probe-034"
 }
