@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-readonly-pushbridge-source-048",
-  "sequence": 48,
-  "status": "completed",
+  "id": "20261127-install-gpt-prompt-049",
+  "sequence": 49,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -eu\necho '=== BRIDGE SOURCE: 1-360 ==='\nsed -n '1,360p' \"$HOME/.local/share/termux-push-bridge/bridge.py\"\necho '=== BRIDGE SOURCE: 361-720 ==='\nsed -n '361,720p' \"$HOME/.local/share/termux-push-bridge/bridge.py\"\necho '=== SOURCE SIZE ==='\nwc -l -c \"$HOME/.local/share/termux-push-bridge/bridge.py\"",
-  "completed_at": "2026-11-27T14:58:54.938262+00:00"
+  "timeout_seconds": 120,
+  "command": "set -euo pipefail\nDEST_DIR=\"$HOME/storage/downloads\"\nDEST=\"$DEST_DIR/CHATGPT_PROMPT_RU.md\"\nURL=\"https://raw.githubusercontent.com/Romangold999/ChatGPT-Remote-Hands/569600fb1c8618aef2186c13a17fdfb46409aee6/CHATGPT_PROMPT_RU.md\"\ntest -d \"$DEST_DIR\" || { echo \"Downloads folder is unavailable: $DEST_DIR\" >&2; exit 2; }\ntest -f \"$DEST\" || { echo \"Existing prompt file not found; refusing to create a different path: $DEST\" >&2; exit 3; }\nTMP=\"$(mktemp \"$DEST_DIR/.CHATGPT_PROMPT_RU.md.XXXXXX\")\"\ntrap 'rm -f \"$TMP\"' EXIT\ncurl -fLsS --retry 3 --connect-timeout 20 \"$URL\" -o \"$TMP\"\nSIZE=\"$(wc -c < \"$TMP\" | tr -d ' ')\"\ntest \"$SIZE\" -gt 15000 || { echo \"Downloaded file is unexpectedly small: $SIZE bytes\" >&2; exit 4; }\ngrep -Fq 'Никакого polling команд нет.' \"$TMP\"\ngrep -Fq 'push-bridge/command.json' \"$TMP\"\ngrep -Fq '569600fb1c8618aef2186c13a17fdfb46409aee6' \"$TMP\" && { echo \"Unexpected self-reference in prompt\" >&2; exit 5; } || true\nchmod 644 \"$TMP\"\nmv -f \"$TMP\" \"$DEST\"\ntrap - EXIT\necho \"REPLACED=$DEST\"\necho \"BYTES=$(wc -c < \"$DEST\" | tr -d ' ')\"\necho \"SHA256=$(sha256sum \"$DEST\" | awk '{print $1}')\"\necho \"POLLING_RULE=$(grep -F -c 'Никакого polling команд нет.' \"$DEST\")\"\n"
 }
