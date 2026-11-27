@@ -152,7 +152,8 @@ class H(http.server.BaseHTTPRequestHandler):
   except:n=0
   if n<1 or n>8192:send(self,413,{"error":"body_size"});return
   raw=self.rfile.read(n)
-  auth=self.headers.get("Authorization","")\n  if not auth.startswith("Bearer ") or not verify_oidc(auth[7:]):send(self,401,{"error":"bad_oidc_token"});return
+  auth=self.headers.get("Authorization","")
+  if not auth.startswith("Bearer ") or not verify_oidc(auth[7:]):send(self,401,{"error":"bad_oidc_token"});return
   try:e=json.loads(raw)
   except:send(self,400,{"error":"bad_json"});return
   if e.get("repository")!=REPO or e.get("ref")!="refs/heads/"+BRANCH:send(self,403,{"error":"wrong_repo_or_branch"});return
