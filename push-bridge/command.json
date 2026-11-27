@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-infinix-open-papa-visible-chat-138",
-  "sequence": 138,
-  "status": "completed",
+  "id": "20261128-max-papa-inspect-composer-139",
+  "sequence": 139,
+  "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== RETURN TO CHAT LIST ==='\n$ADB -s \"$D\" shell input keyevent 4\nsleep 1\necho '=== OPEN VISIBLE PAPA CONTACT ==='\n$ADB -s \"$D\" shell input tap 540 2175\nsleep 2\necho '=== VERIFY ONLY CHAT HEADER ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-chat-header.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-chat-header.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n b=n.attrib.get(\"bounds\",\"\");\n try: y2=int(b.rsplit(\"][\",1)[1].split(\",\")[1].split(\"]\")[0])\n except: continue\n if y2<=500 and (n.attrib.get(\"text\") or n.attrib.get(\"content-desc\") or \"toolbar\" in n.attrib.get(\"resource-id\",\"\")): print(\"text=\"+n.attrib.get(\"text\",\"\")+\" desc=\"+n.attrib.get(\"content-desc\",\"\")+\" id=\"+n.attrib.get(\"resource-id\",\"\")+\" bounds=\"+b)' \necho '=== FOCUSED APP ==='\n$ADB -s \"$D\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | tail -2",
-  "completed_at": "2026-11-27T23:03:59.357619+00:00"
+  "command": "set -e\nADB=/data/data/com.termux/files/usr/bin/adb\nD=192.168.0.113:35103\necho '=== COMPOSER NODES ONLY ==='\n$ADB -s \"$D\" shell uiautomator dump /sdcard/max-composer.xml >/dev/null 2>&1\n$ADB -s \"$D\" shell cat /sdcard/max-composer.xml | python -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read());\nfor n in r.iter(\"node\"):\n a=n.attrib; b=a.get(\"bounds\",\"\");\n if any(x in (a.get(\"resource-id\",\"\")+a.get(\"class\",\"\")).lower() for x in [\"edittext\",\"message\",\"input\",\"composer\",\"send\"]): print(\"class=\"+a.get(\"class\",\"\")+\" id=\"+a.get(\"resource-id\",\"\")+\" text=\"+a.get(\"text\",\"\")+\" desc=\"+a.get(\"content-desc\",\"\")+\" bounds=\"+b)' \necho '=== IME CURRENT ==='\n$ADB -s \"$D\" shell settings get secure default_input_method"
 }
