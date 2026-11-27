@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os,json,re,secrets,subprocess,shutil
+import os,json,re,secrets,subprocess,shutil,base64,urllib.request,urllib.parse
 HOME=os.path.expanduser("~")
 ROOT=os.path.join(HOME,".config","termux-push-bridge")
 APP=os.path.join(HOME,".local","share","termux-push-bridge")
@@ -25,10 +25,21 @@ def walk(x):
   for v in x:walk(v)
 walk(old)
 if len(set(found))!=1:die("не удалось однозначно обнаружить GitHub token в старой конфигурации. Токен не выводился.")
+# Fetch the separate daemon from the isolated branch using the already-stored token.
+api_url="https://api.github.com/repos/Romangold999/termux-bridge/contents/push-bridge/bridge.py?ref=push-bridge"
+req=urllib.request.Request(api_url,headers={"Authorization":"Bearer "+list(set(found))[0],"Accept":"application/vnd.github+json","User-Agent":"Termux-Push-Bridge-Installer"})
+try:
+ with urllib.request.urlopen(req,timeout=25) as response: daemon_obj=json.loads(response.read().decode())
+ daemon_source=base64.b64decode(daemon_obj["content"]).decode("utf-8")
+ compile(daemon_source,"bridge.py","exec")
+except Exception as e:die("не удалось скачать или проверить новый daemon: "+str(e))
 for x in ("python","ssh","ssh-keygen","ssh-keyscan"):
  if shutil.which(x) is None:die("не найдена команда "+x)
 os.makedirs(ROOT,mode=0o700,exist_ok=True);os.chmod(ROOT,0o700)
 os.makedirs(APP,mode=0o700,exist_ok=True);os.chmod(APP,0o700)
+daemon_path=os.path.join(APP,"bridge.py")
+with open(daemon_path,"w",encoding="utf-8") as f:f.write(daemon_source)
+os.chmod(daemon_path,0o700)
 os.makedirs(BIN,exist_ok=True);os.makedirs(os.path.dirname(KEY),mode=0o700,exist_ok=True);os.chmod(os.path.dirname(KEY),0o700)
 if not os.path.exists(KEY):
  p=subprocess.run(["ssh-keygen","-q","-t","ed25519","-N","","-f",KEY],capture_output=True,text=True)
