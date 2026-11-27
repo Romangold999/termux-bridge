@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-honor-flashlight-on-100",
-  "sequence": 100,
+  "id": "20261128-honor-flashlight-attempt-101",
+  "sequence": 101,
   "status": "completed",
-  "started_at": "2026-11-27T22:04:09.428021+00:00",
-  "finished_at": "2026-11-27T22:04:09.971185+00:00",
+  "started_at": "2026-11-27T22:05:02.763093+00:00",
+  "finished_at": "2026-11-27T22:05:03.572140+00:00",
   "exit_code": 0,
-  "stdout": "=== HONOR FLASHLIGHT ON ===\n/data/data/com.termux/files/usr/bin/bash: line 1: termux-torch: command not found\nTERMUX_TORCH_EXIT:\n",
+  "stdout": "=== FLASHLIGHT COMMAND CAPABILITY ===\n--- API PACKAGE ---\n--- CAMERA SERVICE HELP ---\n  media.camera\n--- TORCH SERVICE HELP ---\ncmd: Can't find service: torch\n--- TRY TERMUX API ---\nNO_TERMUX_TORCH\n--- RESULT ---\n",
   "stderr": "",
   "error": null
 }
