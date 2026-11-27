@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261128-host-honor-fix-085",
-  "sequence": 85,
+  "id": "20261128-host-debug-086",
+  "sequence": 86,
   "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "mkdir -p \"$HOME/.cache/honor-setup\"; printf '%s' 'IyEvZGF0YS9kYXRhL2NvbS50ZXJtdXgvZmlsZXMvdXNyL2Jpbi9iYXNoCnNldCAtZXUKS0VZX0ZJTEU9IiRIT01FLy5zc2gvaWRfZWQyNTUxOS5wdWIiCmlmIFsgISAtZiAiJEtFWV9GSUxFIiBdOyB0aGVuIGVjaG8gIlRhbmsyIHB1YmxpYyBrZXkgbm90IGZvdW5kIjsgZXhpdCAxOyBmaQpLRVk9IiQoY2F0ICIkS0VZX0ZJTEUiKSIKU1NIX0RJUj0iJEhPTUUvLnNzaCIKQVVUSD0iJFNTSF9ESVIvYXV0aG9yaXplZF9rZXlzIgpta2RpciAtcCAiJFNTSF9ESVIiCmNobW9kIDcwMCAiJFNTSF9ESVIiCnRvdWNoICIkQVVUSCIKY2htb2QgNjAwICIkQVVUSCIKaWYgISBncmVwIC1GcXggIiRLRVkiICIkQVVUSCI7IHRoZW4gcHJpbnRmICclc1xuJyAiJEtFWSIgPj4gIiRBVVRIIjsgZmkKZWNobyAiPT09IEhPTk9SIFNTSCBLRVkgU0VUVVAgPT09IgplY2hvICJVc2VyOiAkKHdob2FtaSkiCmVjaG8gIkhvbWU6ICRIT01FIgplY2hvICJBdXRob3JpemVkIGtleXM6ICRBVVRIIgplY2hvICI9PT0gS0VZIEZJTkdFUlBSSU5UUyA9PT0iCnNzaC1rZXlnZW4gLWxmICIkQVVUSCIgMj4mMSB8fCB0cnVlCmVjaG8gIj09PSBTU0hEIFNUQVRVUyA9PT0iCmlmICEgcGdyZXAgLWFmICdzc2hkJyA+L2Rldi9udWxsIDI+JjE7IHRoZW4gc3NoZDsgc2xlZXAgMTsgZmkKcGdyZXAgLWFmICdzc2hkJyB8fCB0cnVlCmVjaG8gIlNldHVwIGZpbmlzaGVkLiBFeGlzdGluZyBhdXRob3JpemVkX2tleXMgZW50cmllcyB3ZXJlIHByZXNlcnZlZC4iCg==' | base64 -d > \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; chmod 644 \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; (nohup python -m http.server 8765 --bind 0.0.0.0 --directory \"$HOME/.cache/honor-setup\" >/dev/null 2>&1 </dev/null &); sleep 2; echo '=== TANK2 WIFI ADDRESS ==='; ip route get 192.168.0.106 2>/dev/null | sed -n 's/.* src \\([^ ]*\\).*/\\1/p' | head -1; echo '=== HTTP SERVER ==='; ss -ltn 2>/dev/null | grep ':8765' || true; echo '=== SCRIPT ==='; ls -l \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\""
+  "command": "echo '=== FILE SIZE/CONTENTS ==='; wc -c \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; cat \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; echo '=== NETWORK ==='; ip -4 addr 2>&1; echo '=== PYTHON ==='; command -v python || true; python --version 2>&1 || true; echo '=== LISTENER ==='; (ss -ltn 2>&1 || true) | tail -10; exit 0"
 }
