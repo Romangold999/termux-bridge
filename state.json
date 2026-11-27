@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-cloudflared-release-020",
-  "sequence": 20,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:21:51.047301+00:00",
-  "last_completed_sequence": 19,
-  "last_completed_id": "20261127-bridge-cloudflared-availability-019"
+  "heartbeat_at": "2026-11-27T01:21:54.561014+00:00",
+  "last_completed_sequence": 20,
+  "last_completed_id": "20261127-bridge-cloudflared-release-020"
 }
