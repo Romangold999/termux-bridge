@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "",
-  "sequence": 0,
-  "status": "idle",
+  "id": "20261127-bridge-check-001",
+  "sequence": 1,
+  "status": "ready",
   "operation": "shell",
-  "command": "",
+  "command": "printf 'BRIDGE_OK\\n'; printf 'DEVICE: '; uname -a; printf 'POLL_INTERVAL: '; python -c \"import json,os; p=os.path.expanduser('~/.config/termux-bridge/config.json'); print(json.load(open(p))['poll_interval'])\"",
   "approval": "not_required",
-  "created_at": null,
-  "timeout_seconds": 120
+  "created_at": "2026-11-27T00:40:00Z",
+  "timeout_seconds": 30
 }
