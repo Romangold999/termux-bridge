@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "id": "20261128-local-tank2-only-open-youtube-172",
-  "sequence": 172,
-  "status": "completed",
+  "id": "20261128-check-and-launch-youtube-package-173",
+  "sequence": 173,
+  "status": "ready",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set +e\nprintf '%s\\n' '=== LOCAL TERMUX HOST ==='\nprintf 'MODEL='; getprop ro.product.model\nprintf 'DEVICE='; getprop ro.product.device\nprintf '%s\\n' '=== DISCONNECT ALL EXTERNAL ADB TARGETS ==='\nif command -v adb >/dev/null 2>&1; then adb disconnect 2>&1; adb devices -l 2>&1; else echo 'adb command not installed in Termux; no ADB targets to disconnect from this shell'; fi\nprintf '%s\\n' '=== OPEN EXACT VIDEO IN YOUTUBE APP ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\ntermux-open-url \"$URL\" com.google.android.youtube 2>&1\nRC=$?\nprintf 'OPEN_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== RESOLVE YOUTUBE HANDLER ==='\npm resolve-activity --brief -a android.intent.action.VIEW -d \"$URL\" 2>&1 | tail -n 12\nexit \"$RC\"\n",
-  "completed_at": "2026-11-27T23:42:39.502596+00:00"
+  "command": "set +e\nprintf 'DEVICE='; getprop ro.product.model\nprintf '%s\\n' '=== YOUTUBE PACKAGE INSTALLED ==='\npm list packages 2>/dev/null | grep -i youtube\nprintf '%s\\n' '=== LAUNCH USING ANDROID PACKAGE RESTRICTION ==='\nURL='https://www.youtube.com/watch?v=-JEYkgqTbZM'\nam start --user 0 -a android.intent.action.VIEW -d \"$URL\" -p com.google.android.youtube 2>&1\nRC=$?\nprintf 'AM_START_EXIT_CODE=%s\\n' \"$RC\"\nprintf '%s\\n' '=== CHECK TOP ACTIVITY (if permitted) ==='\n/system/bin/dumpsys activity activities 2>&1 | grep -E 'mResumedActivity|topResumedActivity' | tail -n 5\nexit 0\n"
 }
