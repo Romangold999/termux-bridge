@@ -1,0 +1,7 @@
+{
+  "bridge": "termux-bridge",
+  "status": "not_configured",
+  "device": "android-termux",
+  "last_seen": null,
+  "version": 1
+}
