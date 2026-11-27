@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261128-host-debug-086",
   "sequence": 86,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "echo '=== FILE SIZE/CONTENTS ==='; wc -c \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; cat \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; echo '=== NETWORK ==='; ip -4 addr 2>&1; echo '=== PYTHON ==='; command -v python || true; python --version 2>&1 || true; echo '=== LISTENER ==='; (ss -ltn 2>&1 || true) | tail -10; exit 0"
+  "command": "echo '=== FILE SIZE/CONTENTS ==='; wc -c \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; cat \"$HOME/.cache/honor-setup/fix_honor_ssh_key.sh\"; echo '=== NETWORK ==='; ip -4 addr 2>&1; echo '=== PYTHON ==='; command -v python || true; python --version 2>&1 || true; echo '=== LISTENER ==='; (ss -ltn 2>&1 || true) | tail -10; exit 0",
+  "completed_at": "2026-11-27T21:28:32.656946+00:00"
 }
