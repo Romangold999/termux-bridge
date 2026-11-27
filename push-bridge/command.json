@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-turn-off-flashlight-021",
-  "sequence": 21,
-  "status": "completed",
+  "id": "20261127-find-tv-local-ip-022",
+  "sequence": 22,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -eu\ntermux-torch off\necho 'FLASHLIGHT_OFF_COMMAND_SENT'\npushbridge status",
+  "command": "set -eu\necho '=== WIFI / INTERFACES ==='\nip -br addr 2>/dev/null || ip addr 2>/dev/null | head -n 100 || true\necho '=== ROUTES ==='\nip route 2>/dev/null || true\necho '=== NEIGHBORS BEFORE SCAN ==='\nip neigh show 2>/dev/null || true\necho '=== NETWORK TOOLS ==='\nfor x in nmap arp ping getprop; do command -v \"$x\" 2>/dev/null || true; done\necho '=== WIFI CONNECTION INFO ==='\ntermux-wifi-connectioninfo 2>/dev/null || true\necho '=== BRIDGE STATUS ==='\npushbridge status",
   "approval": "not_required",
-  "timeout_seconds": 25,
-  "completed_at": "2026-11-27T02:45:02.205108+00:00"
+  "timeout_seconds": 40
 }
