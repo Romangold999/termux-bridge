@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-turn-on-flashlight-020",
-  "sequence": 20,
+  "id": "20261127-turn-off-flashlight-021",
+  "sequence": 21,
   "status": "completed",
-  "started_at": "2026-11-27T02:44:21.003956+00:00",
-  "finished_at": "2026-11-27T02:44:23.455768+00:00",
+  "started_at": "2026-11-27T02:45:01.044253+00:00",
+  "finished_at": "2026-11-27T02:45:02.205108+00:00",
   "exit_code": 0,
-  "stdout": "=== CHECK TORCH COMMAND ===\n/data/data/com.termux/files/usr/bin/termux-torch\n=== CHECK TERMUX API PACKAGE ===\npackage:com.termux.api\n=== TURNING FLASHLIGHT ON ===\n=== COMMAND FINISHED ===\n",
+  "stdout": "FLASHLIGHT_OFF_COMMAND_SENT\nPush bridge: RUNNING (PID 17549)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
