@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "push-bridge-idle",
+  "sequence": 0,
+  "status": "idle",
+  "command": "",
+  "timeout_seconds": 300,
+  "approval": "not_required"
+}
