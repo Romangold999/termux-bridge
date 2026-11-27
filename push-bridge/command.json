@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-adb-connect-192-168-0-102-058",
   "sequence": 58,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -u\nif ! command -v adb >/dev/null 2>&1; then echo 'ADB_NOT_INSTALLED'; exit 127; fi\nprintf '%s\\n' '=== ADB version ==='\nadb version 2>&1\nprintf '%s\\n' '=== Connect attempt ==='\nadb connect 192.168.0.102:5555 2>&1 || true\nprintf '%s\\n' '=== ADB devices ==='\nadb devices -l 2>&1\n"
+  "command": "set -u\nif ! command -v adb >/dev/null 2>&1; then echo 'ADB_NOT_INSTALLED'; exit 127; fi\nprintf '%s\\n' '=== ADB version ==='\nadb version 2>&1\nprintf '%s\\n' '=== Connect attempt ==='\nadb connect 192.168.0.102:5555 2>&1 || true\nprintf '%s\\n' '=== ADB devices ==='\nadb devices -l 2>&1\n",
+  "completed_at": "2026-11-27T19:18:08.859318+00:00"
 }
