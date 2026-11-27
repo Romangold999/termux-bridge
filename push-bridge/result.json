@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261127-process-check-008",
-  "sequence": 8,
+  "id": "20261127-fix-tunnel-url-rotation-009",
+  "sequence": 9,
   "status": "completed",
-  "started_at": "2026-11-27T02:28:31.944184+00:00",
-  "finished_at": "2026-11-27T02:28:34.228154+00:00",
+  "started_at": "2026-11-27T02:29:17.685985+00:00",
+  "finished_at": "2026-11-27T02:29:18.104833+00:00",
   "exit_code": 0,
-  "stdout": "=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 11154)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== PROCESS LIST ===\n=== PID CHECK ===\n11154 alive\npython /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py \n11174 alive\nssh -n -T -i /data/data/com.termux/files/home/.ssh/termux-push-bridge_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/data/data/com.termux/files/home/.config/termux-push-bridge/known_hosts -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:18766 stable@proxy.tunnl.gg output=json \n=== WAKELOCK CHECK ===\nWAKELOCK_COMMAND_CALLED\n=== CURRENT URL HEALTH ===\nURL= https://fresh-valley-b07ff48b.tunnl.gg\nHEALTH_ERROR= <HTTPError 403: 'Forbidden'>\n",
+  "stdout": "PATCH=OK\n=== UPDATED FUNCTION ===\n179:def set_workflow_url(url):\n180- try:\n181-  s,sha=getfile(WORKFLOW,BRANCH)\n182-  lines=s.splitlines()\n183-  found=False\n184-  for i,line in enumerate(lines):\n185-   if line.strip().startswith(\"PUSH_BRIDGE_URL:\"):\n186-    indent=line[:len(line)-len(line.lstrip())]\n187-    lines[i]=indent+\"PUSH_BRIDGE_URL: \"+url.rstrip(\"/\")\n188-    found=True\n189-    break\n190-  if not found:\n191-   if url.rstrip(\"/\") in s:return\n192-   raise RuntimeError(\"PUSH_BRIDGE_URL setting not found in workflow.\")\n193-  updated=\"\\n\".join(lines)+\"\\n\"\n194-  if updated==s:return\n195-  api(\"PUT\",f\"/repos/{REPO}/contents/{WORKFLOW}\",{\"message\":\"Update push bridge tunnel URL\",\"content\":base64.b64encode(updated.encode()).decode(),\"sha\":sha,\"branch\":BRANCH})\n196-  log(\"GitHub Actions tunnel URL updated to \"+url)\n197- except Exception as e:log(\"Workflow URL update failed: \"+str(e)[:700])\n198-def tunnel_loop():\n199- global tunnel_proc\n200- key=cfg[\"ssh_key\"];kh=cfg[\"known_hosts\"]\n201- args=[\"ssh\",\"-n\",\"-T\",\"-i\",key,\"-o\",\"IdentitiesOnly=yes\",\"-o\",\"UserKnownHostsFile=\"+kh,\"-o\",\"StrictHostKeyChecking=yes\",\"-o\",\"ServerAliveInterval=30\",\"-o\",\"ServerAliveCountMax=3\",\"-o\",\"ExitOnForwardFailure=yes\",\"-R\",f\"80:127.0.0.1:{PORT}\",\"stable@proxy.tunnl.gg\",\"output=json\"]\n202- while not stop.is_set():\n203-  log(\"Starting stable tunnl.gg SSH tunnel\")\n=== SCHEDULE RESTART AFTER THIS COMMAND FINISHES ===\nRESTART_SCHEDULED_PID=17024\n",
   "stderr": "",
   "error": null
 }
