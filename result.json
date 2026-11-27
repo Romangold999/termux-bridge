@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-stop-orphan-015",
-  "sequence": 15,
-  "status": "failed",
-  "started_at": "2026-11-27T01:07:15.969325+00:00",
-  "finished_at": "2026-11-27T01:07:27.625066+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '/proc/23770/cmdline'\n",
+  "id": "20261127-bridge-process-audit-016",
+  "sequence": 16,
+  "status": "completed",
+  "started_at": "2026-11-27T01:08:00.706205+00:00",
+  "finished_at": "2026-11-27T01:08:04.639467+00:00",
+  "exit_code": 0,
+  "stdout": "BRIDGE_PROCESS_COUNT 1\nPID 24103 ARGS ['python', '/data/data/com.termux/files/home/termux-bridge.py']\n",
+  "stderr": "",
   "error": null
 }
