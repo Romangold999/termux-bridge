@@ -38,7 +38,7 @@ jobs:
           with urllib.request.urlopen(req, timeout=20) as response:
               oidc = json.load(response)["value"]
           event = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF"],
-                   "after": os.environ["GITHUB_SHA"]}
+                   "after": os.environ["GITHUB_SHA"], "timestamp": int(time.time())}
           body = json.dumps(event, separators=(",", ":")).encode()
           req = urllib.request.Request(os.environ["PUSH_BRIDGE_URL"].rstrip("/") + "/webhook", data=body,
               method="POST", headers={"Content-Type":"application/json","Authorization":"Bearer "+oidc,
