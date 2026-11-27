@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261127-bridge-dns-diagnostic-023",
-  "sequence": 23,
-  "status": "acknowledged",
+  "id": "20261127-bridge-cloudflared-resolver-options-024",
+  "sequence": 24,
+  "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport os, socket, subprocess\ndef run(args):\n try:\n  p=subprocess.run(args,capture_output=True,text=True,timeout=8)\n  print(\"$\",\" \".join(args),\"exit\",p.returncode)\n  print((p.stdout+\"\\n\"+p.stderr).strip()[:2500])\n except Exception as e: print(\"ERR\",type(e).__name__,str(e))\nprint(\"RESOLV_CONF\")\ntry:\n print(open(\"/etc/resolv.conf\").read())\nexcept Exception as e: print(\"read failed\",e)\nprint(\"TERMUX_RESOLV_CONF\")\nfor p in (os.environ.get(\"PREFIX\",\"\")+\"/etc/resolv.conf\",\"/system/etc/resolv.conf\"):\n try:\n  print(p,open(p).read())\n except Exception as e: print(p,\"unavailable\",e)\nprint(\"ANDROID_DNS_PROPERTIES\")\nfor k in (\"net.dns1\",\"net.dns2\",\"net.dns3\",\"net.dns4\",\"net.private_dns_mode\",\"net.private_dns_specifier\"):\n run([\"getprop\",k])\nprint(\"RESOLUTION_TESTS\")\nfor host in (\"api.trycloudflare.com\",\"github.com\",\"developers.cloudflare.com\"):\n try: print(host, socket.getaddrinfo(host,443,type=socket.SOCK_STREAM))\n except Exception as e: print(host,\"FAILED\",repr(e))\nprint(\"DNS_DIAGNOSTIC_DONE\")\nPY",
+  "command": "set -u\necho \"TERMUX_PREFIX=$PREFIX\"\necho \"PROOT_BIN=$(command -v proot || true)\"\necho \"PROOT_DISTRO_BIN=$(command -v proot-distro || true)\"\necho \"ETC_HOSTS:\"\nif [ -r /etc/hosts ]; then cat /etc/hosts; else echo \"NO /etc/hosts\"; fi\necho \"PREFIX_HOSTS:\"\ncat \"$PREFIX/etc/hosts\" 2>/dev/null || true\necho \"CLOUDFLARED_HELP_RESOLVER:\"\n\"$HOME/.local/bin/cloudflared\" tunnel --help 2>&1 | grep -i -C 2 -E 'resolver|dns|proxy|edge-ip' | head -100 || true\necho \"PROOT_VERSION:\"\nif command -v proot >/dev/null 2>&1; then proot --version 2>&1 | head -3; fi\necho \"DIAGNOSTIC_24_DONE\"",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:24:25.326Z",
-  "timeout_seconds": 40
+  "created_at": "2026-11-27T01:25:50.010Z",
+  "timeout_seconds": 30
 }
