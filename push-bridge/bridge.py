@@ -95,7 +95,7 @@ def verify_oidc(raw_token):
   decoded=pow(sig,e,n).to_bytes(k,"big")
   digest=hashlib.sha256((parts[0]+"."+parts[1]).encode()).digest()
   prefix=bytes.fromhex("3031300d060960864801650304020105000420")
-  expected=b"\\x00\\x01"+b"\\xff"*(k-len(prefix)-len(digest)-3)+b"\\x00"+prefix+digest
+  expected=b"\x00\x01"+b"\xff"*(k-len(prefix)-len(digest)-3)+b"\x00"+prefix+digest
   if not hmac.compare_digest(decoded,expected):return False
   _seen_jti[jti]=int(claims.get("exp",now+300))
   for key,expiry in list(_seen_jti.items()):
