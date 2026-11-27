@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-verify-prompt-download-051",
-  "sequence": 51,
-  "status": "completed",
+  "id": "20261127-create-prompt-txt-copy-052",
+  "sequence": 52,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\nDEST=/storage/emulated/0/Download/CHATGPT_PROMPT_RU.md\nif [ ! -f \"$DEST\" ]; then\n  DEST=\"$HOME/storage/downloads/CHATGPT_PROMPT_RU.md\"\nfi\ntest -f \"$DEST\"\ntest \"$(wc -c < \"$DEST\" | tr -d ' ')\" -gt 15000\ngrep -Fq 'Никакого polling команд нет.' \"$DEST\"\nam broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d \"file://$DEST\" >/dev/null 2>&1 || true\necho \"VERIFIED_FILE=$DEST\"\necho \"REALPATH=$(readlink -f \"$DEST\")\"\necho \"BYTES=$(wc -c < \"$DEST\" | tr -d ' ')\"\necho \"SHA256=$(sha256sum \"$DEST\" | awk '{print $1}')\"\necho \"DOWNLOADS_DIRECTORY:\"\nls -lah /storage/emulated/0/Download | tail -n 25\n",
-  "completed_at": "2026-11-27T18:45:15.111044+00:00"
+  "command": "set -euo pipefail\nSRC=/storage/emulated/0/Download/CHATGPT_PROMPT_RU.md\ntest -f \"$SRC\"\nDST=/storage/emulated/0/Download/Промпт_GPT_Remote_Hands.txt\ncp \"$SRC\" \"$DST\"\nchmod 644 \"$DST\"\nam broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d \"file://$DST\" >/dev/null 2>&1 || true\necho \"MARKDOWN=$SRC\"\necho \"TEXT_COPY=$DST\"\necho \"BYTES=$(wc -c < \"$DST\" | tr -d ' ')\"\necho \"SHA256=$(sha256sum \"$DST\" | awk '{print $1}')\"\nls -l \"$SRC\" \"$DST\"\n"
 }
