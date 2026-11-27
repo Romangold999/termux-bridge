@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261128-honor-ssh-login-088",
-  "sequence": 88,
-  "status": "completed",
+  "id": "20261128-honor-audit-089",
+  "sequence": 89,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "command": "echo '=== HONOR SSH LOGIN ==='\nssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'printf \"HONOR_TERMUX_REACHED\\\\n\"; whoami; printf \"HOME=%s\\\\n\" \"$HOME\"; uname -a'\nrc=$?\necho \"ssh_exit_code=$rc\"\nexit 0",
-  "completed_at": "2026-11-27T21:37:14.060171+00:00"
+  "timeout_seconds": 60,
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new -p 8022 u0_a242@192.168.0.106 'sh -s' <<'HONOR_AUDIT'\nset +e\necho '=== DEVICE ==='\ngetprop ro.product.model\ngetprop ro.product.brand\ngetprop ro.build.version.release\ngetprop ro.build.version.sdk\ngetprop ro.build.display.id\necho '=== STORAGE ==='\ndf -h /data\necho '=== THIRD PARTY APPS (PACKAGE | INSTALLER) ==='\npm list packages -3 -i 2>&1\necho '=== DISABLED PACKAGES ==='\npm list packages -d 2>&1\necho '=== SUSPICIOUS PACKAGE NAMES ==='\npm list packages 2>/dev/null | grep -Ei 'ad[sx]?|promo|recommend|clean|booster|speed|weather|launcher|browser|wallpaper|flash|vpn|download|update' || true\necho '=== ACCESSIBILITY SERVICES ==='\nsettings get secure enabled_accessibility_services 2>&1\necho '=== NOTIFICATION LISTENERS ==='\nsettings get secure enabled_notification_listeners 2>&1\necho '=== DEVICE ADMIN ==='\ndumpsys device_policy 2>/dev/null | grep -Ei 'admin=|Active admin|Device Owner|Profile Owner|mActiveAdmins|ComponentInfo' | head -80\necho '=== APP INSTALL SOURCE SUMMARY ==='\npm list packages -3 -i 2>/dev/null | wc -l\necho '=== END AUDIT ==='\nHONOR_AUDIT\nrc=$?\necho \"ssh_exit_code=$rc\"\nexit 0"
 }
