@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-turn-on-flashlight-053",
-  "sequence": 53,
-  "status": "completed",
+  "id": "20261127-turn-off-flashlight-054",
+  "sequence": 54,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -euo pipefail\nif ! command -v termux-torch >/dev/null 2>&1; then\n  echo 'ERROR: termux-torch is not installed or Termux:API is unavailable.' >&2\n  exit 127\nfi\ntermux-torch on\nsleep 1\necho 'TORCH_COMMAND=on'\necho 'RESULT=termux-torch command completed successfully'\n",
-  "completed_at": "2026-11-27T19:12:57.529777+00:00"
+  "command": "set -euo pipefail\nif ! command -v termux-torch >/dev/null 2>&1; then\n  echo 'ERROR: termux-torch is not installed or Termux:API is unavailable.' >&2\n  exit 127\nfi\ntermux-torch off\nsleep 1\necho 'TORCH_COMMAND=off'\necho 'RESULT=termux-torch command completed successfully'\n"
 }
