@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-bridge-cloudflared-ca-bundle-027",
-  "sequence": 27,
-  "detail": "result_published",
+  "phase": "idle",
+  "command_id": null,
+  "sequence": null,
+  "detail": "polling",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:28:48.004556+00:00",
-  "last_completed_sequence": 26,
-  "last_completed_id": "20261127-bridge-termux-ca-certs-026"
+  "heartbeat_at": "2026-11-27T01:28:51.511481+00:00",
+  "last_completed_sequence": 27,
+  "last_completed_id": "20261127-bridge-cloudflared-ca-bundle-027"
 }
