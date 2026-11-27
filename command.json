@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261127-bridge-cloudflare-test-cleanup-032",
-  "sequence": 32,
+  "id": "20261127-bridge-proxy-and-network-diagnostic-033",
+  "sequence": 33,
   "status": "ready",
   "operation": "shell",
-  "command": "python - <<'PY'\nimport json,os,signal\nbase=os.path.expanduser(\"~/.config/termux-bridge/tunnel-test\")\ntry: data=json.load(open(base+\"/pids.json\"))\nexcept Exception as e:\n print(\"PID_FILE_READ_ERROR\",e); data={}\nroot=data.get(\"cloudflared_pid\")\nserver=data.get(\"server_pid\")\nchildren=[]\nif root:\n for ent in os.listdir(\"/proc\"):\n  if not ent.isdigit(): continue\n  try:\n   status=open(\"/proc/\"+ent+\"/status\").read()\n   ppid=int(next(x.split()[1] for x in status.splitlines() if x.startswith(\"PPid:\")))\n   if ppid==int(root): children.append(int(ent))\n  except Exception: pass\nfor pid in children+[root,server]:\n if not pid: continue\n try: os.kill(int(pid),signal.SIGTERM); print(\"STOPPED_PID\",pid)\n except ProcessLookupError: print(\"ALREADY_STOPPED\",pid)\n except Exception as e: print(\"STOP_ERROR\",pid,type(e).__name__,e)\nprint(\"TEST_TUNNEL_CLEANUP_DONE\")\nPY",
+  "command": "python - <<'PY'\nimport os,urllib.request,subprocess\nprint('PROXY_ENVIRONMENT')\nfor k in ('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','http_proxy','https_proxy','all_proxy'):\n print(k, 'SET' if os.environ.get(k) else 'NOT_SET')\ntry:\n p=urllib.request.getproxies()\n print('PYTHON_PROXY_SCHEMES', ','.join(sorted(p)) if p else 'NONE')\nexcept Exception as e: print('PROXY_DETECT_ERROR',type(e).__name__)\nprint('NETWORK_INTERFACES')\ntry: print(' '.join(sorted(os.listdir('/sys/class/net'))))\nexcept Exception as e: print('INTERFACE_ERROR',type(e).__name__)\nprint('ANDROID_VPN_SETTINGS')\nfor key in ('always_on_vpn_app','always_on_vpn_lockdown'):\n try:\n  x=subprocess.run(['settings','get','secure',key],capture_output=True,text=True,timeout=3)\n  print(key, (x.stdout.strip() or 'UNAVAILABLE') if x.returncode==0 else 'UNAVAILABLE')\n except Exception as e: print(key,'UNAVAILABLE',type(e).__name__)\nprint('HTTPS_443_TEST')\ntry:\n r=urllib.request.urlopen('https://www.cloudflare.com/cdn-cgi/trace',timeout=12)\n print('HTTPS_443_OK',r.status)\nexcept Exception as e: print('HTTPS_443_FAIL',type(e).__name__,str(e)[:180])\nPY",
   "approval": "not_required",
-  "created_at": "2026-11-27T01:31:12.756Z",
-  "timeout_seconds": 15
+  "timeout_seconds": 30
 }
