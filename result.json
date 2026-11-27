@@ -1,10 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "20261127-bridge-consolidate-010",
   "sequence": 10,
   "status": "completed",
-  "started_at": "2026-11-27T01:00:29.462698+00:00",
-  "finished_at": "2026-11-27T01:00:29.571527+00:00",
+  "started_at": "2026-11-27T01:00:08.448900+00:00",
+  "finished_at": "2026-11-27T01:00:20.617705+00:00",
   "exit_code": 0,
   "stdout": "CONSOLIDATION_SUPERVISOR_STARTED\nIt will stop duplicate bridge processes and launch exactly one.\n",
   "stderr": "",
