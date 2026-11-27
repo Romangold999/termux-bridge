@@ -1,13 +1,13 @@
 {
   "version": 2,
   "bridge": "online",
-  "phase": "completed",
-  "command_id": "20261127-install-push-bridge-039",
-  "sequence": 39,
-  "detail": "result_published",
+  "phase": "received",
+  "command_id": "20261127-verify-push-bridge-install-040",
+  "sequence": 40,
+  "detail": "command_received",
   "device": "Android/Termux",
   "poll_interval_seconds": 2,
-  "heartbeat_at": "2026-11-27T01:46:33.275436+00:00",
-  "last_completed_sequence": 38,
-  "last_completed_id": "20261127-tunnl-hostkey-preflight-038"
+  "heartbeat_at": "2026-11-27T01:46:40.077511+00:00",
+  "last_completed_sequence": 39,
+  "last_completed_id": "20261127-install-push-bridge-039"
 }
