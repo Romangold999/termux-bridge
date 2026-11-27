@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-lan-interface-info-056",
   "sequence": 56,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -u\nprintf '%s\\n' '=== Wi-Fi connection info ==='\nif command -v termux-wifi-connectioninfo >/dev/null 2>&1; then termux-wifi-connectioninfo || true; else echo 'Termux:API Wi-Fi command unavailable'; fi\nprintf '%s\\n' '=== Interfaces ==='\nif command -v ifconfig >/dev/null 2>&1; then ifconfig -a || true; else echo 'ifconfig unavailable'; fi\nprintf '%s\\n' '=== Android Wi-Fi properties ==='\ngetprop dhcp.wlan0.ipaddress 2>/dev/null || true\ngetprop dhcp.wlan0.mask 2>/dev/null || true\ngetprop dhcp.wlan0.gateway 2>/dev/null || true\n"
+  "command": "set -u\nprintf '%s\\n' '=== Wi-Fi connection info ==='\nif command -v termux-wifi-connectioninfo >/dev/null 2>&1; then termux-wifi-connectioninfo || true; else echo 'Termux:API Wi-Fi command unavailable'; fi\nprintf '%s\\n' '=== Interfaces ==='\nif command -v ifconfig >/dev/null 2>&1; then ifconfig -a || true; else echo 'ifconfig unavailable'; fi\nprintf '%s\\n' '=== Android Wi-Fi properties ==='\ngetprop dhcp.wlan0.ipaddress 2>/dev/null || true\ngetprop dhcp.wlan0.mask 2>/dev/null || true\ngetprop dhcp.wlan0.gateway 2>/dev/null || true\n",
+  "completed_at": "2026-11-27T19:15:06.557281+00:00"
 }
