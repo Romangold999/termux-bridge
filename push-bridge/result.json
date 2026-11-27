@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-max-papa-check-screenshot-tools-146",
-  "sequence": 146,
-  "status": "completed",
-  "started_at": "2026-11-27T23:09:52.531442+00:00",
-  "finished_at": "2026-11-27T23:09:52.907423+00:00",
-  "exit_code": 0,
-  "stdout": "HOME=/data/data/com.termux/files/home\n/data/data/com.termux/files/usr/bin/ffmpeg\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import PIL; print(\"PIL_OK\")\n    ^^^^^^^^^^\nModuleNotFoundError: No module named 'PIL'\nls: cannot access '/data/data/com.termux/files/home/tmp': No such file or directory\ndrwx------. 35 u0_a564 u0_a564  3452 Nov 27 03:34 /data/data/com.termux/files/home\ndrwx------.  3 u0_a564 u0_a564 20480 Nov 27 17:36 /data/data/com.termux/files/usr/tmp\ndevice\n",
+  "id": "20261128-max-papa-capture-keyboard-147",
+  "sequence": 147,
+  "status": "failed",
+  "started_at": "2026-11-27T23:10:17.840231+00:00",
+  "finished_at": "2026-11-27T23:10:18.079966+00:00",
+  "exit_code": 1,
+  "stdout": "=== CAPTURE ===\n",
   "stderr": "",
   "error": null
 }
