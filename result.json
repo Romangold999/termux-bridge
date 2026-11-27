@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "20261127-bridge-process-check-009",
   "sequence": 9,
   "status": "completed",
-  "started_at": "2026-11-27T00:59:27.592217+00:00",
-  "finished_at": "2026-11-27T00:59:27.710068+00:00",
+  "started_at": "2026-11-27T00:59:32.558174+00:00",
+  "finished_at": "2026-11-27T00:59:36.256277+00:00",
   "exit_code": 0,
-  "stdout": "--- bridge processes ---\n12873 python /data/data/com.termux/files/home/termux-bridge.py\n21848 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n21927 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22326 /data/data/com.termux/files/usr/bin/bash -c echo '--- bridge processes ---'; pgrep -af 'termux-bridge.py' || true; echo '--- python processes ---'; ps -A -o PID,PPID,ARGS | grep -E 'termux-bridge|python' | grep -v grep; echo '--- restart log ---'; cat \"$HOME/.config/termux-bridge/restart.log\" 2>/dev/null || true\n--- python processes ---\n--- restart log ---\n2026-11-27 03:58:53 restarting bridge\\n2026-11-27 03:59:05 restarting bridge\\n",
+  "stdout": "--- bridge processes ---\n12873 python /data/data/com.termux/files/home/termux-bridge.py\n21848 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n21927 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22381 /data/data/com.termux/files/usr/bin/bash -c echo '--- bridge processes ---'; pgrep -af 'termux-bridge.py' || true; echo '--- python processes ---'; ps -A -o PID,PPID,ARGS | grep -E 'termux-bridge|python' | grep -v grep; echo '--- restart log ---'; cat \"$HOME/.config/termux-bridge/restart.log\" 2>/dev/null || true\n--- python processes ---\n--- restart log ---\n2026-11-27 03:58:53 restarting bridge\\n2026-11-27 03:59:05 restarting bridge\\n",
   "stderr": "error: unknown user-defined format specifier \"PID\"\n\nUsage:\n ps [options]\n\n Try 'ps --help <simple|list|output|threads|misc|all>'\n  or 'ps --help <s|l|o|t|m|a>'\n for additional help text.\n\nFor more details see ps(1).\n",
   "error": null
 }
