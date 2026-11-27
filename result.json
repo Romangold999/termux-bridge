@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-final-process-audit-011",
-  "sequence": 11,
+  "id": "20261127-bridge-single-instance-recovery-012",
+  "sequence": 12,
   "status": "completed",
-  "started_at": "2026-11-27T01:00:48.380954+00:00",
-  "finished_at": "2026-11-27T01:00:51.910732+00:00",
+  "started_at": "2026-11-27T01:01:14.669464+00:00",
+  "finished_at": "2026-11-27T01:01:18.388391+00:00",
   "exit_code": 0,
-  "stdout": "BRIDGE PIDS:\n12873 python /data/data/com.termux/files/home/termux-bridge.py\n21848 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n21927 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22669 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22772 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22828 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n22944 /data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/termux-bridge.py\n23218 /data/data/com.termux/files/usr/bin/bash -c echo 'BRIDGE PIDS:'; pgrep -af 'termux-bridge.py' || true; echo 'RESTART LOG:'; cat \"$HOME/.config/termux-bridge/restart.log\" 2>/dev/null || true; echo 'LOCK:'; ls -l \"$HOME/.config/termux-bridge/restart-supervisor.lock\" 2>/dev/null || echo absent\nRESTART LOG:\n2026-11-27 03:58:53 restarting bridge\\n2026-11-27 03:59:05 restarting bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nconsolidate: stopping []\\nconsolidate: launching one bridge\\nLOCK:\nabsent\n",
+  "stdout": "SINGLE_INSTANCE_RECOVERY_STARTED\n",
   "stderr": "",
   "error": null
 }
