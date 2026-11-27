@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "id": "20261127-bridge-localhostrun-public-probe-037",
-  "sequence": 37,
+  "id": "20261127-tunnl-hostkey-preflight-038",
+  "sequence": 38,
   "status": "completed",
-  "started_at": "2026-11-27T01:36:33.762852+00:00",
-  "finished_at": "2026-11-27T01:36:43.392836+00:00",
+  "started_at": "2026-11-27T01:45:30.811431+00:00",
+  "finished_at": "2026-11-27T01:45:36.659593+00:00",
   "exit_code": 0,
-  "stdout": "SSH: \nSSH: ===============================================================================\nSSH: Welcome to localhost.run!\nSSH: \nSSH: To set up and manage custom domains go to https://admin.localhost.run/\nSSH: \nSSH: More details on custom domains (and how to enable subdomains of your custom\nSSH: domain) at https://localhost.run/docs/custom-domains\nSSH: \nSSH: If you get a permission denied error check the faq for how to connect with a key or\nSSH: create a free tunnel without a key at [https://localhost.run/docs/faq#generating-an-ssh-key].\nSSH: \nSSH: To explore using localhost.run visit the documentation site:\nSSH: https://localhost.run/docs/\nSSH: \nSSH: ===============================================================================\nSSH: \nSSH: \nSSH: ** your connection id is 5.231.105.236:3150, please mention it if you send me a message about an issue. **\nSSH: \nSSH: c5a1ca8bbbd0dd.app.lhr.life tunneled with tls termination, https://c5a1ca8bbbd0dd.app.lhr.life\nTUNNEL_URL https://c5a1ca8bbbd0dd.app.lhr.life\nPUBLIC_HTTP_STATUS 200\nPUBLIC_BODY LOCALHOST_RUN_TUNNEL_OK\nTEST_FINISHED\n",
+  "stdout": "DNS_ADDRESSES ['46.62.160.120']\nTCP22 46.62.160.120 CONNECTED\nKEYSCAN_EXIT 0\nLIVE_HOSTKEY_FINGERPRINTS 256 SHA256:5uQ6VobmUpY4wyMmm5jnAwFtt3aX06WYDDM4ER+2WUw proxy.tunnl.gg (ED25519)\nPREFLIGHT_FINISHED\n",
   "stderr": "",
   "error": null
 }
