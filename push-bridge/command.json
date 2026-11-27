@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261127-scan-lan-for-tv-023",
   "sequence": 23,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -eu\necho '=== ACTIVE DEVICES ON 192.168.0.0/24 ==='\nnmap -sn -n -T4 --reason 192.168.0.0/24 2>&1 || true\necho '=== NEIGHBOR TABLE ==='\ncat /proc/net/arp 2>/dev/null || true\nip neigh 2>/dev/null || true",
   "approval": "not_required",
-  "timeout_seconds": 100
+  "timeout_seconds": 100,
+  "completed_at": "2026-11-27T02:46:55.405368+00:00"
 }
