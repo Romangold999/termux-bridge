@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-max-search-open-197",
-  "sequence": 197,
-  "status": "acknowledged",
+  "id": "20261129-atlas-max-search-contact-198",
+  "sequence": 198,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\nrish -c 'input tap 852 188'\nsleep 2\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 18000",
-  "completed_at": "2026-11-28T22:05:22.917278+00:00"
+  "command": "set -u\nrish -c 'input text \"Андроник%20Крёстный\"'\nsleep 4\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 18000"
 }
