@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-max-compose-wave-208",
-  "sequence": 208,
-  "status": "acknowledged",
+  "id": "20261129-atlas-find-freight-html-209",
+  "sequence": 209,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set '👋'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 2\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 10000",
-  "completed_at": "2026-11-28T22:14:54.117838+00:00"
+  "timeout_seconds": 90,
+  "command": "set -u\necho '=== HTML DIRS ==='\nfind /sdcard /storage/emulated/0 \"$HOME\" -type d -iname html 2>/dev/null | head -80\necho '=== FREIGHT FILES ==='\nfind /sdcard /storage/emulated/0 \"$HOME\" -type f \\( -iname '*груз*' -o -iname '*перевоз*' -o -iname '*freight*' -o -iname '*transport*' -o -iname '*кальк*' \\) 2>/dev/null | head -120\necho '=== MATCHING HTML ==='\nfind /sdcard /storage/emulated/0 \"$HOME\" -type f -iname '*.html' 2>/dev/null | grep -Ei 'груз|перевоз|freight|transport|кальк' | head -100\n"
 }
