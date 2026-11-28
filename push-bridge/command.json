@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261128-atlas-android-access-audit-177",
   "sequence": 177,
-  "status": "completed",
+  "status": "acknowledged",
   "approval": "not_required",
   "timeout_seconds": 60,
   "command": "set +e\necho '=== DEVICE IDENTITY ==='\ngetprop ro.product.manufacturer\ngetprop ro.product.model\ngetprop ro.build.version.release\ngetprop ro.build.version.sdk\necho '=== SHIZUKU PACKAGE CHECK ==='\n/system/bin/pm list packages 2>&1 | grep -i shizuku || echo 'NO_SHIZUKU_PACKAGE_FOUND'\necho '=== SHIZUKU PACKAGE DETAILS ==='\n/system/bin/pm path moe.shizuku.privileged.api 2>&1\necho '=== ADB CLIENT ==='\ncommand -v adb || echo 'ADB_COMMAND_NOT_FOUND'\nif command -v adb >/dev/null 2>&1; then adb version 2>&1; adb devices -l 2>&1; fi\necho '=== UI AUTOMATION TOOLS ==='\ncommand -v uiautomator || echo 'UIAUTOMATOR_NOT_IN_PATH'\ncommand -v input || echo 'INPUT_NOT_IN_PATH'\necho '=== ANDROID DEBUG SETTINGS ==='\n/system/bin/settings get global adb_enabled 2>&1\n/system/bin/settings get global development_settings_enabled 2>&1\necho '=== ACCESSIBILITY SETTINGS ==='\n/system/bin/settings get secure accessibility_enabled 2>&1\n/system/bin/settings get secure enabled_accessibility_services 2>&1\necho '=== TERMUX PACKAGES RELATED TO ADB / ANDROID ==='\ndpkg -l 2>/dev/null | grep -Ei '(^ii.*(android-tools|adb|scrcpy|u[a]iautomator|shizuku))' || true\necho '=== ACCESSIBILITY / SHIZUKU RELATED INSTALLED APPS ==='\n/system/bin/pm list packages -3 2>&1 | grep -Ei 'accessibility|shizuku|automation|macrodroid|tasker' || true\necho '=== AUDIT FINISHED ==='\n",
