@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261128-atlas-download-shizuku-179",
-  "sequence": 179,
-  "status": "completed",
+  "id": "20261129-atlas-verify-shizuku-install-180",
+  "sequence": 180,
+  "status": "ready",
+  "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -e\nURL='https://github.com/RikkaApps/Shizuku/releases/download/v13.6.0/shizuku-v13.6.0.r1086.2650830c-release.apk'\nDIR=\"$HOME/atlas/downloads\"\nmkdir -p \"$DIR\"\nFILE=\"$DIR/shizuku-v13.6.0.r1086.2650830c-release.apk\"\necho '=== DOWNLOAD OFFICIAL SHIZUKU APK ==='\ncurl -fL --retry 2 --connect-timeout 20 \"$URL\" -o \"$FILE\"\necho '=== VERIFY FILE ==='\ntest -s \"$FILE\"\nfile \"$FILE\"\nls -lh \"$FILE\"\nsha256sum \"$FILE\"\necho '=== AVAILABLE INSTALL DESTINATION ==='\nif [ -d \"$HOME/storage/shared/Download\" ]; then\n  cp \"$FILE\" \"$HOME/storage/shared/Download/\"\n  echo \"$HOME/storage/shared/Download/$(basename \"$FILE\")\"\nelif [ -d \"/sdcard/Download\" ]; then\n  cp \"$FILE\" \"/sdcard/Download/\"\n  echo \"/sdcard/Download/$(basename \"$FILE\")\"\nelse\n  echo \"SHARED_DOWNLOAD_NOT_AVAILABLE; APK remains in $FILE\"\nfi\necho '=== DOWNLOAD COMPLETE ==='\n",
-  "completed_at": "2026-11-28T00:30:35.314935+00:00"
+  "timeout_seconds": 30,
+  "command": "set -e\necho '=== SHIZUKU PACKAGE CHECK ==='\n/system/bin/pm list packages 2>/dev/null | grep -i shizuku || true\necho '=== APK IN DOWNLOADS ==='\nls -lh \"$HOME/storage/shared/Download/shizuku-v13.6.0.r1086.2650830c-release.apk\" 2>/dev/null || true\necho '=== TERMUX BRIDGE DEVICE ==='\ngetprop ro.product.model; getprop ro.product.brand; getprop ro.build.version.release"
 }
