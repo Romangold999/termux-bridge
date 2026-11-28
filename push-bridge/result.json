@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-flashlight-on-191",
-  "sequence": 191,
+  "id": "20261129-atlas-flashlight-off-192",
+  "sequence": 192,
   "status": "completed",
-  "started_at": "2026-11-28T22:00:55.760697+00:00",
-  "finished_at": "2026-11-28T22:01:00.022719+00:00",
+  "started_at": "2026-11-28T22:01:29.605530+00:00",
+  "finished_at": "2026-11-28T22:01:33.659657+00:00",
   "exit_code": 0,
-  "stdout": "\n=== TORCH COMMAND RESULT ===\ntorch_on_command_sent\n",
+  "stdout": "\n=== TORCH OFF COMMAND RESULT ===\ntorch_off_command_sent\n",
   "stderr": "",
   "error": null
 }
