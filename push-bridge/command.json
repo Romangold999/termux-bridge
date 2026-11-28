@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-arm64-aapt2-smoke-220",
   "sequence": 220,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\necho '=== ARM64 AAPT2 SMOKE TEST ==='\naapt2 version\naapt2 help 2>&1 | head -12\necho '=== GRADLE EXECUTABLE ==='\ncommand -v gradle || true\ngradle --version 2>&1 | head -35\necho '=== CACHED GRADLE DISTRIBUTIONS ==='\nfind \"$HOME/.gradle/wrapper/dists\" -maxdepth 5 -type f -name gradle 2>/dev/null | head -20\necho '=== PROJECT GRADLE FILES ==='\ncd \"$HOME/freight-calculator-apk\" && cat settings.gradle && printf '\\n--- local.properties ---\\n' && cat local.properties\n"
+  "command": "set +e\necho '=== ARM64 AAPT2 SMOKE TEST ==='\naapt2 version\naapt2 help 2>&1 | head -12\necho '=== GRADLE EXECUTABLE ==='\ncommand -v gradle || true\ngradle --version 2>&1 | head -35\necho '=== CACHED GRADLE DISTRIBUTIONS ==='\nfind \"$HOME/.gradle/wrapper/dists\" -maxdepth 5 -type f -name gradle 2>/dev/null | head -20\necho '=== PROJECT GRADLE FILES ==='\ncd \"$HOME/freight-calculator-apk\" && cat settings.gradle && printf '\\n--- local.properties ---\\n' && cat local.properties\n",
+  "completed_at": "2026-11-28T22:44:13.995873+00:00"
 }
