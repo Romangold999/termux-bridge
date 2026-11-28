@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-html-diff-228",
-  "sequence": 228,
-  "status": "completed",
-  "started_at": "2026-11-28T23:07:12.943501+00:00",
-  "finished_at": "2026-11-28T23:07:13.091308+00:00",
-  "exit_code": 0,
-  "stdout": "=== DIFF ORIGINAL VS APK ASSET ===\n--- /storage/emulated/0/Download/Html/Грузоперевозки.html\t2025-03-06 19:48:31.491838331 +0300\n+++ app/src/main/assets/index.html\t2026-11-29 01:32:19.656140408 +0300\n@@ -4,8 +4,8 @@\n     <meta charset=\"UTF-8\">\n     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n     <title>Калькулятор тарифов с маршрутом</title>\n-    <link href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css\" rel=\"stylesheet\">\n-    <link rel=\"stylesheet\" href=\"https://unpkg.com/leaflet@1.7.1/dist/leaflet.css\" />\n+    <link href=\"bootstrap.min.css\" rel=\"stylesheet\">\n+    <link rel=\"stylesheet\" href=\"leaflet.css\" />\n     <style>\n         .clearable-input {\n             position: relative;\n@@ -96,10 +96,10 @@\n         </div>\n     </div>\n \n-    <script src=\"https://code.jquery.com/jquery-3.5.1.min.js\"></script>\n-    <script src=\"https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js\"></script>\n-    <script src=\"https://unpkg.com/leaflet@1.7.1/dist/leaflet.js\"></script>\n-    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js\"></script>\n+    <script src=\"jquery.min.js\"></script>\n+    <script src=\"bootstrap.min.js\"></script>\n+    <script src=\"leaflet.js\"></script>\n+    <script src=\"xlsx.full.min.js\"></script>\n     <script>\n         // Инициализация карты\n         let map;\n@@ -332,7 +332,7 @@\n                     const workbook = XLSX.utils.book_new();\n                     const worksheet = XLSX.utils.aoa_to_sheet([headers, ...data]);\n                     XLSX.utils.book_append_sheet(workbook, worksheet, 'Поездки');\n-                    XLSX.writeFile(workbook, 'trips.xlsx');\n+                    AndroidBridge.saveExcel(XLSX.write(workbook, {bookType: 'xlsx', type: 'base64'}), 'trips.xlsx');\n                 } else {\n                     alert('Нет данных для скачивания.');\n                 }\n=== ORIGINAL HTML STRUCTURE ===\nbytes 20477 lines 425\ntitle ['Калькулятор тарифов с маршрутом']\nids ['tariffForm', 'transportType', 'origin', 'destination', 'distance', 'weight', 'service', 'totalCost', 'details', 'saveTripBtn', 'map']\nfunctions ['initMap', 'clearMap', 'calculateDistance', 'clearInput', 'getSeasonCoefficient', 'saveTrip', 'viewTrips', 'clearTrips', 'downloadExcel', 'calculateCost']\nexternal refs ['https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css', 'https://unpkg.com/leaflet@1.7.1/dist/leaflet.css', 'https://code.jquery.com/jquery-3.5.1.min.js', 'https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js', 'https://unpkg.com/leaflet@1.7.1/dist/leaflet.js', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js']\n",
-  "stderr": "",
+  "id": "20261129-atlas-freight-ui-redesign-229",
+  "sequence": 229,
+  "status": "failed",
+  "started_at": "2026-11-28T23:09:31.813322+00:00",
+  "finished_at": "2026-11-28T23:09:31.990938+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Expected exactly one inline calculator script, found 0\n",
   "error": null
 }
