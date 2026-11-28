@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-rish-retest-188",
-  "sequence": 188,
-  "status": "failed",
-  "started_at": "2026-11-28T21:53:55.555649+00:00",
-  "finished_at": "2026-11-28T21:53:57.207908+00:00",
-  "exit_code": 1,
-  "stdout": "=== DEVICE ===\nTANK2\n=== RISH FILES ===\n-rwx------. 1 u0_a564 u0_a564   889 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish\n-r--------. 1 u0_a564 u0_a564 59672 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish_shizuku.dex\n=== SHIZUKU SHELL TEST ===\nServer is not running\n",
+  "id": "20261129-atlas-shizuku-live-recheck-189",
+  "sequence": 189,
+  "status": "completed",
+  "started_at": "2026-11-28T21:55:07.920263+00:00",
+  "finished_at": "2026-11-28T21:55:13.713539+00:00",
+  "exit_code": 0,
+  "stdout": "=== DEVICE ===\nTANK2\n=== SHIZUKU SHELL TEST ===\nuid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0\nshell\nTANK2\n",
   "stderr": "",
   "error": null
 }
