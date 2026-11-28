@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-icon-diagnose-224",
   "sequence": 224,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\necho '=== SOURCE MANIFEST ==='\nsed -n '1,240p' app/src/main/AndroidManifest.xml\necho '=== RESOURCE TREE ==='\nfind app/src/main/res -maxdepth 4 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort\necho '=== SOURCE TREE ==='\nfind app/src/main -maxdepth 5 -type f -printf '%p %s bytes\\n' | sort | head -100\necho '=== GENERATED RESOURCE SYMBOLS ==='\nfind app/build -type f -name R.txt -o -name public.txt | head -20\n"
+  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\necho '=== SOURCE MANIFEST ==='\nsed -n '1,240p' app/src/main/AndroidManifest.xml\necho '=== RESOURCE TREE ==='\nfind app/src/main/res -maxdepth 4 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort\necho '=== SOURCE TREE ==='\nfind app/src/main -maxdepth 5 -type f -printf '%p %s bytes\\n' | sort | head -100\necho '=== GENERATED RESOURCE SYMBOLS ==='\nfind app/build -type f -name R.txt -o -name public.txt | head -20\n",
+  "completed_at": "2026-11-28T22:49:10.919344+00:00"
 }
