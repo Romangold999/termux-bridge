@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-verify-shizuku-install-180",
-  "sequence": 180,
+  "id": "20261129-atlas-check-shizuku-runtime-181",
+  "sequence": 181,
   "status": "completed",
-  "started_at": "2026-11-28T21:29:24.979955+00:00",
-  "finished_at": "2026-11-28T21:29:25.212225+00:00",
+  "started_at": "2026-11-28T21:35:19.834751+00:00",
+  "finished_at": "2026-11-28T21:35:20.231909+00:00",
   "exit_code": 0,
-  "stdout": "=== SHIZUKU PACKAGE CHECK ===\npackage:moe.shizuku.privileged.api\n=== APK IN DOWNLOADS ===\n-rw-rw----. 1 u0_a208 media_rw 2.5M Nov 28 03:30 /data/data/com.termux/files/home/storage/shared/Download/shizuku-v13.6.0.r1086.2650830c-release.apk\n=== TERMUX BRIDGE DEVICE ===\nTANK2\n8849\n14\n",
+  "stdout": "=== DEVICE ===\nTANK2\n14\n=== SHIZUKU PACKAGE ===\npackage:moe.shizuku.privileged.api uid:10596\n=== SHIZUKU PROCESS ===\n=== SHIZUKU SERVICE REFERENCES ===\n=== RISH COMMAND ===\n=== WIRELESS DEBUGGING FLAGS ===\n=== ADB PAIRING PORTS ===\n",
   "stderr": "",
   "error": null
 }
