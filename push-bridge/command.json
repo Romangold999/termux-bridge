@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-install-rish-test-186",
   "sequence": 186,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -e\nSRC=\"$HOME/storage/shared/Download/Shizuku\"\nDEST=\"$PREFIX/bin\"\ntest -f \"$SRC/rish\"\ntest -f \"$SRC/rish_shizuku.dex\"\necho '=== SOURCE FILES ==='\nls -l \"$SRC/rish\" \"$SRC/rish_shizuku.dex\"\necho '=== RISH HEADER ==='\nsed -n '1,180p' \"$SRC/rish\"\necho '=== INSTALL ==='\ninstall -m 700 \"$SRC/rish\" \"$DEST/rish\"\ninstall -m 600 \"$SRC/rish_shizuku.dex\" \"$DEST/rish_shizuku.dex\"\necho '=== INSTALLED FILES ==='\nls -l \"$DEST/rish\" \"$DEST/rish_shizuku.dex\"\necho '=== RISH INVOCATION TEST ==='\n\"$DEST/rish\" -c 'id; whoami; getprop ro.product.model' 2>&1\n"
+  "command": "set -e\nSRC=\"$HOME/storage/shared/Download/Shizuku\"\nDEST=\"$PREFIX/bin\"\ntest -f \"$SRC/rish\"\ntest -f \"$SRC/rish_shizuku.dex\"\necho '=== SOURCE FILES ==='\nls -l \"$SRC/rish\" \"$SRC/rish_shizuku.dex\"\necho '=== RISH HEADER ==='\nsed -n '1,180p' \"$SRC/rish\"\necho '=== INSTALL ==='\ninstall -m 700 \"$SRC/rish\" \"$DEST/rish\"\ninstall -m 600 \"$SRC/rish_shizuku.dex\" \"$DEST/rish_shizuku.dex\"\necho '=== INSTALLED FILES ==='\nls -l \"$DEST/rish\" \"$DEST/rish_shizuku.dex\"\necho '=== RISH INVOCATION TEST ==='\n\"$DEST/rish\" -c 'id; whoami; getprop ro.product.model' 2>&1\n",
+  "completed_at": "2026-11-28T21:46:08.901871+00:00"
 }
