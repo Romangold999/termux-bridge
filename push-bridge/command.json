@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261129-atlas-freight-icon-diagnose-224",
   "sequence": 224,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
