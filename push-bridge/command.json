@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-max-find-contact-193",
   "sequence": 193,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\nprintf '%s\\n' '=== MAX PACKAGE MATCHES ==='\npm list packages 2>/dev/null | grep -iE 'max|oneme|mail\\.ru' | head -40 || true\nprintf '%s\\n' '=== UI AUTOMATION TOOL ==='\nls -l /system/bin/uiautomator 2>/dev/null || true\nprintf '%s\\n' '=== CURRENT FOREGROUND ==='\ndumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -5 || true\nprintf '%s\\n' '=== DISPLAY SIZE ==='\nwm size 2>/dev/null || true"
+  "command": "set -u\nprintf '%s\\n' '=== MAX PACKAGE MATCHES ==='\npm list packages 2>/dev/null | grep -iE 'max|oneme|mail\\.ru' | head -40 || true\nprintf '%s\\n' '=== UI AUTOMATION TOOL ==='\nls -l /system/bin/uiautomator 2>/dev/null || true\nprintf '%s\\n' '=== CURRENT FOREGROUND ==='\ndumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -5 || true\nprintf '%s\\n' '=== DISPLAY SIZE ==='\nwm size 2>/dev/null || true",
+  "completed_at": "2026-11-28T22:02:15.238172+00:00"
 }
