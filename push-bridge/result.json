@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-install-rish-test-186",
-  "sequence": 186,
+  "id": "20261129-atlas-configure-rish-test-187",
+  "sequence": 187,
   "status": "failed",
-  "started_at": "2026-11-28T21:46:07.401822+00:00",
-  "finished_at": "2026-11-28T21:46:08.901871+00:00",
+  "started_at": "2026-11-28T21:46:45.194834+00:00",
+  "finished_at": "2026-11-28T21:46:51.333817+00:00",
   "exit_code": 1,
-  "stdout": "=== SOURCE FILES ===\n-rw-rw----. 1 u0_a208 media_rw   882 Nov 29 00:43 /data/data/com.termux/files/home/storage/shared/Download/Shizuku/rish\n-rw-rw----. 1 u0_a208 media_rw 59672 Nov 29 00:43 /data/data/com.termux/files/home/storage/shared/Download/Shizuku/rish_shizuku.dex\n=== RISH HEADER ===\n#!/system/bin/sh\nBASEDIR=$(dirname \"$0\")\nDEX=\"$BASEDIR\"/rish_shizuku.dex\n\nif [ ! -f \"$DEX\" ]; then\n  echo \"Cannot find $DEX, please check the tutorial in Shizuku app\"\n  exit 1\nfi\n\nif [ $(getprop ro.build.version.sdk) -ge 34 ]; then\n  if [ -w $DEX ]; then\n    echo \"On Android 14+, app_process cannot load writable dex.\"\n    echo \"Attempting to remove the write permission...\"\n    chmod 400 $DEX\n  fi\n  if [ -w $DEX ]; then\n    echo \"Cannot remove the write permission of $DEX.\"\n    echo \"You can copy to file to terminal app's private directory (/data/data/<package>, so that remove write permission is possible\"\n    exit 1\n  fi\nfi\n\n# Replace \"PKG\" with the application id of your terminal app\n[ -z \"$RISH_APPLICATION_ID\" ] && export RISH_APPLICATION_ID=\"PKG\"\n/system/bin/app_process -Djava.class.path=\"$DEX\" /system/bin --nice-name=rish rikka.shizuku.shell.ShizukuShellLoader \"$@\"\n=== INSTALL ===\n=== INSTALLED FILES ===\n-rwx------. 1 u0_a564 u0_a564   882 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish\n-rw-------. 1 u0_a564 u0_a564 59672 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish_shizuku.dex\n=== RISH INVOCATION TEST ===\nOn Android 14+, app_process cannot load writable dex.\nAttempting to remove the write permission...\nRISH_APPLICATION_ID is not set, set this environment variable to the id of current application (package name)\n",
+  "stdout": "=== CONFIGURE TERMUX PACKAGE ID ===\n=== VERIFY CONFIGURATION ===\n24:[ -z \"$RISH_APPLICATION_ID\" ] && export RISH_APPLICATION_ID=\"com.termux\"\n-rwx------. 1 u0_a564 u0_a564   889 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish\n-r--------. 1 u0_a564 u0_a564 59672 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish_shizuku.dex\n=== RUN SHIZUKU SHELL ===\nRequest timeout. The connection between the current app (com.termux) and Shizuku app may be blocked by your system. Please disable all battery optimization features for both current app (com.termux) and Shizuku app.\n",
   "stderr": "",
   "error": null
 }
