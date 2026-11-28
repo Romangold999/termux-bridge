@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-verify-shizuku-install-180",
-  "sequence": 180,
-  "status": "acknowledged",
+  "id": "20261129-atlas-check-shizuku-runtime-181",
+  "sequence": 181,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "command": "set -e\necho '=== SHIZUKU PACKAGE CHECK ==='\n/system/bin/pm list packages 2>/dev/null | grep -i shizuku || true\necho '=== APK IN DOWNLOADS ==='\nls -lh \"$HOME/storage/shared/Download/shizuku-v13.6.0.r1086.2650830c-release.apk\" 2>/dev/null || true\necho '=== TERMUX BRIDGE DEVICE ==='\ngetprop ro.product.model; getprop ro.product.brand; getprop ro.build.version.release",
-  "completed_at": "2026-11-28T21:29:25.212225+00:00"
+  "timeout_seconds": 40,
+  "command": "set +e\necho '=== DEVICE ==='\ngetprop ro.product.model; getprop ro.build.version.release\necho '=== SHIZUKU PACKAGE ==='\n/system/bin/pm list packages -U 2>/dev/null | grep -i shizuku || true\necho '=== SHIZUKU PROCESS ==='\n/system/bin/ps -A 2>/dev/null | grep -i shizuku || true\necho '=== SHIZUKU SERVICE REFERENCES ==='\n/system/bin/dumpsys activity services 2>/dev/null | grep -i -C 2 shizuku | head -80 || true\necho '=== RISH COMMAND ==='\ncommand -v rish || true\nls -l \"$HOME\"/.local/bin/rish \"$PREFIX\"/bin/rish \"$HOME\"/rish 2>/dev/null || true\necho '=== WIRELESS DEBUGGING FLAGS ==='\n/system/bin/settings get global adb_wifi_enabled 2>/dev/null || true\n/system/bin/settings get global adb_enabled 2>/dev/null || true\necho '=== ADB PAIRING PORTS ==='\n/system/bin/settings get global adb_wifi_port 2>/dev/null || true\n"
 }
