@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261128-atlas-adb-readiness-178",
   "sequence": 178,
-  "status": "completed",
+  "status": "acknowledged",
   "approval": "not_required",
   "timeout_seconds": 45,
   "command": "set +e\necho '=== ADB DAEMON STATE ==='\ngetprop init.svc.adbd\ngetprop service.adb.tcp.port\ngetprop persist.adb.tcp.port\ngetprop sys.usb.config\ngetprop persist.sys.usb.config\necho '=== ADB DISCOVERY ==='\nadb devices -l 2>&1\nadb mdns services 2>&1\necho '=== COMMON ADB LISTENERS ==='\nss -ltn 2>&1 | grep -E ':(5555|37099|37100|5037)\\b' || echo 'NO_COMMON_ADB_LISTENERS'\necho '=== MACRODROID PACKAGE ==='\n/system/bin/pm path com.arlosoft.macrodroid 2>&1\n/system/bin/pm path com.arlosoft.macrodroid.connectivityhelper 2>&1\necho '=== SHIZUKU PACKAGE RECHECK ==='\n/system/bin/pm list packages 2>&1 | grep -i shizuku || echo 'NO_SHIZUKU_PACKAGE_FOUND'\necho '=== CHECK COMPLETE ==='\n",
