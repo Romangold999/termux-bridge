@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-configure-rish-test-187",
-  "sequence": 187,
+  "id": "20261129-atlas-rish-retest-188",
+  "sequence": 188,
   "status": "failed",
-  "started_at": "2026-11-28T21:46:45.194834+00:00",
-  "finished_at": "2026-11-28T21:46:51.333817+00:00",
+  "started_at": "2026-11-28T21:53:55.555649+00:00",
+  "finished_at": "2026-11-28T21:53:57.207908+00:00",
   "exit_code": 1,
-  "stdout": "=== CONFIGURE TERMUX PACKAGE ID ===\n=== VERIFY CONFIGURATION ===\n24:[ -z \"$RISH_APPLICATION_ID\" ] && export RISH_APPLICATION_ID=\"com.termux\"\n-rwx------. 1 u0_a564 u0_a564   889 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish\n-r--------. 1 u0_a564 u0_a564 59672 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish_shizuku.dex\n=== RUN SHIZUKU SHELL ===\nRequest timeout. The connection between the current app (com.termux) and Shizuku app may be blocked by your system. Please disable all battery optimization features for both current app (com.termux) and Shizuku app.\n",
+  "stdout": "=== DEVICE ===\nTANK2\n=== RISH FILES ===\n-rwx------. 1 u0_a564 u0_a564   889 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish\n-r--------. 1 u0_a564 u0_a564 59672 Nov 29 00:46 /data/data/com.termux/files/usr/bin/rish_shizuku.dex\n=== SHIZUKU SHELL TEST ===\nServer is not running\n",
   "stderr": "",
   "error": null
 }
