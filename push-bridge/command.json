@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261128-tank2-termux-api-check-176",
   "sequence": 176,
-  "status": "failed",
+  "status": "acknowledged",
   "approval": "not_required",
   "timeout_seconds": 40,
   "command": "set +e\necho '=== TERMUX API PACKAGE ==='\ncommand -v termux-battery-status termux-camera-info termux-sensor termux-location termux-clipboard-get termux-notification termux-wifi-connectioninfo\necho '=== INSTALLED TERMUX API DEBIAN PACKAGE ==='\ndpkg -s termux-api 2>&1 | head -n 18\necho '=== ANDROID COMPANION APP PACKAGE ==='\n/system/bin/pm list packages 2>&1 | grep -i 'termux.api' || true\necho '=== TERMUX API COMMAND FILES ==='\nls -1 \"$PREFIX/bin\"/termux-* 2>/dev/null | sed 's#^.*/##' | head -n 100\necho '=== BATTERY API TEST ==='\nif command -v termux-battery-status >/dev/null 2>&1; then termux-battery-status 2>&1; else echo 'termux-battery-status unavailable'; fi\necho '=== CAMERA API CAPABILITY TEST ==='\nif command -v termux-camera-info >/dev/null 2>&1; then termux-camera-info 2>&1; else echo 'termux-camera-info unavailable'; fi\necho '=== SENSOR API LIST TEST ==='\nif command -v termux-sensor >/dev/null 2>&1; then termux-sensor -l 2>&1 | head -n 80; else echo 'termux-sensor unavailable'; fi\necho '=== PYTHON ENVIRONMENT ==='\npython --version 2>&1\npython -m pip show termux-api termuxlib 2>&1\n",
