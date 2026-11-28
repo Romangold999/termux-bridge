@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-prepare-assets-213",
-  "sequence": 213,
-  "status": "completed",
-  "started_at": "2026-11-28T22:32:13.493343+00:00",
-  "finished_at": "2026-11-28T22:32:20.089588+00:00",
-  "exit_code": 0,
-  "stdout": "=== PROJECT DIR ===\napp/src/main/assets/bootstrap.min.css 160302 bytes\napp/src/main/assets/bootstrap.min.js 60044 bytes\napp/src/main/assets/index.html 20270 bytes\napp/src/main/assets/jquery.min.js 89476 bytes\napp/src/main/assets/leaflet.css 14272 bytes\napp/src/main/assets/leaflet.js 141941 bytes\napp/src/main/assets/xlsx.full.min.js 935844 bytes\n=== GRADLE DISTRIBUTIONS ===\n=== PLUGIN CACHE DETAILS ===\n/data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/8.10.1/a97f1a8bef72e53b21e438013e7c55ed2b86f457/gradle-8.10.1.pom\n/data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/8.10.1/44d8b3bdd859c27879942941c90e5832c8e204b9/gradle-8.10.1.module\n/data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/8.10.1/58f26d6d590fa540c92288235d86530c23e5a69b/gradle-8.10.1.jar\n=== LOCAL GRADLE ===\n/data/data/com.termux/files/usr/opt/gradle/bin/gradle\n=== PATCH CHECK ===\n7:    <link href=\"bootstrap.min.css\" rel=\"stylesheet\">\n8:    <link rel=\"stylesheet\" href=\"leaflet.css\" />\n99:    <script src=\"jquery.min.js\"></script>\n100:    <script src=\"bootstrap.min.js\"></script>\n101:    <script src=\"leaflet.js\"></script>\n102:    <script src=\"xlsx.full.min.js\"></script>\n335:                    AndroidBridge.saveExcel(XLSX.write(workbook, {bookType: 'xlsx', type: 'base64'}), 'trips.xlsx');\n",
-  "stderr": "",
+  "id": "20261129-atlas-freight-build-apk-214",
+  "sequence": 214,
+  "status": "failed",
+  "started_at": "2026-11-28T22:34:34.285722+00:00",
+  "finished_at": "2026-11-28T22:34:54.952438+00:00",
+  "exit_code": 1,
+  "stdout": "=== GRADLE BUILD (OFFLINE FIRST) ===\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nWarning: Unable to set daemon's environment variables to match the client because: \n  There is no native integration with this operating environment.\n  If the daemon was started with a significantly different environment from the client, and your build \n  relies on environment variables, you may experience unexpected behavior.\nDaemon will be stopped at the end of the build \n",
+  "stderr": "\nFAILURE: Build failed with an exception.\n\n* Where:\nBuild file '/data/data/com.termux/files/home/freight-calculator-apk/build.gradle' line: 1\n\n* What went wrong:\nPlugin [id: 'com.android.application', version: '8.10.1', apply: false] was not found in any of the following sources:\n\n- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)\n- Included Builds (No included builds contain this plugin)\n- Plugin Repositories (could not resolve plugin artifact 'com.android.application:com.android.application.gradle.plugin:8.10.1')\n  Searched in the following repositories:\n    Google\n    MavenRepo\n    Gradle Central Plugin Repository\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights from a Build Scan (powered by Develocity).\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 19s\n",
   "error": null
 }
