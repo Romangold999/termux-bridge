@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-check-shizuku-runtime-181",
   "sequence": 181,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 40,
-  "command": "set +e\necho '=== DEVICE ==='\ngetprop ro.product.model; getprop ro.build.version.release\necho '=== SHIZUKU PACKAGE ==='\n/system/bin/pm list packages -U 2>/dev/null | grep -i shizuku || true\necho '=== SHIZUKU PROCESS ==='\n/system/bin/ps -A 2>/dev/null | grep -i shizuku || true\necho '=== SHIZUKU SERVICE REFERENCES ==='\n/system/bin/dumpsys activity services 2>/dev/null | grep -i -C 2 shizuku | head -80 || true\necho '=== RISH COMMAND ==='\ncommand -v rish || true\nls -l \"$HOME\"/.local/bin/rish \"$PREFIX\"/bin/rish \"$HOME\"/rish 2>/dev/null || true\necho '=== WIRELESS DEBUGGING FLAGS ==='\n/system/bin/settings get global adb_wifi_enabled 2>/dev/null || true\n/system/bin/settings get global adb_enabled 2>/dev/null || true\necho '=== ADB PAIRING PORTS ==='\n/system/bin/settings get global adb_wifi_port 2>/dev/null || true\n"
+  "command": "set +e\necho '=== DEVICE ==='\ngetprop ro.product.model; getprop ro.build.version.release\necho '=== SHIZUKU PACKAGE ==='\n/system/bin/pm list packages -U 2>/dev/null | grep -i shizuku || true\necho '=== SHIZUKU PROCESS ==='\n/system/bin/ps -A 2>/dev/null | grep -i shizuku || true\necho '=== SHIZUKU SERVICE REFERENCES ==='\n/system/bin/dumpsys activity services 2>/dev/null | grep -i -C 2 shizuku | head -80 || true\necho '=== RISH COMMAND ==='\ncommand -v rish || true\nls -l \"$HOME\"/.local/bin/rish \"$PREFIX\"/bin/rish \"$HOME\"/rish 2>/dev/null || true\necho '=== WIRELESS DEBUGGING FLAGS ==='\n/system/bin/settings get global adb_wifi_enabled 2>/dev/null || true\n/system/bin/settings get global adb_enabled 2>/dev/null || true\necho '=== ADB PAIRING PORTS ==='\n/system/bin/settings get global adb_wifi_port 2>/dev/null || true\n",
+  "completed_at": "2026-11-28T21:35:20.231909+00:00"
 }
