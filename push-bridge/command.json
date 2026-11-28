@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-ui-audit-226",
-  "sequence": 226,
-  "status": "acknowledged",
+  "id": "20261129-atlas-freight-ui-source-review-227",
+  "sequence": 227,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\necho '=== PROJECT FILES ==='\nfind app/src/main -maxdepth 6 -type f -printf '%p %s bytes\\n' | sort\necho '=== MANIFEST ==='\ncat app/src/main/AndroidManifest.xml\necho '=== ACTIVITY ==='\nsed -n '1,260p' app/src/main/java/ru/atlas/freightcalculator/MainActivity.java\necho '=== ASSET HTML SUMMARY ==='\npython3 - <<'PY'\nfrom pathlib import Path\nimport re\nfor p in Path(\"app/src/main/assets\").rglob(\"*\"):\n    if p.is_file():\n        print(f\"ASSET {p} {p.stat().st_size} bytes\")\n        if p.suffix.lower() in (\".html\",\".htm\"):\n            s=p.read_text(errors=\"replace\")\n            print(\"TITLE:\", re.findall(r\"<title[^>]*>(.*?)</title>\",s,re.I|re.S)[:2])\n            print(\"HEADINGS:\", re.findall(r\"<h[1-6][^>]*>(.*?)</h[1-6]>\",s,re.I|re.S)[:30])\n            print(\"IDS:\", re.findall(r'\\bid=[\"\\']([^\"\\']+)',s)[:150])\n            print(\"BUTTONS:\", re.findall(r\"<button[^>]*>(.*?)</button>\",s,re.I|re.S)[:40])\n            print(\"INPUTS:\", re.findall(r\"<input[^>]*>\",s,re.I|re.S)[:80])\n            print(\"SELECTS:\", re.findall(r\"<select[^>]*>\",s,re.I|re.S)[:30])\n            print(\"FUNCTIONS:\", re.findall(r\"(?:function\\s+|const\\s+|let\\s+|var\\s+)([A-Za-z_$][\\w$]*)\\s*(?:=\\s*\\([^)]*\\)\\s*=>|\\([^)]*\\)\\s*\\{)\",s)[:100])\n            print(\"SCRIPTS:\", re.findall(r\"<script[^>]*>\",s,re.I)[:30])\n            print(\"STYLE COUNT:\",len(re.findall(r\"<style\",s,re.I)))\nPY\necho '=== BUILD CONFIG ==='\ncat app/build.gradle 2>/dev/null || cat app/build.gradle.kts\n",
-  "completed_at": "2026-11-28T23:05:59.422639+00:00"
+  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\necho '=== SOURCE FILE MATCH ==='\npython3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\nsrc=Path(\"/storage/emulated/0/Download/Html/Грузоперевозки.html\")\ndst=Path(\"app/src/main/assets/index.html\")\nfor p in (src,dst):\n if p.exists():\n  b=p.read_bytes()\n  print(p, \"bytes\",len(b),\"sha256\",hashlib.sha256(b).hexdigest())\n else: print(p,\"MISSING\")\nif src.exists() and dst.exists(): print(\"IDENTICAL:\",src.read_bytes()==dst.read_bytes())\nPY\necho '=== COMPLETE HTML SOURCE ==='\nnl -ba app/src/main/assets/index.html | sed -n '1,520p'\n"
 }
