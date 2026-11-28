@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261129-atlas-freight-build-online-215",
   "sequence": 215,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
