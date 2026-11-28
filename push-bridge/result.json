@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-atlas-download-shizuku-179",
-  "sequence": 179,
+  "id": "20261129-atlas-verify-shizuku-install-180",
+  "sequence": 180,
   "status": "completed",
-  "started_at": "2026-11-28T00:30:32.778977+00:00",
-  "finished_at": "2026-11-28T00:30:35.314935+00:00",
+  "started_at": "2026-11-28T21:29:24.979955+00:00",
+  "finished_at": "2026-11-28T21:29:25.212225+00:00",
   "exit_code": 0,
-  "stdout": "=== DOWNLOAD OFFICIAL SHIZUKU APK ===\n=== VERIFY FILE ===\n/data/data/com.termux/files/home/atlas/downloads/shizuku-v13.6.0.r1086.2650830c-release.apk: Android package (APK), with gradle app-metadata.properties, with APK Signing Block\n-rw-------. 1 u0_a564 u0_a564 2.5M Nov 28 03:30 /data/data/com.termux/files/home/atlas/downloads/shizuku-v13.6.0.r1086.2650830c-release.apk\n6e273ab0e991c4e79bc8b1bbb9b9dd739ccac1a8712a541a214078886b7b790f  /data/data/com.termux/files/home/atlas/downloads/shizuku-v13.6.0.r1086.2650830c-release.apk\n=== AVAILABLE INSTALL DESTINATION ===\n/data/data/com.termux/files/home/storage/shared/Download/shizuku-v13.6.0.r1086.2650830c-release.apk\n=== DOWNLOAD COMPLETE ===\n",
-  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0           00:01              0\n100  2.45M 100  2.45M   0      0  1.07M      0   00:02   00:02              0\n100  2.45M 100  2.45M   0      0  1.07M      0   00:02   00:02              0\n100  2.45M 100  2.45M   0      0  1.07M      0   00:02   00:02              0\n",
+  "stdout": "=== SHIZUKU PACKAGE CHECK ===\npackage:moe.shizuku.privileged.api\n=== APK IN DOWNLOADS ===\n-rw-rw----. 1 u0_a208 media_rw 2.5M Nov 28 03:30 /data/data/com.termux/files/home/storage/shared/Download/shizuku-v13.6.0.r1086.2650830c-release.apk\n=== TERMUX BRIDGE DEVICE ===\nTANK2\n8849\n14\n",
+  "stderr": "",
   "error": null
 }
