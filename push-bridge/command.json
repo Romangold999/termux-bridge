@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-max-paste-search-200",
   "sequence": 200,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set 'Андроник Крёстный'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 1\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nsleep 4\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 16000"
+  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set 'Андроник Крёстный'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 1\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nsleep 4\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 16000",
+  "completed_at": "2026-11-28T22:07:32.263705+00:00"
 }
