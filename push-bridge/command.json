@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-install-arm64-aapt2-219",
   "sequence": 219,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -e\necho '=== AAPT2 PACKAGE INFO ==='\napt-cache show aapt2 | head -35\necho '=== INSTALL ARM64 AAPT2 ==='\npkg install -y aapt2\necho '=== VERIFY ==='\ncommand -v aapt2\nfile \"$(command -v aapt2)\"\naapt2 version\necho '=== PROJECT CHECK ==='\ncd \"$HOME/freight-calculator-apk\"\nls -la\n"
+  "command": "set -e\necho '=== AAPT2 PACKAGE INFO ==='\napt-cache show aapt2 | head -35\necho '=== INSTALL ARM64 AAPT2 ==='\npkg install -y aapt2\necho '=== VERIFY ==='\ncommand -v aapt2\nfile \"$(command -v aapt2)\"\naapt2 version\necho '=== PROJECT CHECK ==='\ncd \"$HOME/freight-calculator-apk\"\nls -la\n",
+  "completed_at": "2026-11-28T22:43:33.382977+00:00"
 }
