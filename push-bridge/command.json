@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-max-search-firstname-clean-202",
-  "sequence": 202,
-  "status": "acknowledged",
+  "id": "20261129-atlas-max-app-resolution-203",
+  "sequence": 203,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\nrish -c 'input tap 984 188'\nsleep 1\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set 'Андроник'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 1\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nsleep 5\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 12000",
-  "completed_at": "2026-11-28T22:09:18.485676+00:00"
+  "command": "set -u\nprintf '%s\\n' '=== MAX PACKAGE DETAILS ==='\nrish -c 'pm list packages' | grep -iE 'max|oneme|mail\\.ru|vk' | head -80 || true\nprintf '%s\\n' '=== RESOLVE LAUNCHER ==='\nfor p in ru.oneme.app ru.oneme.android ru.mail.max com.vk.max; do echo \"--- $p\"; rish -c \"cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER $p\" 2>&1 | tail -5; done\nprintf '%s\\n' '=== CURRENT TOP ==='\nrish -c 'dumpsys activity activities' 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -5 || true"
 }
