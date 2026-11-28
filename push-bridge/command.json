@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-html-diff-228",
   "sequence": 228,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\necho '=== DIFF ORIGINAL VS APK ASSET ==='\ndiff -u \"/storage/emulated/0/Download/Html/Грузоперевозки.html\" \"app/src/main/assets/index.html\" | sed -n '1,260p' || true\necho '=== ORIGINAL HTML STRUCTURE ==='\npython3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path(\"/storage/emulated/0/Download/Html/Грузоперевозки.html\")\ns=p.read_text(errors=\"replace\")\nprint(\"bytes\",len(s.encode()),\"lines\",len(s.splitlines()))\nprint(\"title\",re.findall(r\"<title[^>]*>(.*?)</title>\",s,re.I|re.S))\nprint(\"ids\",re.findall(r'\\bid=[\"\\']([^\"\\']+)',s))\nprint(\"functions\",re.findall(r\"function\\s+([A-Za-z_$][\\w$]*)\\s*\\(\",s))\nprint(\"external refs\",re.findall(r\"(?:src|href)=[\\\"']([^\\\"']+)\",s))\nPY\n"
+  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\necho '=== DIFF ORIGINAL VS APK ASSET ==='\ndiff -u \"/storage/emulated/0/Download/Html/Грузоперевозки.html\" \"app/src/main/assets/index.html\" | sed -n '1,260p' || true\necho '=== ORIGINAL HTML STRUCTURE ==='\npython3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path(\"/storage/emulated/0/Download/Html/Грузоперевозки.html\")\ns=p.read_text(errors=\"replace\")\nprint(\"bytes\",len(s.encode()),\"lines\",len(s.splitlines()))\nprint(\"title\",re.findall(r\"<title[^>]*>(.*?)</title>\",s,re.I|re.S))\nprint(\"ids\",re.findall(r'\\bid=[\"\\']([^\"\\']+)',s))\nprint(\"functions\",re.findall(r\"function\\s+([A-Za-z_$][\\w$]*)\\s*\\(\",s))\nprint(\"external refs\",re.findall(r\"(?:src|href)=[\\\"']([^\\\"']+)\",s))\nPY\n",
+  "completed_at": "2026-11-28T23:07:13.091308+00:00"
 }
