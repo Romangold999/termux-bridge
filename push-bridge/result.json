@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-flashlight-off-192",
-  "sequence": 192,
+  "id": "20261129-atlas-max-find-contact-193",
+  "sequence": 193,
   "status": "completed",
-  "started_at": "2026-11-28T22:01:29.605530+00:00",
-  "finished_at": "2026-11-28T22:01:33.659657+00:00",
+  "started_at": "2026-11-28T22:02:15.092186+00:00",
+  "finished_at": "2026-11-28T22:02:15.238172+00:00",
   "exit_code": 0,
-  "stdout": "\n=== TORCH OFF COMMAND RESULT ===\ntorch_off_command_sent\n",
+  "stdout": "=== MAX PACKAGE MATCHES ===\npackage:ru.oneme.app\npackage:ru.maximoff.apktool\n=== UI AUTOMATION TOOL ===\n-rwxr-xr-x. 1 root shell 4173 Jan  1  2009 /system/bin/uiautomator\n=== CURRENT FOREGROUND ===\n=== DISPLAY SIZE ===\n",
   "stderr": "",
   "error": null
 }
