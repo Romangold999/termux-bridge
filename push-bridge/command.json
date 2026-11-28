@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-inspect-freight-html-210",
   "sequence": 210,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -u\nD=\"/storage/emulated/0/Download/Html\"\nfor f in \"$D/Грузоперевозки.html\" \"$D/Транспортный калькулятор.html\" \"$D/Транспортный калькулятор 2.html\" \"$D/транспортный калькулятор1.1.html\"; do\n  [ -f \"$f\" ] || continue\n  echo \"===== FILE: $f =====\"\n  wc -c \"$f\"\n  sha256sum \"$f\"\n  echo \"--- HEAD (first 100 lines) ---\"\n  sed -n '1,100p' \"$f\" | head -c 10000\n  echo\n  echo \"--- ASSETS/DEPENDENCIES ---\"\n  grep -Eoi '<(script|link)[^>]+>|<title>[^<]*</title>' \"$f\" | head -80\n  echo\ndone\n"
+  "command": "set -u\nD=\"/storage/emulated/0/Download/Html\"\nfor f in \"$D/Грузоперевозки.html\" \"$D/Транспортный калькулятор.html\" \"$D/Транспортный калькулятор 2.html\" \"$D/транспортный калькулятор1.1.html\"; do\n  [ -f \"$f\" ] || continue\n  echo \"===== FILE: $f =====\"\n  wc -c \"$f\"\n  sha256sum \"$f\"\n  echo \"--- HEAD (first 100 lines) ---\"\n  sed -n '1,100p' \"$f\" | head -c 10000\n  echo\n  echo \"--- ASSETS/DEPENDENCIES ---\"\n  grep -Eoi '<(script|link)[^>]+>|<title>[^<]*</title>' \"$f\" | head -80\n  echo\ndone\n",
+  "completed_at": "2026-11-28T22:29:22.938713+00:00"
 }
