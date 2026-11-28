@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-apk-final-inspect-223",
-  "sequence": 223,
+  "id": "20261129-atlas-freight-icon-diagnose-224",
+  "sequence": 224,
   "status": "completed",
-  "started_at": "2026-11-28T22:48:37.100698+00:00",
-  "finished_at": "2026-11-28T22:48:37.231997+00:00",
+  "started_at": "2026-11-28T22:49:10.764357+00:00",
+  "finished_at": "2026-11-28T22:49:10.919344+00:00",
   "exit_code": 0,
-  "stdout": "=== TERMUX AAPT BADGING ===\npackage: name='ru.atlas.freightcalculator' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'\nsdkVersion:'26'\ntargetSdkVersion:'35'\nuses-permission: name='android.permission.INTERNET'\n=== APK FILE DETAILS ===\npath=/storage/emulated/0/Download/Грузоперевозки.apk size=520813 bytes modified=2026-11-29 01:48:02.872140465 +0300\nd87a531aab096dbd262dfc2ab4f39e5d4fb85a3933385c1f52558f2ed5397733  /storage/emulated/0/Download/Грузоперевозки.apk\n=== PACKAGE CONTENTS ===\n      584  1981-01-01 01:01   classes.dex\n   160302  1981-01-01 01:01   assets/bootstrap.min.css\n    60044  1981-01-01 01:01   assets/bootstrap.min.js\n    20270  1981-01-01 01:01   assets/index.html\n    89476  1981-01-01 01:01   assets/jquery.min.js\n    14272  1981-01-01 01:01   assets/leaflet.css\n   141941  1981-01-01 01:01   assets/leaflet.js\n   935844  1981-01-01 01:01   assets/xlsx.full.min.js\n     2508  1981-01-01 01:01   AndroidManifest.xml\n       40  1981-01-01 01:01   resources.arsc\n",
-  "stderr": "11-29 01:48:37.153  4065  4065 W ResourceType: No known package when getting value for resource number 0x0108003d\nAndroidManifest.xml:13: error: ERROR getting 'android:icon' attribute: attribute value reference does not exist\n",
+  "stdout": "=== SOURCE MANIFEST ===\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n    <application android:allowBackup=\"true\" android:label=\"Грузоперевозки\"\n        android:icon=\"@android:drawable/ic_menu_directions\"\n        android:theme=\"@android:style/Theme.Material.Light.NoActionBar\"\n        android:usesCleartextTraffic=\"false\" android:supportsRtl=\"true\">\n        <activity android:name=\".MainActivity\"\n            android:configChanges=\"orientation|screenSize|keyboardHidden\"\n            android:exported=\"true\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.MAIN\" />\n                <category android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n=== RESOURCE TREE ===\n=== SOURCE TREE ===\napp/src/main/AndroidManifest.xml 843 bytes\napp/src/main/assets/bootstrap.min.css 160302 bytes\napp/src/main/assets/bootstrap.min.js 60044 bytes\napp/src/main/assets/index.html 20270 bytes\napp/src/main/assets/jquery.min.js 89476 bytes\napp/src/main/assets/leaflet.css 14272 bytes\napp/src/main/assets/leaflet.js 141941 bytes\napp/src/main/assets/xlsx.full.min.js 935844 bytes\napp/src/main/java/ru/atlas/freightcalculator/MainActivity.java 8214 bytes\n=== GENERATED RESOURCE SYMBOLS ===\napp/build/intermediates/runtime_symbol_list/debug/processDebugResources/R.txt\n",
+  "stderr": "",
   "error": null
 }
