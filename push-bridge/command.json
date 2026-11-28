@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-build-on-device-221",
   "sequence": 221,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set +e\ncd \"$HOME/freight-calculator-apk\" || exit 20\nP=\"$HOME/freight-calculator-apk/gradle.properties\"\nif ! grep -q '^android\\.aapt2FromMavenOverride=' \"$P\"; then\n  printf '\\nandroid.aapt2FromMavenOverride=%s\\n' \"$PREFIX/bin/aapt2\" >> \"$P\"\nfi\necho '=== GRADLE CONFIG ==='\ncat \"$P\"\necho '=== BUILD ON PHONE ==='\ngradle --no-daemon assembleDebug --stacktrace > \"$HOME/freight-build-arm64.log\" 2>&1\nRC=$?\necho \"GRADLE_EXIT=$RC\"\necho '=== BUILD LOG TAIL ==='\ntail -100 \"$HOME/freight-build-arm64.log\"\necho '=== APK OUTPUTS ==='\nfind app/build/outputs -type f -name '*.apk' -printf '%p %s bytes\\n' 2>/dev/null\nexit $RC\n"
+  "command": "set +e\ncd \"$HOME/freight-calculator-apk\" || exit 20\nP=\"$HOME/freight-calculator-apk/gradle.properties\"\nif ! grep -q '^android\\.aapt2FromMavenOverride=' \"$P\"; then\n  printf '\\nandroid.aapt2FromMavenOverride=%s\\n' \"$PREFIX/bin/aapt2\" >> \"$P\"\nfi\necho '=== GRADLE CONFIG ==='\ncat \"$P\"\necho '=== BUILD ON PHONE ==='\ngradle --no-daemon assembleDebug --stacktrace > \"$HOME/freight-build-arm64.log\" 2>&1\nRC=$?\necho \"GRADLE_EXIT=$RC\"\necho '=== BUILD LOG TAIL ==='\ntail -100 \"$HOME/freight-build-arm64.log\"\necho '=== APK OUTPUTS ==='\nfind app/build/outputs -type f -name '*.apk' -printf '%p %s bytes\\n' 2>/dev/null\nexit $RC\n",
+  "completed_at": "2026-11-28T22:45:49.060452+00:00"
 }
