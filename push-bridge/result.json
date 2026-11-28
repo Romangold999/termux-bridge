@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-apk-verify-copy-222",
-  "sequence": 222,
+  "id": "20261129-atlas-freight-apk-final-inspect-223",
+  "sequence": 223,
   "status": "completed",
-  "started_at": "2026-11-28T22:48:01.770818+00:00",
-  "finished_at": "2026-11-28T22:48:02.956579+00:00",
+  "started_at": "2026-11-28T22:48:37.100698+00:00",
+  "finished_at": "2026-11-28T22:48:37.231997+00:00",
   "exit_code": 0,
-  "stdout": "=== SIGNATURE VERIFICATION ===\nVerifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: c01eebb241c2b2ec1e290b719ef8dc37bb5a9628451d9670105feb2e661b399d\nSigner #1 certificate SHA-1 digest: e0b5624c718de78988bc513592d8eb007a25fcd7\nSigner #1 certificate MD5 digest: 707a1b3622d475a45f9c965d84d01e54\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: cc258d1c84e09e6cc32bede9baf73580cd16d2d61475d63a4ef1fddec6ce59dd\nSigner #1 public key SHA-1 digest: 5f0563195b5c14fed1514d43a5cb2ca18e252b0d\nSigner #1 public key MD5 digest: 73aa796c7410655e589f3d2bd50da271\n=== PACKAGE INFO ===\n=== COPY TO DOWNLOADS ===\n-rw-rw----. 1 u0_a208 media_rw 520813 Nov 29 01:48 /storage/emulated/0/Download/Грузоперевозки.apk\nd87a531aab096dbd262dfc2ab4f39e5d4fb85a3933385c1f52558f2ed5397733  /storage/emulated/0/Download/Грузоперевозки.apk\n=== APK ZIP INTEGRITY ===\n    testing: AndroidManifest.xml      OK\n    testing: resources.arsc           OK\nNo errors detected in compressed data of app/build/outputs/apk/debug/app-debug.apk.\n",
-  "stderr": "bash: line 10: /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/aapt: cannot execute binary file: Exec format error\n",
+  "stdout": "=== TERMUX AAPT BADGING ===\npackage: name='ru.atlas.freightcalculator' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'\nsdkVersion:'26'\ntargetSdkVersion:'35'\nuses-permission: name='android.permission.INTERNET'\n=== APK FILE DETAILS ===\npath=/storage/emulated/0/Download/Грузоперевозки.apk size=520813 bytes modified=2026-11-29 01:48:02.872140465 +0300\nd87a531aab096dbd262dfc2ab4f39e5d4fb85a3933385c1f52558f2ed5397733  /storage/emulated/0/Download/Грузоперевозки.apk\n=== PACKAGE CONTENTS ===\n      584  1981-01-01 01:01   classes.dex\n   160302  1981-01-01 01:01   assets/bootstrap.min.css\n    60044  1981-01-01 01:01   assets/bootstrap.min.js\n    20270  1981-01-01 01:01   assets/index.html\n    89476  1981-01-01 01:01   assets/jquery.min.js\n    14272  1981-01-01 01:01   assets/leaflet.css\n   141941  1981-01-01 01:01   assets/leaflet.js\n   935844  1981-01-01 01:01   assets/xlsx.full.min.js\n     2508  1981-01-01 01:01   AndroidManifest.xml\n       40  1981-01-01 01:01   resources.arsc\n",
+  "stderr": "11-29 01:48:37.153  4065  4065 W ResourceType: No known package when getting value for resource number 0x0108003d\nAndroidManifest.xml:13: error: ERROR getting 'android:icon' attribute: attribute value reference does not exist\n",
   "error": null
 }
