@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-max-compose-wave-208",
   "sequence": 208,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set '👋'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 2\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 10000"
+  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set '👋'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 2\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 10000",
+  "completed_at": "2026-11-28T22:14:54.117838+00:00"
 }
