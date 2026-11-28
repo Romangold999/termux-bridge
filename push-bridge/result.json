@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-ui-redesign-229",
-  "sequence": 229,
+  "id": "20261129-atlas-freight-ui-redesign-fix-230",
+  "sequence": 230,
   "status": "failed",
-  "started_at": "2026-11-28T23:09:31.813322+00:00",
-  "finished_at": "2026-11-28T23:09:31.990938+00:00",
+  "started_at": "2026-11-28T23:10:19.871215+00:00",
+  "finished_at": "2026-11-28T23:10:20.381138+00:00",
   "exit_code": 1,
-  "stdout": "",
-  "stderr": "Expected exactly one inline calculator script, found 0\n",
+  "stdout": "WROTE app/src/main/assets/index.html bytes 27993\nPRESERVED_INLINE_LOGIC_SHA256 2eda04c02a0e5049bf91486a55e8df5c3b7fe90ddb085d66310f5948f8d7c03f\nPRESERVED_FUNCTIONS ['initMap', 'clearMap', 'calculateDistance', 'clearInput', 'getSeasonCoefficient', 'saveTrip', 'viewTrips', 'clearTrips', 'downloadExcel', 'calculateCost']\n=== VERIFY ORIGINAL FILE UNCHANGED ===\n71ca2307684700e2f502d1e9903f683b179ce6f8eefcb85e631936e0d3bb5331  /storage/emulated/0/Download/Html/Грузоперевозки.html\n=== VERIFY CALCULATOR HOOKS ===\nid=\"destination\"\nid=\"details\"\nid=\"distance\"\nid=\"map\"\nid=\"origin\"\nid=\"saveTripBtn\"\nid=\"service\"\nid=\"tariffForm\"\nid=\"totalCost\"\nid=\"transportType\"\nid=\"weight\"\n=== VERIFY JS SYNTAX ===\ninline scripts: 2\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/pathlib/__init__.py\", line 809, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/pathlib/__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/freight-inline-0.js'\n",
   "error": null
 }
