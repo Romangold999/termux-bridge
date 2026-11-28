@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-analysis-211",
   "sequence": 211,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -u\nF=\"/storage/emulated/0/Download/Html/Грузоперевозки.html\"\necho '=== SELECTED HTML: SCRIPT AND FUNCTION MAP ==='\ngrep -nE '<script|</script>|function |async function |const .*=>|fetch\\(|indexedDB|localStorage|xlsx|leaflet|tile.openstreetmap|nominatim|router' \"$F\" | head -240\necho '=== HTML END ==='\ntail -n 180 \"$F\" | head -c 18000\necho\necho '=== BUILD TOOLS ==='\nprintf 'HOME=%s PREFIX=%s\\n' \"$HOME\" \"$PREFIX\"\ncommand -v java || true\njava -version 2>&1 | head -3 || true\ncommand -v gradle || true\ngradle --version 2>&1 | head -12 || true\nls -ld \"$HOME/android-sdk\" \"$HOME/android-sdk/platforms\" \"$HOME/.gradle/caches\" 2>/dev/null || true\nfind \"$HOME/android-sdk\" -maxdepth 2 -type d 2>/dev/null | head -40\n"
+  "command": "set -u\nF=\"/storage/emulated/0/Download/Html/Грузоперевозки.html\"\necho '=== SELECTED HTML: SCRIPT AND FUNCTION MAP ==='\ngrep -nE '<script|</script>|function |async function |const .*=>|fetch\\(|indexedDB|localStorage|xlsx|leaflet|tile.openstreetmap|nominatim|router' \"$F\" | head -240\necho '=== HTML END ==='\ntail -n 180 \"$F\" | head -c 18000\necho\necho '=== BUILD TOOLS ==='\nprintf 'HOME=%s PREFIX=%s\\n' \"$HOME\" \"$PREFIX\"\ncommand -v java || true\njava -version 2>&1 | head -3 || true\ncommand -v gradle || true\ngradle --version 2>&1 | head -12 || true\nls -ld \"$HOME/android-sdk\" \"$HOME/android-sdk/platforms\" \"$HOME/.gradle/caches\" 2>/dev/null || true\nfind \"$HOME/android-sdk\" -maxdepth 2 -type d 2>/dev/null | head -40\n",
+  "completed_at": "2026-11-28T22:30:25.888506+00:00"
 }
