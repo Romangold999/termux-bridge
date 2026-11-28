@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-open-max-194",
-  "sequence": 194,
-  "status": "acknowledged",
+  "id": "20261129-atlas-max-launch-shell-195",
+  "sequence": 195,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 75,
-  "command": "set -u\nprintf '%s\\n' '=== LAUNCH MAX ==='\nmonkey -p ru.oneme.app 1\nsleep 6\nprintf '%s\\n' '=== FOREGROUND ACTIVITY ==='\ndumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -8 || true\nprintf '%s\\n' '=== SCREEN UI TREE ==='\nuiautomator dump --compressed /sdcard/atlas-max-ui.xml >/dev/null 2>&1 || true\nif [ -f /sdcard/atlas-max-ui.xml ]; then cat /sdcard/atlas-max-ui.xml; else echo 'UI_DUMP_NOT_CREATED'; fi",
-  "completed_at": "2026-11-28T22:02:52.279768+00:00"
+  "timeout_seconds": 90,
+  "command": "set -u\nprintf '%s\\n' '=== RESOLVE MAX LAUNCHER ==='\nrish -c 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.oneme.app' 2>&1 || true\nprintf '%s\\n' '=== START MAX ==='\nrish -c 'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p ru.oneme.app' 2>&1 || true\nsleep 8\nprintf '%s\\n' '=== FOREGROUND ACTIVITY ==='\nrish -c 'dumpsys activity activities' 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -8 || true\nprintf '%s\\n' '=== DUMP VISIBLE UI ==='\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null || true"
 }
