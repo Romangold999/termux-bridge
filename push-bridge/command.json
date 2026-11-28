@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-freight-apk-final-inspect-223",
   "sequence": 223,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\nAPK=\"/storage/emulated/0/Download/Грузоперевозки.apk\"\ntest -s \"$APK\"\necho '=== TERMUX AAPT BADGING ==='\naapt dump badging \"$APK\" | head -25\necho '=== APK FILE DETAILS ==='\nstat -c 'path=%n size=%s bytes modified=%y' \"$APK\"\nsha256sum \"$APK\"\necho '=== PACKAGE CONTENTS ==='\nunzip -l \"$APK\" | grep -E 'assets/|classes.dex|AndroidManifest.xml|resources.arsc' | head -40\n"
+  "command": "set -e\nAPK=\"/storage/emulated/0/Download/Грузоперевозки.apk\"\ntest -s \"$APK\"\necho '=== TERMUX AAPT BADGING ==='\naapt dump badging \"$APK\" | head -25\necho '=== APK FILE DETAILS ==='\nstat -c 'path=%n size=%s bytes modified=%y' \"$APK\"\nsha256sum \"$APK\"\necho '=== PACKAGE CONTENTS ==='\nunzip -l \"$APK\" | grep -E 'assets/|classes.dex|AndroidManifest.xml|resources.arsc' | head -40\n",
+  "completed_at": "2026-11-28T22:48:37.231997+00:00"
 }
