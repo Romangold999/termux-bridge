@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261129-atlas-freight-arm64-aapt2-smoke-220",
   "sequence": 220,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
