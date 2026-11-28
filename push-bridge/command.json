@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261129-atlas-freight-arm64-aapt-toolchain-218",
   "sequence": 218,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
