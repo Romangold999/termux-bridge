@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-shizuku-capability-audit-190",
   "sequence": 190,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "RISH=\"$PREFIX/bin/rish\"\necho \"=== DEVICE AND IDENTITY ===\"\n\"$RISH\" -c 'getprop ro.product.model; getprop ro.build.version.release; id'\necho \"=== SYSTEM COMMAND AVAILABILITY ===\"\n\"$RISH\" -c 'for x in pm cmd settings appops dumpsys input am service; do command -v \"$x\" 2>/dev/null || echo \"$x: NOT_FOUND\"; done'\necho \"=== PACKAGE MANAGER READ TEST ===\"\n\"$RISH\" -c 'cmd package list packages 2>&1 | head -n 12'\necho \"=== SETTINGS READ TEST ===\"\n\"$RISH\" -c 'settings get global airplane_mode_on 2>&1; settings get system screen_brightness_mode 2>&1'\necho \"=== APP OPS READ HELP ===\"\n\"$RISH\" -c 'appops help 2>&1 | head -n 18'\necho \"=== DUMPSYS SERVICE LIST TEST ===\"\n\"$RISH\" -c 'dumpsys -l 2>&1 | head -n 25'\necho \"=== INPUT COMMAND HELP TEST ===\"\n\"$RISH\" -c 'input 2>&1 | head -n 18'\n"
+  "command": "RISH=\"$PREFIX/bin/rish\"\necho \"=== DEVICE AND IDENTITY ===\"\n\"$RISH\" -c 'getprop ro.product.model; getprop ro.build.version.release; id'\necho \"=== SYSTEM COMMAND AVAILABILITY ===\"\n\"$RISH\" -c 'for x in pm cmd settings appops dumpsys input am service; do command -v \"$x\" 2>/dev/null || echo \"$x: NOT_FOUND\"; done'\necho \"=== PACKAGE MANAGER READ TEST ===\"\n\"$RISH\" -c 'cmd package list packages 2>&1 | head -n 12'\necho \"=== SETTINGS READ TEST ===\"\n\"$RISH\" -c 'settings get global airplane_mode_on 2>&1; settings get system screen_brightness_mode 2>&1'\necho \"=== APP OPS READ HELP ===\"\n\"$RISH\" -c 'appops help 2>&1 | head -n 18'\necho \"=== DUMPSYS SERVICE LIST TEST ===\"\n\"$RISH\" -c 'dumpsys -l 2>&1 | head -n 25'\necho \"=== INPUT COMMAND HELP TEST ===\"\n\"$RISH\" -c 'input 2>&1 | head -n 18'\n",
+  "completed_at": "2026-11-28T21:57:16.766423+00:00"
 }
