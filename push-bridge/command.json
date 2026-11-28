@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-build-on-device-221",
-  "sequence": 221,
-  "status": "acknowledged",
+  "id": "20261129-atlas-freight-apk-verify-copy-222",
+  "sequence": 222,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 900,
-  "command": "set +e\ncd \"$HOME/freight-calculator-apk\" || exit 20\nP=\"$HOME/freight-calculator-apk/gradle.properties\"\nif ! grep -q '^android\\.aapt2FromMavenOverride=' \"$P\"; then\n  printf '\\nandroid.aapt2FromMavenOverride=%s\\n' \"$PREFIX/bin/aapt2\" >> \"$P\"\nfi\necho '=== GRADLE CONFIG ==='\ncat \"$P\"\necho '=== BUILD ON PHONE ==='\ngradle --no-daemon assembleDebug --stacktrace > \"$HOME/freight-build-arm64.log\" 2>&1\nRC=$?\necho \"GRADLE_EXIT=$RC\"\necho '=== BUILD LOG TAIL ==='\ntail -100 \"$HOME/freight-build-arm64.log\"\necho '=== APK OUTPUTS ==='\nfind app/build/outputs -type f -name '*.apk' -printf '%p %s bytes\\n' 2>/dev/null\nexit $RC\n",
-  "completed_at": "2026-11-28T22:45:49.060452+00:00"
+  "timeout_seconds": 180,
+  "command": "set -e\ncd \"$HOME/freight-calculator-apk\"\nAPK=\"app/build/outputs/apk/debug/app-debug.apk\"\ntest -s \"$APK\"\necho '=== SIGNATURE VERIFICATION ==='\nAPKSIGNER=\"$(find \"$HOME/android-sdk/build-tools\" -type f -name apksigner | sort -V | tail -1)\"\nif [ -x \"$APKSIGNER\" ]; then \"$APKSIGNER\" verify --verbose --print-certs \"$APK\"; else echo \"APKSIGNER_NOT_FOUND\"; exit 31; fi\necho '=== PACKAGE INFO ==='\nAAPT=\"$(find \"$HOME/android-sdk/build-tools\" -type f -name aapt | sort -V | tail -1)\"\n\"$AAPT\" dump badging \"$APK\" | head -20\necho '=== COPY TO DOWNLOADS ==='\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" \"/storage/emulated/0/Download/Грузоперевозки.apk\"\nls -l \"/storage/emulated/0/Download/Грузоперевозки.apk\"\nsha256sum \"/storage/emulated/0/Download/Грузоперевозки.apk\"\necho '=== APK ZIP INTEGRITY ==='\nunzip -t \"$APK\" | tail -3\n"
 }
