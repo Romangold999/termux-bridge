@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-max-inspect-chat-207",
-  "sequence": 207,
-  "status": "acknowledged",
+  "id": "20261129-atlas-max-compose-wave-208",
+  "sequence": 208,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 16000\nprintf '\\n=== FOCUSED APP ===\\n'\nrish -c 'dumpsys window' 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -5 || true",
-  "completed_at": "2026-11-28T22:14:00.341773+00:00"
+  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set '👋'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 2\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 10000"
 }
