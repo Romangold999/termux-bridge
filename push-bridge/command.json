@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-launch-max-204",
-  "sequence": 204,
-  "status": "acknowledged",
+  "id": "20261129-atlas-max-search-andranik-205",
+  "sequence": 205,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 75,
-  "command": "set -u\nrish -c 'am start -W --user 0 -n ru.oneme.app/one.me.android.MainActivity' 2>&1 || true\nsleep 8\nprintf '%s\\n' '=== TOP ACTIVITY ==='\nrish -c 'dumpsys activity activities' 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -6 || true\nprintf '%s\\n' '=== UI DUMP ==='\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 15000 || true",
-  "completed_at": "2026-11-28T22:11:52.422777+00:00"
+  "timeout_seconds": 60,
+  "command": "set -u\noldclip=\"$(termux-clipboard-get 2>/dev/null || true)\"\ntermux-clipboard-set 'Андраник'\nsleep 1\nrish -c 'input keyevent KEYCODE_PASTE'\nsleep 5\ntermux-clipboard-set \"$oldclip\" 2>/dev/null || true\nrish -c 'uiautomator dump --compressed /sdcard/atlas-max-ui.xml' >/dev/null 2>&1 || true\nrish -c 'cat /sdcard/atlas-max-ui.xml' 2>/dev/null | head -c 15000"
 }
