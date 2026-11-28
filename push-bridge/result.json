@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-shizuku-live-check-183",
-  "sequence": 183,
+  "id": "20261129-atlas-install-rish-inspect-184",
+  "sequence": 184,
   "status": "completed",
-  "started_at": "2026-11-28T21:39:34.512536+00:00",
-  "finished_at": "2026-11-28T21:39:35.246779+00:00",
+  "started_at": "2026-11-28T21:44:35.415251+00:00",
+  "finished_at": "2026-11-28T21:44:35.559624+00:00",
   "exit_code": 0,
-  "stdout": "=== DEVICE ===\nTANK2\n14\n=== SHIZUKU PACKAGE ===\npackage:moe.shizuku.privileged.api uid:10596\n=== PROCESSES ===\n=== SHIZUKU BINDER SERVICE ===\n=== SHIZUKU ACTIVITY SERVICES ===\n=== RISH FILES ===\n",
+  "stdout": "=== SOURCE DIRECTORY ===\nls: cannot access '/data/data/com.termux/files/home/storage/shared/Download/shizu': No such file or directory\n=== FILE TYPES ===\n/data/data/com.termux/files/home/storage/shared/Download/shizu/*: cannot open `/data/data/com.termux/files/home/storage/shared/Download/shizu/*' (No such file or directory)\n=== DESTINATION ===\ndrwx------. 2 u0_a564 u0_a564 3452 Nov 27 04:46 /data/data/com.termux/files/home/.local/bin\n",
   "stderr": "",
   "error": null
 }
