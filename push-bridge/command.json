@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261129-atlas-max-app-resolution-203",
   "sequence": 203,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u\nprintf '%s\\n' '=== MAX PACKAGE DETAILS ==='\nrish -c 'pm list packages' | grep -iE 'max|oneme|mail\\.ru|vk' | head -80 || true\nprintf '%s\\n' '=== RESOLVE LAUNCHER ==='\nfor p in ru.oneme.app ru.oneme.android ru.mail.max com.vk.max; do echo \"--- $p\"; rish -c \"cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER $p\" 2>&1 | tail -5; done\nprintf '%s\\n' '=== CURRENT TOP ==='\nrish -c 'dumpsys activity activities' 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -5 || true"
+  "command": "set -u\nprintf '%s\\n' '=== MAX PACKAGE DETAILS ==='\nrish -c 'pm list packages' | grep -iE 'max|oneme|mail\\.ru|vk' | head -80 || true\nprintf '%s\\n' '=== RESOLVE LAUNCHER ==='\nfor p in ru.oneme.app ru.oneme.android ru.mail.max com.vk.max; do echo \"--- $p\"; rish -c \"cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER $p\" 2>&1 | tail -5; done\nprintf '%s\\n' '=== CURRENT TOP ==='\nrish -c 'dumpsys activity activities' 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -5 || true",
+  "completed_at": "2026-11-28T22:11:02.368150+00:00"
 }
