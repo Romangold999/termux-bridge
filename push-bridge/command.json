@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-rish-retest-188",
-  "sequence": 188,
-  "status": "acknowledged",
+  "id": "20261129-atlas-shizuku-live-recheck-189",
+  "sequence": 189,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo \"=== DEVICE ===\"\ngetprop ro.product.model\necho \"=== RISH FILES ===\"\nls -l \"$PREFIX/bin/rish\" \"$PREFIX/bin/rish_shizuku.dex\"\necho \"=== SHIZUKU SHELL TEST ===\"\n\"$PREFIX/bin/rish\" -c 'id; whoami; getprop ro.product.model' 2>&1\n",
-  "completed_at": "2026-11-28T21:53:57.207908+00:00"
+  "command": "echo \"=== DEVICE ===\"\ngetprop ro.product.model\necho \"=== SHIZUKU SHELL TEST ===\"\n\"$PREFIX/bin/rish\" -c 'id; whoami; getprop ro.product.model' 2>&1\n"
 }
