@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-analysis-211",
-  "sequence": 211,
-  "status": "acknowledged",
+  "id": "20261129-atlas-freight-build-check-212",
+  "sequence": 212,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -u\nF=\"/storage/emulated/0/Download/Html/Грузоперевозки.html\"\necho '=== SELECTED HTML: SCRIPT AND FUNCTION MAP ==='\ngrep -nE '<script|</script>|function |async function |const .*=>|fetch\\(|indexedDB|localStorage|xlsx|leaflet|tile.openstreetmap|nominatim|router' \"$F\" | head -240\necho '=== HTML END ==='\ntail -n 180 \"$F\" | head -c 18000\necho\necho '=== BUILD TOOLS ==='\nprintf 'HOME=%s PREFIX=%s\\n' \"$HOME\" \"$PREFIX\"\ncommand -v java || true\njava -version 2>&1 | head -3 || true\ncommand -v gradle || true\ngradle --version 2>&1 | head -12 || true\nls -ld \"$HOME/android-sdk\" \"$HOME/android-sdk/platforms\" \"$HOME/.gradle/caches\" 2>/dev/null || true\nfind \"$HOME/android-sdk\" -maxdepth 2 -type d 2>/dev/null | head -40\n",
-  "completed_at": "2026-11-28T22:30:25.888506+00:00"
+  "command": "set -u\nF=\"/storage/emulated/0/Download/Html/Грузоперевозки.html\"\necho '=== DISTANCE + DATABASE LOGIC ==='\nsed -n '100,290p' \"$F\"\necho '=== GRADLE PLUGINS CACHED ==='\nfind \"$HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle\" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort\nfind \"$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin.android/org.jetbrains.kotlin.android.gradle.plugin\" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort\necho '=== SDK COMPONENTS ==='\nls \"$HOME/android-sdk/build-tools\"\nls \"$HOME/android-sdk/platforms\"\necho '=== NETWORK CHECK ==='\nfor u in https://code.jquery.com/jquery-3.5.1.min.js https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css https://unpkg.com/leaflet@1.7.1/dist/leaflet.js https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js; do\n  curl -L -s -o /dev/null -w '%{http_code} %{size_download} %{url_effective}\\n' --max-time 12 \"$u\" || true\ndone\n"
 }
