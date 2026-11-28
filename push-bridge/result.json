@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261128-atlas-adb-readiness-178",
-  "sequence": 178,
+  "id": "20261128-atlas-download-shizuku-179",
+  "sequence": 179,
   "status": "completed",
-  "started_at": "2026-11-28T00:27:49.406736+00:00",
-  "finished_at": "2026-11-28T00:27:49.824448+00:00",
+  "started_at": "2026-11-28T00:30:32.778977+00:00",
+  "finished_at": "2026-11-28T00:30:35.314935+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB DAEMON STATE ===\nstopped\n\n\nmtp\nnone\n=== ADB DISCOVERY ===\nList of devices attached\n\nadb: mdns is not supported by this version of adb.\n=== COMMON ADB LISTENERS ===\nNO_COMMON_ADB_LISTENERS\n=== MACRODROID PACKAGE ===\npackage:/data/app/~~IzMq7SxV968eCo07shIoNA==/com.arlosoft.macrodroid-h4RSWihZ7UHUXxaLVR7O6A==/base.apk\npackage:/data/app/~~HRH3E977_0RCeENLN9Ms0A==/com.arlosoft.macrodroid.connectivityhelper-Zg9uLB2gIMy9vFoUIdhPWg==/base.apk\n=== SHIZUKU PACKAGE RECHECK ===\nNO_SHIZUKU_PACKAGE_FOUND\n=== CHECK COMPLETE ===\n",
-  "stderr": "",
+  "stdout": "=== DOWNLOAD OFFICIAL SHIZUKU APK ===\n=== VERIFY FILE ===\n/data/data/com.termux/files/home/atlas/downloads/shizuku-v13.6.0.r1086.2650830c-release.apk: Android package (APK), with gradle app-metadata.properties, with APK Signing Block\n-rw-------. 1 u0_a564 u0_a564 2.5M Nov 28 03:30 /data/data/com.termux/files/home/atlas/downloads/shizuku-v13.6.0.r1086.2650830c-release.apk\n6e273ab0e991c4e79bc8b1bbb9b9dd739ccac1a8712a541a214078886b7b790f  /data/data/com.termux/files/home/atlas/downloads/shizuku-v13.6.0.r1086.2650830c-release.apk\n=== AVAILABLE INSTALL DESTINATION ===\n/data/data/com.termux/files/home/storage/shared/Download/shizuku-v13.6.0.r1086.2650830c-release.apk\n=== DOWNLOAD COMPLETE ===\n",
+  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0           00:01              0\n100  2.45M 100  2.45M   0      0  1.07M      0   00:02   00:02              0\n100  2.45M 100  2.45M   0      0  1.07M      0   00:02   00:02              0\n100  2.45M 100  2.45M   0      0  1.07M      0   00:02   00:02              0\n",
   "error": null
 }
