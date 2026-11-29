@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-atlas-sharp-full-adb-scan-238",
-  "sequence": 238,
+  "id": "20261130-atlas-sharp-adb-target-239",
+  "sequence": 239,
   "status": "completed",
-  "started_at": "2026-11-29T21:54:39.841234+00:00",
-  "finished_at": "2026-11-29T21:54:44.110494+00:00",
+  "started_at": "2026-11-29T21:55:35.436063+00:00",
+  "finished_at": "2026-11-29T21:55:36.183979+00:00",
   "exit_code": 0,
-  "stdout": "/data/data/com.termux/files/usr/bin/python3\n/data/data/com.termux/files/usr/bin/adb\nADB_PORT_5555_OPEN: 192.168.0.104\n=== ADB CONNECT ALL OPEN PORTS ===\n=== ADB DEVICES ===\nList of devices attached\n\n=== DEVICE IDENTITIES ===\n",
+  "stdout": "=== CONNECT 192.168.0.104:5555 ===\nconnected to 192.168.0.104:5555\nCONNECT_EXIT=0\n=== DEVICES ===\nList of devices attached\n192.168.0.104:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:9\n\n=== GET STATE ===\ndevice\nSTATE_EXIT=0\n=== IDENTIFICATION ===\nro.product.manufacturer=SHARP\nro.product.model=AQUOS_TVE19A\nro.product.device=sindang\nro.build.version.release=11\n",
   "stderr": "",
   "error": null
 }
