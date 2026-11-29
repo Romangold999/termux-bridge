@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-atlas-sharp-lan-discovery-237",
-  "sequence": 237,
-  "status": "failed",
-  "started_at": "2026-11-29T21:53:42.643844+00:00",
-  "finished_at": "2026-11-29T21:53:42.919047+00:00",
-  "exit_code": 1,
-  "stdout": "=== INTERFACES ===\nWarning: cannot open /proc/net/dev (Permission denied). Limited output.\nccmni0: flags=193<UP,RUNNING,NOARP>  mtu 1500\n        inet 12.100.81.158  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\nccmni1: flags=193<UP,RUNNING,NOARP>  mtu 1500\n        inet 10.136.171.72  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)\n\ntun0: flags=81<UP,POINTOPOINT,RUNNING>  mtu 1500\n        inet 26.26.26.1  netmask 255.255.255.252  destination 26.26.26.1\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 500  (UNSPEC)\n\nwlan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 192.168.0.105  netmask 255.255.255.0  broadcast 192.168.0.255\n        unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 3000  (UNSPEC)\n\n=== IP ADDR ===\nCannot bind netlink socket: Permission denied\n=== IP ROUTE ===\nCannot bind netlink socket: Permission denied\n=== DHCP PROPERTIES ===\nip=\ngateway=\nmask=\nserver=\ndns1=\ndns2=\n=== PROC ROUTE ===\ncat: /proc/net/route: Permission denied\n=== ARP TABLE ===\ncat: /proc/net/arp: Permission denied\n",
+  "id": "20261130-atlas-sharp-full-adb-scan-238",
+  "sequence": 238,
+  "status": "completed",
+  "started_at": "2026-11-29T21:54:39.841234+00:00",
+  "finished_at": "2026-11-29T21:54:44.110494+00:00",
+  "exit_code": 0,
+  "stdout": "/data/data/com.termux/files/usr/bin/python3\n/data/data/com.termux/files/usr/bin/adb\nADB_PORT_5555_OPEN: 192.168.0.104\n=== ADB CONNECT ALL OPEN PORTS ===\n=== ADB DEVICES ===\nList of devices attached\n\n=== DEVICE IDENTITIES ===\n",
   "stderr": "",
   "error": null
 }
