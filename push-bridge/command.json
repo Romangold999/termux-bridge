@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-atlas-sharp-adb-target-239",
   "sequence": 239,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\necho '=== CONNECT 192.168.0.104:5555 ==='\ntimeout 12 adb connect 192.168.0.104:5555 2>&1\nprintf 'CONNECT_EXIT=%s\\n' \"$?\"\necho '=== DEVICES ==='\nadb devices -l 2>&1\necho '=== GET STATE ==='\ntimeout 8 adb -s 192.168.0.104:5555 get-state 2>&1\nprintf 'STATE_EXIT=%s\\n' \"$?\"\necho '=== IDENTIFICATION ==='\nfor p in ro.product.manufacturer ro.product.model ro.product.device ro.build.version.release; do printf '%s=' \"$p\"; timeout 5 adb -s 192.168.0.104:5555 shell getprop \"$p\" 2>&1 | tr -d '\\r'; done\nexit 0"
+  "command": "set +e\necho '=== CONNECT 192.168.0.104:5555 ==='\ntimeout 12 adb connect 192.168.0.104:5555 2>&1\nprintf 'CONNECT_EXIT=%s\\n' \"$?\"\necho '=== DEVICES ==='\nadb devices -l 2>&1\necho '=== GET STATE ==='\ntimeout 8 adb -s 192.168.0.104:5555 get-state 2>&1\nprintf 'STATE_EXIT=%s\\n' \"$?\"\necho '=== IDENTIFICATION ==='\nfor p in ro.product.manufacturer ro.product.model ro.product.device ro.build.version.release; do printf '%s=' \"$p\"; timeout 5 adb -s 192.168.0.104:5555 shell getprop \"$p\" 2>&1 | tr -d '\\r'; done\nexit 0",
+  "completed_at": "2026-11-29T21:55:36.183979+00:00"
 }
