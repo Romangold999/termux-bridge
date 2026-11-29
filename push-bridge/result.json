@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261129-atlas-freight-ui-remove-duplicate-header-234",
-  "sequence": 234,
+  "id": "20261130-atlas-sharp-adb-check-235",
+  "sequence": 235,
   "status": "completed",
-  "started_at": "2026-11-28T23:15:09.827193+00:00",
-  "finished_at": "2026-11-28T23:15:54.428471+00:00",
+  "started_at": "2026-11-29T21:49:52.113954+00:00",
+  "finished_at": "2026-11-29T21:49:54.554297+00:00",
   "exit_code": 0,
-  "stdout": "HTML_CALLS_ANDROID_BRIDGE True\nHTML_CALLS_SAVE_EXCEL True\nNATIVE_HEADER_REMOVED True\nWEBVIEW_DARK True\n> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE\n> Task :app:processDebugJavaRes NO-SOURCE\n> Task :app:mergeDebugJavaResource UP-TO-DATE\n> Task :app:checkDebugDuplicateClasses UP-TO-DATE\n> Task :app:mergeExtDexDebug UP-TO-DATE\n> Task :app:mergeLibDexDebug UP-TO-DATE\n> Task :app:mergeDebugJniLibFolders UP-TO-DATE\n> Task :app:mergeDebugNativeLibs NO-SOURCE\n> Task :app:stripDebugDebugSymbols NO-SOURCE\n> Task :app:validateSigningDebug UP-TO-DATE\n> Task :app:writeDebugAppMetadata UP-TO-DATE\n> Task :app:writeDebugSigningConfigVersions UP-TO-DATE\n> Task :app:mergeProjectDexDebug\n> Task :app:packageDebug\n> Task :app:createDebugApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebug\n\n[Incubating] Problems report is available at: file:///data/data/com.termux/files/home/freight-calculator-apk/build/reports/problems/problems-report.html\n\nDeprecated Gradle features were used in this build, making it incompatible with Gradle 10.\n\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n\nFor more on this, please refer to https://docs.gradle.org/9.9.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n\nBUILD SUCCESSFUL in 43s\n32 actionable tasks: 4 executed, 28 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html\nVerifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n/storage/emulated/0/Download/Грузоперевозки-новый-интерфейс.apk 525719 bytes\na20b9a390a139df9be1fe17ce170fe39e82000c6b11b7f84239533a533c94024  /storage/emulated/0/Download/Грузоперевозки-новый-интерфейс.apk\n",
+  "stdout": "=== ADB BINARY ===\n/data/data/com.termux/files/usr/bin/adb\n=== CONNECT SHARP ===\nfailed to connect to '192.168.0.102:5555': Connection refused\n=== DEVICES ===\nList of devices attached\n\n=== SHARP IDENTITY ===\nerror: device '192.168.0.102:5555' not found\nSHARP_NOT_REACHABLE_OR_NOT_AUTHORIZED\n",
   "stderr": "",
   "error": null
 }
