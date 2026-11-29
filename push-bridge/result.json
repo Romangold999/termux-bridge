@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-atlas-sharp-adb-check-235",
-  "sequence": 235,
+  "id": "20261130-atlas-sharp-adb-check-236",
+  "sequence": 236,
   "status": "completed",
-  "started_at": "2026-11-29T21:49:52.113954+00:00",
-  "finished_at": "2026-11-29T21:49:54.554297+00:00",
+  "started_at": "2026-11-29T21:50:20.930617+00:00",
+  "finished_at": "2026-11-29T21:50:25.497641+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB BINARY ===\n/data/data/com.termux/files/usr/bin/adb\n=== CONNECT SHARP ===\nfailed to connect to '192.168.0.102:5555': Connection refused\n=== DEVICES ===\nList of devices attached\n\n=== SHARP IDENTITY ===\nerror: device '192.168.0.102:5555' not found\nSHARP_NOT_REACHABLE_OR_NOT_AUTHORIZED\n",
+  "stdout": "=== PHONE NETWORK ===\n=== ROUTES ===\n=== NEIGHBORS ===\n=== TEST .113 ===\nfailed to connect to '192.168.0.113:5555': No route to host\nList of devices attached\n\nerror: device '192.168.0.113:5555' not found\n",
   "stderr": "",
   "error": null
 }
