@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-atlas-sharp-lan-discovery-237",
-  "sequence": 237,
-  "status": "failed",
+  "id": "20261130-atlas-sharp-full-adb-scan-238",
+  "sequence": 238,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "set +e\necho '=== INTERFACES ==='\nifconfig 2>&1 | head -80\necho '=== IP ADDR ==='\nip addr 2>&1 | head -100\necho '=== IP ROUTE ==='\nip route 2>&1\n echo '=== DHCP PROPERTIES ==='\nfor k in ip gateway mask server dns1 dns2; do echo \"$k=$(getprop dhcp.wlan0.$k)\"; done\necho '=== PROC ROUTE ==='\ncat /proc/net/route 2>&1\necho '=== ARP TABLE ==='\ncat /proc/net/arp 2>&1",
-  "completed_at": "2026-11-29T21:53:42.919047+00:00"
+  "timeout_seconds": 150,
+  "command": "set +e\ncommand -v python3\ncommand -v adb\npython3 - <<'PY'\nimport socket, concurrent.futures\nprefix='192.168.0.'\ndef probe(i):\n ip=prefix+str(i); s=socket.socket(); s.settimeout(.45)\n try: s.connect((ip,5555)); s.close(); return ip\n except Exception: return None\nwith concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:\n found=sorted((x for x in ex.map(probe,range(1,255)) if x),key=lambda x:int(x.split('.')[-1]))\nprint('ADB_PORT_5555_OPEN:', ','.join(found) if found else 'NONE')\nopen('/data/data/com.termux/files/home/.sharp_adb_scan.txt','w').write('\\n'.join(found))\nPY\necho '=== ADB CONNECT ALL OPEN PORTS ==='\nif [ -s \"$HOME/.sharp_adb_scan.txt\" ]; then\n while IFS= read -r ip; do echo \"--- $ip ---\"; timeout 5 adb connect \"$ip:5555\" 2>&1; done < \"$HOME/.sharp_adb_scan.txt\"\nelse echo 'NO_OPEN_ADB_PORTS'; fi\nsleep 2\necho '=== ADB DEVICES ==='\nadb devices -l 2>&1\necho '=== DEVICE IDENTITIES ==='\nwhile IFS= read -r ip; do\n echo \"--- $ip ---\"\n adb -s \"$ip:5555\" get-state 2>&1\n if [ $? -eq 0 ]; then\n  echo \"MANUFACTURER=$(adb -s \"$ip:5555\" shell getprop ro.product.manufacturer 2>/dev/null | tr -d '\\r')\"\n  echo \"MODEL=$(adb -s \"$ip:5555\" shell getprop ro.product.model 2>/dev/null | tr -d '\\r')\"\n  echo \"DEVICE=$(adb -s \"$ip:5555\" shell getprop ro.product.device 2>/dev/null | tr -d '\\r')\"\n  echo \"ANDROID=$(adb -s \"$ip:5555\" shell getprop ro.build.version.release 2>/dev/null | tr -d '\\r')\"\n fi\ndone < \"$HOME/.sharp_adb_scan.txt\"\nexit 0"
 }
