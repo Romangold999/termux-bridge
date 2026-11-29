@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-atlas-sharp-lan-discovery-237",
   "sequence": 237,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== INTERFACES ==='\nifconfig 2>&1 | head -80\necho '=== IP ADDR ==='\nip addr 2>&1 | head -100\necho '=== IP ROUTE ==='\nip route 2>&1\n echo '=== DHCP PROPERTIES ==='\nfor k in ip gateway mask server dns1 dns2; do echo \"$k=$(getprop dhcp.wlan0.$k)\"; done\necho '=== PROC ROUTE ==='\ncat /proc/net/route 2>&1\necho '=== ARP TABLE ==='\ncat /proc/net/arp 2>&1"
+  "command": "set +e\necho '=== INTERFACES ==='\nifconfig 2>&1 | head -80\necho '=== IP ADDR ==='\nip addr 2>&1 | head -100\necho '=== IP ROUTE ==='\nip route 2>&1\n echo '=== DHCP PROPERTIES ==='\nfor k in ip gateway mask server dns1 dns2; do echo \"$k=$(getprop dhcp.wlan0.$k)\"; done\necho '=== PROC ROUTE ==='\ncat /proc/net/route 2>&1\necho '=== ARP TABLE ==='\ncat /proc/net/arp 2>&1",
+  "completed_at": "2026-11-29T21:53:42.919047+00:00"
 }
