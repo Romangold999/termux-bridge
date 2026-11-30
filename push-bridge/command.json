@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-find-santa-source-image-350",
   "sequence": 350,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
