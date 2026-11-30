@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-verify-santa-overlay-visible-332",
   "sequence": 332,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
