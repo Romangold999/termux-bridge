@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-test-santa-overlay-and-snow-271",
   "sequence": 271,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== OPEN SHARP HOME ==='\n\"$ADB\" -s \"$TARGET\" shell am start -a android.intent.action.MAIN -c android.intent.category.HOME\nsleep 4\necho '=== SANTA APP PROCESS ==='\n\"$ADB\" -s \"$TARGET\" shell pidof ru.romgold.santaoverlay || true\necho '=== OVERLAY WINDOWS ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys window | grep -i -E 'santa|application.*overlay|system_alert' | tail -n 30 || true\necho '=== ACCESSIBILITY SERVICE ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys accessibility | grep -A5 -B2 -E 'SantaAccessibilityService|ru.romgold.santaoverlay' | head -n 40 || true\necho '=== RECENT SANTA LOGS ==='\n\"$ADB\" -s \"$TARGET\" logcat -d -t 1200 | grep -i -E 'SantaOverlay|SantaAccessibility|ru.romgold.santaoverlay|FATAL EXCEPTION' | tail -n 100 || true\necho '=== SNOW IMPLEMENTATION SOURCE ==='\nsed -n '1,280p' \"$HOME/santa-overlay-tv/app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\"\n",
   "approval": "approved",
