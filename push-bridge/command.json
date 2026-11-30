@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-preview-fullsize-santa-305",
   "sequence": 305,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nP=/sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png\nprintf '%s\\n' '=== ORIGINAL PNG TECHNICAL INFO ==='\nfile \"$P\"\nffprobe -v error -show_entries stream=width,height,pix_fmt,color_space,color_transfer,color_primaries -of default=nw=1 \"$P\"\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=600:900:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 4 /sdcard/Download/santa_original_preview.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_original_preview.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY"
+  "command": "set -e\nP=/sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png\nprintf '%s\\n' '=== ORIGINAL PNG TECHNICAL INFO ==='\nfile \"$P\"\nffprobe -v error -show_entries stream=width,height,pix_fmt,color_space,color_transfer,color_primaries -of default=nw=1 \"$P\"\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=600:900:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 4 /sdcard/Download/santa_original_preview.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_original_preview.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY",
+  "completed_at": "2026-11-30T18:59:22.852432+00:00"
 }
