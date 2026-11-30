@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261201-review-santa-photo-options-370",
   "sequence": 370,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
