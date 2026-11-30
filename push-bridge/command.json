@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-santa-live-diagnostics-273",
   "sequence": 273,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -e\nADB=\"$(command -v adb)\"; T=192.168.0.104:5555\necho '=== SERVICE STATE ==='\n\"$ADB\" -s \"$T\" shell dumpsys accessibility | sed -n '/Bound services:/,/Pending events:/p' | head -n 100\necho '=== WINDOW FOCUS ==='\n\"$ADB\" -s \"$T\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|Santa transparent overlay|mOwnerUid=10157' | head -n 30\necho '=== APP PROCESS AND ACTIVITY ==='\n\"$ADB\" -s \"$T\" shell dumpsys activity processes | grep -A5 -B2 'ru.romgold.santaoverlay' | head -n 40 || true\necho '=== ACCESSIBILITY EVENTS / CRASHES ==='\n\"$ADB\" -s \"$T\" logcat -d -t 3000 | grep -i -E 'AccessibilityManagerService|SantaAccessibility|SantaOverlay|TYPE_WINDOW_STATE_CHANGED|FATAL EXCEPTION|WindowManager.*10157' | tail -n 120 || true\necho '=== PROJECT BUILD FILES ==='\nfind . -maxdepth 3 -type f | sort | head -n 80\necho '=== GRADLE CONFIG ==='\nfor f in settings.gradle settings.gradle.kts build.gradle build.gradle.kts app/build.gradle app/build.gradle.kts gradle.properties; do [ ! -f \"$f\" ] || { echo \"--- $f\"; sed -n '1,200p' \"$f\"; }; done\n",
   "approval": "approved",
