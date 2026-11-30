@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-fix-santa-preview-visible-image-318",
   "sequence": 318,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
