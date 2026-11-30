@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-check-atlas-build-progress-396",
-  "sequence": 396,
+  "id": "20261201-check-atlas-build-progress-397",
+  "sequence": 397,
   "status": "completed",
-  "started_at": "2026-11-30T23:34:57.141394+00:00",
-  "finished_at": "2026-11-30T23:34:57.334833+00:00",
+  "started_at": "2026-11-30T23:37:33.108488+00:00",
+  "finished_at": "2026-11-30T23:37:33.225609+00:00",
   "exit_code": 0,
-  "stdout": "TIME=2026-12-01T02:34:57+03:00\nPID=4431\nPROCESS=RUNNING\nPROGRESS=PAGE 9/250\nPAGES=8\nLOG_TAIL:\n=== MAIN MANUAL OCR: 250 PAGES ===\nDetected 4 diacritics\nMANIFEST:\n",
+  "stdout": "TIME=2026-12-01T02:37:33+03:00\nPROCESS=RUNNING\nPROGRESS=PAGE 31/250\nPAGES=30\nLOG_TAIL:\nSyntax Error: Missing language pack for 'Adobe-GB1' mapping\nSyntax Error: Unknown font tag 'C0_0'\nSyntax Error (3501940): No font in show\nSyntax Error: Missing language pack for 'Adobe-Japan1' mapping\nSyntax Error: Unknown font tag 'C0_0'\nSyntax Error (3656992): No font in show\nSyntax Error: Unknown font tag 'C0_0'\nSyntax Error (3657179): No font in show\nSyntax Error: Unknown font tag 'C0_0'\nSyntax Error (3657202): No font in show\nSyntax Error: Unknown font tag 'C0_0'\nSyntax Error (3657229): No font in show\nSyntax Error: Missing language pack for 'Adobe-GB1' mapping\nSyntax Error: Unknown font tag 'C0_0'\nSyntax Error (4086726): No font in show\nOUTPUT_FILES:\ntotal 131K\n-rw-------. 1 u0_a564 u0_a564    5 Dec  1 02:34 build.pid\n-rwx------. 1 u0_a564 u0_a564 1.8K Dec  1 02:34 build.sh\ndrwx------. 2 u0_a564 u0_a564 3.4K Dec  1 02:34 logs\ndrwx------. 2 u0_a564 u0_a564 3.4K Dec  1 02:37 main_pages\n-rw-------. 1 u0_a564 u0_a564 112K Dec  1 02:37 page_render.png\n-rw-------. 1 u0_a564 u0_a564   12 Dec  1 02:37 progress.txt\n",
   "stderr": "",
   "error": null
 }
