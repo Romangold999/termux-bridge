@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-snake-apk-env-inspect-243",
-  "sequence": 243,
-  "status": "acknowledged",
+  "id": "20261130-snake-apk-build-inspect-244",
+  "sequence": 244,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -e\nprintf 'HOME=%s\\n' \"$HOME\"\nprintf '\\n--- tools ---\\n'\nfor x in java javac gradle aapt apksigner adb python node; do printf '%-12s' \"$x\"; command -v \"$x\" || true; done\nprintf '\\n--- likely project dirs ---\\n'\nfor d in \"$HOME/freight-calculator-apk\" \"$HOME\"/Android \"$HOME\"/projects \"$HOME\"/snake-game-apk; do [ ! -e \"$d\" ] || ls -ld \"$d\"; done\nprintf '\\n--- SDK env ---\\n'\nprintf 'ANDROID_HOME=%s\\nANDROID_SDK_ROOT=%s\\n' \"${ANDROID_HOME:-}\" \"${ANDROID_SDK_ROOT:-}\"\nprintf '\\n--- storage ---\\n'\ndf -h \"$HOME\" | tail -1\n",
-  "completed_at": "2026-11-30T12:53:43.491964+00:00"
+  "command": "set -e\nprintf '%s\\n' '--- SDK platforms ---'\nls -1 \"$ANDROID_HOME/platforms\" 2>/dev/null || true\nprintf '%s\\n' '--- build tools ---'\nls -1 \"$ANDROID_HOME/build-tools\" 2>/dev/null || true\nprintf '%s\\n' '--- freight project gradle files (read only) ---'\nfor f in \"$HOME/freight-calculator-apk/settings.gradle\" \"$HOME/freight-calculator-apk/build.gradle\" \"$HOME/freight-calculator-apk/app/build.gradle\" \"$HOME/freight-calculator-apk/gradle/wrapper/gradle-wrapper.properties\"; do if [ -f \"$f\" ]; then echo \"### $f\"; sed -n '1,180p' \"$f\"; fi; done\nprintf '%s\\n' '--- gradle ---'\ngradle --version | head -12\n"
 }
