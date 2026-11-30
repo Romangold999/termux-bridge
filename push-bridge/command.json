@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261201-find-santa-animation-assets-365",
   "sequence": 365,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
