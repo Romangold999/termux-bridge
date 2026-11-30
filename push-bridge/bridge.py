@@ -124,12 +124,24 @@ def finish(c,commit):
  if any(x.get("id")==jid for x in j["items"]):log("Duplicate ignored "+jid);return
  j["active"]={"id":jid,"sequence":c["sequence"],"status":"running","started_at":started};savejournal(j);log("Executing #"+str(c["sequence"])+" "+jid)
  status="completed";rc=1;out="";err="";error=None
+ p=None
  try:
-  p=subprocess.run(["bash","-lc",c["command"]],cwd=os.path.expanduser("~"),capture_output=True,text=True,timeout=c["timeout_seconds"])
-  rc=p.returncode;status="completed" if rc==0 else "failed";out=p.stdout[-100000:];err=p.stderr[-100000:]
- except subprocess.TimeoutExpired as e:
-  status="timeout";rc=124;out=str(e.stdout or "")[-100000:];err=str(e.stderr or "")[-100000:];error="Timeout after "+str(c["timeout_seconds"])+" seconds"
- except Exception as e:status="error";error=type(e).__name__+": "+str(e)[:1000]
+  p=subprocess.Popen(["bash","-lc",c["command"]],cwd=os.path.expanduser("~"),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+  try:
+   out,err=p.communicate(timeout=c["timeout_seconds"])
+   rc=p.returncode;status="completed" if rc==0 else "failed"
+  except subprocess.TimeoutExpired:
+   status="timeout";rc=124;error="Timeout after "+str(c["timeout_seconds"])+" seconds; process group terminated"
+   try:os.killpg(p.pid,signal.SIGTERM)
+   except ProcessLookupError:pass
+   try:out,err=p.communicate(timeout=10)
+   except subprocess.TimeoutExpired:
+    try:os.killpg(p.pid,signal.SIGKILL)
+    except ProcessLookupError:pass
+    out,err=p.communicate()
+  out=(out or "")[-100000:];err=(err or "")[-100000:]
+ except Exception as e:
+  status="error";rc=1;out="";err="";error=type(e).__name__+": "+str(e)[:1000]
  ended=datetime.now(timezone.utc).isoformat()
  result={"version":1,"id":jid,"sequence":c["sequence"],"status":status,"started_at":started,"finished_at":ended,"exit_code":rc,"stdout":out,"stderr":err,"error":error}
  try:
