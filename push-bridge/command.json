@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-find-santa-animation-assets-365",
-  "sequence": 365,
-  "status": "acknowledged",
+  "id": "20261201-inspect-santa-overlay-project-366",
+  "sequence": 366,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -u\necho '=== TERMUX ==='\npwd\necho '=== HOME DIRECTORIES ==='\nls -la \"$HOME\" | head -60\necho '=== MATCHING PROJECT FILES ==='\nfind \"$HOME\" /storage/emulated/0/Download /storage/emulated/0/Pictures /storage/emulated/0/DCIM -maxdepth 6 -type f \\( -iname '*santa*' -o -iname '*ded*moroz*' -o -iname '*moroz*' -o -iname '*novogod*' -o -iname '*sneg*' -o -iname '*overlay*' \\) 2>/dev/null | head -120\necho '=== LIKELY PROJECT DIRECTORIES ==='\nfind \"$HOME\" -maxdepth 4 -type d \\( -iname '*santa*' -o -iname '*overlay*' -o -iname '*christmas*' -o -iname '*newyear*' -o -iname '*novogod*' \\) 2>/dev/null | head -80\necho '=== ADB TARGET ==='\ncommand -v adb >/dev/null 2>&1 && adb devices -l || echo 'adb not installed'\n",
-  "completed_at": "2026-11-30T22:04:36.349306+00:00"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== PROJECT ROOT ==='\npwd\nls -la\necho '=== GIT STATUS ==='\ngit status --short --branch 2>/dev/null || true\necho '=== PROJECT FILES ==='\nfind . -maxdepth 4 -type f | sort | head -180\necho '=== README / NOTES ==='\nfor f in README.md README_RU.md NOTES.md TODO.md; do\n  if [ -f \"$f\" ]; then echo \"--- $f ---\"; sed -n '1,220p' \"$f\"; fi\ndone\necho '=== GIF / VIDEO ASSETS ==='\nfind . -type f \\( -iname '*.gif' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.png' -o -iname '*.jpg' \\) -printf '%p %s bytes\\n' 2>/dev/null | sort | head -120\necho '=== BUILD / ANIMATION SOURCE REFERENCES ==='\ngrep -RInE 'santa_wave|Santa_wave|animation|gif|frames|wave' --exclude-dir=.git --exclude='*.png' --exclude='*.jpg' --exclude='*.gif' . 2>/dev/null | head -180\n"
 }
