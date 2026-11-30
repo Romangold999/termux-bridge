@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-locate-gradle-wrapper-build-gif-338",
   "sequence": 338,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
