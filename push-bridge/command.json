@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-extract-santa-frame-previews-and-border-pixels-343",
   "sequence": 343,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\nVIDEO=/storage/emulated/0/Download/Santa_wave_preview_slow.mp4\nmkdir -p /storage/emulated/0/Download/santa_ai_samples/frames\nfor n in 0 15 30 45 60; do ffmpeg -y -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,$n),scale=256:384\" -frames:v 1 -q:v 3 \"/storage/emulated/0/Download/santa_ai_samples/frames/frame_$n.jpg\"; done\necho '--- FRAME FILES ---'\nls -lh /storage/emulated/0/Download/santa_ai_samples/frames\nfor xy in '0:0' '256:0' '510:0' '0:384' '510:384' '0:766' '256:766' '510:766'; do x=${xy%:*}; y=${xy#*:}; printf \"$xy \"; ffmpeg -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,0),crop=2:2:$x:$y,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1; done\necho '--- CENTER / SUBJECT SAMPLE BLOCKS ---'\nfor xy in '256:100' '256:300' '100:300' '400:300' '256:600'; do x=${xy%:*}; y=${xy#*:}; printf \"$xy \"; ffmpeg -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,0),crop=2:2:$x:$y,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1; done\n"
+  "command": "set -e\nVIDEO=/storage/emulated/0/Download/Santa_wave_preview_slow.mp4\nmkdir -p /storage/emulated/0/Download/santa_ai_samples/frames\nfor n in 0 15 30 45 60; do ffmpeg -y -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,$n),scale=256:384\" -frames:v 1 -q:v 3 \"/storage/emulated/0/Download/santa_ai_samples/frames/frame_$n.jpg\"; done\necho '--- FRAME FILES ---'\nls -lh /storage/emulated/0/Download/santa_ai_samples/frames\nfor xy in '0:0' '256:0' '510:0' '0:384' '510:384' '0:766' '256:766' '510:766'; do x=${xy%:*}; y=${xy#*:}; printf \"$xy \"; ffmpeg -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,0),crop=2:2:$x:$y,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1; done\necho '--- CENTER / SUBJECT SAMPLE BLOCKS ---'\nfor xy in '256:100' '256:300' '100:300' '400:300' '256:600'; do x=${xy%:*}; y=${xy#*:}; printf \"$xy \"; ffmpeg -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,0),crop=2:2:$x:$y,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1; done\n",
+  "completed_at": "2026-11-30T20:17:24.225093+00:00"
 }
