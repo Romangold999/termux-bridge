@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-encode-frame-for-visual-matte-review-344",
   "sequence": 344,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/frames/frame_0.jpg\n"
+  "command": "set -e\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/frames/frame_0.jpg\n",
+  "completed_at": "2026-11-30T20:18:07.175265+00:00"
 }
