@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-alice-santa-animation-323",
   "sequence": 323,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
