@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-preview-santa-original-without-pillow-314",
   "sequence": 314,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nP=app/src/main/res/drawable-nodpi/santa_photo.png\necho '=== ALPHA CHANNEL RANGE ==='\nffmpeg -hide_banner -loglevel info -i \"$P\" -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== ALPHA PNG PREVIEW ==='\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=512:768:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 3 /sdcard/Download/santa_photo_source_preview.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_source_preview.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY\necho '=== AVAILABLE IMAGE TOOLS ==='\ncommand -v magick || true; command -v convert || true; command -v identify || true; command -v opencv_version || true"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nP=app/src/main/res/drawable-nodpi/santa_photo.png\necho '=== ALPHA CHANNEL RANGE ==='\nffmpeg -hide_banner -loglevel info -i \"$P\" -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== ALPHA PNG PREVIEW ==='\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=512:768:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 3 /sdcard/Download/santa_photo_source_preview.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_source_preview.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY\necho '=== AVAILABLE IMAGE TOOLS ==='\ncommand -v magick || true; command -v convert || true; command -v identify || true; command -v opencv_version || true",
+  "completed_at": "2026-11-30T19:15:29.473127+00:00"
 }
