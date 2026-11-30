@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261130-debug-sharp-screenshot-259",
   "sequence": 259,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set +e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== SCREENSHOT FILE CAPTURE ==='\n\"$ADB\" -s \"$TARGET\" shell screencap -p /sdcard/sharp-home.png\n\"$ADB\" -s \"$TARGET\" pull /sdcard/sharp-home.png \"$HOME/sharp-home.png\" 2>&1\nfile \"$HOME/sharp-home.png\" 2>&1\nxxd -l 24 \"$HOME/sharp-home.png\" 2>&1\necho '=== COMPRESSED SCREENSHOT PREVIEW BASE64 ==='\nffmpeg -hide_banner -loglevel error -i \"$HOME/sharp-home.png\" -vf scale=960:540 -frames:v 1 -q:v 8 -f image2pipe -vcodec mjpeg pipe:1 2>/dev/null | base64 -w0\necho\necho '=== REMOTE INPUT DEVICES ==='\n\"$ADB\" -s \"$TARGET\" shell getevent -pl 2>&1 | head -n 100\n",
   "approval": "not_required",
   "created_at": "2026-11-30T17:00:30Z",
-  "timeout_seconds": 120
+  "timeout_seconds": 120,
+  "completed_at": "2026-11-30T17:00:48.616090+00:00"
 }
