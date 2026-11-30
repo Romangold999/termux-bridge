@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "id": "20261130-check-sharp-adb-104-253",
-  "sequence": 253,
-  "status": "acknowledged",
+  "id": "20261130-inspect-sharp-launcher-254",
+  "sequence": 254,
+  "status": "ready",
   "operation": "shell",
-  "command": "set +e\necho '--- Sharp ADB probe: 192.168.0.104 ---'\nADB=\"$(command -v adb 2>/dev/null)\"\necho \"ADB=$ADB\"\nif [ -z \"$ADB\" ]; then echo 'ADB_NOT_INSTALLED'; exit 0; fi\necho '--- Basic network reachability ---'\nping -c 1 -W 2 192.168.0.104 2>&1 | tail -n 3\necho '--- Common ADB ports (TCP) ---'\npython - <<'PY'\nimport socket\nip='192.168.0.104'\nports=[5555,5556,5557,5558,37099,37100,37101,37102]\nfor p in ports:\n s=socket.socket(); s.settimeout(0.7)\n try:\n  s.connect((ip,p)); print(f'OPEN {ip}:{p}')\n except Exception as e:\n  print(f'CLOSED {ip}:{p} ({type(e).__name__})')\n finally: s.close()\nPY\necho '--- Try classic ADB port ---'\ntimeout 8 \"$ADB\" connect 192.168.0.104:5555 2>&1\necho '--- ADB devices ---'\n\"$ADB\" devices -l\necho '--- ADB mDNS services ---'\ntimeout 5 \"$ADB\" mdns services 2>&1\necho '--- Model/version if connected ---'\nif \"$ADB\" -s 192.168.0.104:5555 get-state 2>/dev/null | grep -q device; then\n \"$ADB\" -s 192.168.0.104:5555 shell getprop ro.product.model\n \"$ADB\" -s 192.168.0.104:5555 shell getprop ro.build.version.release\nelse echo 'SHARP_NOT_AVAILABLE_ON_CLASSIC_ADB_PORT'; fi\n",
+  "command": "set +e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== SHARP DEVICE ==='\n\"$ADB\" -s \"$TARGET\" shell getprop ro.product.model\n\"$ADB\" -s \"$TARGET\" shell getprop ro.build.version.release\n\"$ADB\" -s \"$TARGET\" shell getprop ro.build.version.sdk\necho '=== DISPLAY ==='\n\"$ADB\" -s \"$TARGET\" shell wm size\n\"$ADB\" -s \"$TARGET\" shell wm density\necho '=== DEFAULT HOME ACTIVITY ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1\necho '=== CURRENT FOCUSED WINDOW ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys window windows 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp|Window #[0-9]+' | head -n 15\necho '=== ACCESSIBILITY SERVICES (READ ONLY) ==='\n\"$ADB\" -s \"$TARGET\" shell settings get secure enabled_accessibility_services\necho '=== ACCESSIBILITY ENABLED ==='\n\"$ADB\" -s \"$TARGET\" shell settings get secure accessibility_enabled\necho '=== LAUNCHER-RELATED PACKAGES ==='\n\"$ADB\" -s \"$TARGET\" shell pm list packages | grep -Ei 'launcher|leanback|home|sharp|aquos' | head -n 50\n",
   "approval": "not_required",
-  "created_at": "2026-11-30T16:55:00Z",
-  "timeout_seconds": 60,
-  "completed_at": "2026-11-30T16:54:50.144397+00:00"
+  "created_at": "2026-11-30T16:55:20Z",
+  "timeout_seconds": 90
 }
