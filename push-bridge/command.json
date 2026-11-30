@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261130-install-santa-overlay-on-sharp-266",
   "sequence": 266,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\nAPK=\"/storage/emulated/0/Download/Санта-на-ТВ.apk\"\ntest -s \"$APK\"\necho '=== INSTALL SANTA OVERLAY ON SHARP ==='\n\"$ADB\" -s \"$TARGET\" install -r \"$APK\"\necho '=== VERIFY INSTALLED PACKAGE ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys package ru.romgold.santaoverlay | grep -E 'Package \\[|versionCode=|versionName=|firstInstallTime|lastUpdateTime' | head -n 15\necho '=== OPEN SANTA SETUP SCREEN ==='\n\"$ADB\" -s \"$TARGET\" shell am start -n ru.romgold.santaoverlay/.MainActivity\necho '=== INSTALL_AND_LAUNCH_OK ==='\n",
   "approval": "not_required",
   "created_at": "2026-11-30T17:16:00Z",
-  "timeout_seconds": 120
+  "timeout_seconds": 120,
+  "completed_at": "2026-11-30T17:16:48.824541+00:00"
 }
