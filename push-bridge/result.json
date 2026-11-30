@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-fix-santa-preview-visible-image-318",
-  "sequence": 318,
-  "status": "failed",
-  "started_at": "2026-11-30T19:25:41.018850+00:00",
-  "finished_at": "2026-11-30T19:25:41.326995+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nModuleNotFoundError: No module named 'PIL'\n",
+  "id": "20261130-fix-santa-preview-visible-image-319",
+  "sequence": 319,
+  "status": "completed",
+  "started_at": "2026-11-30T19:26:35.189466+00:00",
+  "finished_at": "2026-11-30T19:26:37.424796+00:00",
+  "exit_code": 0,
+  "stdout": "PNG (1024, 1536) bit_depth 8 color_type 6\nCREATED /storage/emulated/0/Download/santa_preview.html bytes 3331463 img_bytes 2496486\n-rw-rw----. 1 u0_a208 media_rw 3.2M Nov 30 22:26 /storage/emulated/0/Download/santa_preview.html\n",
+  "stderr": "",
   "error": null
 }
