@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-check-sharp-focus-and-build-env-256",
   "sequence": 256,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set +e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== LAUNCHER ACCESSIBILITY TREE (FOCUSED NODES) ==='\ntimeout 20 \"$ADB\" -s \"$TARGET\" shell uiautomator dump /sdcard/sharp-window.xml 2>&1\n\"$ADB\" -s \"$TARGET\" shell cat /sdcard/sharp-window.xml 2>/dev/null | tr '>' '>\\n' | grep -E 'focused=\"true\"|selected=\"true\"|clickable=\"true\"|text=|content-desc=|bounds=' | head -n 100\necho '=== TERMUX BUILD TOOLS ==='\ncommand -v java || true\njava -version 2>&1 | head -n 3\ncommand -v gradle || true\ngradle --version 2>/dev/null | head -n 8\necho '=== ANDROID SDK LOCATIONS ==='\nprintf 'ANDROID_HOME=%s\\nANDROID_SDK_ROOT=%s\\n' \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\"\nls -d \"$HOME\"/android-sdk \"$HOME\"/Android/Sdk \"$PREFIX\"/opt/android-sdk \"$HOME\"/.gradle/caches/modules-2 2>/dev/null || true\necho '=== PREVIOUS ANDROID PROJECTS ==='\nfind \"$HOME\" -maxdepth 3 -type f \\( -name gradlew -o -name build.gradle -o -name settings.gradle \\) 2>/dev/null | head -n 40\n",
   "approval": "not_required",
