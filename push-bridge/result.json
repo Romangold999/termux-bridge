@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-install-santa-overlay-on-sharp-266",
-  "sequence": 266,
+  "id": "20261130-reopen-santa-setup-on-sharp-267",
+  "sequence": 267,
   "status": "completed",
-  "started_at": "2026-11-30T17:16:20.398242+00:00",
-  "finished_at": "2026-11-30T17:16:48.824541+00:00",
+  "started_at": "2026-11-30T17:21:14.727007+00:00",
+  "finished_at": "2026-11-30T17:21:17.855195+00:00",
   "exit_code": 0,
-  "stdout": "=== INSTALL SANTA OVERLAY ON SHARP ===\nPerforming Streamed Install\nSuccess\n=== VERIFY INSTALLED PACKAGE ===\n  Package [ru.romgold.santaoverlay] (f9ba599):\n    versionCode=1 minSdk=26 targetSdk=28\n    versionName=1.0\n    firstInstallTime=2026-11-30 20:16:47\n    lastUpdateTime=2026-11-30 20:16:47\n=== OPEN SANTA SETUP SCREEN ===\nStarting: Intent { cmp=ru.romgold.santaoverlay/.MainActivity }\n=== INSTALL_AND_LAUNCH_OK ===\n",
+  "stdout": "=== REOPEN SANTA SETUP ===\nStarting: Intent { cmp=ru.romgold.santaoverlay/.MainActivity }\n=== CURRENT APP ===\n    mResumedActivity: ActivityRecord{5e1527b u0 ru.romgold.santaoverlay/.MainActivity t15519}\n=== ACCESSIBILITY SERVICE COMPONENT ===\nnull\n=== ACCESSIBILITY ENABLED ===\n0\n=== SETUP_SCREEN_REOPENED ===\n",
   "stderr": "",
   "error": null
 }
