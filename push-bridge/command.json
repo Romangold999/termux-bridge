@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-santa-overlay-resource-check-363",
   "sequence": 363,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
