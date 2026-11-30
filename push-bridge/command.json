@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-build-snake-apk-246",
   "sequence": 246,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
