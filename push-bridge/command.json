@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-phone-image-tools-299",
   "sequence": 299,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set -e\necho '=== PYTHON IMAGE LIBS ==='\npython - <<'PY'\ntry:\n from PIL import Image\n print('PIL_OK', Image.__version__ if hasattr(Image,'__version__') else 'yes')\nexcept Exception as e: print('PIL_MISSING',repr(e))\nPY\necho '=== THUMBNAIL CANDIDATES ==='\nfind /sdcard/Pictures/.thumbnails -maxdepth 1 -type f \\( -name '10002486*.jpg' -o -name '10002487*.jpg' -o -name '10002493*.jpg' -o -name '10002496*.jpg' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %f\\n' 2>/dev/null | sort -k1,2\n echo '=== IMAGE COMMANDS ==='\ncommand -v magick || true\ncommand -v convert || true\ncommand -v ffmpeg || true\ncommand -v termux-media-scan || true"
+  "command": "set -e\necho '=== PYTHON IMAGE LIBS ==='\npython - <<'PY'\ntry:\n from PIL import Image\n print('PIL_OK', Image.__version__ if hasattr(Image,'__version__') else 'yes')\nexcept Exception as e: print('PIL_MISSING',repr(e))\nPY\necho '=== THUMBNAIL CANDIDATES ==='\nfind /sdcard/Pictures/.thumbnails -maxdepth 1 -type f \\( -name '10002486*.jpg' -o -name '10002487*.jpg' -o -name '10002493*.jpg' -o -name '10002496*.jpg' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %f\\n' 2>/dev/null | sort -k1,2\n echo '=== IMAGE COMMANDS ==='\ncommand -v magick || true\ncommand -v convert || true\ncommand -v ffmpeg || true\ncommand -v termux-media-scan || true",
+  "completed_at": "2026-11-30T18:53:00.761600+00:00"
 }
