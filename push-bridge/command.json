@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-build-snake-apk-248",
-  "sequence": 248,
-  "status": "failed",
+  "id": "20261130-fix-snake-java-and-build-249",
+  "sequence": 249,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -e\ncd \"$HOME/snake-game-apk\"\nAAPT2=\"$PREFIX/bin/aapt2\"\ntest -x \"$AAPT2\"\necho '--- Native AAPT2 ---'\n\"$AAPT2\" version\ngrep -q '^android.aapt2FromMavenOverride=' gradle.properties && sed -i \"s#^android.aapt2FromMavenOverride=.*#android.aapt2FromMavenOverride=$AAPT2#\" gradle.properties || printf '\\nandroid.aapt2FromMavenOverride=%s\\n' \"$AAPT2\" >> gradle.properties\necho '--- Gradle properties ---'\ngrep 'android.aapt2FromMavenOverride' gradle.properties\nrm -f app/build/outputs/apk/debug/app-debug.apk\necho '--- Build ---'\ngradle --offline --no-daemon assembleDebug\nAPK=\"$PWD/app/build/outputs/apk/debug/app-debug.apk\"\ntest -s \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" '/storage/emulated/0/Download/Змейка.apk'\necho '--- Verify APK ---'\nls -lh \"$APK\" '/storage/emulated/0/Download/Змейка.apk'\nsha256sum '/storage/emulated/0/Download/Змейка.apk'\n\"$ANDROID_HOME/build-tools/36.0.0/apksigner\" verify --verbose '/storage/emulated/0/Download/Змейка.apk'\necho 'SNAKE_APK_BUILD_AND_VERIFY_OK'\n",
-  "completed_at": "2026-11-30T13:00:45.118826+00:00"
+  "command": "set -e\ncd \"$HOME/snake-game-apk\"\npython - <<'PY'\nfrom pathlib import Path\np=Path(\"app/src/main/java/ru/atlas/snake/MainActivity.java\")\ns=p.read_text()\nold=\"if(!paused&&!over){step();invalidate();schedule();}\"\nnew=\"if(!this.paused&&!this.over){step();invalidate();schedule();}\"\nif s.count(old)!=1:\n    raise SystemExit(\"Не найдено ровно одно ожидаемое выражение ticker; файл не изменён\")\np.write_text(s.replace(old,new))\nprint(\"FORWARD_REFERENCE_FIXED\")\nPY\necho '--- Build ---'\ngradle --offline --no-daemon assembleDebug\nAPK=\"$PWD/app/build/outputs/apk/debug/app-debug.apk\"\ntest -s \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" '/storage/emulated/0/Download/Змейка.apk'\necho '--- Verify APK ---'\nls -lh \"$APK\" '/storage/emulated/0/Download/Змейка.apk'\nsha256sum '/storage/emulated/0/Download/Змейка.apk'\n\"$ANDROID_HOME/build-tools/36.0.0/apksigner\" verify --verbose '/storage/emulated/0/Download/Змейка.apk'\necho 'SNAKE_APK_BUILD_AND_VERIFY_OK'\n"
 }
