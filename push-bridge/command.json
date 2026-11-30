@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-find-frame-matting-tools-340",
   "sequence": 340,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
