@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-screensaver-class-288",
   "sequence": 288,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "echo '=== DREAM COMMANDS ==='; adb -s 192.168.0.104:5555 shell cmd dream help 2>&1 | head -80; echo '=== SAVER COMPONENT ==='; adb -s 192.168.0.104:5555 shell dumpsys package io.romgold.freemytv.blue.standalone | grep -A8 -B3 -E 'ScreensaverAlone|screensaver|Screensaver'; echo '=== ACTIVITY RESOLUTION ==='; adb -s 192.168.0.104:5555 shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME"
+  "command": "echo '=== DREAM COMMANDS ==='; adb -s 192.168.0.104:5555 shell cmd dream help 2>&1 | head -80; echo '=== SAVER COMPONENT ==='; adb -s 192.168.0.104:5555 shell dumpsys package io.romgold.freemytv.blue.standalone | grep -A8 -B3 -E 'ScreensaverAlone|screensaver|Screensaver'; echo '=== ACTIVITY RESOLUTION ==='; adb -s 192.168.0.104:5555 shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME",
+  "completed_at": "2026-11-30T18:00:16.855142+00:00"
 }
