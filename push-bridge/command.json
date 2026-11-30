@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-add-photo-santa-resource-and-inspect-service-308",
   "sequence": 308,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
