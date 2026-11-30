@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-export-santa-transparent-png-320",
   "sequence": 320,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nSRC=\"$HOME/santa-overlay-tv/app/src/main/res/drawable-nodpi/santa_photo.png\"\nOUT=\"/storage/emulated/0/Download/Santa_Ded_Moroz.png\"\ntest -s \"$SRC\"\ncp \"$SRC\" \"$OUT\"\necho '--- IMAGE TOOLS ---'\nfor x in magick identify convert ffmpeg; do command -v \"$x\" || true; done\necho '--- FILE ---'\nfile \"$OUT\"\nls -lh \"$OUT\"\necho '--- PNG HEADER ---'\npython - <<'PY'\nimport struct\np='/storage/emulated/0/Download/Santa_Ded_Moroz.png'\nwith open(p,'rb') as f:\n d=f.read(29)\nprint('width,height:',struct.unpack('>II',d[16:24]),'bit_depth:',d[24],'color_type:',d[25],'(6 means RGBA with alpha channel)')\nPY\nif command -v identify >/dev/null 2>&1; then identify -format 'alpha=%[channels] opaque=%[opaque] size=%wx%h\\n' \"$OUT\"; elif command -v magick >/dev/null 2>&1; then magick identify -format 'alpha=%[channels] opaque=%[opaque] size=%wx%h\\n' \"$OUT\"; fi\n"
+  "command": "set -e\nSRC=\"$HOME/santa-overlay-tv/app/src/main/res/drawable-nodpi/santa_photo.png\"\nOUT=\"/storage/emulated/0/Download/Santa_Ded_Moroz.png\"\ntest -s \"$SRC\"\ncp \"$SRC\" \"$OUT\"\necho '--- IMAGE TOOLS ---'\nfor x in magick identify convert ffmpeg; do command -v \"$x\" || true; done\necho '--- FILE ---'\nfile \"$OUT\"\nls -lh \"$OUT\"\necho '--- PNG HEADER ---'\npython - <<'PY'\nimport struct\np='/storage/emulated/0/Download/Santa_Ded_Moroz.png'\nwith open(p,'rb') as f:\n d=f.read(29)\nprint('width,height:',struct.unpack('>II',d[16:24]),'bit_depth:',d[24],'color_type:',d[25],'(6 means RGBA with alpha channel)')\nPY\nif command -v identify >/dev/null 2>&1; then identify -format 'alpha=%[channels] opaque=%[opaque] size=%wx%h\\n' \"$OUT\"; elif command -v magick >/dev/null 2>&1; then magick identify -format 'alpha=%[channels] opaque=%[opaque] size=%wx%h\\n' \"$OUT\"; fi\n",
+  "completed_at": "2026-11-30T19:34:16.511831+00:00"
 }
