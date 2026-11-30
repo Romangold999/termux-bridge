@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-santa-alpha-and-original-313",
   "sequence": 313,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
