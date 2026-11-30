@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "id": "20261130-short-bridge-and-project-probe-261",
-  "sequence": 261,
-  "status": "acknowledged",
+  "id": "20261130-inspect-bridge-command-limits-262",
+  "sequence": 262,
+  "status": "ready",
   "operation": "shell",
-  "command": "set +e\necho '=== SHORT BRIDGE PROBE ==='\necho BRIDGE_SHORT_PROBE_OK\necho '=== SANTA PROJECT DIRECTORY ==='\nif [ -d \"$HOME/santa-overlay-tv\" ]; then find \"$HOME/santa-overlay-tv\" -maxdepth 5 -type f | sort | head -n 40; else echo PROJECT_NOT_CREATED; fi\necho '=== COMMAND VALIDATION RULES ==='\npython - <<'PY'\np=\"$HOME/termux-bridge.py\"\ntry:\n for n,line in enumerate(open(p,encoding=\"utf-8\"),1):\n  low=line.lower()\n  if any(k in low for k in (\"max_command\",\"command_length\",\"len(command\",\"timeout_seconds\",\"http 400\",\"bad request\")):\n   print(f\"{n}: {line.strip()[:160]}\")\nexcept Exception as e: print(\"READ_ERROR\",type(e).__name__,e)\nPY\n",
+  "command": "set +e\npython - <<'PY'\nimport os,re\np=os.path.expanduser(\"~/termux-bridge.py\")\nprint(\"SCRIPT\",p,\"EXISTS\",os.path.isfile(p))\ntry:\n lines=open(p,encoding=\"utf-8\").readlines()\n print(\"LINES\",len(lines))\n for i,line in enumerate(lines,1):\n  if re.search(r\"len\\(|max.{0,30}(command|size)|command.{0,30}max|400|bad request|request.body|content-length\",line,re.I):\n   print(f\"{i}: {line.rstrip()[:180]}\")\nexcept Exception as e: print(\"READ_ERROR\",type(e).__name__,e)\nPY\necho '=== BRIDGE STATE ==='\ncat \"$HOME/.config/termux-bridge/state.json\" 2>/dev/null || true\n",
   "approval": "not_required",
-  "created_at": "2026-11-30T17:10:00Z",
-  "timeout_seconds": 45,
-  "completed_at": "2026-11-30T17:09:33.836840+00:00"
+  "created_at": "2026-11-30T17:10:30Z",
+  "timeout_seconds": 45
 }
