@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-write-santa-project-core-263",
-  "sequence": 263,
+  "id": "20261130-write-santa-overlay-view-264",
+  "sequence": 264,
   "status": "completed",
-  "started_at": "2026-11-30T17:11:48.102826+00:00",
-  "finished_at": "2026-11-30T17:11:48.353412+00:00",
+  "started_at": "2026-11-30T17:13:06.336812+00:00",
+  "finished_at": "2026-11-30T17:13:06.450013+00:00",
   "exit_code": 0,
-  "stdout": "PHASE_A_FILES_WRITTEN\n/data/data/com.termux/files/home/santa-overlay-tv/app/src/main/AndroidManifest.xml\n/data/data/com.termux/files/home/santa-overlay-tv/app/src/main/java/ru/romgold/santaoverlay/MainActivity.java\n/data/data/com.termux/files/home/santa-overlay-tv/app/src/main/java/ru/romgold/santaoverlay/SantaAccessibilityService.java\n/data/data/com.termux/files/home/santa-overlay-tv/app/src/main/res/values/strings.xml\n/data/data/com.termux/files/home/santa-overlay-tv/app/src/main/res/values/styles.xml\n/data/data/com.termux/files/home/santa-overlay-tv/app/src/main/res/xml/santa_accessibility_service.xml\n",
+  "stdout": "5355 /data/data/com.termux/files/home/santa-overlay-tv/app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\nSANTA_OVERLAY_VIEW_WRITTEN\n",
   "stderr": "",
   "error": null
 }
