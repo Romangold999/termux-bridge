@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-review-santa-options-371",
   "sequence": 371,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -e\nD=/storage/emulated/0/Download\nT=\"$HOME/santa-review\"\nmkdir -p \"$T\"\ncp \"$D/santa_photo_source_preview.jpg\" \"$T/01-source.jpg\"\ncp \"$D/santa_ai_samples/main_santa_source_preview.jpg\" \"$T/02-main.jpg\"\ncp \"$D/santa_photo_tv_test.jpg\" \"$T/03-tv-test.jpg\"\ncp \"$D/santa_ai_samples/tv_santa_check.png\" \"$T/04-tv-check.png\"\ncp \"$D/santa_original_preview.jpg\" \"$T/05-original.jpg\"\ncp \"$D/santa_8sheet.jpg\" \"$T/06-eight.jpg\"\nffmpeg -y -hide_banner -loglevel error -pattern_type glob -i \"$T/*.jpg\" -vf \"scale=240:160:force_original_aspect_ratio=decrease,pad=240:160:(ow-iw)/2:(oh-ih)/2:color=0x202530,tile=3x2\" -frames:v 1 -q:v 5 \"$T/review.jpg\"\necho \"REVIEW_BYTES $(stat -c%s \"$T/review.jpg\")\"\nbase64 -w0 \"$T/review.jpg\" | sed 's/^/SANTA_REVIEW_BASE64_BEGIN\\n/;s/$/\\nSANTA_REVIEW_BASE64_END/'\n"
+  "command": "set -e\nD=/storage/emulated/0/Download\nT=\"$HOME/santa-review\"\nmkdir -p \"$T\"\ncp \"$D/santa_photo_source_preview.jpg\" \"$T/01-source.jpg\"\ncp \"$D/santa_ai_samples/main_santa_source_preview.jpg\" \"$T/02-main.jpg\"\ncp \"$D/santa_photo_tv_test.jpg\" \"$T/03-tv-test.jpg\"\ncp \"$D/santa_ai_samples/tv_santa_check.png\" \"$T/04-tv-check.png\"\ncp \"$D/santa_original_preview.jpg\" \"$T/05-original.jpg\"\ncp \"$D/santa_8sheet.jpg\" \"$T/06-eight.jpg\"\nffmpeg -y -hide_banner -loglevel error -pattern_type glob -i \"$T/*.jpg\" -vf \"scale=240:160:force_original_aspect_ratio=decrease,pad=240:160:(ow-iw)/2:(oh-ih)/2:color=0x202530,tile=3x2\" -frames:v 1 -q:v 5 \"$T/review.jpg\"\necho \"REVIEW_BYTES $(stat -c%s \"$T/review.jpg\")\"\nbase64 -w0 \"$T/review.jpg\" | sed 's/^/SANTA_REVIEW_BASE64_BEGIN\\n/;s/$/\\nSANTA_REVIEW_BASE64_END/'\n",
+  "completed_at": "2026-11-30T22:09:13.496556+00:00"
 }
