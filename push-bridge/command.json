@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-read-overlay-code-and-gif-matte-test-335",
   "sequence": 335,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- SANTA VIEW ---'\nsed -n '1,300p' app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\necho '--- GRADLE ---'\ncat app/build.gradle 2>/dev/null || cat app/build.gradle.kts\necho '--- GIF PALETTE/BLACK PIXELS ---'\nffmpeg -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_wave_preview_slow.gif -vf \"select=eq(n\\\\,0),scale=1:1:flags=area,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1\n"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- SANTA VIEW ---'\nsed -n '1,300p' app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\necho '--- GRADLE ---'\ncat app/build.gradle 2>/dev/null || cat app/build.gradle.kts\necho '--- GIF PALETTE/BLACK PIXELS ---'\nffmpeg -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_wave_preview_slow.gif -vf \"select=eq(n\\\\,0),scale=1:1:flags=area,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1\n",
+  "completed_at": "2026-11-30T20:07:20.019571+00:00"
 }
