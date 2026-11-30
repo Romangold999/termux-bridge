@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-inspect-santa-matte-files-356",
-  "sequence": 356,
-  "status": "completed",
-  "started_at": "2026-11-30T20:40:59.475454+00:00",
-  "finished_at": "2026-11-30T20:41:08.206310+00:00",
-  "exit_code": 0,
-  "stdout": "--- RAW / BACKUP / GENERATED GIFS ---\n./app/src/main/res/drawable-nodpi/santa_photo.png\n./app/src/main/res/raw/santa_wave.gif\n./app/src/main/res/raw/santa_wave.gif.before-clean-matte-349.gif\n./app/build/intermediates/packaged_res/debug/packageDebugResources/drawable-nodpi-v4/santa_photo.png\n./app/build/intermediates/packaged_res/debug/packageDebugResources/raw/santa_wave.gif\n./tmp/floodmatte.cpp\n./tmp/matte_8.rgba\n./tmp/matte_8.log\n./tmp/floodmatte\n./tmp/matte_16.rgba\n./tmp/matte_16.log\n./tmp/matte_24.rgba\n./tmp/matte_24.log\n./tmp/floodmatte_stream.cpp\n./tmp/floodmatte_all.log\n./tmp/floodmatte_stream\n/storage/emulated/0/Download/Santa_Ded_Moroz.png\n/storage/emulated/0/Download/santa_ai_samples/floodfill_thresholds.jpg\n/storage/emulated/0/Download/santa_ai_samples/main_santa_source_preview.jpg\n/storage/emulated/0/Download/santa_ai_samples/main_santa_source_tiny.jpg\n/storage/emulated/0/Download/santa_ai_samples/tv_santa_check.png\n/storage/emulated/0/Download/Santa_wave_preview_slow.mp4\n/storage/emulated/0/Download/santa_photo_tv_test.png\n/storage/emulated/0/Download/santa_gray_preview.jpg\n/storage/emulated/0/Download/santa_photo_tv_test.jpg\n/storage/emulated/0/Download/santa_candidates.jpg\n/storage/emulated/0/Download/santa_8sheet.jpg\n/storage/emulated/0/Download/santa_original_preview.jpg\n/storage/emulated/0/Download/santa_preview_small.jpg\n/storage/emulated/0/Download/Santa_wave_preview_slow_original_backup.gif\n/storage/emulated/0/Download/Santa_wave_preview_clean.gif\n/storage/emulated/0/Download/santa_9608.jpg\n/storage/emulated/0/Download/santa_photo_source_preview.jpg\n/storage/emulated/0/Download/Santa_wave_preview_slow.gif\n--- GIF RESOURCE ---\n-rw-------. 1 u0_a564 u0_a564 975K Nov 30 23:24 app/src/main/res/raw/santa_wave.gif\n-rw-------. 1 u0_a564 u0_a564 1.5M Nov 30 23:24 app/src/main/res/raw/santa_wave.gif.before-clean-matte-349.gif\n--- IMAGE PROCESSING SCRIPTS ---\n./tmp/floodmatte.cpp\n./tmp/floodmatte_stream.cpp\n",
-  "stderr": "",
+  "id": "20261130-compare-santa-original-clean-matte-357",
+  "sequence": 357,
+  "status": "failed",
+  "started_at": "2026-11-30T20:41:44.995089+00:00",
+  "finished_at": "2026-11-30T20:41:45.230327+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nModuleNotFoundError: No module named 'PIL'\n",
   "error": null
 }
