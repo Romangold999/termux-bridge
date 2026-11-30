@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-inspect-ded-moroz-animation-385",
   "sequence": 385,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -e\npython - <<'PY'\nfrom PIL import Image\nimport io,base64,os\np=os.path.expanduser('~/ded-moroz-wave/contact.jpg')\nim=Image.open(p).convert('RGB')\nb=io.BytesIO(); im.save(b,format='JPEG',quality=78)\nprint('CONTACT_B64='+base64.b64encode(b.getvalue()).decode())\nPY\n"
+  "command": "set -e\npython - <<'PY'\nfrom PIL import Image\nimport io,base64,os\np=os.path.expanduser('~/ded-moroz-wave/contact.jpg')\nim=Image.open(p).convert('RGB')\nb=io.BytesIO(); im.save(b,format='JPEG',quality=78)\nprint('CONTACT_B64='+base64.b64encode(b.getvalue()).decode())\nPY\n",
+  "completed_at": "2026-11-30T22:43:39.073402+00:00"
 }
