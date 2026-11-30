@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-preview-original-alpha-cutout-345",
-  "sequence": 345,
-  "status": "acknowledged",
+  "id": "20261130-test-edge-connected-background-matte-346",
+  "sequence": 346,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -e\nffmpeg -y -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_Ded_Moroz.png -vf \"scale=256:384\" -frames:v 1 -q:v 3 /storage/emulated/0/Download/santa_ai_samples/original_cutout_preview.jpg\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/original_cutout_preview.jpg\n",
-  "completed_at": "2026-11-30T20:18:50.873057+00:00"
+  "timeout_seconds": 300,
+  "command": "set -e\ncat > /tmp/floodmatte.cpp <<'CPP'\n#include <cstdio>\n#include <cstdlib>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <cmath>\nint main(int argc,char**argv){\n const int W=512,H=768,N=W*H,thr=atoi(argv[1]);\n std::vector<unsigned char> rgb(N*3),rgba(N*4),bg(N,0);\n if(fread(rgb.data(),1,rgb.size(),stdin)!=rgb.size()) return 2;\n std::queue<int> q;\n auto add=[&](int i){ if(bg[i])return; int r=rgb[i*3],g=rgb[i*3+1],b=rgb[i*3+2]; int mx=std::max(r,std::max(g,b)),mn=std::min(r,std::min(g,b)); if(mx<=thr && mx-mn<=18){bg[i]=1;q.push(i);} };\n for(int x=0;x<W;x++){add(x);add((H-1)*W+x);}\n for(int y=0;y<H;y++){add(y*W);add(y*W+W-1);}\n const int dx[8]={-1,0,1,-1,1,-1,0,1},dy[8]={-1,-1,-1,0,0,1,1,1};\n while(!q.empty()){int i=q.front();q.pop();int x=i%W,y=i/W;for(int k=0;k<8;k++){int xx=x+dx[k],yy=y+dy[k];if(xx<0||xx>=W||yy<0||yy>=H)continue;add(yy*W+xx);}}\n long removed=0, near=0;\n for(int i=0;i<N;i++){int a=bg[i]?0:255; if(bg[i])removed++; int r=rgb[i*3],g=rgb[i*3+1],b=rgb[i*3+2];if(!bg[i]&&std::max(r,std::max(g,b))<45)near++;rgba[i*4]=r;rgba[i*4+1]=g;rgba[i*4+2]=b;rgba[i*4+3]=a;}\n fprintf(stderr,\"threshold=%d removed=%ld (%.1f%%) retained_dark=%ld\\n\",thr,removed,100.0*removed/N,near);\n fwrite(rgba.data(),1,rgba.size(),stdout);\n}\nCPP\ng++ -O3 /tmp/floodmatte.cpp -o /tmp/floodmatte\nVIDEO=/storage/emulated/0/Download/Santa_wave_preview_slow.mp4\nffmpeg -y -hide_banner -loglevel error -i \"$VIDEO\" -vf \"select=eq(n\\\\,0),format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 /tmp/frame.rgb\nfor t in 8 16 24; do /tmp/floodmatte $t < /tmp/frame.rgb > /tmp/matte_$t.rgba 2> /tmp/matte_$t.log; ffmpeg -y -hide_banner -loglevel error -f rawvideo -pix_fmt rgba -s 512x768 -i /tmp/matte_$t.rgba -f lavfi -i color=c=0x777777:s=512x768 -filter_complex \"[1:v][0:v]overlay,scale=256:384\" -frames:v 1 -q:v 3 /tmp/preview_$t.jpg; cat /tmp/matte_$t.log; done\nffmpeg -y -hide_banner -loglevel error -i /tmp/preview_8.jpg -i /tmp/preview_16.jpg -i /tmp/preview_24.jpg -filter_complex \"[0:v][1:v][2:v]hstack=inputs=3\" -frames:v 1 /storage/emulated/0/Download/santa_ai_samples/floodfill_thresholds.jpg\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/floodfill_thresholds.jpg\n"
 }
