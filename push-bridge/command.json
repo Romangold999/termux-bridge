@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-install-clean-per-frame-santa-gif-349",
-  "sequence": 349,
-  "status": "acknowledged",
+  "id": "20261130-find-santa-source-image-350",
+  "sequence": 350,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 900,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nSRC=/storage/emulated/0/Download/Santa_wave_preview_clean.gif\nDST=app/src/main/res/raw/santa_wave.gif\ncp \"$DST\" \"$DST.before-clean-matte-349.gif\"\ncp \"$SRC\" \"$DST\"\necho '--- RESOURCE ---'\nls -lh \"$DST\"\nffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,nb_frames,duration -of default=noprint_wrappers=1 \"$DST\"\necho '--- BUILD ---'\ngradle --no-daemon assembleDebug\necho '--- APK ---'\nls -lh app/build/outputs/apk/debug/app-debug.apk\necho '--- TV CONNECTION ---'\nadb connect 192.168.0.104:5555 >/dev/null 2>&1 || true\nadb -s 192.168.0.104:5555 get-state\necho '--- INSTALL CLEAN GIF VERSION ---'\nadb -s 192.168.0.104:5555 install -r app/build/outputs/apk/debug/app-debug.apk\nsleep 4\necho '--- SERVICE ---'\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\necho '--- ACCESSIBILITY ---'\nadb -s 192.168.0.104:5555 shell settings get secure enabled_accessibility_services\necho '--- SHARP LAUNCHER PRESERVED ---'\nadb -s 192.168.0.104:5555 shell pm path io.romgold.freemytv.blue.standalone\necho '--- WINDOW ---'\nadb -s 192.168.0.104:5555 shell dumpsys window windows | grep -i -A 8 -B 2 'Santa transparent overlay' | head -32 || true\necho '--- CRASHES ---'\nadb -s 192.168.0.104:5555 logcat -d -t 1200 | grep -i -E 'FATAL EXCEPTION|ru.romgold.santaoverlay|Movie' | tail -40 || true\n",
-  "completed_at": "2026-11-30T20:24:53.553921+00:00"
+  "timeout_seconds": 180,
+  "command": "set -e\nprintf '%s\\n' '--- DOWNLOAD IMAGE/VIDEO FILES ---'\nfind /storage/emulated/0/Download -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.mp4' -o -iname '*.gif' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -60\nprintf '%s\\n' '--- PROJECT IMAGE RESOURCES ---'\ncd \"$HOME/santa-overlay-tv\"\nfind app/src/main -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \\) -printf '%s %p\\n' 2>/dev/null | sort -nr | head -60\nprintf '%s\\n' '--- JAVA GIF IMPLEMENTATION ---'\ngrep -R -n -E 'santa_wave|Movie.decode|Movie' app/src/main 2>/dev/null | head -50\n"
 }
