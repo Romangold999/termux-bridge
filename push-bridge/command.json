@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-create-santa-contact-sheet-300",
-  "sequence": 300,
-  "status": "acknowledged",
+  "id": "20261130-create-santa-contact-sheet-301",
+  "sequence": 301,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nD=/sdcard/Pictures/.thumbnails\nfind /sdcard -type f \\( -iname '*1000249608*' -o -iname '*1000249605*' -o -iname '*1000249612*' \\) -printf '%s %p\\n' 2>/dev/null | head -40\nffmpeg -hide_banner -loglevel error -pattern_type glob -i \"$D/100024960[5-9].jpg\" -vf \"scale=180:180:force_original_aspect_ratio=decrease,pad=190:210:(ow-iw)/2:0:color=black,tile=4x2\" -frames:v 1 -q:v 5 /sdcard/Download/santa_candidates.jpg -y\nls -l /sdcard/Download/santa_candidates.jpg\npython - <<'PY'\nimport base64\np='/sdcard/Download/santa_candidates.jpg'\ns=base64.b64encode(open(p,'rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000, s[i:i+7000])\nPY",
-  "completed_at": "2026-11-30T18:53:59.137621+00:00"
+  "command": "set -e\nD=/sdcard/Pictures/.thumbnails\nls -l \"$D\"/100024960*.jpg\n: > /sdcard/Download/santa-list.txt\nfor f in \"$D\"/100024960*.jpg; do [ -f \"$f\" ] && printf \"file '%s'\\n\" \"$f\" >> /sdcard/Download/santa-list.txt; done\ncat /sdcard/Download/santa-list.txt\nffmpeg -hide_banner -loglevel error -f concat -safe 0 -i /sdcard/Download/santa-list.txt -vf \"scale=180:180:force_original_aspect_ratio=decrease,pad=190:210:(ow-iw)/2:0:color=black,tile=4x2\" -frames:v 1 -q:v 5 /sdcard/Download/santa_candidates.jpg -y\nls -l /sdcard/Download/santa_candidates.jpg\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_candidates.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000, s[i:i+7000])\nPY"
 }
