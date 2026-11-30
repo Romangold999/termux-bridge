@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-create-santa-contact-sheet-301",
   "sequence": 301,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
