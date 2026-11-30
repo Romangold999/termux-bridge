@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-locate-existing-santa-art-296",
-  "sequence": 296,
-  "status": "acknowledged",
+  "id": "20261130-inspect-phone-image-candidates-297",
+  "sequence": 297,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -e\necho '=== PROJECT IMAGE ASSETS ==='\nfind \"$HOME/santa-overlay-tv\" -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.avif' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100\necho '=== PROJECT RESOURCE FILES ==='\nfind \"$HOME/santa-overlay-tv/app/src/main/res\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort | head -120\necho '=== PHONE DOWNLOAD / PICTURES IMAGES ==='\nfor d in /sdcard/Download /sdcard/Pictures /sdcard/DCIM; do\n  [ -d \"$d\" ] && find \"$d\" -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' \\) -printf '%p %s bytes\\n' 2>/dev/null | tail -60\ndone\necho '=== SOURCE REFERENCES TO DRAWABLES ==='\ngrep -RniE 'BitmapFactory|decodeResource|R.drawable|\\.png|\\.webp|SantaOverlayView' \"$HOME/santa-overlay-tv/app/src/main/java\" \"$HOME/santa-overlay-tv/app/src/main/res\" 2>/dev/null | head -100",
-  "completed_at": "2026-11-30T18:26:09.921738+00:00"
+  "timeout_seconds": 90,
+  "command": "set -e\necho '=== RECENT PHONE IMAGE FILES ==='\nfind /sdcard/Download /sdcard/Pictures -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' \\) -printf '%T@ %TY-%Tm-%Td %TH:%TM:%TS %s %p\\n' 2>/dev/null | sort -nr | head -100\necho '=== RECENT CHATGPT-NAMED IMAGES ==='\nfor f in /sdcard/Pictures/file_*.png /sdcard/Download/file_*.png; do\n [ -f \"$f\" ] || continue\n stat -c '%y %s %n' \"$f\"\n file \"$f\"\ndone\necho '=== IMAGE METADATA TOOLS ==='\ncommand -v python; python - <<'PY'\ntry:\n from PIL import Image\n print(\"Pillow available\", Image.__version__ if hasattr(Image,\"__version__\") else \"\")\nexcept Exception as e: print(\"Pillow unavailable\",e)\nPY"
 }
