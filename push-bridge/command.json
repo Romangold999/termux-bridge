@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-small-santa-preview-315",
   "sequence": 315,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nP=app/src/main/res/drawable-nodpi/santa_photo.png\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=240:360:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 12 /sdcard/Download/santa_preview_small.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_preview_small.jpg','rb').read()).decode()\nprint('B64',s)\nPY"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nP=app/src/main/res/drawable-nodpi/santa_photo.png\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=240:360:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 12 /sdcard/Download/santa_preview_small.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_preview_small.jpg','rb').read()).decode()\nprint('B64',s)\nPY",
+  "completed_at": "2026-11-30T19:16:28.859039+00:00"
 }
