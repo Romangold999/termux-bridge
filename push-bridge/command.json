@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-map-santa-mediastore-images-304",
   "sequence": 304,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
