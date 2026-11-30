@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-export-santa-transparent-png-320",
   "sequence": 320,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
