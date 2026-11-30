@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261130-diagnose-sharp-accessibility-settings-268",
   "sequence": 268,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== ACCESSIBILITY SETTINGS RESOLUTION ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package resolve-activity --brief -a android.settings.ACCESSIBILITY_SETTINGS 2>&1 || true\necho '=== TRY SETTINGS INTENT RESOLUTION ==='\n\"$ADB\" -s \"$TARGET\" shell pm query-activities -a android.settings.ACCESSIBILITY_SETTINGS 2>&1 | head -n 40 || true\necho '=== APP PACKAGE ACTIVITIES AND SERVICES ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys package ru.romgold.santaoverlay | grep -A5 -B2 -E 'Activity Resolver Table|Service Resolver Table|MainActivity|AccessibilityService|permission' | head -n 120 || true\necho '=== ACCESSIBILITY RELATED SETTINGS ACTIVITIES ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package query-activities --brief -a android.settings.ACCESSIBILITY_SETTINGS 2>&1 | head -n 40 || true\necho '=== TERMUX PROJECT DIRECTORIES ==='\nfind \"$HOME\" -maxdepth 3 -type f \\( -name 'MainActivity.kt' -o -name 'MainActivity.java' -o -name 'AndroidManifest.xml' -o -name 'build.gradle*' \\) 2>/dev/null | head -n 100\n",
   "approval": "not_required",
   "created_at": "2026-11-30T17:21:50Z",
-  "timeout_seconds": 90
+  "timeout_seconds": 90,
+  "completed_at": "2026-11-30T17:22:09.296043+00:00"
 }
