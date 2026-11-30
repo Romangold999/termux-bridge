@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-inspect-ocr-language-and-html-encoding-392",
   "sequence": 392,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -eu\nMAIN='/storage/emulated/0/Download/Rukovodstvo-po-ekspluatatsii-Atlas-Pro.pdf'; D=\"$TMPDIR/atlas_extract_test2\"; mkdir -p \"$D\"\necho '=== TESSERACT LANGUAGES ==='; tesseract --list-langs 2>&1 | iconv -f UTF-8 -t UTF-8//IGNORE | head -30\necho '=== RENDER TEST PAGE ==='; pdftocairo -f 1 -l 1 -png -r 220 \"$MAIN\" \"$D/page\" >/dev/null 2>&1; ls -lh \"$D\"/page* | head\necho '=== OCR RUS+ENG AVAILABILITY ==='; tesseract \"$D/page-001.png\" \"$D/ocr\" -l rus+eng 2>&1 | iconv -f UTF-8 -t UTF-8//IGNORE | head -30 || true\nif [ -f \"$D/ocr.txt\" ]; then echo '=== OCR TEXT ==='; iconv -f UTF-8 -t UTF-8//IGNORE \"$D/ocr.txt\" | head -45; fi\necho '=== PDFTOHTML ENCODING ==='; pdftohtml -xml -i -f 1 -l 1 \"$MAIN\" \"$D/html\" >/dev/null 2>&1 || true; python - \"$D/html.xml\" <<'PY'\nimport sys, pathlib\np=pathlib.Path(sys.argv[1]); b=p.read_bytes(); print('XML_BYTES',len(b)); print('HEADER',repr(b[:240]));\nfor enc in ('utf-8','cp1251','latin1'):\n try:\n  s=b.decode(enc); print('DECODE',enc,'OK'); print(s[:1800]); break\n except Exception as e: print('DECODE',enc,'FAIL',str(e)[:120])\nPY"
+  "command": "set -eu\nMAIN='/storage/emulated/0/Download/Rukovodstvo-po-ekspluatatsii-Atlas-Pro.pdf'; D=\"$TMPDIR/atlas_extract_test2\"; mkdir -p \"$D\"\necho '=== TESSERACT LANGUAGES ==='; tesseract --list-langs 2>&1 | iconv -f UTF-8 -t UTF-8//IGNORE | head -30\necho '=== RENDER TEST PAGE ==='; pdftocairo -f 1 -l 1 -png -r 220 \"$MAIN\" \"$D/page\" >/dev/null 2>&1; ls -lh \"$D\"/page* | head\necho '=== OCR RUS+ENG AVAILABILITY ==='; tesseract \"$D/page-001.png\" \"$D/ocr\" -l rus+eng 2>&1 | iconv -f UTF-8 -t UTF-8//IGNORE | head -30 || true\nif [ -f \"$D/ocr.txt\" ]; then echo '=== OCR TEXT ==='; iconv -f UTF-8 -t UTF-8//IGNORE \"$D/ocr.txt\" | head -45; fi\necho '=== PDFTOHTML ENCODING ==='; pdftohtml -xml -i -f 1 -l 1 \"$MAIN\" \"$D/html\" >/dev/null 2>&1 || true; python - \"$D/html.xml\" <<'PY'\nimport sys, pathlib\np=pathlib.Path(sys.argv[1]); b=p.read_bytes(); print('XML_BYTES',len(b)); print('HEADER',repr(b[:240]));\nfor enc in ('utf-8','cp1251','latin1'):\n try:\n  s=b.decode(enc); print('DECODE',enc,'OK'); print(s[:1800]); break\n except Exception as e: print('DECODE',enc,'FAIL',str(e)[:120])\nPY",
+  "completed_at": "2026-11-30T23:29:01.949877+00:00"
 }
