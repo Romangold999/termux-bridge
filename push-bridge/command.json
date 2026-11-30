@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-build-install-real-santa-wave-gif-339",
   "sequence": 339,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
