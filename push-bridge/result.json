@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-find-santa-original-files-303",
-  "sequence": 303,
+  "id": "20261130-map-santa-mediastore-images-304",
+  "sequence": 304,
   "status": "completed",
-  "started_at": "2026-11-30T18:57:14.359724+00:00",
-  "finished_at": "2026-11-30T18:57:14.646542+00:00",
+  "started_at": "2026-11-30T18:58:17.469931+00:00",
+  "finished_at": "2026-11-30T18:58:19.918901+00:00",
   "exit_code": 0,
-  "stdout": "=== EXACT FILE SEARCH ===\n=== RECENT IMAGE FILES ===\n=== 9608 THUMBNAIL INFO ===\n/sdcard/Pictures/.thumbnails/1000249608.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 512x768, components 3\n512x768\n=== RECENT CHATGPT SAVED PNG ===\n-rwxrwx---. 1 u0_a208 media_rw 2576153 Nov 30 21:38 /sdcard/Pictures/file_00000000058081f791d0cac9fd2fc08b.png\n-rwxrwx---. 1 u0_a208 media_rw 2340579 Nov 30 21:38 /sdcard/Pictures/file_00000000650c8212b9117f84e91d044b.png\n-rwxrwx---. 1 u0_a208 media_rw 2815796 Nov 30 21:38 /sdcard/Pictures/file_00000000287081fdb2e29b96912094ca.png\n-rwxrwx---. 1 u0_a208 media_rw 2277516 Nov 30 21:38 /sdcard/Pictures/file_00000000361081fd908bb1284a387289.png\n-rwxrwx---. 1 u0_a208 media_rw 2496485 Nov 30 21:38 /sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png\n-rwxrwx---. 1 u0_a208 media_rw 2711309 Nov 30 21:38 /sdcard/Pictures/file_0000000039b481fda696cf19b2eb92c8.png\n-rwxrwx---. 1 u0_a208 media_rw 2422265 Nov 30 21:38 /sdcard/Pictures/file_00000000116082128c4ebc1e43889f78.png\n-rwxrwx---. 1 u0_a208 media_rw 2571505 Nov 30 21:38 /sdcard/Pictures/file_000000007ab882129dd5dc6673ed911d.png\n-rwxrwx---. 1 u0_a208 media_rw 2393726 Nov 22 05:51 /sdcard/Pictures/file_00000000266c81f486bd999183febe63.png\n-rwxrwx---. 1 u0_a208 media_rw 2159670 Nov 22 05:40 /sdcard/Pictures/file_0000000039508243b4fe19fd281b9749.png\n-rwxrwx---. 1 u0_a208 media_rw 2328550 Nov 22 05:40 /sdcard/Pictures/file_00000000979481f499c0a429e40711e9.png\n-rwxrwx---. 1 u0_a208 media_rw 2289677 Nov 22 05:40 /sdcard/Pictures/file_00000000625c81f4827831318e06bd62.png\n-rwxrwx---. 1 u0_a208 media_rw 1547526 Nov 21 22:00 /sdcard/Pictures/file_00000000231081f48f95f6263c7ef136.png\n-rwxrwx---. 1 u0_a208 media_rw 1963809 Nov 20 01:46 /sdcard/Pictures/file_00000000fca881f4ab3f0e989999051d.png\n-rwxrwx---. 1 u0_a208 media_rw 2655899 Nov  4 01:49 /sdcard/Pictures/file_0000000064ac81f48fcf01c41181860d.png\n",
+  "stdout": "=== MEDIASTORE LOOKUP ===\nbash: line 4: content: command not found\n=== EIGHT ORIGINAL PNG DIMENSIONS ===\nfile_00000000058081f791d0cac9fd2fc08b.png 2576153 1672x941\nfile_00000000116082128c4ebc1e43889f78.png 2422265 1672x941\nfile_00000000287081fdb2e29b96912094ca.png 2815796 1672x941\nfile_00000000361081fd908bb1284a387289.png 2277516 1672x941\nfile_0000000039b481fda696cf19b2eb92c8.png 2711309 1672x941\nfile_00000000650c8212b9117f84e91d044b.png 2340579 1672x941\nfile_000000007ab882129dd5dc6673ed911d.png 2571505 1672x941\nfile_00000000ea2881fd9fb5063d12866e59.png 2496485 1024x1536\n=== THUMBNAIL TO SOURCE ID PROBE ===\n",
   "stderr": "",
   "error": null
 }
