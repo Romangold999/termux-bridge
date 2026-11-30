@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-fix-resource-backups-build-install-361",
   "sequence": 361,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
