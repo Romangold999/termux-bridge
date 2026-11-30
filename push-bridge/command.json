@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-snake-aapt2-diagnose-247",
   "sequence": 247,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
