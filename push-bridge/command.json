@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-santa-overlay-resource-check-363",
   "sequence": 363,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nTV=192.168.0.104:5555\nPKG=ru.romgold.santaoverlay\necho '--- PACKAGE PROCESS ---'\nadb -s \"$TV\" shell pidof \"$PKG\" || true\necho '--- MEMORY (dumpsys meminfo) ---'\nadb -s \"$TV\" shell dumpsys meminfo \"$PKG\" | head -45\necho '--- PROCESS CPU/RSS ---'\nadb -s \"$TV\" shell top -b -n 1 | grep -E 'PID|santaoverlay' | head -8 || true\necho '--- PACKAGE SIZE ---'\nadb -s \"$TV\" shell dumpsys package \"$PKG\" | grep -E 'versionName=|codePath=|dataDir=' | head -5\n"
+  "command": "set -e\nTV=192.168.0.104:5555\nPKG=ru.romgold.santaoverlay\necho '--- PACKAGE PROCESS ---'\nadb -s \"$TV\" shell pidof \"$PKG\" || true\necho '--- MEMORY (dumpsys meminfo) ---'\nadb -s \"$TV\" shell dumpsys meminfo \"$PKG\" | head -45\necho '--- PROCESS CPU/RSS ---'\nadb -s \"$TV\" shell top -b -n 1 | grep -E 'PID|santaoverlay' | head -8 || true\necho '--- PACKAGE SIZE ---'\nadb -s \"$TV\" shell dumpsys package \"$PKG\" | grep -E 'versionName=|codePath=|dataDir=' | head -5\n",
+  "completed_at": "2026-11-30T20:59:28.861113+00:00"
 }
