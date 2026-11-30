@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-snake-aapt2-diagnose-247",
-  "sequence": 247,
-  "status": "acknowledged",
+  "id": "20261130-build-snake-apk-248",
+  "sequence": 248,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -e\necho '--- AAPT2 candidates ---'\nfor f in \"$ANDROID_HOME/build-tools/\"*/aapt2 \"$ANDROID_HOME/build-tools/\"*/aapt \"$ANDROID_HOME/cmdline-tools/\"*/bin/aapt2; do\n  [ -e \"$f\" ] || continue\n  ls -l \"$f\"\n  file \"$f\" 2>/dev/null || true\n  \"$f\" version 2>&1 | head -2 || true\ndone\necho '--- Gradle AAPT2 cached files ---'\nfind \"$HOME/.gradle/caches\" -type f -name aapt2 2>/dev/null | head -15\necho '--- Termux packages ---'\ncommand -v aapt2 || true\npkg list-installed 2>/dev/null | grep -Ei 'aapt|android-tools' || true\n",
-  "completed_at": "2026-11-30T12:59:31.023910+00:00"
+  "timeout_seconds": 300,
+  "command": "set -e\ncd \"$HOME/snake-game-apk\"\nAAPT2=\"$PREFIX/bin/aapt2\"\ntest -x \"$AAPT2\"\necho '--- Native AAPT2 ---'\n\"$AAPT2\" version\ngrep -q '^android.aapt2FromMavenOverride=' gradle.properties && sed -i \"s#^android.aapt2FromMavenOverride=.*#android.aapt2FromMavenOverride=$AAPT2#\" gradle.properties || printf '\\nandroid.aapt2FromMavenOverride=%s\\n' \"$AAPT2\" >> gradle.properties\necho '--- Gradle properties ---'\ngrep 'android.aapt2FromMavenOverride' gradle.properties\nrm -f app/build/outputs/apk/debug/app-debug.apk\necho '--- Build ---'\ngradle --offline --no-daemon assembleDebug\nAPK=\"$PWD/app/build/outputs/apk/debug/app-debug.apk\"\ntest -s \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" '/storage/emulated/0/Download/Змейка.apk'\necho '--- Verify APK ---'\nls -lh \"$APK\" '/storage/emulated/0/Download/Змейка.apk'\nsha256sum '/storage/emulated/0/Download/Змейка.apk'\n\"$ANDROID_HOME/build-tools/36.0.0/apksigner\" verify --verbose '/storage/emulated/0/Download/Змейка.apk'\necho 'SNAKE_APK_BUILD_AND_VERIFY_OK'\n"
 }
