@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-phone-image-candidates-297",
   "sequence": 297,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
