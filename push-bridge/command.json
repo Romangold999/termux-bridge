@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261130-inspect-santa-app-source-269",
   "sequence": 269,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== SOURCE FILES ==='\nfind app/src -maxdepth 6 -type f -print | sort\necho '=== MANIFEST ==='\nsed -n '1,240p' app/src/main/AndroidManifest.xml\necho '=== MAIN ACTIVITY ==='\nfind app/src/main -type f \\( -name 'MainActivity.kt' -o -name 'MainActivity.java' \\) -exec sed -n '1,280p' {} \\;\necho '=== ACCESSIBILITY SERVICE ==='\nfind app/src/main -type f \\( -iname '*Accessibility*' -o -iname '*accessibility*' \\) -exec sh -c 'echo --- $1; sed -n \"1,260p\" \"$1\"' _ {} \\;\necho '=== RESOURCES ==='\nfind app/src/main/res -maxdepth 4 -type f -print | sort\n",
   "approval": "not_required",
   "created_at": "2026-11-30T17:23:00Z",
-  "timeout_seconds": 60
+  "timeout_seconds": 60,
+  "completed_at": "2026-11-30T17:22:45.101863+00:00"
 }
