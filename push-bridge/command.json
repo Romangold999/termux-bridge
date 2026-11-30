@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-stop-santa-app-return-tv-home-293",
   "sequence": 293,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
