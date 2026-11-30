@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-find-termux-image-packages-379",
-  "sequence": 379,
-  "status": "completed",
-  "started_at": "2026-11-30T22:16:24.009867+00:00",
-  "finished_at": "2026-11-30T22:16:25.452379+00:00",
-  "exit_code": 0,
-  "stdout": "=== PACKAGE SEARCH ===\npython-pillow - Python Imaging Library\npython-numpy - The fundamental package for scientific computing with Python\npython-numpy-static - Static libraries for python-numpy\nnumpy - NumPy is the fundamental package for scientific computing with Python.\npython2-numpy - NumPy is the fundamental package for scientific computing with Python.\nopencv - computer vision image library (with python2 python3 libraries\nopencv-python - Python bindings for OpenCV\npython-opencv-python - Python wrapper for Python bindings for OpenCV\n=== PIP ===\npip 26.3 from /data/data/com.termux/files/usr/lib/python3.14/site-packages/pip (python 3.14)\n",
+  "id": "20261201-install-photo-animation-libs-380",
+  "sequence": 380,
+  "status": "interrupted",
+  "started_at": "2026-11-30T22:17:03.413388+00:00",
+  "finished_at": "2026-11-30T22:30:45.708339+00:00",
+  "exit_code": 125,
+  "stdout": "",
   "stderr": "",
-  "error": null
+  "error": "Service restarted while command was running; command was NOT rerun."
 }
