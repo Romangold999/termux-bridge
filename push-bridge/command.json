@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-build-and-verify-santa-overlay-apk-265",
   "sequence": 265,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -e\nP=\"$HOME/santa-overlay-tv\"\ncd \"$P\"\necho '=== BUILD SANTA OVERLAY APK ==='\ngradle --offline --no-daemon assembleDebug\nAPK=\"$P/app/build/outputs/apk/debug/app-debug.apk\"\ntest -s \"$APK\"\necho '=== APK SIGNATURE VERIFICATION ==='\nSIGNER=\"$(find \"$ANDROID_HOME/build-tools\" -type f -name apksigner 2>/dev/null | sort | tail -n 1)\"\nif [ -z \"$SIGNER\" ]; then SIGNER=\"$(find \"$HOME\" -type f -name apksigner 2>/dev/null | head -n 1)\"; fi\ntest -n \"$SIGNER\"\n\"$SIGNER\" verify --verbose \"$APK\"\necho '=== COPY APK TO DOWNLOAD ==='\ncp \"$APK\" \"/storage/emulated/0/Download/Санта-на-ТВ.apk\"\nsha256sum \"$APK\"\nls -lh \"$APK\" \"/storage/emulated/0/Download/Санта-на-ТВ.apk\"\necho SANTA_OVERLAY_APK_BUILD_OK\n",
   "approval": "not_required",
