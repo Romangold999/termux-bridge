@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-check-atlas-build-progress-396",
   "sequence": 396,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "BASE=\"$HOME/atlaspro_knowledge_base\"; echo \"TIME=$(date -Iseconds)\"; if [ -f \"$BASE/build.pid\" ]; then p=$(cat \"$BASE/build.pid\"); echo \"PID=$p\"; if kill -0 \"$p\" 2>/dev/null; then echo \"PROCESS=RUNNING\"; else echo \"PROCESS=NOT_RUNNING\"; fi; fi; echo \"PROGRESS=$(cat \"$BASE/progress.txt\" 2>/dev/null || echo missing)\"; echo \"PAGES=$(find \"$BASE/main_pages\" -maxdepth 1 -name '*.txt' 2>/dev/null | wc -l)\"; echo \"LOG_TAIL:\"; tail -n 12 \"$BASE/logs/build.log\" 2>/dev/null || true; echo \"MANIFEST:\"; cat \"$BASE/manifest.txt\" 2>/dev/null || true"
+  "command": "BASE=\"$HOME/atlaspro_knowledge_base\"; echo \"TIME=$(date -Iseconds)\"; if [ -f \"$BASE/build.pid\" ]; then p=$(cat \"$BASE/build.pid\"); echo \"PID=$p\"; if kill -0 \"$p\" 2>/dev/null; then echo \"PROCESS=RUNNING\"; else echo \"PROCESS=NOT_RUNNING\"; fi; fi; echo \"PROGRESS=$(cat \"$BASE/progress.txt\" 2>/dev/null || echo missing)\"; echo \"PAGES=$(find \"$BASE/main_pages\" -maxdepth 1 -name '*.txt' 2>/dev/null | wc -l)\"; echo \"LOG_TAIL:\"; tail -n 12 \"$BASE/logs/build.log\" 2>/dev/null || true; echo \"MANIFEST:\"; cat \"$BASE/manifest.txt\" 2>/dev/null || true",
+  "completed_at": "2026-11-30T23:34:57.334833+00:00"
 }
