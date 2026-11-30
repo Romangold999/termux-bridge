@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-gif-alpha-and-slow-version-334",
   "sequence": 334,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
