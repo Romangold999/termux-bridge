@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-santa-matte-files-356",
   "sequence": 356,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nprintf '%s\\n' '--- RAW / BACKUP / GENERATED GIFS ---'\nfind . /storage/emulated/0/Download -type f \\( -iname '*santa*.gif' -o -iname '*santa*.mp4' -o -iname '*santa*.png' -o -iname '*santa*.jpg' -o -iname '*matte*' -o -iname '*flood*' \\) 2>/dev/null | head -100\nprintf '%s\\n' '--- GIF RESOURCE ---'\nls -lah app/src/main/res/raw/santa_wave* 2>/dev/null || true\nprintf '%s\\n' '--- IMAGE PROCESSING SCRIPTS ---'\nfind . /storage/emulated/0/Download -type f \\( -iname '*.py' -o -iname '*.cpp' -o -iname '*.sh' \\) 2>/dev/null | grep -Ei 'santa|gif|matte|flood|alpha' | head -80\n"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nprintf '%s\\n' '--- RAW / BACKUP / GENERATED GIFS ---'\nfind . /storage/emulated/0/Download -type f \\( -iname '*santa*.gif' -o -iname '*santa*.mp4' -o -iname '*santa*.png' -o -iname '*santa*.jpg' -o -iname '*matte*' -o -iname '*flood*' \\) 2>/dev/null | head -100\nprintf '%s\\n' '--- GIF RESOURCE ---'\nls -lah app/src/main/res/raw/santa_wave* 2>/dev/null || true\nprintf '%s\\n' '--- IMAGE PROCESSING SCRIPTS ---'\nfind . /storage/emulated/0/Download -type f \\( -iname '*.py' -o -iname '*.cpp' -o -iname '*.sh' \\) 2>/dev/null | grep -Ei 'santa|gif|matte|flood|alpha' | head -80\n",
+  "completed_at": "2026-11-30T20:41:08.206310+00:00"
 }
