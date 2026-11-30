@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-integrate-real-santa-wave-gif-337",
-  "sequence": 337,
-  "status": "failed",
-  "started_at": "2026-11-30T20:09:35.117840+00:00",
-  "finished_at": "2026-11-30T20:09:35.329178+00:00",
-  "exit_code": 127,
-  "stdout": "--- VERIFY GIF RESOURCE ---\n-rw-------. 1 u0_a564 u0_a564 1.5M Nov 30 23:08 app/src/main/res/raw/santa_wave.gif\n--- VERIFY GIF CODE PATH ---\n9:import android.graphics.Movie;\n24:    private Movie waveMovie;\n25:    private long movieStartAt;\n44:        try (InputStream gif = getResources().openRawResource(R.raw.santa_wave)) {\n45:            waveMovie = Movie.decodeStream(gif);\n47:            waveMovie = null;\n49:        movieStartAt = SystemClock.uptimeMillis();\n68:            movieStartAt = actionAt;\n198:        if (!active || (santa == null && waveMovie == null) || (santa != null && santa.isRecycled()) || getWidth() == 0 || getHeight() == 0) return;\n231:        float drawHeight = Math.min(220f, Math.max(67f, (feetY - 8f) * 0.67f));\n232:        int sourceWidth = waveMovie != null ? waveMovie.width() : santa.getWidth();\n233:        int sourceHeight = waveMovie != null ? waveMovie.height() : santa.getHeight();\n234:        float drawWidth = drawHeight * sourceWidth / (float) sourceHeight;\n236:        float drawY = feetY - hopHeight - drawHeight;\n239:        if (waveMovie != null && waveMovie.width() > 0 && waveMovie.height() > 0) {\n240:            int duration = Math.max(1, waveMovie.duration());\n241:            waveMovie.setTime((int) ((now - movieStartAt) % duration));\n243:            canvas.scale(drawWidth / waveMovie.width(), drawHeight / waveMovie.height());\n244:            waveMovie.draw(canvas, 0f, 0f, imagePaint);\n246:            canvas.rotate(tilt, x, feetY - drawHeight * 0.52f);\n247:            drawPhotoMesh(canvas, drawX, drawY, drawWidth, drawHeight, now);\n--- BUILD ---\n",
-  "stderr": "bash: line 47: ./gradlew: No such file or directory\n",
+  "id": "20261130-locate-gradle-wrapper-build-gif-338",
+  "sequence": 338,
+  "status": "completed",
+  "started_at": "2026-11-30T20:10:13.013167+00:00",
+  "finished_at": "2026-11-30T20:10:17.417020+00:00",
+  "exit_code": 0,
+  "stdout": "PWD=/data/data/com.termux/files/home/santa-overlay-tv\ntotal 30\ndrwx------.  5 u0_a564 u0_a564 3452 Nov 30 20:15 .\ndrwx------. 40 u0_a564 u0_a564 4096 Nov 30 20:44 ..\ndrwx------.  5 u0_a564 u0_a564 3452 Nov 30 20:14 .gradle\ndrwx------.  4 u0_a564 u0_a564 3452 Nov 30 20:15 app\ndrwx------.  3 u0_a564 u0_a564 3452 Nov 30 20:15 build\n-rw-------.  1 u0_a564 u0_a564   70 Nov 30 20:11 build.gradle\n-rw-------.  1 u0_a564 u0_a564  175 Nov 30 20:11 gradle.properties\n-rw-------.  1 u0_a564 u0_a564  276 Nov 30 20:11 settings.gradle\n--- WRAPPERS ---\n/data/data/com.termux/files/home/ralpro_app/platforms/android/gradlew\n--- GRADLE ---\n/data/data/com.termux/files/usr/bin/gradle\n\n------------------------------------------------------------\nGradle 9.9.2\n------------------------------------------------------------\n\nBuild time:    2026-11-19 19:52:07 UTC\nRevision:      53873705aa44e5f145f335eefd2a254f2adff009\n\n--- PROJECT FILES ---\n./app/build.gradle\n./settings.gradle\n./build.gradle\n./gradle.properties\n./.gradle/9.9.2/gc.properties\n./.gradle/buildOutputCleanup/buildOutputCleanup.lock\n./.gradle/buildOutputCleanup/cache.properties\n./.gradle/buildOutputCleanup/outputFiles.bin\n./.gradle/vcs-1/gc.properties\n",
+  "stderr": "",
   "error": null
 }
