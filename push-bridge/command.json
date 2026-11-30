@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-small-contact-sheet-santa-324",
   "sequence": 324,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
