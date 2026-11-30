@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-check-sharp-adb-251",
-  "sequence": 251,
+  "id": "20261130-check-sharp-adb-104-253",
+  "sequence": 253,
   "status": "completed",
-  "started_at": "2026-11-30T16:50:38.870223+00:00",
-  "finished_at": "2026-11-30T16:50:39.038822+00:00",
+  "started_at": "2026-11-30T16:54:49.505957+00:00",
+  "finished_at": "2026-11-30T16:54:50.144397+00:00",
   "exit_code": 0,
-  "stdout": "--- Sharp ADB read-only connectivity check ---\nADB=/data/data/com.termux/files/usr/bin/adb\nfailed to connect to '192.168.0.102:5555': Connection refused\n--- ADB devices ---\nList of devices attached\n\n--- Read-only model check if connected ---\nSHARP_NOT_AVAILABLE_OVER_ADB\n",
+  "stdout": "--- Sharp ADB probe: 192.168.0.104 ---\nADB=/data/data/com.termux/files/usr/bin/adb\n--- Basic network reachability ---\n--- 192.168.0.104 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 95.616/95.616/95.616/0.000 ms\n--- Common ADB ports (TCP) ---\nOPEN 192.168.0.104:5555\nCLOSED 192.168.0.104:5556 (ConnectionRefusedError)\nCLOSED 192.168.0.104:5557 (ConnectionRefusedError)\nCLOSED 192.168.0.104:5558 (ConnectionRefusedError)\nCLOSED 192.168.0.104:37099 (ConnectionRefusedError)\nCLOSED 192.168.0.104:37100 (ConnectionRefusedError)\nCLOSED 192.168.0.104:37101 (ConnectionRefusedError)\nCLOSED 192.168.0.104:37102 (ConnectionRefusedError)\n--- Try classic ADB port ---\nconnected to 192.168.0.104:5555\n--- ADB devices ---\nList of devices attached\n192.168.0.104:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:10\n\n--- ADB mDNS services ---\nadb: mdns is not supported by this version of adb.\n--- Model/version if connected ---\nAQUOS_TVE19A\n11\n",
   "stderr": "",
   "error": null
 }
