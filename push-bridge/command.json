@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-santa-view-before-redesign-282",
   "sequence": 282,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== SOURCE FILE ==='\nsed -n '1,300p' app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\necho '=== RESOURCE TREE ==='\nfind app/src/main/res -maxdepth 2 -type f | sort | head -n 60\necho '=== GENERATED ASSET PATH ==='\nls -lh /mnt/data/a_clean_cutout_transparent_background_illustration.png 2>/dev/null || true\n",
   "approval": "approved",
