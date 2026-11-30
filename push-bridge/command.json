@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "id": "20261130-inspect-sharp-launcher-254",
-  "sequence": 254,
-  "status": "acknowledged",
+  "id": "20261130-inspect-sharp-overlay-prereqs-255",
+  "sequence": 255,
+  "status": "ready",
   "operation": "shell",
-  "command": "set +e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== SHARP DEVICE ==='\n\"$ADB\" -s \"$TARGET\" shell getprop ro.product.model\n\"$ADB\" -s \"$TARGET\" shell getprop ro.build.version.release\n\"$ADB\" -s \"$TARGET\" shell getprop ro.build.version.sdk\necho '=== DISPLAY ==='\n\"$ADB\" -s \"$TARGET\" shell wm size\n\"$ADB\" -s \"$TARGET\" shell wm density\necho '=== DEFAULT HOME ACTIVITY ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1\necho '=== CURRENT FOCUSED WINDOW ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys window windows 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp|Window #[0-9]+' | head -n 15\necho '=== ACCESSIBILITY SERVICES (READ ONLY) ==='\n\"$ADB\" -s \"$TARGET\" shell settings get secure enabled_accessibility_services\necho '=== ACCESSIBILITY ENABLED ==='\n\"$ADB\" -s \"$TARGET\" shell settings get secure accessibility_enabled\necho '=== LAUNCHER-RELATED PACKAGES ==='\n\"$ADB\" -s \"$TARGET\" shell pm list packages | grep -Ei 'launcher|leanback|home|sharp|aquos' | head -n 50\n",
+  "command": "set +e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\nPKG=io.romgold.freemytv.blue.standalone\necho '=== CURRENT LAUNCHER PACKAGE DETAILS ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys package \"$PKG\" | grep -E 'Package \\[|versionCode=|versionName=|targetSdk=|userId=|firstInstallTime|lastUpdateTime' | head -n 25\necho '=== LAUNCHER APP LABEL ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME\necho '=== SYSTEM ALERT WINDOW APP-OPS (LAUNCHER) ==='\n\"$ADB\" -s \"$TARGET\" shell cmd appops get \"$PKG\" SYSTEM_ALERT_WINDOW 2>&1\necho '=== USER INSTALLED APPS ==='\n\"$ADB\" -s \"$TARGET\" shell pm list packages -3 | head -n 80\necho '=== ACCESSIBILITY FRAMEWORK ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys accessibility | grep -E 'Enabled services|mEnabledServices|AccessibilityManagerService|boundServices|ServiceRecord' | head -n 30\n",
   "approval": "not_required",
-  "created_at": "2026-11-30T16:55:20Z",
-  "timeout_seconds": 90,
-  "completed_at": "2026-11-30T16:55:44.443766+00:00"
+  "created_at": "2026-11-30T16:56:00Z",
+  "timeout_seconds": 90
 }
