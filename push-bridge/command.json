@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-integrate-real-santa-wave-gif-337",
   "sequence": 337,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 600,
