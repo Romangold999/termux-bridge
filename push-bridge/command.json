@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-find-new-santa-animation-322",
-  "sequence": 322,
-  "status": "acknowledged",
+  "id": "20261130-inspect-alice-santa-animation-323",
+  "sequence": 323,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nD='/storage/emulated/0/Download'\necho '--- Recent video / animation files in Downloads ---'\nfind \"$D\" -type f \\( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.webm' -o -iname '*.gif' -o -iname '*.mkv' -o -iname '*.3gp' \\) -printf '%T@\\t%p\\t%s bytes\\n' 2>/dev/null | sort -nr | head -40\necho '--- Media files modified in last 3 days (all types) ---'\nfind \"$D\" -type f -mmin -4320 -printf '%TY-%Tm-%Td %TH:%TM\\t%p\\t%s bytes\\n' 2>/dev/null | sort -r | head -60\n",
-  "completed_at": "2026-11-30T19:47:56.258029+00:00"
+  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\ntest -s \"$P\"\necho '--- ffprobe metadata ---'\nffprobe -v error -show_entries format=filename,duration,size,bit_rate:stream=index,codec_name,codec_type,width,height,r_frame_rate,avg_frame_rate,pix_fmt -of default=noprint_wrappers=1 \"$P\"\necho '--- create compact contact sheet ---'\nmkdir -p /storage/emulated/0/Download/santa_ai_samples\nffmpeg -hide_banner -loglevel error -y -i \"$P\" -vf \"fps=2,scale=160:-1,tile=4x2\" -frames:v 1 -q:v 12 /storage/emulated/0/Download/santa_ai_samples/contact.jpg\nls -lh /storage/emulated/0/Download/santa_ai_samples/contact.jpg\necho '--- contact sheet base64 ---'\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/contact.jpg\n"
 }
