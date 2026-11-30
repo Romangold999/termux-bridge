@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-santa-thumbnails-302",
   "sequence": 302,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
