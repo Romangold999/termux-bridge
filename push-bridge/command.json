@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "id": "20261130-reopen-santa-setup-on-sharp-267",
-  "sequence": 267,
-  "status": "acknowledged",
+  "id": "20261130-diagnose-sharp-accessibility-settings-268",
+  "sequence": 268,
+  "status": "ready",
   "operation": "shell",
-  "command": "set -e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== REOPEN SANTA SETUP ==='\n\"$ADB\" -s \"$TARGET\" shell am start -n ru.romgold.santaoverlay/.MainActivity\nsleep 2\necho '=== CURRENT APP ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -n 5 || true\necho '=== ACCESSIBILITY SERVICE COMPONENT ==='\n\"$ADB\" -s \"$TARGET\" shell settings get secure enabled_accessibility_services\necho '=== ACCESSIBILITY ENABLED ==='\n\"$ADB\" -s \"$TARGET\" shell settings get secure accessibility_enabled\necho '=== SETUP_SCREEN_REOPENED ==='\n",
+  "command": "set -e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\necho '=== ACCESSIBILITY SETTINGS RESOLUTION ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package resolve-activity --brief -a android.settings.ACCESSIBILITY_SETTINGS 2>&1 || true\necho '=== TRY SETTINGS INTENT RESOLUTION ==='\n\"$ADB\" -s \"$TARGET\" shell pm query-activities -a android.settings.ACCESSIBILITY_SETTINGS 2>&1 | head -n 40 || true\necho '=== APP PACKAGE ACTIVITIES AND SERVICES ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys package ru.romgold.santaoverlay | grep -A5 -B2 -E 'Activity Resolver Table|Service Resolver Table|MainActivity|AccessibilityService|permission' | head -n 120 || true\necho '=== ACCESSIBILITY RELATED SETTINGS ACTIVITIES ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package query-activities --brief -a android.settings.ACCESSIBILITY_SETTINGS 2>&1 | head -n 40 || true\necho '=== TERMUX PROJECT DIRECTORIES ==='\nfind \"$HOME\" -maxdepth 3 -type f \\( -name 'MainActivity.kt' -o -name 'MainActivity.java' -o -name 'AndroidManifest.xml' -o -name 'build.gradle*' \\) 2>/dev/null | head -n 100\n",
   "approval": "not_required",
-  "created_at": "2026-11-30T17:20:00Z",
-  "timeout_seconds": 60,
-  "completed_at": "2026-11-30T17:21:17.855195+00:00"
+  "created_at": "2026-11-30T17:21:50Z",
+  "timeout_seconds": 90
 }
