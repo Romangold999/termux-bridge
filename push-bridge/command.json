@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-phone-image-candidates-297",
   "sequence": 297,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set -e\necho '=== RECENT PHONE IMAGE FILES ==='\nfind /sdcard/Download /sdcard/Pictures -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' \\) -printf '%T@ %TY-%Tm-%Td %TH:%TM:%TS %s %p\\n' 2>/dev/null | sort -nr | head -100\necho '=== RECENT CHATGPT-NAMED IMAGES ==='\nfor f in /sdcard/Pictures/file_*.png /sdcard/Download/file_*.png; do\n [ -f \"$f\" ] || continue\n stat -c '%y %s %n' \"$f\"\n file \"$f\"\ndone\necho '=== IMAGE METADATA TOOLS ==='\ncommand -v python; python - <<'PY'\ntry:\n from PIL import Image\n print(\"Pillow available\", Image.__version__ if hasattr(Image,\"__version__\") else \"\")\nexcept Exception as e: print(\"Pillow unavailable\",e)\nPY"
+  "command": "set -e\necho '=== RECENT PHONE IMAGE FILES ==='\nfind /sdcard/Download /sdcard/Pictures -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' \\) -printf '%T@ %TY-%Tm-%Td %TH:%TM:%TS %s %p\\n' 2>/dev/null | sort -nr | head -100\necho '=== RECENT CHATGPT-NAMED IMAGES ==='\nfor f in /sdcard/Pictures/file_*.png /sdcard/Download/file_*.png; do\n [ -f \"$f\" ] || continue\n stat -c '%y %s %n' \"$f\"\n file \"$f\"\ndone\necho '=== IMAGE METADATA TOOLS ==='\ncommand -v python; python - <<'PY'\ntry:\n from PIL import Image\n print(\"Pillow available\", Image.__version__ if hasattr(Image,\"__version__\") else \"\")\nexcept Exception as e: print(\"Pillow unavailable\",e)\nPY",
+  "completed_at": "2026-11-30T18:27:16.852599+00:00"
 }
