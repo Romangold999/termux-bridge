@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-find-santa-source-image-350",
-  "sequence": 350,
-  "status": "acknowledged",
+  "id": "20261130-export-santa-source-preview-351",
+  "sequence": 351,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\nprintf '%s\\n' '--- DOWNLOAD IMAGE/VIDEO FILES ---'\nfind /storage/emulated/0/Download -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.mp4' -o -iname '*.gif' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -60\nprintf '%s\\n' '--- PROJECT IMAGE RESOURCES ---'\ncd \"$HOME/santa-overlay-tv\"\nfind app/src/main -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \\) -printf '%s %p\\n' 2>/dev/null | sort -nr | head -60\nprintf '%s\\n' '--- JAVA GIF IMPLEMENTATION ---'\ngrep -R -n -E 'santa_wave|Movie.decode|Movie' app/src/main 2>/dev/null | head -50\n",
-  "completed_at": "2026-11-30T20:33:59.679398+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nSRC=app/src/main/res/drawable-nodpi/santa_photo.png\nOUT=/storage/emulated/0/Download/santa_ai_samples/main_santa_source_preview.jpg\nmkdir -p /storage/emulated/0/Download/santa_ai_samples\nffmpeg -y -i \"$SRC\" -vf 'scale=720:-2' -q:v 3 \"$OUT\" >/dev/null 2>&1\nprintf 'PREVIEW=%s\\n' \"$OUT\"\nbase64 -w0 \"$OUT\" > /storage/emulated/0/Download/santa_ai_samples/main_santa_source_preview.b64\nwc -c /storage/emulated/0/Download/santa_ai_samples/main_santa_source_preview.b64\n"
 }
