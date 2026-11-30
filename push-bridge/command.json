@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-install-santa-transparent-gif-360",
-  "sequence": 360,
-  "status": "acknowledged",
+  "id": "20261130-fix-resource-backups-build-install-361",
+  "sequence": 361,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nSRC=/storage/emulated/0/Download/Santa_wave_preview_clean.gif\nDST=app/src/main/res/raw/santa_wave.gif\nBACKUP=\"${DST}.before-install-360.gif\"\ntest -s \"$SRC\"\ntest -s \"$DST\"\ncp -f \"$DST\" \"$BACKUP\"\ncp -f \"$SRC\" \"$DST\"\necho '--- RESOURCE ---'\nls -lh \"$SRC\" \"$DST\" \"$BACKUP\"\nsha256sum \"$SRC\" \"$DST\"\necho '--- BUILD ---'\ngradle --no-daemon assembleDebug\nAPK=app/build/outputs/apk/debug/app-debug.apk\ntest -s \"$APK\"\necho '--- INSTALL ---'\nadb -s 192.168.0.104:5555 install -r \"$APK\"\necho '--- PACKAGE ---'\nadb -s 192.168.0.104:5555 shell dumpsys package ru.romgold.santaoverlay | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime' | head -8\necho '--- VERIFY LAUNCHER UNCHANGED ---'\nadb -s 192.168.0.104:5555 shell pm path io.romgold.freemytv.blue.standalone\necho '--- APP PROCESSES ---'\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\n",
-  "completed_at": "2026-11-30T20:51:04.905377+00:00"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nmkdir -p backups/resource-gifs\nfind app/src/main/res/raw -maxdepth 1 -type f -name '*.gif.*' -print -exec mv -t backups/resource-gifs {} +\n# Keep only the actual Android GIF resource in res/raw\nfind app/src/main/res/raw -maxdepth 1 -type f -printf '%f\\n'\necho '--- BUILD ---'\ngradle --no-daemon assembleDebug\nAPK=app/build/outputs/apk/debug/app-debug.apk\ntest -s \"$APK\"\necho '--- INSTALL ---'\nadb -s 192.168.0.104:5555 install -r \"$APK\"\necho '--- PACKAGE ---'\nadb -s 192.168.0.104:5555 shell dumpsys package ru.romgold.santaoverlay | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime' | head -8\necho '--- LAUNCHER CHECK ---'\nadb -s 192.168.0.104:5555 shell pm path io.romgold.freemytv.blue.standalone\necho '--- OVERLAY PROCESS ---'\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\necho '--- APK ---'\nls -lh \"$APK\"\n"
 }
