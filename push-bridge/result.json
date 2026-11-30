@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-export-santa-transparent-png-320",
-  "sequence": 320,
+  "id": "20261130-check-santa-png-alpha-321",
+  "sequence": 321,
   "status": "completed",
-  "started_at": "2026-11-30T19:34:16.296026+00:00",
-  "finished_at": "2026-11-30T19:34:16.511831+00:00",
+  "started_at": "2026-11-30T19:35:09.816176+00:00",
+  "finished_at": "2026-11-30T19:35:10.257751+00:00",
   "exit_code": 0,
-  "stdout": "--- IMAGE TOOLS ---\n/data/data/com.termux/files/usr/bin/ffmpeg\n--- FILE ---\n/storage/emulated/0/Download/Santa_Ded_Moroz.png: PNG image data, 1024 x 1536, 8-bit/color RGBA, non-interlaced\n-rw-rw----. 1 u0_a208 media_rw 2.4M Nov 30 22:34 /storage/emulated/0/Download/Santa_Ded_Moroz.png\n--- PNG HEADER ---\nwidth,height: (1024, 1536) bit_depth: 8 color_type: 6 (6 means RGBA with alpha channel)\n",
+  "stdout": "--- alpha channel statistics ---\n  Stream #0:0: Video: png, rgba(pc, gbr/unknown/unknown), 1024x1536, 25 fps, 25 tbr, 25 tbn\n  Stream #0:0 -> #0:0 (png (native) -> wrapped_avframe (native))\n[Parsed_metadata_2 @ 0xb400007c364951d0] lavfi.signalstats.YMIN=0\n[Parsed_metadata_2 @ 0xb400007c364951d0] lavfi.signalstats.YAVG=118.466\n[Parsed_metadata_2 @ 0xb400007c364951d0] lavfi.signalstats.YMAX=254\nOutput #0, null, to 'pipe:':\n  Stream #0:0: Video: wrapped_avframe, yuvj444p(pc, progressive), 1024x1536, q=2-31, 200 kb/s, 25 fps, 25 tbn\n--- dimensions and file size ---\nwidth=1024\nheight=1536\npix_fmt=rgba\n-rw-rw----. 1 u0_a208 media_rw 2.4M Nov 30 22:34 /storage/emulated/0/Download/Santa_Ded_Moroz.png\n",
   "stderr": "",
   "error": null
 }
