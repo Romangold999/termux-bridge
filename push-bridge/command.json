@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-stop-santa-app-return-tv-home-293",
   "sequence": 293,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -e\nadb -s 192.168.0.104:5555 shell am force-stop ru.romgold.santaoverlay\nadb -s 192.168.0.104:5555 shell input keyevent HOME\nsleep 2\necho '=== CURRENT FOCUS ==='\nadb -s 192.168.0.104:5555 shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -4\necho '=== SANTA PROCESS ==='\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\necho '=== LAUNCHER PROCESS ==='\nadb -s 192.168.0.104:5555 shell pidof io.romgold.freemytv.blue.standalone || true"
+  "command": "set -e\nadb -s 192.168.0.104:5555 shell am force-stop ru.romgold.santaoverlay\nadb -s 192.168.0.104:5555 shell input keyevent HOME\nsleep 2\necho '=== CURRENT FOCUS ==='\nadb -s 192.168.0.104:5555 shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -4\necho '=== SANTA PROCESS ==='\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\necho '=== LAUNCHER PROCESS ==='\nadb -s 192.168.0.104:5555 shell pidof io.romgold.freemytv.blue.standalone || true",
+  "completed_at": "2026-11-30T18:19:05.976731+00:00"
 }
