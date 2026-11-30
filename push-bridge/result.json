@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-stop-santa-app-return-tv-home-293",
-  "sequence": 293,
+  "id": "20261130-inspect-santa-accessibility-294",
+  "sequence": 294,
   "status": "completed",
-  "started_at": "2026-11-30T18:19:01.301693+00:00",
-  "finished_at": "2026-11-30T18:19:05.976731+00:00",
+  "started_at": "2026-11-30T18:21:46.682486+00:00",
+  "finished_at": "2026-11-30T18:21:47.494164+00:00",
   "exit_code": 0,
-  "stdout": "=== CURRENT FOCUS ===\n  mCurrentFocus=Window{e7ab1ca u0 io.romgold.freemytv.blue.standalone/io.romgold.freemytv.blue.standalone.HomeActivity}\n  mFocusedApp=ActivityRecord{76577a u0 io.romgold.freemytv.blue.standalone/.HomeActivity t15112}\n=== SANTA PROCESS ===\n=== LAUNCHER PROCESS ===\n",
+  "stdout": "=== ACCESSIBILITY SERVICE DECLARATION ===\n5-   <intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter>\n6-  </activity>\n7-  <service android:name=\".SantaAccessibilityService\" android:label=\"@string/service_name\" android:permission=\"android.permission.BIND_ACCESSIBILITY_SERVICE\" android:exported=\"true\">\n8:   <intent-filter><action android:name=\"android.accessibilityservice.AccessibilityService\"/></intent-filter>\n9:   <meta-data android:name=\"android.accessibilityservice\" android:resource=\"@xml/santa_accessibility_service\"/>\n10-  </service>\n11- </application>\n12-</manifest>\n<accessibility-service xmlns:android=\"http://schemas.android.com/apk/res/android\"\n android:accessibilityEventTypes=\"typeWindowStateChanged|typeWindowsChanged|typeWindowContentChanged|typeViewFocused|typeViewSelected\"\n android:accessibilityFeedbackType=\"feedbackGeneric\"\n android:accessibilityFlags=\"flagRequestFilterKeyEvents|flagRetrieveInteractiveWindows\"\n android:canRetrieveWindowContent=\"true\"\n android:canRequestFilterKeyEvents=\"true\"\n android:description=\"@string/service_description\"\n android:notificationTimeout=\"40\"/>\n=== TV PACKAGE SERVICE COMPONENTS ===\nActivity Resolver Table:\n  Non-Data Actions:\n      android.intent.action.MAIN:\n        6f731ff ru.romgold.santaoverlay/.MainActivity filter 2b62bcc\n          Action: \"android.intent.action.MAIN\"\n          Category: \"android.intent.category.LAUNCHER\"\n\nService Resolver Table:\n  Non-Data Actions:\n      android.accessibilityservice.AccessibilityService:\n        4b0fe15 ru.romgold.santaoverlay/.SantaAccessibilityService filter 604c52a permission android.permission.BIND_ACCESSIBILITY_SERVICE\n          Action: \"android.accessibilityservice.AccessibilityService\"\n\nKey Set Manager:\n  [ru.romgold.santaoverlay]\n      Signing KeySets: 101\n--\n    installPermissionsFixed=true\n    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]\n    requested permissions:\n      android.permission.SYSTEM_ALERT_WINDOW\n    User 0: ceDataInode=24385 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false\n      runtime permissions:\n\nQueries:\n  system apps queryable: false\n=== CURRENT TV PERMISSIONS ===\nnull\n0\nSYSTEM_ALERT_WINDOW: allow; time=+6m3s612ms ago; duration=+117ms\n=== CURRENT TV FOCUS ===\n  mCurrentFocus=Window{e7ab1ca u0 io.romgold.freemytv.blue.standalone/io.romgold.freemytv.blue.standalone.HomeActivity}\n  mFocusedApp=ActivityRecord{76577a u0 io.romgold.freemytv.blue.standalone/.HomeActivity t15112}\n",
   "stderr": "",
   "error": null
 }
