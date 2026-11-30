@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-build-install-slower-smaller-santa-331",
   "sequence": 331,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
