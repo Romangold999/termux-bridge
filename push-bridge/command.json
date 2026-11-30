@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-locate-gradle-wrapper-build-gif-338",
   "sequence": 338,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho \"PWD=$PWD\"\nls -la | head -80\necho '--- WRAPPERS ---'\nfind \"$HOME\" -maxdepth 4 -type f \\( -name gradlew -o -name gradle-wrapper.jar \\) -print 2>/dev/null | head -50\necho '--- GRADLE ---'\ncommand -v gradle || true\ngradle --version 2>/dev/null | head -8 || true\necho '--- PROJECT FILES ---'\nfind . -maxdepth 3 -type f | grep -E '(gradle|settings)' | head -80\n"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho \"PWD=$PWD\"\nls -la | head -80\necho '--- WRAPPERS ---'\nfind \"$HOME\" -maxdepth 4 -type f \\( -name gradlew -o -name gradle-wrapper.jar \\) -print 2>/dev/null | head -50\necho '--- GRADLE ---'\ncommand -v gradle || true\ngradle --version 2>/dev/null | head -8 || true\necho '--- PROJECT FILES ---'\nfind . -maxdepth 3 -type f | grep -E '(gradle|settings)' | head -80\n",
+  "completed_at": "2026-11-30T20:10:17.417020+00:00"
 }
