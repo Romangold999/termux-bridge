@@ -2,11 +2,11 @@
   "version": 1,
   "id": "20261130-check-santa-visible-and-dpad-280",
   "sequence": 280,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set -e\nADB=\"$(command -v adb)\"; T=192.168.0.104:5555\necho '=== CURRENT SERVICE ==='\n\"$ADB\" -s \"$T\" shell dumpsys accessibility | grep -A5 -B2 -E 'SantaAccessibilityService|Enabled services|Bound services|Crashed services' | head -n 40\necho '=== CURRENT HOME / OVERLAY ==='\n\"$ADB\" -s \"$T\" shell dumpsys activity activities | grep mResumedActivity | head -n 2\n\"$ADB\" -s \"$T\" shell dumpsys window | grep -E 'mCurrentFocus|Santa transparent overlay|mOwnerUid=10157' | head -n 15\necho '=== TEST RIGHT ==='\n\"$ADB\" -s \"$T\" shell input keyevent 22\nsleep 2\n\"$ADB\" -s \"$T\" shell screencap -p /sdcard/santa-right.png\n\"$ADB\" -s \"$T\" pull /sdcard/santa-right.png \"$HOME/santa-right.png\" >/dev/null\nffmpeg -y -loglevel error -i \"$HOME/santa-right.png\" -vf 'crop=1920:500:0:580,scale=960:250' -q:v 3 -f image2pipe -vcodec mjpeg - | base64 -w0 | sed 's/^/RIGHT_CROP_BASE64=/'\necho\necho '=== TEST LEFT / RESTORE ==='\n\"$ADB\" -s \"$T\" shell input keyevent 21\nsleep 2\n\"$ADB\" -s \"$T\" shell screencap -p /sdcard/santa-left.png\n\"$ADB\" -s \"$T\" pull /sdcard/santa-left.png \"$HOME/santa-left.png\" >/dev/null\nffmpeg -y -loglevel error -i \"$HOME/santa-left.png\" -vf 'crop=1920:500:0:580,scale=960:250' -q:v 3 -f image2pipe -vcodec mjpeg - | base64 -w0 | sed 's/^/LEFT_CROP_BASE64=/'\necho\necho '=== RECENT SANTA STATE ==='\n\"$ADB\" -s \"$T\" logcat -d -t 1200 | grep -i -E 'SantaAccessibility: Launcher active|Transparent overlay attached|FATAL EXCEPTION|Cannot attach overlay' | tail -n 35 || true\n",
   "approval": "approved",
   "created_at": "2026-11-30T17:24:00Z",
   "timeout_seconds": 90,
-  "completed_at": "2026-11-30T17:39:09.725865+00:00"
+  "completed_at": "2026-11-30T17:41:04.307291+00:00"
 }
