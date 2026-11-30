@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-create-santa-wave-preview-326",
   "sequence": 326,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
-  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\nD='/storage/emulated/0/Download'\nffmpeg -hide_banner -loglevel error -y -ss 0 -t 2.0 -i \"$P\" -an -vf \"setpts=1.25*PTS,fps=18,scale=384:-2:flags=lanczos\" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart \"$D/Santa_wave_preview.mp4\"\nffmpeg -hide_banner -loglevel error -y -ss 0 -t 2.0 -i \"$P\" -an -vf \"setpts=1.25*PTS,fps=12,scale=256:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer\" -loop 0 \"$D/Santa_wave_preview.gif\"\nffmpeg -hide_banner -loglevel error -y -ss 1.0 -i \"$D/Santa_wave_preview.mp4\" -frames:v 1 -q:v 3 \"$D/santa_ai_samples/wave_still.jpg\"\necho '--- OUTPUTS ---'\nls -lh \"$D/Santa_wave_preview.mp4\" \"$D/Santa_wave_preview.gif\" \"$D/santa_ai_samples/wave_still.jpg\"\necho '--- STILL_B64 ---'\nbase64 -w0 \"$D/santa_ai_samples/wave_still.jpg\"\n"
+  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\nD='/storage/emulated/0/Download'\nffmpeg -hide_banner -loglevel error -y -ss 0 -t 2.0 -i \"$P\" -an -vf \"setpts=1.25*PTS,fps=18,scale=384:-2:flags=lanczos\" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart \"$D/Santa_wave_preview.mp4\"\nffmpeg -hide_banner -loglevel error -y -ss 0 -t 2.0 -i \"$P\" -an -vf \"setpts=1.25*PTS,fps=12,scale=256:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer\" -loop 0 \"$D/Santa_wave_preview.gif\"\nffmpeg -hide_banner -loglevel error -y -ss 1.0 -i \"$D/Santa_wave_preview.mp4\" -frames:v 1 -q:v 3 \"$D/santa_ai_samples/wave_still.jpg\"\necho '--- OUTPUTS ---'\nls -lh \"$D/Santa_wave_preview.mp4\" \"$D/Santa_wave_preview.gif\" \"$D/santa_ai_samples/wave_still.jpg\"\necho '--- STILL_B64 ---'\nbase64 -w0 \"$D/santa_ai_samples/wave_still.jpg\"\n",
+  "completed_at": "2026-11-30T19:53:12.359522+00:00"
 }
