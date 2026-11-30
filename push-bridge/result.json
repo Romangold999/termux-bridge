@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-compare-santa-original-clean-matte-357",
-  "sequence": 357,
-  "status": "failed",
-  "started_at": "2026-11-30T20:41:44.995089+00:00",
-  "finished_at": "2026-11-30T20:41:45.230327+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nModuleNotFoundError: No module named 'PIL'\n",
+  "id": "20261130-check-image-tools-santa-358",
+  "sequence": 358,
+  "status": "completed",
+  "started_at": "2026-11-30T20:43:47.036526+00:00",
+  "finished_at": "2026-11-30T20:43:47.282168+00:00",
+  "exit_code": 0,
+  "stdout": "--- tools ---\n/data/data/com.termux/files/usr/bin/ffmpeg\n/data/data/com.termux/files/usr/bin/ffprobe\n/data/data/com.termux/files/usr/bin/python\n/data/data/com.termux/files/usr/bin/python3\n--- python modules ---\nPIL NO No module named 'PIL'\ncv2 NO No module named 'cv2'\nimageio NO No module named 'imageio'\nnumpy NO No module named 'numpy'\n--- gif metadata ---\nwidth=512\nheight=768\nduration=3.070000\nnb_frames=46\nwidth=256\nheight=384\nduration=3.070000\nnb_frames=46\n",
+  "stderr": "",
   "error": null
 }
