@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-enable-santa-service-launch-295",
-  "sequence": 295,
-  "status": "acknowledged",
+  "id": "20261130-locate-existing-santa-art-296",
+  "sequence": 296,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nTV='192.168.0.104:5555'\nPKG='ru.romgold.santaoverlay'\nSERVICE='ru.romgold.santaoverlay/ru.romgold.santaoverlay.SantaAccessibilityService'\necho '=== ENABLE SANTA ACCESSIBILITY SERVICE ==='\nadb -s \"$TV\" shell settings put secure enabled_accessibility_services \"$SERVICE\"\nadb -s \"$TV\" shell settings put secure accessibility_enabled 1\nadb -s \"$TV\" shell appops set \"$PKG\" SYSTEM_ALERT_WINDOW allow\nsleep 3\necho '=== VERIFY ACCESSIBILITY SETTINGS ==='\nadb -s \"$TV\" shell settings get secure enabled_accessibility_services\nadb -s \"$TV\" shell settings get secure accessibility_enabled\necho '=== VERIFY RUNNING SERVICE ==='\nadb -s \"$TV\" shell dumpsys accessibility | grep -E -A5 -B3 'ru.romgold.santaoverlay|Bound services|Enabled services' | head -50\necho '=== RETURN TO SHARP LAUNCHER ==='\nadb -s \"$TV\" shell input keyevent HOME\nsleep 3\nadb -s \"$TV\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -4\necho '=== SANTA PROCESS ==='\nadb -s \"$TV\" shell pidof ru.romgold.santaoverlay || true\necho '=== SANTA WINDOWS ==='\nadb -s \"$TV\" shell dumpsys window | grep -i -E 'santa|applicationoverlay' | head -20 || true",
-  "completed_at": "2026-11-30T18:22:46.431039+00:00"
+  "command": "set -e\necho '=== PROJECT IMAGE ASSETS ==='\nfind \"$HOME/santa-overlay-tv\" -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.avif' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100\necho '=== PROJECT RESOURCE FILES ==='\nfind \"$HOME/santa-overlay-tv/app/src/main/res\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort | head -120\necho '=== PHONE DOWNLOAD / PICTURES IMAGES ==='\nfor d in /sdcard/Download /sdcard/Pictures /sdcard/DCIM; do\n  [ -d \"$d\" ] && find \"$d\" -type f \\( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' \\) -printf '%p %s bytes\\n' 2>/dev/null | tail -60\ndone\necho '=== SOURCE REFERENCES TO DRAWABLES ==='\ngrep -RniE 'BitmapFactory|decodeResource|R.drawable|\\.png|\\.webp|SantaOverlayView' \"$HOME/santa-overlay-tv/app/src/main/java\" \"$HOME/santa-overlay-tv/app/src/main/res\" 2>/dev/null | head -100"
 }
