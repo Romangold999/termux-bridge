@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-santa-multilevel-no-snow-290",
-  "sequence": 290,
+  "id": "20261130-inspect-santa-build-tools-291",
+  "sequence": 291,
   "status": "completed",
-  "started_at": "2026-11-30T18:15:39.794396+00:00",
-  "finished_at": "2026-11-30T18:15:48.829645+00:00",
+  "started_at": "2026-11-30T18:16:21.149389+00:00",
+  "finished_at": "2026-11-30T18:16:23.797152+00:00",
   "exit_code": 0,
-  "stdout": "Performing Streamed Install\nSuccess\n=== APK ===\n-rw-------. 1 u0_a564 u0_a564 29707 Nov 30 20:44 app/build/outputs/apk/debug/app-debug.apk\n=== INSTALLED ===\n    versionCode=1 minSdk=26 targetSdk=28\n    versionName=1.0\n",
-  "stderr": "bash: line 294: ./gradlew: No such file or directory\n",
+  "stdout": "=== ROOT ===\n/data/data/com.termux/files/home/santa-overlay-tv\ntotal 30\ndrwx------.  5 u0_a564 u0_a564 3452 Nov 30 20:15 .\ndrwx------. 40 u0_a564 u0_a564 4096 Nov 30 20:44 ..\ndrwx------.  5 u0_a564 u0_a564 3452 Nov 30 20:14 .gradle\ndrwx------.  4 u0_a564 u0_a564 3452 Nov 30 20:15 app\ndrwx------.  3 u0_a564 u0_a564 3452 Nov 30 20:15 build\n-rw-------.  1 u0_a564 u0_a564   70 Nov 30 20:11 build.gradle\n-rw-------.  1 u0_a564 u0_a564  175 Nov 30 20:11 gradle.properties\n-rw-------.  1 u0_a564 u0_a564  276 Nov 30 20:11 settings.gradle\n=== BUILD TOOLS ===\n/data/data/com.termux/files/usr/bin/gradle\n\n------------------------------------------------------------\nGradle 9.9.2\n------------------------------------------------------------\n\nBuild time:    2026-11-19 19:52:07 UTC\nRevision:      53873705aa44e5f145f335eefd2a254f2adff009\n\nKotlin:        2.4.21\nGroovy:        4.0.33\nAnt:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026\nLauncher JVM:  21.0.13.1 (Termux 21.0.13.1)\nDaemon JVM:    /data/data/com.termux/files/usr/lib/jvm/java-21-openjdk (no Daemon JVM specified, using current Java home)\nOS:            Linux 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 aarch64\n\n=== BUILD FILES ===\n./app/build.gradle\n./settings.gradle\n./build.gradle\n./gradle.properties\n=== APK TIMESTAMP ===\napp/build/outputs/apk/debug/app-debug.apk 29707 bytes 2026-11-30 20:44:06.752149677 +0300\n=== DEVICE ===\ndevice\n",
+  "stderr": "",
   "error": null
 }
