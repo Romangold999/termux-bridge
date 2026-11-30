@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-photo-animation-current-312",
   "sequence": 312,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== SOURCE FILES ==='\nfind app/src/main -type f -maxdepth 9 -print\nfor f in app/src/main/java/ru/romgold/santaoverlay/*.java; do echo \"===== $f =====\"; sed -n '1,300p' \"$f\"; done\necho '=== RESOURCE DIMENSIONS/ALPHA ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 app/src/main/res/drawable-nodpi/santa_photo.png\nffmpeg -hide_banner -loglevel info -i app/src/main/res/drawable-nodpi/santa_photo.png -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== SERVICE SETTINGS AND MANIFEST ==='\nsed -n '1,260p' app/src/main/AndroidManifest.xml\n"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== SOURCE FILES ==='\nfind app/src/main -type f -maxdepth 9 -print\nfor f in app/src/main/java/ru/romgold/santaoverlay/*.java; do echo \"===== $f =====\"; sed -n '1,300p' \"$f\"; done\necho '=== RESOURCE DIMENSIONS/ALPHA ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 app/src/main/res/drawable-nodpi/santa_photo.png\nffmpeg -hide_banner -loglevel info -i app/src/main/res/drawable-nodpi/santa_photo.png -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== SERVICE SETTINGS AND MANIFEST ==='\nsed -n '1,260p' app/src/main/AndroidManifest.xml\n",
+  "completed_at": "2026-11-30T19:13:35.343817+00:00"
 }
