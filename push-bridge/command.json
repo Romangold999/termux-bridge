@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-preview-original-alpha-cutout-345",
   "sequence": 345,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
