@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261201-inspect-download-santa-art-374",
   "sequence": 374,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
