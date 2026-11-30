@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-check-animation-image-tools-378",
   "sequence": 378,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\necho '=== PYTHON ==='\npython --version\necho '=== MODULES ==='\npython - <<'PY'\nimport importlib.util\nfor m in ['PIL','cv2','numpy','imageio','scipy']:\n print(m, bool(importlib.util.find_spec(m)))\nPY\necho '=== TERMUX PACKAGES ==='\npkg list-installed 2>/dev/null | grep -Ei 'pillow|opencv|python-numpy|ffmpeg' || true\necho '=== AVAILABLE PACKAGES ==='\npkg search python-pillow 2>/dev/null | head -15 || true\npkg search opencv 2>/dev/null | head -15 || true\necho '=== IMAGE METADATA ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 /storage/emulated/0/Download/Ded_Moroz_winter_forest_source.jpg\n"
+  "command": "set -e\necho '=== PYTHON ==='\npython --version\necho '=== MODULES ==='\npython - <<'PY'\nimport importlib.util\nfor m in ['PIL','cv2','numpy','imageio','scipy']:\n print(m, bool(importlib.util.find_spec(m)))\nPY\necho '=== TERMUX PACKAGES ==='\npkg list-installed 2>/dev/null | grep -Ei 'pillow|opencv|python-numpy|ffmpeg' || true\necho '=== AVAILABLE PACKAGES ==='\npkg search python-pillow 2>/dev/null | head -15 || true\npkg search opencv 2>/dev/null | head -15 || true\necho '=== IMAGE METADATA ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 /storage/emulated/0/Download/Ded_Moroz_winter_forest_source.jpg\n",
+  "completed_at": "2026-11-30T22:15:50.113712+00:00"
 }
