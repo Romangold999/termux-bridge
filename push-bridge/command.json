@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-add-photo-santa-resource-and-inspect-service-308",
   "sequence": 308,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nmkdir -p app/src/main/res/drawable-nodpi\ncp /sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png app/src/main/res/drawable-nodpi/santa_photo.png\nprintf '%s\\n' '=== COPIED PHOTOREALISTIC SANTA ASSET ==='\nls -lh app/src/main/res/drawable-nodpi/santa_photo.png\nsha256sum app/src/main/res/drawable-nodpi/santa_photo.png\nprintf '%s\\n' '=== ACCESSIBILITY SERVICE ==='\nsed -n '1,240p' app/src/main/java/ru/romgold/santaoverlay/SantaAccessibilityService.java\nprintf '%s\\n' '=== MANIFEST ==='\nsed -n '1,240p' app/src/main/AndroidManifest.xml"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nmkdir -p app/src/main/res/drawable-nodpi\ncp /sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png app/src/main/res/drawable-nodpi/santa_photo.png\nprintf '%s\\n' '=== COPIED PHOTOREALISTIC SANTA ASSET ==='\nls -lh app/src/main/res/drawable-nodpi/santa_photo.png\nsha256sum app/src/main/res/drawable-nodpi/santa_photo.png\nprintf '%s\\n' '=== ACCESSIBILITY SERVICE ==='\nsed -n '1,240p' app/src/main/java/ru/romgold/santaoverlay/SantaAccessibilityService.java\nprintf '%s\\n' '=== MANIFEST ==='\nsed -n '1,240p' app/src/main/AndroidManifest.xml",
+  "completed_at": "2026-11-30T19:02:48.836006+00:00"
 }
