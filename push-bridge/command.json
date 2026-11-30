@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-test-pdf-extraction-methods-390",
-  "sequence": 390,
-  "status": "completed",
+  "id": "20261201-test-ocr-and-pdftohtml-391",
+  "sequence": 391,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 240,
-  "command": "set -eu\nMAIN='/storage/emulated/0/Download/Rukovodstvo-po-ekspluatatsii-Atlas-Pro.pdf'\nMEDIA='/storage/emulated/0/Download/Rukovodstvo-po-multimediynoy-sisteme-Atlas-Pro.pdf'\necho '=== AVAILABLE TOOLS ==='\nfor x in mutool pdftotext pdftohtml pdftocairo tesseract gs qpdf python python3; do command -v \"$x\" || true; done\necho '=== MAIN EXTRACTION VARIANTS (PAGES 1-12) ==='\nfor mode in layout raw nopgbrk; do case \"$mode\" in layout) opts='-layout';; raw) opts='-raw';; nopgbrk) opts='-raw -nopgbrk';; esac; echo \"--- $mode ---\"; pdftotext $opts -f 1 -l 12 \"$MAIN\" - 2>/dev/null | head -65; done\necho '=== MULTIMEDIA EXTRACTION VARIANTS (PAGES 1-4) ==='\nfor mode in layout raw; do echo \"--- $mode ---\"; if [ \"$mode\" = layout ]; then pdftotext -layout -f 1 -l 4 \"$MEDIA\" - 2>/dev/null; else pdftotext -raw -f 1 -l 4 \"$MEDIA\" - 2>/dev/null; fi | head -55; done\necho '=== FONTS / LANG DATA ==='\nfind \"$PREFIX/share\" -maxdepth 3 \\( -iname '*Adobe*' -o -iname '*cid*' -o -iname '*cmap*' \\) 2>/dev/null | head -40",
-  "completed_at": "2026-11-30T23:27:25.530539+00:00"
+  "command": "set -eu\nMAIN='/storage/emulated/0/Download/Rukovodstvo-po-ekspluatatsii-Atlas-Pro.pdf'\nD=\"$TMPDIR/atlas_extract_test\"; mkdir -p \"$D\"\necho '=== TESSERACT LANGUAGES ==='; tesseract --list-langs 2>&1 || true\necho '=== PDFTOHTML FIRST PAGES ==='; pdftohtml -xml -i -f 1 -l 3 \"$MAIN\" \"$D/main\" >/dev/null 2>&1 || true; ls -lh \"$D\"; if [ -f \"$D/main.xml\" ]; then sed -e 's/<[^>]*>/ /g' \"$D/main.xml\" | tr -s ' ' | head -c 3500; fi\necho; echo '=== RENDER PAGE 1 FOR OCR ==='; pdftocairo -f 1 -l 2 -png -r 250 \"$MAIN\" \"$D/page\" >/dev/null 2>&1; ls -lh \"$D\"/page*; for img in \"$D\"/page-*.png; do [ -f \"$img\" ] || continue; echo \"--- OCR $img ---\"; tesseract \"$img\" stdout -l rus+eng 2>&1 | head -70 || true; done\necho '=== PDF TO HTML MULTIMEDIA SAMPLE ==='; MEDIA='/storage/emulated/0/Download/Rukovodstvo-po-multimediynoy-sisteme-Atlas-Pro.pdf'; pdftohtml -xml -i -f 1 -l 3 \"$MEDIA\" \"$D/media\" >/dev/null 2>&1 || true; if [ -f \"$D/media.xml\" ]; then sed -e 's/<[^>]*>/ /g' \"$D/media.xml\" | tr -s ' ' | head -c 2200; fi"
 }
