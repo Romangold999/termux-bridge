@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-add-local-mesh-santa-gestures-316",
   "sequence": 316,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
