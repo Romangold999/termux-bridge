@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-wake-home-and-capture-tv-screen-311",
-  "sequence": 311,
-  "status": "acknowledged",
+  "id": "20261130-inspect-photo-animation-current-312",
+  "sequence": 312,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== RETURN TO EXISTING SHARP HOME SCREEN ==='\nadb shell input keyevent 224\nadb shell input keyevent 3\nsleep 5\necho '=== VERIFY FOCUS AND SANTA WINDOW ==='\nadb shell dumpsys window | grep -E 'Santa transparent overlay|mCurrentFocus|mFocusedApp' | head -15\necho '=== VERIFY ACCESSIBILITY SERVICE ==='\nadb shell settings get secure enabled_accessibility_services\nadb shell pidof ru.romgold.santaoverlay || true\necho '=== CAPTURE SCREEN THROUGH TV STORAGE ==='\nadb shell screencap -p /sdcard/santa_photo_tv_test.png\nadb pull /sdcard/santa_photo_tv_test.png /sdcard/Download/santa_photo_tv_test.png >/dev/null\nfile /sdcard/Download/santa_photo_tv_test.png\nffmpeg -hide_banner -loglevel error -i /sdcard/Download/santa_photo_tv_test.png -vf scale=800:450 -frames:v 1 -q:v 5 /sdcard/Download/santa_photo_tv_test.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_tv_test.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY\necho '=== RECENT SANTA LOGS ==='\nadb logcat -d -s SantaAccessibility:I | tail -25",
-  "completed_at": "2026-11-30T19:08:59.782425+00:00"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== SOURCE FILES ==='\nfind app/src/main -type f -maxdepth 9 -print\nfor f in app/src/main/java/ru/romgold/santaoverlay/*.java; do echo \"===== $f =====\"; sed -n '1,300p' \"$f\"; done\necho '=== RESOURCE DIMENSIONS/ALPHA ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 app/src/main/res/drawable-nodpi/santa_photo.png\nffmpeg -hide_banner -loglevel info -i app/src/main/res/drawable-nodpi/santa_photo.png -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== SERVICE SETTINGS AND MANIFEST ==='\nsed -n '1,260p' app/src/main/AndroidManifest.xml\n"
 }
