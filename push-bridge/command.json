@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-read-santa-preview-base64-352",
-  "sequence": 352,
-  "status": "acknowledged",
+  "id": "20261130-read-small-santa-preview-353",
+  "sequence": 353,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncat /storage/emulated/0/Download/santa_ai_samples/main_santa_source_preview.b64\n",
-  "completed_at": "2026-11-30T20:36:21.635494+00:00"
+  "command": "set -e\nffmpeg -y -i /storage/emulated/0/Download/santa_ai_samples/main_santa_source_preview.jpg -vf 'scale=300:-2' -q:v 8 /storage/emulated/0/Download/santa_ai_samples/main_santa_source_tiny.jpg >/dev/null 2>&1\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/main_santa_source_tiny.jpg\n"
 }
