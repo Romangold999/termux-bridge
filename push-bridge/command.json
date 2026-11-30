@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-tv-screenshot-santa-check-355",
   "sequence": 355,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nOUT=/storage/emulated/0/Download/santa_ai_samples/tv_santa_check.png\nadb -s 192.168.0.104:5555 exec-out screencap -p > \"$OUT\"\nls -lh \"$OUT\"\nbase64 -w0 \"$OUT\"\n"
+  "command": "set -e\nOUT=/storage/emulated/0/Download/santa_ai_samples/tv_santa_check.png\nadb -s 192.168.0.104:5555 exec-out screencap -p > \"$OUT\"\nls -lh \"$OUT\"\nbase64 -w0 \"$OUT\"\n",
+  "completed_at": "2026-11-30T20:39:14.373001+00:00"
 }
