@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-test-ocr-and-pdftohtml-391",
-  "sequence": 391,
-  "status": "error",
-  "started_at": "2026-11-30T23:27:56.737960+00:00",
-  "finished_at": "2026-11-30T23:28:11.472776+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "",
-  "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd0 in position 3717: invalid continuation byte"
+  "id": "20261201-inspect-ocr-language-and-html-encoding-392",
+  "sequence": 392,
+  "status": "completed",
+  "started_at": "2026-11-30T23:28:48.924426+00:00",
+  "finished_at": "2026-11-30T23:29:01.949877+00:00",
+  "exit_code": 0,
+  "stdout": "=== TESSERACT LANGUAGES ===\n=== RENDER TEST PAGE ===\n-rw-------. 1 u0_a564 u0_a564 500K Dec  1 02:28 /data/data/com.termux/files/usr/tmp/atlas_extract_test2/page-001.png\n=== OCR RUS+ENG AVAILABILITY ===\n=== OCR TEXT ===\n=== PDFTOHTML ENCODING ===\nXML_BYTES 9975\nHEADER b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<!DOCTYPE pdf2xml SYSTEM \"pdf2xml.dtd\">\\n\\n<pdf2xml producer=\"poppler\" version=\"26.11.0\">\\n<page number=\"1\" position=\"absolute\" top=\"0\" left=\"0\" height=\"981\" width=\"743\">\\n\\t<fontspec id=\"0\" size=\"18\" famil'\nDECODE utf-8 OK\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE pdf2xml SYSTEM \"pdf2xml.dtd\">\n\n<pdf2xml producer=\"poppler\" version=\"26.11.0\">\n<page number=\"1\" position=\"absolute\" top=\"0\" left=\"0\" height=\"981\" width=\"743\">\n\t<fontspec id=\"0\" size=\"18\" family=\"MNSHUF+ArialMT\" color=\"#ffffff\"/>\n\t<fontspec id=\"1\" size=\"15\" family=\"MNSHUF+ArialMT\" color=\"#5494d5\"/>\n\t<fontspec id=\"2\" size=\"23\" family=\"AZVUIL+Arial\" color=\"#5494d5\"/>\n\t<fontspec id=\"3\" size=\"13\" family=\"AMHCDT+ArialMT\" color=\"#231f20\"/>\n\t<fontspec id=\"4\" size=\"13\" family=\"MNSHUF+ArialMT\" color=\"#231f20\"/>\n\t<fontspec id=\"5\" size=\"21\" family=\"Arial\" color=\"#00a64f\"/>\n<text top=\"135\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">1</text>\n<text top=\"233\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">2</text>\n<text top=\"330\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">3</text>\n<text top=\"427\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">4</text>\n<text top=\"524\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">5</text>\n<text top=\"621\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">6</text>\n<text top=\"718\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">7</text>\n<text top=\"817\" left=\"661\" width=\"10\" height=\"24\" font=\"0\">8</text>\n<text top=\"894\" left=\"367\" width=\"8\" height=\"20\" font=\"1\">1</text>\n<text top=\"93\" left=\"294\" width=\"156\" height=\"32\" font=\"2\"><b>Предисловие</b></text>\n<text top=\"145\" left=\"137\" width=\"239\" height=\"17\" font=\"3\">важаемый владелец автомобиля марки </text>\n<text top=\"145\" left=\"400\" width=\"3\" height=\"17\" font=\"3\">l</text>\n<text top=\"166\" left=\"138\" width=\"289\" height=\"17\" font=\"3\">лагодарим вас за доверие, оказанное компании </text>\n<text top=\"166\" left=\"450\" width=\"181\" height=\"17\" font=\"3\">l , и за выбор автомобиля мар</text>\n<text top=\"166\" left=\"631\" width=\"4\" height=\"17\" font=\"4\">-</text>\n<text top=\"182\" left=\"108\" width=\"16\" hei\n",
+  "stderr": "bash: line 3: iconv: command not found\nbash: line 5: iconv: command not found\nbash: line 6: iconv: command not found\n",
+  "error": null
 }
