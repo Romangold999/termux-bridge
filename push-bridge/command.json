@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-read-overlay-code-and-gif-matte-test-335",
-  "sequence": 335,
-  "status": "acknowledged",
+  "id": "20261130-create-transparent-santa-wave-gif-336",
+  "sequence": 336,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- SANTA VIEW ---'\nsed -n '1,300p' app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\necho '--- GRADLE ---'\ncat app/build.gradle 2>/dev/null || cat app/build.gradle.kts\necho '--- GIF PALETTE/BLACK PIXELS ---'\nffmpeg -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_wave_preview_slow.gif -vf \"select=eq(n\\\\,0),scale=1:1:flags=area,format=rgb24\" -frames:v 1 -f rawvideo -pix_fmt rgb24 - | od -An -tu1\n",
-  "completed_at": "2026-11-30T20:07:20.019571+00:00"
+  "command": "set -e\nmkdir -p \"$HOME/santa-overlay-tv/app/src/main/res/raw\"\nSRC=/storage/emulated/0/Download/Santa_wave_preview_slow.gif\nOUT=\"$HOME/santa-overlay-tv/app/src/main/res/raw/santa_wave.gif\"\ncp \"$SRC\" /storage/emulated/0/Download/Santa_wave_preview_slow_original_backup.gif\nffmpeg -y -hide_banner -loglevel warning -i \"$SRC\" -filter_complex \"[0:v]chromakey=0x000000:0.045:0.035,split[a][b];[a]palettegen=reserve_transparent=1:transparency_color=ffffff[p];[b][p]paletteuse=alpha_threshold=96\" -loop 0 \"$OUT\"\necho '--- OUTPUT ---'\nls -lh \"$OUT\"\nffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,nb_frames,duration -of default=noprint_wrappers=1 \"$OUT\"\necho '--- ALPHA STATS ---'\nffmpeg -hide_banner -loglevel info -i \"$OUT\" -vf \"alphaextract,signalstats,metadata=print\" -frames:v 1 -f null - 2>&1 | grep -E 'lavfi.signalstats.Y(MIN|MAX|AVG)' | tail -6\n"
 }
