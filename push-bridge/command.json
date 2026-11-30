@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-find-new-santa-animation-322",
   "sequence": 322,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nD='/storage/emulated/0/Download'\necho '--- Recent video / animation files in Downloads ---'\nfind \"$D\" -type f \\( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.webm' -o -iname '*.gif' -o -iname '*.mkv' -o -iname '*.3gp' \\) -printf '%T@\\t%p\\t%s bytes\\n' 2>/dev/null | sort -nr | head -40\necho '--- Media files modified in last 3 days (all types) ---'\nfind \"$D\" -type f -mmin -4320 -printf '%TY-%Tm-%Td %TH:%TM\\t%p\\t%s bytes\\n' 2>/dev/null | sort -r | head -60\n"
+  "command": "set -e\nD='/storage/emulated/0/Download'\necho '--- Recent video / animation files in Downloads ---'\nfind \"$D\" -type f \\( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.webm' -o -iname '*.gif' -o -iname '*.mkv' -o -iname '*.3gp' \\) -printf '%T@\\t%p\\t%s bytes\\n' 2>/dev/null | sort -nr | head -40\necho '--- Media files modified in last 3 days (all types) ---'\nfind \"$D\" -type f -mmin -4320 -printf '%TY-%Tm-%Td %TH:%TM\\t%p\\t%s bytes\\n' 2>/dev/null | sort -r | head -60\n",
+  "completed_at": "2026-11-30T19:47:56.258029+00:00"
 }
