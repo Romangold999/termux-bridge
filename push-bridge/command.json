@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-create-santa-frame-sheets-359",
-  "sequence": 359,
-  "status": "acknowledged",
+  "id": "20261130-install-santa-transparent-gif-360",
+  "sequence": 360,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -e\nOUT=/storage/emulated/0/Download/santa_ai_samples\nO=/storage/emulated/0/Download/Santa_wave_preview_slow_original_backup.gif\nC=/storage/emulated/0/Download/Santa_wave_preview_clean.gif\n# Original contact sheet, six evenly spaced frames\nffmpeg -y -v error -i \"$O\" -vf \"select='eq(n,0)+eq(n,8)+eq(n,16)+eq(n,24)+eq(n,32)+eq(n,40)',scale=192:288,tile=3x2:padding=8:margin=8:color=0x333333\" -frames:v 1 \"$OUT/original_frames.jpg\"\n# Clean GIF composited over magenta so transparent holes are obvious\nffmpeg -y -v error -f lavfi -i \"color=c=magenta:s=256x384:r=10:d=5\" -ignore_loop 1 -i \"$C\" -filter_complex \"[0:v][1:v]overlay=shortest=1,select='eq(n,0)+eq(n,8)+eq(n,16)+eq(n,24)+eq(n,32)+eq(n,40)',scale=192:288,tile=3x2:padding=8:margin=8:color=0x333333\" -frames:v 1 \"$OUT/clean_frames_magenta.jpg\"\n# Combine sheets\nffmpeg -y -v error -i \"$OUT/original_frames.jpg\" -i \"$OUT/clean_frames_magenta.jpg\" -filter_complex hstack=inputs=2 \"$OUT/original_vs_clean.jpg\"\necho 'SHEETS:'; ls -lh \"$OUT\"/*frames.jpg \"$OUT/original_vs_clean.jpg\"\nbase64 -w0 \"$OUT/original_vs_clean.jpg\"\n",
-  "completed_at": "2026-11-30T20:46:39.375710+00:00"
+  "timeout_seconds": 300,
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nSRC=/storage/emulated/0/Download/Santa_wave_preview_clean.gif\nDST=app/src/main/res/raw/santa_wave.gif\nBACKUP=\"${DST}.before-install-360.gif\"\ntest -s \"$SRC\"\ntest -s \"$DST\"\ncp -f \"$DST\" \"$BACKUP\"\ncp -f \"$SRC\" \"$DST\"\necho '--- RESOURCE ---'\nls -lh \"$SRC\" \"$DST\" \"$BACKUP\"\nsha256sum \"$SRC\" \"$DST\"\necho '--- BUILD ---'\ngradle --no-daemon assembleDebug\nAPK=app/build/outputs/apk/debug/app-debug.apk\ntest -s \"$APK\"\necho '--- INSTALL ---'\nadb -s 192.168.0.104:5555 install -r \"$APK\"\necho '--- PACKAGE ---'\nadb -s 192.168.0.104:5555 shell dumpsys package ru.romgold.santaoverlay | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime' | head -8\necho '--- VERIFY LAUNCHER UNCHANGED ---'\nadb -s 192.168.0.104:5555 shell pm path io.romgold.freemytv.blue.standalone\necho '--- APP PROCESSES ---'\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\n"
 }
