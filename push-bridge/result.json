@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-build-atlas-manual-corpus-395",
-  "sequence": 395,
+  "id": "20261201-check-atlas-build-progress-396",
+  "sequence": 396,
   "status": "completed",
-  "started_at": "2026-11-30T23:34:01.443930+00:00",
-  "finished_at": "2026-11-30T23:34:03.578155+00:00",
+  "started_at": "2026-11-30T23:34:57.141394+00:00",
+  "finished_at": "2026-11-30T23:34:57.334833+00:00",
   "exit_code": 0,
-  "stdout": "STARTED pid=4431\nPROGRESS=PAGE 1/250\nOUTPUT=/data/data/com.termux/files/home/atlaspro_knowledge_base\nSOURCE_PDFS_UNCHANGED=yes\n",
+  "stdout": "TIME=2026-12-01T02:34:57+03:00\nPID=4431\nPROCESS=RUNNING\nPROGRESS=PAGE 9/250\nPAGES=8\nLOG_TAIL:\n=== MAIN MANUAL OCR: 250 PAGES ===\nDetected 4 diacritics\nMANIFEST:\n",
   "stderr": "",
   "error": null
 }
