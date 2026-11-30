@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-inspect-santa-matte-files-356",
-  "sequence": 356,
-  "status": "acknowledged",
+  "id": "20261130-compare-santa-original-clean-matte-357",
+  "sequence": 357,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nprintf '%s\\n' '--- RAW / BACKUP / GENERATED GIFS ---'\nfind . /storage/emulated/0/Download -type f \\( -iname '*santa*.gif' -o -iname '*santa*.mp4' -o -iname '*santa*.png' -o -iname '*santa*.jpg' -o -iname '*matte*' -o -iname '*flood*' \\) 2>/dev/null | head -100\nprintf '%s\\n' '--- GIF RESOURCE ---'\nls -lah app/src/main/res/raw/santa_wave* 2>/dev/null || true\nprintf '%s\\n' '--- IMAGE PROCESSING SCRIPTS ---'\nfind . /storage/emulated/0/Download -type f \\( -iname '*.py' -o -iname '*.cpp' -o -iname '*.sh' \\) 2>/dev/null | grep -Ei 'santa|gif|matte|flood|alpha' | head -80\n",
-  "completed_at": "2026-11-30T20:41:08.206310+00:00"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nmkdir -p /storage/emulated/0/Download/santa_ai_samples\npython - <<'PY'\nfrom PIL import Image,ImageSequence,ImageDraw\nsrc='/storage/emulated/0/Download/Santa_wave_preview_slow_original_backup.gif'\nclean='/storage/emulated/0/Download/Santa_wave_preview_clean.gif'\nfiles=[src,clean]\nthumbs=[]\nfor fn in files:\n im=Image.open(fn); fr=im.convert('RGBA')\n fr.thumbnail((300,450))\n bg=Image.new('RGBA',fr.size,(160,30,160,255)); bg.alpha_composite(fr)\n thumbs.append(bg.convert('RGB'))\nout=Image.new('RGB',(sum(i.width for i in thumbs)+30, max(i.height for i in thumbs)+40),(35,35,35))\nd=ImageDraw.Draw(out); x=0\nfor im,label in zip(thumbs,['ORIGINAL BLACK BG','CURRENT CLEAN MATTE']):\n out.paste(im,(x,30)); d.text((x+4,8),label,fill='white'); x+=im.width+30\np='/storage/emulated/0/Download/santa_ai_samples/original_vs_clean.jpg'\nout.save(p,quality=88)\nprint(p)\nPY\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/original_vs_clean.jpg\n"
 }
