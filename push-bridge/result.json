@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-short-bridge-and-project-probe-261",
-  "sequence": 261,
+  "id": "20261130-inspect-bridge-command-limits-262",
+  "sequence": 262,
   "status": "completed",
-  "started_at": "2026-11-30T17:09:33.734796+00:00",
-  "finished_at": "2026-11-30T17:09:33.836840+00:00",
+  "started_at": "2026-11-30T17:10:18.572490+00:00",
+  "finished_at": "2026-11-30T17:10:18.763335+00:00",
   "exit_code": 0,
-  "stdout": "=== SHORT BRIDGE PROBE ===\nBRIDGE_SHORT_PROBE_OK\n=== SANTA PROJECT DIRECTORY ===\nPROJECT_NOT_CREATED\n=== COMMAND VALIDATION RULES ===\nREAD_ERROR FileNotFoundError [Errno 2] No such file or directory: '$HOME/termux-bridge.py'\n",
+  "stdout": "SCRIPT /data/data/com.termux/files/home/termux-bridge.py EXISTS True\nLINES 306\n=== BRIDGE STATE ===\n{\n  \"last_sequence\": 10,\n  \"last_id\": \"20261127-bridge-consolidate-010\"\n}",
   "stderr": "",
   "error": null
 }
