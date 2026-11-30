@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-santa-build-tools-275",
   "sequence": 275,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "cd \"$HOME/santa-overlay-tv\" || exit 3\necho \"PWD=$PWD HOME=$HOME\"\nls -la\necho 'APP:'\nls -la app app/src/main app/src/main/java/ru/romgold/santaoverlay\necho 'GRADLE COMMANDS:'\ncommand -v gradle || true\n[ ! -e ./gradlew ] || ls -l ./gradlew\n[ ! -e gradle/wrapper/gradle-wrapper.properties ] || cat gradle/wrapper/gradle-wrapper.properties\necho 'SDK:'\necho \"ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT\"\n",
   "approval": "approved",
