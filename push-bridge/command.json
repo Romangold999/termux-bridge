@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-santa-window-root-cause-272",
   "sequence": 272,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '=== MAIN ACTIVITY ==='\nsed -n '1,280p' app/src/main/java/ru/romgold/santaoverlay/MainActivity.java\necho '=== ACCESSIBILITY SERVICE ==='\nsed -n '1,320p' app/src/main/java/ru/romgold/santaoverlay/SantaAccessibilityService.java\necho '=== MANIFEST ==='\ncat app/src/main/AndroidManifest.xml\necho '=== STYLES ==='\ncat app/src/main/res/values/styles.xml\necho '=== DISPLAY ==='\nadb -s 192.168.0.104:5555 shell wm size\nadb -s 192.168.0.104:5555 shell wm density\necho '=== HOME PACKAGE ==='\nadb -s 192.168.0.104:5555 shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -n 8\n",
   "approval": "approved",
