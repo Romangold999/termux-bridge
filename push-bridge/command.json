@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-verify-santa-source-and-project-306",
   "sequence": 306,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set -e\nSRC=/sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png\nTH=/sdcard/Pictures/.thumbnails/1000249608.jpg\nprintf '%s\\n' '=== SOURCE/THUMBNAIL MATCH ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 \"$SRC\"\nffmpeg -hide_banner -loglevel info -i \"$SRC\" -i \"$TH\" -filter_complex '[0:v]scale=512:768:flags=lanczos[a];[a][1:v]psnr' -f null - 2>&1 | grep -E 'PSNR|average:' | tail -3 || true\nprintf '%s\\n' '=== SANTA PROJECT STRUCTURE ==='\ncd \"$HOME/santa-overlay-tv\"\nfind . -maxdepth 5 -type f | sort | head -100\nprintf '%s\\n' '=== GRADLE CONFIG ==='\nsed -n '1,220p' app/build.gradle 2>/dev/null || sed -n '1,220p' app/build.gradle.kts 2>/dev/null || true\nprintf '%s\\n' '=== JAVA SOURCE FILES ==='\nfind app/src -type f \\( -name '*.java' -o -name '*.kt' -o -name 'AndroidManifest.xml' \\) -print"
+  "command": "set -e\nSRC=/sdcard/Pictures/file_00000000ea2881fd9fb5063d12866e59.png\nTH=/sdcard/Pictures/.thumbnails/1000249608.jpg\nprintf '%s\\n' '=== SOURCE/THUMBNAIL MATCH ==='\nffprobe -v error -show_entries stream=width,height,pix_fmt -of default=nw=1 \"$SRC\"\nffmpeg -hide_banner -loglevel info -i \"$SRC\" -i \"$TH\" -filter_complex '[0:v]scale=512:768:flags=lanczos[a];[a][1:v]psnr' -f null - 2>&1 | grep -E 'PSNR|average:' | tail -3 || true\nprintf '%s\\n' '=== SANTA PROJECT STRUCTURE ==='\ncd \"$HOME/santa-overlay-tv\"\nfind . -maxdepth 5 -type f | sort | head -100\nprintf '%s\\n' '=== GRADLE CONFIG ==='\nsed -n '1,220p' app/build.gradle 2>/dev/null || sed -n '1,220p' app/build.gradle.kts 2>/dev/null || true\nprintf '%s\\n' '=== JAVA SOURCE FILES ==='\nfind app/src -type f \\( -name '*.java' -o -name '*.kt' -o -name 'AndroidManifest.xml' \\) -print",
+  "completed_at": "2026-11-30T19:00:29.953627+00:00"
 }
