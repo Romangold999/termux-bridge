@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-turn-on-phone-flashlight-241",
-  "sequence": 241,
+  "id": "20261130-turn-off-phone-flashlight-242",
+  "sequence": 242,
   "status": "completed",
-  "started_at": "2026-11-30T11:18:27.077593+00:00",
-  "finished_at": "2026-11-30T11:18:29.762034+00:00",
+  "started_at": "2026-11-30T11:21:19.783606+00:00",
+  "finished_at": "2026-11-30T11:21:21.859529+00:00",
   "exit_code": 0,
-  "stdout": "TORCH_ON_COMMAND_OK\n",
+  "stdout": "TORCH_OFF_COMMAND_OK\n",
   "stderr": "",
   "error": null
 }
