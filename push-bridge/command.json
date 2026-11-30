@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-replace-vector-with-photo-santa-309",
   "sequence": 309,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
