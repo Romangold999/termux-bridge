@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-build-install-real-santa-wave-gif-339",
-  "sequence": 339,
-  "status": "acknowledged",
+  "id": "20261130-find-frame-matting-tools-340",
+  "sequence": 340,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 900,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- BUILD WITH INSTALLED GRADLE ---'\ngradle --no-daemon assembleDebug\necho '--- APK ---'\nls -lh app/build/outputs/apk/debug/app-debug.apk\necho '--- TV CONNECTION ---'\nadb connect 192.168.0.104:5555 >/dev/null 2>&1 || true\nadb -s 192.168.0.104:5555 get-state\necho '--- INSTALL GIF VERSION ---'\nadb -s 192.168.0.104:5555 install -r app/build/outputs/apk/debug/app-debug.apk\necho '--- SERVICE PROCESS AFTER INSTALL ---'\nsleep 3\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\necho '--- OVERLAY WINDOW ---'\nadb -s 192.168.0.104:5555 shell dumpsys window windows | grep -i -A 9 -B 2 'Santa transparent overlay' | head -35 || true\necho '--- ACCESSIBILITY ENABLED ---'\nadb -s 192.168.0.104:5555 shell settings get secure enabled_accessibility_services\necho '--- LAUNCHER UNTOUCHED ---'\nadb -s 192.168.0.104:5555 shell pm path io.romgold.freemytv.blue.standalone\necho '--- RECENT APP ERRORS ---'\nadb -s 192.168.0.104:5555 logcat -d -t 1500 | grep -i -E 'FATAL EXCEPTION|ru.romgold.santaoverlay|Movie' | tail -60 || true\n",
-  "completed_at": "2026-11-30T20:12:17.363246+00:00"
+  "timeout_seconds": 300,
+  "command": "set -e\ncd \"$HOME\"\necho '--- PYTHON ---'\npython -V\npython - <<'PY'\nimport importlib.util\nfor m in ['rembg','onnxruntime','torch','cv2','PIL','transparent_background','sam2','transformers','mediapipe','backgroundremover']:\n print(m, bool(importlib.util.find_spec(m)))\nPY\necho '--- CACHED MODELS ---'\nfind \"$HOME\" /storage/emulated/0/Download -maxdepth 5 -type f \\( -iname '*.onnx' -o -iname '*.pt' -o -iname '*.pth' -o -iname '*.tflite' \\) -printf '%p %s\\n' 2>/dev/null | head -100\necho '--- SOURCE PNG PROCESSING HISTORY / SCRIPTS ---'\nfind \"$HOME\" -maxdepth 5 -type f \\( -iname '*.py' -o -iname '*.sh' \\) -printf '%p\\n' 2>/dev/null | grep -Ei 'santa|remove|background|matte|rembg|segment' | head -100\necho '--- VIDEO / GIF ---'\nffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,duration -of default=noprint_wrappers=1 /storage/emulated/0/Download/alice_video.mp4\n"
 }
