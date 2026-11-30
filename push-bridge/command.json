@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-locate-original-santa-assets-and-linux-python-341",
   "sequence": 341,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\necho '--- STORAGE ROOTS ---'\nls -la /storage/emulated/0/Download | head -100\nfind /storage/emulated/0/Download -maxdepth 3 -type f \\( -iname '*santa*' -o -iname 'alice_video.mp4' -o -iname '*wave*' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100\necho '--- SANTA PROJECT FILES ---'\nfind \"$HOME/santa-overlay-tv\" -maxdepth 6 -type f | grep -Ei 'santa|gif|png|mp4' | head -100\necho '--- PYTHON ENVS ---'\ncommand -v python python3 pip proot || true\nls -la \"$HOME\" | grep -E 'ubuntu|rootfs|proot|venv' || true\nfor d in \"$HOME/ubuntu\" \"$HOME/ubuntu-fs\" \"$HOME/termux-ubuntu\" \"$HOME/.local\"; do [ -e \"$d\" ] && echo \"$d exists\"; done\nfind \"$HOME\" -maxdepth 4 -type f -path '*/bin/python*' -executable -print 2>/dev/null | head -40\necho '--- TERMUX PACKAGES ---'\npkg list-installed 2>/dev/null | grep -Ei 'python|opencv|ffmpeg|tflite|onnx|imagemagick' | head -80\n"
+  "command": "set -e\necho '--- STORAGE ROOTS ---'\nls -la /storage/emulated/0/Download | head -100\nfind /storage/emulated/0/Download -maxdepth 3 -type f \\( -iname '*santa*' -o -iname 'alice_video.mp4' -o -iname '*wave*' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100\necho '--- SANTA PROJECT FILES ---'\nfind \"$HOME/santa-overlay-tv\" -maxdepth 6 -type f | grep -Ei 'santa|gif|png|mp4' | head -100\necho '--- PYTHON ENVS ---'\ncommand -v python python3 pip proot || true\nls -la \"$HOME\" | grep -E 'ubuntu|rootfs|proot|venv' || true\nfor d in \"$HOME/ubuntu\" \"$HOME/ubuntu-fs\" \"$HOME/termux-ubuntu\" \"$HOME/.local\"; do [ -e \"$d\" ] && echo \"$d exists\"; done\nfind \"$HOME\" -maxdepth 4 -type f -path '*/bin/python*' -executable -print 2>/dev/null | head -40\necho '--- TERMUX PACKAGES ---'\npkg list-installed 2>/dev/null | grep -Ei 'python|opencv|ffmpeg|tflite|onnx|imagemagick' | head -80\n",
+  "completed_at": "2026-11-30T20:15:03.958560+00:00"
 }
