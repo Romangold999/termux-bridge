@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-turn-off-phone-flashlight-242",
-  "sequence": 242,
+  "id": "20261130-snake-apk-env-inspect-243",
+  "sequence": 243,
   "status": "completed",
-  "started_at": "2026-11-30T11:21:19.783606+00:00",
-  "finished_at": "2026-11-30T11:21:21.859529+00:00",
+  "started_at": "2026-11-30T12:53:43.305471+00:00",
+  "finished_at": "2026-11-30T12:53:43.491964+00:00",
   "exit_code": 0,
-  "stdout": "TORCH_OFF_COMMAND_OK\n",
+  "stdout": "HOME=/data/data/com.termux/files/home\n\n--- tools ---\njava        /data/data/com.termux/files/usr/bin/java\njavac       /data/data/com.termux/files/usr/bin/javac\ngradle      /data/data/com.termux/files/usr/bin/gradle\naapt        /data/data/com.termux/files/usr/bin/aapt\napksigner   adb         /data/data/com.termux/files/usr/bin/adb\npython      /data/data/com.termux/files/usr/bin/python\nnode        /data/data/com.termux/files/usr/bin/node\n\n--- likely project dirs ---\ndrwx------. 6 u0_a564 u0_a564 3452 Nov 29 02:09 /data/data/com.termux/files/home/freight-calculator-apk\n\n--- SDK env ---\nANDROID_HOME=/data/data/com.termux/files/home/android-sdk\nANDROID_SDK_ROOT=\n\n--- storage ---\n/dev/block/dm-54 466G 366G  100G  79% /storage/emulated/0/Android/Obb\n",
   "stderr": "",
   "error": null
 }
