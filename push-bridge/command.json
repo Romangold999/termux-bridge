@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-install-clean-per-frame-santa-gif-349",
   "sequence": 349,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
