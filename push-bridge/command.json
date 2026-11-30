@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-check-sharp-adb-250",
   "sequence": 250,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
