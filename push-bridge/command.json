@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-find-santa-source-image-350",
   "sequence": 350,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nprintf '%s\\n' '--- DOWNLOAD IMAGE/VIDEO FILES ---'\nfind /storage/emulated/0/Download -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.mp4' -o -iname '*.gif' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -60\nprintf '%s\\n' '--- PROJECT IMAGE RESOURCES ---'\ncd \"$HOME/santa-overlay-tv\"\nfind app/src/main -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \\) -printf '%s %p\\n' 2>/dev/null | sort -nr | head -60\nprintf '%s\\n' '--- JAVA GIF IMPLEMENTATION ---'\ngrep -R -n -E 'santa_wave|Movie.decode|Movie' app/src/main 2>/dev/null | head -50\n"
+  "command": "set -e\nprintf '%s\\n' '--- DOWNLOAD IMAGE/VIDEO FILES ---'\nfind /storage/emulated/0/Download -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.mp4' -o -iname '*.gif' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -60\nprintf '%s\\n' '--- PROJECT IMAGE RESOURCES ---'\ncd \"$HOME/santa-overlay-tv\"\nfind app/src/main -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \\) -printf '%s %p\\n' 2>/dev/null | sort -nr | head -60\nprintf '%s\\n' '--- JAVA GIF IMPLEMENTATION ---'\ngrep -R -n -E 'santa_wave|Movie.decode|Movie' app/src/main 2>/dev/null | head -50\n",
+  "completed_at": "2026-11-30T20:33:59.679398+00:00"
 }
