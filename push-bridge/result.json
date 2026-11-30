@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261130-inspect-sharp-launcher-254",
-  "sequence": 254,
+  "id": "20261130-inspect-sharp-overlay-prereqs-255",
+  "sequence": 255,
   "status": "completed",
-  "started_at": "2026-11-30T16:55:42.886834+00:00",
-  "finished_at": "2026-11-30T16:55:44.443766+00:00",
+  "started_at": "2026-11-30T16:56:34.125087+00:00",
+  "finished_at": "2026-11-30T16:56:34.719500+00:00",
   "exit_code": 0,
-  "stdout": "=== SHARP DEVICE ===\nAQUOS_TVE19A\n11\n30\n=== DISPLAY ===\nPhysical size: 1920x1080\nPhysical density: 320\n=== DEFAULT HOME ACTIVITY ===\npriority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\nio.romgold.freemytv.blue.standalone/.HomeActivity\n=== CURRENT FOCUSED WINDOW ===\n  Window #0 Window{98a985f u0 io.romgold.freemytv.blue.standalone/io.romgold.freemytv.blue.standalone.HomeActivity}:\n  Window #1 Window{49da27 u0 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity}:\n  Window #2 Window{638023d u0 com.android.systemui.ImageWallpaper}:\n=== ACCESSIBILITY SERVICES (READ ONLY) ===\nnull\n=== ACCESSIBILITY ENABLED ===\n0\n=== LAUNCHER-RELATED PACKAGES ===\npackage:com.google.android.tvlauncher\npackage:android.autoinstalls.config.sharp\npackage:com.google.android.leanbacklauncher.partnercustomizer\n",
+  "stdout": "=== CURRENT LAUNCHER PACKAGE DETAILS ===\n  Package [io.romgold.freemytv.blue.standalone] (5f9da3e):\n    userId=10149\n    versionCode=10 minSdk=26 targetSdk=33\n    versionName=1.5.2-blue\n    firstInstallTime=2026-11-10 18:01:32\n    lastUpdateTime=2026-11-10 18:01:32\n=== LAUNCHER APP LABEL ===\npriority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\nio.romgold.freemytv.blue.standalone/.HomeActivity\n=== SYSTEM ALERT WINDOW APP-OPS (LAUNCHER) ===\nNo operations.\nDefault mode: default\n=== USER INSTALLED APPS ===\npackage:com.google.android.youtube\npackage:com.alphainventor.filemanager\npackage:ru.kinopoisk.tv\npackage:com.tcl.browser\npackage:ru.ivi.client\npackage:ru.beeline.tve.android\npackage:com.google.android.videos\npackage:com.vk.tv\npackage:com.google.android.apps.nbu.smartconnect.tv\npackage:llc.itdev.incy\npackage:io.romgold.freemytv.blue.standalone\npackage:io.github.romanvht.byedpi\npackage:com.ionitech.airscreen\npackage:de.benzac.msx\n=== ACCESSIBILITY FRAMEWORK ===\n     Enabled services:{}\n",
   "stderr": "",
   "error": null
 }
