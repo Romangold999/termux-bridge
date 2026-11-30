@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261130-inspect-overlay-build-template-257",
   "sequence": 257,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set +e\necho '=== SNAKE PROJECT GRADLE FILES ==='\nfor f in \"$HOME/snake-game-apk/settings.gradle\" \"$HOME/snake-game-apk/build.gradle\" \"$HOME/snake-game-apk/app/build.gradle\" \"$HOME/snake-game-apk/gradle.properties\"; do\n echo \"--- $f\"; [ -f \"$f\" ] && sed -n '1,180p' \"$f\"\ndone\necho '=== SNAKE SOURCE TREE ==='\nfind \"$HOME/snake-game-apk/app/src/main\" -maxdepth 5 -type f 2>/dev/null | sort | head -n 40\necho '=== ANDROID SDK PACKAGES ==='\nls -1 \"$ANDROID_HOME/platforms\" 2>/dev/null\nls -1 \"$ANDROID_HOME/build-tools\" 2>/dev/null\necho '=== IMAGE PROCESSING TOOLS ==='\ncommand -v ffmpeg || true\npython - <<'PY'\ntry:\n import PIL; print('PIL',PIL.__version__)\nexcept Exception as e: print('PIL_NOT_AVAILABLE',e)\nPY\necho '=== SCREENSHOT CAPTURE TEST SIZE ==='\nADB=\"$(command -v adb)\"\n\"$ADB\" -s 192.168.0.104:5555 exec-out screencap -p 2>/dev/null | wc -c\n",
   "approval": "not_required",
   "created_at": "2026-11-30T16:58:00Z",
-  "timeout_seconds": 120
+  "timeout_seconds": 120,
+  "completed_at": "2026-11-30T16:58:57.291515+00:00"
 }
