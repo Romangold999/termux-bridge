@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-test-edge-connected-background-matte-346",
   "sequence": 346,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
