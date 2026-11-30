@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-check-image-tools-santa-358",
   "sequence": 358,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- tools ---'\nfor x in ffmpeg ffprobe magick convert montage python python3; do command -v \"$x\" || true; done\necho '--- python modules ---'\npython - <<'PY'\nfor x in ['PIL','cv2','imageio','numpy']:\n try:\n  m=__import__(x); print(x,'YES',getattr(m,'__version__',''))\n except Exception as e: print(x,'NO',str(e))\nPY\necho '--- gif metadata ---'\nffprobe -v error -show_entries stream=width,height,nb_frames,duration -of default=nw=1 /storage/emulated/0/Download/Santa_wave_preview_slow_original_backup.gif\nffprobe -v error -show_entries stream=width,height,nb_frames,duration -of default=nw=1 /storage/emulated/0/Download/Santa_wave_preview_clean.gif\n"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- tools ---'\nfor x in ffmpeg ffprobe magick convert montage python python3; do command -v \"$x\" || true; done\necho '--- python modules ---'\npython - <<'PY'\nfor x in ['PIL','cv2','imageio','numpy']:\n try:\n  m=__import__(x); print(x,'YES',getattr(m,'__version__',''))\n except Exception as e: print(x,'NO',str(e))\nPY\necho '--- gif metadata ---'\nffprobe -v error -show_entries stream=width,height,nb_frames,duration -of default=nw=1 /storage/emulated/0/Download/Santa_wave_preview_slow_original_backup.gif\nffprobe -v error -show_entries stream=width,height,nb_frames,duration -of default=nw=1 /storage/emulated/0/Download/Santa_wave_preview_clean.gif\n",
+  "completed_at": "2026-11-30T20:43:47.282168+00:00"
 }
