@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-santa-alpha-and-original-313",
   "sequence": 313,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nP=app/src/main/res/drawable-nodpi/santa_photo.png\necho '=== ALPHA CHANNEL ==='\nffmpeg -hide_banner -loglevel info -i \"$P\" -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== PNG COLOR/ALPHA PROPERTIES ==='\npython - <<'PY'\nfrom PIL import Image\nim=Image.open('app/src/main/res/drawable-nodpi/santa_photo.png').convert('RGBA')\na=im.getchannel('A')\nprint('size',im.size,'alpha_extrema',a.getextrema(),'alpha_hist_nonopaque',sum(a.histogram()[:255]),'transparent',a.histogram()[0],'opaque',a.histogram()[255])\nprint('bbox alpha>8',a.point(lambda v:255 if v>8 else 0).getbbox())\nPY\necho '=== PHOTO PREVIEW ==='\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=512:768:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 3 /sdcard/Download/santa_photo_source_preview.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_source_preview.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\nP=app/src/main/res/drawable-nodpi/santa_photo.png\necho '=== ALPHA CHANNEL ==='\nffmpeg -hide_banner -loglevel info -i \"$P\" -vf 'alphaextract,signalstats,metadata=print' -frames:v 1 -f null - 2>&1 | grep -E 'Y(MIN|MAX|AVG|STDDEV)' | tail -6\necho '=== PNG COLOR/ALPHA PROPERTIES ==='\npython - <<'PY'\nfrom PIL import Image\nim=Image.open('app/src/main/res/drawable-nodpi/santa_photo.png').convert('RGBA')\na=im.getchannel('A')\nprint('size',im.size,'alpha_extrema',a.getextrema(),'alpha_hist_nonopaque',sum(a.histogram()[:255]),'transparent',a.histogram()[0],'opaque',a.histogram()[255])\nprint('bbox alpha>8',a.point(lambda v:255 if v>8 else 0).getbbox())\nPY\necho '=== PHOTO PREVIEW ==='\nffmpeg -hide_banner -loglevel error -i \"$P\" -vf 'scale=512:768:force_original_aspect_ratio=decrease' -frames:v 1 -q:v 3 /sdcard/Download/santa_photo_source_preview.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_source_preview.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY",
+  "completed_at": "2026-11-30T19:14:37.147697+00:00"
 }
