@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-alice-santa-animation-323",
   "sequence": 323,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\ntest -s \"$P\"\necho '--- ffprobe metadata ---'\nffprobe -v error -show_entries format=filename,duration,size,bit_rate:stream=index,codec_name,codec_type,width,height,r_frame_rate,avg_frame_rate,pix_fmt -of default=noprint_wrappers=1 \"$P\"\necho '--- create compact contact sheet ---'\nmkdir -p /storage/emulated/0/Download/santa_ai_samples\nffmpeg -hide_banner -loglevel error -y -i \"$P\" -vf \"fps=2,scale=160:-1,tile=4x2\" -frames:v 1 -q:v 12 /storage/emulated/0/Download/santa_ai_samples/contact.jpg\nls -lh /storage/emulated/0/Download/santa_ai_samples/contact.jpg\necho '--- contact sheet base64 ---'\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/contact.jpg\n"
+  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\ntest -s \"$P\"\necho '--- ffprobe metadata ---'\nffprobe -v error -show_entries format=filename,duration,size,bit_rate:stream=index,codec_name,codec_type,width,height,r_frame_rate,avg_frame_rate,pix_fmt -of default=noprint_wrappers=1 \"$P\"\necho '--- create compact contact sheet ---'\nmkdir -p /storage/emulated/0/Download/santa_ai_samples\nffmpeg -hide_banner -loglevel error -y -i \"$P\" -vf \"fps=2,scale=160:-1,tile=4x2\" -frames:v 1 -q:v 12 /storage/emulated/0/Download/santa_ai_samples/contact.jpg\nls -lh /storage/emulated/0/Download/santa_ai_samples/contact.jpg\necho '--- contact sheet base64 ---'\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/contact.jpg\n",
+  "completed_at": "2026-11-30T19:49:01.087333+00:00"
 }
