@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-search-background-santa-photos-373",
-  "sequence": 373,
-  "status": "acknowledged",
+  "id": "20261201-inspect-download-santa-art-374",
+  "sequence": 374,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "set -e\nD=/storage/emulated/0/Download\nT=\"$HOME/santa-review2\"\nmkdir -p \"$T\"\necho '=== LARGER LOCAL IMAGES ==='\nfind /storage/emulated/0/Download /storage/emulated/0/Pictures -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) -size +100k -printf '%s|%p\\n' 2>/dev/null | sort -nr | head -80\ncp /storage/emulated/0/Pictures/7808ded3198c11f09cdb866a4296e1bf_1.jpg \"$T/01-picture.jpg\"\ncp \"$D/santa_ai_samples/contact_large.jpg\" \"$T/02-contact.jpg\"\ncp \"$D/santa_9608.jpg\" \"$T/03-santa9608.jpg\"\ncp \"$D/santa_ai_samples/keytest/video_first.jpg\" \"$T/04-video.jpg\"\ncp \"$D/santa_ai_samples/wave_still.jpg\" \"$T/05-wave.jpg\"\ncp \"$D/santa_ai_samples/keytest/source_gray.jpg\" \"$T/06-sourcegray.jpg\"\nffmpeg -y -hide_banner -loglevel error -pattern_type glob -i \"$T/*.jpg\" -vf \"scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530,tile=3x2\" -frames:v 1 -q:v 5 \"$T/review3.jpg\"\necho \"REVIEW_BYTES $(stat -c%s \"$T/review3.jpg\")\"\nbase64 -w0 \"$T/review3.jpg\" | sed 's/^/SANTA_REVIEW3_BASE64_BEGIN\\n/;s/$/\\nSANTA_REVIEW3_BASE64_END/'\n",
-  "completed_at": "2026-11-30T22:10:55.484991+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\nD=/storage/emulated/0/Download\nT=\"$HOME/santa-review3\"\nmkdir -p \"$T\"\nffmpeg -y -hide_banner -loglevel error -i \"$D/enhanced_image.png\" -i \"$D/enhanced_image (1).png\" -i \"$D/vector_restored.png\" -i \"$D/image (1).png\" -i \"$D/image (2).png\" -i \"$D/image (3).png\" -i \"$D/Santa_Ded_Moroz.png\" -filter_complex \"[0:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[a];[1:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[b];[2:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[c];[3:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[d];[4:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[e];[5:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[f];[6:v]scale=320:220:force_original_aspect_ratio=decrease,pad=320:220:(ow-iw)/2:(oh-ih)/2:color=0x202530[g];[a][b][c]hstack=inputs=3[top];[d][e][f]hstack=inputs=3[mid];[top][mid][g]vstack=inputs=3[out]\" -map \"[out]\" -frames:v 1 -q:v 5 \"$T/review4.jpg\"\necho \"REVIEW_BYTES $(stat -c%s \"$T/review4.jpg\")\"\nbase64 -w0 \"$T/review4.jpg\" | sed 's/^/SANTA_REVIEW4_BASE64_BEGIN\\n/;s/$/\\nSANTA_REVIEW4_BASE64_END/'\n"
 }
