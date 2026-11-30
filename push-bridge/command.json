@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-slower-smaller-santa-preview-327",
-  "sequence": 327,
-  "status": "acknowledged",
+  "id": "20261130-inspect-overlay-before-install-328",
+  "sequence": 328,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\nD='/storage/emulated/0/Download'\n# 0.625x speed; optical-flow interpolation to 30 fps; Santa scaled to 2/3 inside the original frame.\nVF='setpts=1.6*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=342:512:flags=lanczos,pad=512:768:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1'\nffmpeg -hide_banner -loglevel error -y -ss 0 -t 2.0 -i \"$P\" -an -vf \"$VF\" -c:v libx264 -pix_fmt yuv420p -crf 19 -movflags +faststart \"$D/Santa_wave_preview_slow.mp4\"\nffmpeg -hide_banner -loglevel error -y -ss 0 -t 2.0 -i \"$P\" -an -vf \"setpts=1.6*PTS,minterpolate=fps=15:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=342:512:flags=lanczos,pad=512:768:(ow-iw)/2:(oh-ih)/2:color=black,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer\" -loop 0 \"$D/Santa_wave_preview_slow.gif\"\nffmpeg -hide_banner -loglevel error -y -ss 1.6 -i \"$D/Santa_wave_preview_slow.mp4\" -frames:v 1 -q:v 3 \"$D/santa_ai_samples/wave_still_slow.jpg\"\necho '--- OUTPUTS ---'\nls -lh \"$D/Santa_wave_preview_slow.mp4\" \"$D/Santa_wave_preview_slow.gif\" \"$D/santa_ai_samples/wave_still_slow.jpg\"\necho '--- INFO ---'\nffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate -of default=nw=1 \"$D/Santa_wave_preview_slow.mp4\"\necho '--- STILL_B64 ---'\nbase64 -w0 \"$D/santa_ai_samples/wave_still_slow.jpg\"\n",
-  "completed_at": "2026-11-30T19:56:45.593869+00:00"
+  "command": "set -e\necho '--- NEW PREVIEW FILES ---'\nls -lh /storage/emulated/0/Download/Santa_wave_preview_slow.mp4 /storage/emulated/0/Download/Santa_wave_preview_slow.gif /storage/emulated/0/Download/santa_ai_samples/wave_still_slow.jpg\necho '--- VIDEO ---'\nffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate -of default=nw=1 /storage/emulated/0/Download/Santa_wave_preview_slow.mp4\necho '--- PROJECT FILES ---'\ncd ~/santa-overlay-tv\nfind app/src/main -maxdepth 5 -type f | sort\necho '--- MANIFEST ---'\nsed -n '1,240p' app/src/main/AndroidManifest.xml\necho '--- VIEW SOURCE ---'\nsed -n '1,280p' app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\necho '--- ACTIVITY FILES ---'\nfind app/src/main/java -type f -name '*.java' -o -name '*.kt' | while read f; do echo \"===== $f =====\"; sed -n '1,260p' \"$f\"; done\necho '--- TV CONNECTION ---'\nadb connect 192.168.0.104:5555 >/dev/null 2>&1 || true\nadb devices\necho '--- TV PACKAGE ---'\nadb -s 192.168.0.104:5555 shell pm path ru.romgold.santaoverlay || true\n"
 }
