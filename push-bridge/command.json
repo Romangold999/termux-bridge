@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-find-santa-project-and-sleep-state-284",
   "sequence": 284,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "echo \"=== HOME ===\"; pwd; ls -la ~; echo \"=== SEARCH PROJECT SOURCES ===\"; find /data/data/com.termux/files/home /sdcard -type f \\( -name SantaAccessibilityService.java -o -name SantaOverlayView.java -o -name AndroidManifest.xml \\) 2>/dev/null | head -80; echo \"=== POWER ===\"; adb -s 192.168.0.104:5555 shell dumpsys power | grep -Ei 'wakefulness|display power|mWakefulness|mHoldingWakeLock' | head -40; echo \"=== WINDOW / SCREEN SAVER ===\"; adb -s 192.168.0.104:5555 shell dumpsys window | grep -Ei 'mCurrentFocus|mObscuringWindow|dream|screensaver|doze|AOD|keyguard' | head -80; echo \"=== DEVICE ===\"; adb -s 192.168.0.104:5555 shell getprop ro.build.version.release; adb -s 192.168.0.104:5555 shell pm path ru.romgold.santaoverlay",
   "approval": "approved",
