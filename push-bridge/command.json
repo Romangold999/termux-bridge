@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-verify-santa-overlay-visible-332",
-  "sequence": 332,
-  "status": "acknowledged",
+  "id": "20261130-test-gif-alpha-frames-333",
+  "sequence": 333,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\nadb connect 192.168.0.104:5555 >/dev/null 2>&1 || true\necho '--- DEVICE ---'\nadb -s 192.168.0.104:5555 get-state\necho '--- OVERLAY PROCESS ---'\nadb -s 192.168.0.104:5555 shell pidof ru.romgold.santaoverlay || true\necho '--- ACCESSIBILITY SERVICE ---'\nadb -s 192.168.0.104:5555 shell settings get secure enabled_accessibility_services\necho '--- WINDOW STATE ---'\nadb -s 192.168.0.104:5555 shell dumpsys window windows | grep -i -C 2 -E 'santa|romgold|mCurrentFocus|mFocusedApp' | tail -100 || true\necho '--- RECENT OVERLAY LOGS ---'\nadb -s 192.168.0.104:5555 logcat -d -t 1800 | grep -i -E 'SantaOverlay|ru.romgold.santaoverlay' | tail -80 || true\necho '--- LAUNCHER STILL INSTALLED ---'\nadb -s 192.168.0.104:5555 shell pm path io.romgold.freemytv.blue.standalone\n",
-  "completed_at": "2026-11-30T20:03:57.019839+00:00"
+  "command": "set -e\ncd \"$HOME/santa-overlay-tv\"\necho '--- GIF FILES ---'\nfind /storage/emulated/0/Download -maxdepth 2 -type f \\( -iname '*santa*gif' -o -iname '*wave*gif' \\) -printf '%p %s bytes\\n' 2>/dev/null | sort\necho '--- GIF METADATA ---'\nffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,nb_frames,duration -of default=noprint_wrappers=1 /storage/emulated/0/Download/Santa_wave_preview.gif || true\necho '--- GIF COLOR/PIXEL CHECK ---'\nffmpeg -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_wave_preview.gif -frames:v 1 -vf \"format=rgb24,signalstats,metadata=print\" -f null - 2>&1 | head -80 || true\necho '--- EXISTING DRAWABLES AND ANIMATION SUPPORT ---'\nfind app/src/main/res -maxdepth 3 -type f | sort | grep -Ei 'santa|drawable|anim' | head -80\ngrep -RniE 'GifDrawable|Movie\\(|ImageDecoder|AnimatedImage|SantaOverlayView|santa_photo' app/src/main/java app/src/main/res 2>/dev/null | head -120\n"
 }
