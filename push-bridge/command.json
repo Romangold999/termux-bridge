@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-install-photo-animation-libs-380",
-  "sequence": 380,
+  "id": "20261201-verify-photo-animation-libs-381",
+  "sequence": 381,
   "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 300,
-  "command": "set -e\npkg install -y python-pillow python-numpy opencv-python\npython - <<'PY'\nimport PIL, numpy, cv2\nprint('Pillow',PIL.__version__)\nprint('NumPy',numpy.__version__)\nprint('OpenCV',cv2.__version__)\nPY\n"
+  "timeout_seconds": 90,
+  "command": "set +e\nprintf '%s\\n' '=== Installed Termux packages ==='\npkg list-installed | grep -E '^(python-pillow|python-numpy|opencv-python)/' || true\nprintf '%s\\n' '=== Python module imports ==='\npython - <<'PY'\nimport importlib.util\nfor name in ('PIL','numpy','cv2'):\n    spec=importlib.util.find_spec(name)\n    print(name + ':', 'AVAILABLE' if spec else 'MISSING')\n    if spec:\n        try:\n            mod=__import__(name)\n            print('  version:',getattr(mod,'__version__','unknown'))\n        except Exception as e:\n            print('  import error:',repr(e))\nPY\n"
 }
