@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-install-photo-animation-libs-380",
-  "sequence": 380,
-  "status": "interrupted",
-  "started_at": "2026-11-30T22:17:03.413388+00:00",
-  "finished_at": "2026-11-30T22:30:45.708339+00:00",
-  "exit_code": 125,
-  "stdout": "",
-  "stderr": "",
-  "error": "Service restarted while command was running; command was NOT rerun."
+  "id": "20261201-verify-photo-animation-libs-381",
+  "sequence": 381,
+  "status": "completed",
+  "started_at": "2026-11-30T22:32:19.423062+00:00",
+  "finished_at": "2026-11-30T22:32:19.672415+00:00",
+  "exit_code": 0,
+  "stdout": "=== Installed Termux packages ===\n=== Python module imports ===\nPIL: MISSING\nnumpy: MISSING\ncv2: MISSING\n",
+  "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n",
+  "error": null
 }
