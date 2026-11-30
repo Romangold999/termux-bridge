@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-inspect-overlay-before-install-328",
-  "sequence": 328,
-  "status": "acknowledged",
+  "id": "20261130-test-transparent-santa-key-329",
+  "sequence": 329,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\necho '--- NEW PREVIEW FILES ---'\nls -lh /storage/emulated/0/Download/Santa_wave_preview_slow.mp4 /storage/emulated/0/Download/Santa_wave_preview_slow.gif /storage/emulated/0/Download/santa_ai_samples/wave_still_slow.jpg\necho '--- VIDEO ---'\nffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate -of default=nw=1 /storage/emulated/0/Download/Santa_wave_preview_slow.mp4\necho '--- PROJECT FILES ---'\ncd ~/santa-overlay-tv\nfind app/src/main -maxdepth 5 -type f | sort\necho '--- MANIFEST ---'\nsed -n '1,240p' app/src/main/AndroidManifest.xml\necho '--- VIEW SOURCE ---'\nsed -n '1,280p' app/src/main/java/ru/romgold/santaoverlay/SantaOverlayView.java\necho '--- ACTIVITY FILES ---'\nfind app/src/main/java -type f -name '*.java' -o -name '*.kt' | while read f; do echo \"===== $f =====\"; sed -n '1,260p' \"$f\"; done\necho '--- TV CONNECTION ---'\nadb connect 192.168.0.104:5555 >/dev/null 2>&1 || true\nadb devices\necho '--- TV PACKAGE ---'\nadb -s 192.168.0.104:5555 shell pm path ru.romgold.santaoverlay || true\n",
-  "completed_at": "2026-11-30T19:57:27.816388+00:00"
+  "command": "set -e\nD=/storage/emulated/0/Download\nmkdir -p \"$D/santa_ai_samples/keytest\"\n# Try conservative black key; create transparent still and two contrasting composites.\nffmpeg -hide_banner -loglevel error -y -ss 1.6 -i \"$D/alice_video.mp4\" -frames:v 1 -vf \"chromakey=0x000000:0.045:0.06,format=rgba\" \"$D/santa_ai_samples/keytest/key_0045.png\"\nffmpeg -hide_banner -loglevel error -y -i \"$D/santa_ai_samples/keytest/key_0045.png\" -f lavfi -i \"color=c=0x777777:s=512x768\" -filter_complex \"[1:v][0:v]overlay=shortest=1\" -frames:v 1 -q:v 2 \"$D/santa_ai_samples/keytest/gray_composite.jpg\"\nffmpeg -hide_banner -loglevel error -y -i \"$D/santa_ai_samples/keytest/key_0045.png\" -f lavfi -i \"color=c=0xE0E0E0:s=512x768\" -filter_complex \"[1:v][0:v]overlay=shortest=1\" -frames:v 1 -q:v 2 \"$D/santa_ai_samples/keytest/light_composite.jpg\"\necho '--- ALPHA STATS ---'\nffmpeg -hide_banner -i \"$D/santa_ai_samples/keytest/key_0045.png\" -vf alphaextract,signalstats -frames:v 1 -f null - 2>&1 | tail -12\necho '--- FILES ---'\nls -lh \"$D/santa_ai_samples/keytest/\"*\necho '--- COMPOSITE ---'\nbase64 -w0 \"$D/santa_ai_samples/keytest/gray_composite.jpg\"\n"
 }
