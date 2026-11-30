@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-small-contact-sheet-santa-324",
   "sequence": 324,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\nOUT='/storage/emulated/0/Download/santa_ai_samples/contact_small.jpg'\nffmpeg -hide_banner -loglevel error -y -i \"$P\" -vf \"fps=1.5,scale=64:96,tile=4x2\" -frames:v 1 -q:v 30 \"$OUT\"\necho \"CONTACT_B64:\"\nbase64 -w0 \"$OUT\"\n"
+  "command": "set -e\nP='/storage/emulated/0/Download/alice_video.mp4'\nOUT='/storage/emulated/0/Download/santa_ai_samples/contact_small.jpg'\nffmpeg -hide_banner -loglevel error -y -i \"$P\" -vf \"fps=1.5,scale=64:96,tile=4x2\" -frames:v 1 -q:v 30 \"$OUT\"\necho \"CONTACT_B64:\"\nbase64 -w0 \"$OUT\"\n",
+  "completed_at": "2026-11-30T19:49:50.780643+00:00"
 }
