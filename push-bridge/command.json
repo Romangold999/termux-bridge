@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261130-inspect-sharp-overlay-prereqs-255",
   "sequence": 255,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "command": "set +e\nADB=\"$(command -v adb)\"\nTARGET=192.168.0.104:5555\nPKG=io.romgold.freemytv.blue.standalone\necho '=== CURRENT LAUNCHER PACKAGE DETAILS ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys package \"$PKG\" | grep -E 'Package \\[|versionCode=|versionName=|targetSdk=|userId=|firstInstallTime|lastUpdateTime' | head -n 25\necho '=== LAUNCHER APP LABEL ==='\n\"$ADB\" -s \"$TARGET\" shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME\necho '=== SYSTEM ALERT WINDOW APP-OPS (LAUNCHER) ==='\n\"$ADB\" -s \"$TARGET\" shell cmd appops get \"$PKG\" SYSTEM_ALERT_WINDOW 2>&1\necho '=== USER INSTALLED APPS ==='\n\"$ADB\" -s \"$TARGET\" shell pm list packages -3 | head -n 80\necho '=== ACCESSIBILITY FRAMEWORK ==='\n\"$ADB\" -s \"$TARGET\" shell dumpsys accessibility | grep -E 'Enabled services|mEnabledServices|AccessibilityManagerService|boundServices|ServiceRecord' | head -n 30\n",
   "approval": "not_required",
   "created_at": "2026-11-30T16:56:00Z",
-  "timeout_seconds": 90
+  "timeout_seconds": 90,
+  "completed_at": "2026-11-30T16:56:34.719500+00:00"
 }
