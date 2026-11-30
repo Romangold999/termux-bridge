@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261130-install-and-check-photo-santa-on-tv-310",
-  "sequence": 310,
-  "status": "acknowledged",
+  "id": "20261130-wake-home-and-capture-tv-screen-311",
+  "sequence": 311,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\nTV=192.168.0.104:5555\nAPK=\"$HOME/santa-overlay-tv/app/build/outputs/apk/debug/app-debug.apk\"\necho '=== ADB DEVICE ==='\nadb connect \"$TV\" >/dev/null 2>&1 || true\nadb devices | grep -F \"$TV\"\necho '=== INSTALL PHOTO-BASED SANTA APK ==='\nadb install -r \"$APK\"\necho '=== VERIFY INSTALLED PACKAGE ==='\nadb shell dumpsys package ru.romgold.santaoverlay | grep -E 'versionName=|versionCode=' | head -4\necho '=== VERIFY ACCESSIBILITY SERVICE AND HOME FOCUS ==='\nadb shell settings get secure enabled_accessibility_services\nadb shell dumpsys window | grep -E 'Santa transparent overlay|mCurrentFocus|mFocusedApp' | head -12\nsleep 5\necho '=== VERIFY SERVICE PROCESS ==='\nadb shell pidof ru.romgold.santaoverlay || true\necho '=== CAPTURE CURRENT TV SCREEN WITHOUT LAUNCHING ANY ACTIVITY ==='\nadb exec-out screencap -p > /sdcard/Download/santa_photo_tv_test.png\nfile /sdcard/Download/santa_photo_tv_test.png\nffmpeg -hide_banner -loglevel error -i /sdcard/Download/santa_photo_tv_test.png -vf scale=800:450 -frames:v 1 -q:v 5 /sdcard/Download/santa_photo_tv_test.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_tv_test.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY",
-  "completed_at": "2026-11-30T19:07:36.207501+00:00"
+  "timeout_seconds": 150,
+  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== RETURN TO EXISTING SHARP HOME SCREEN ==='\nadb shell input keyevent 224\nadb shell input keyevent 3\nsleep 5\necho '=== VERIFY FOCUS AND SANTA WINDOW ==='\nadb shell dumpsys window | grep -E 'Santa transparent overlay|mCurrentFocus|mFocusedApp' | head -15\necho '=== VERIFY ACCESSIBILITY SERVICE ==='\nadb shell settings get secure enabled_accessibility_services\nadb shell pidof ru.romgold.santaoverlay || true\necho '=== CAPTURE SCREEN THROUGH TV STORAGE ==='\nadb shell screencap -p /sdcard/santa_photo_tv_test.png\nadb pull /sdcard/santa_photo_tv_test.png /sdcard/Download/santa_photo_tv_test.png >/dev/null\nfile /sdcard/Download/santa_photo_tv_test.png\nffmpeg -hide_banner -loglevel error -i /sdcard/Download/santa_photo_tv_test.png -vf scale=800:450 -frames:v 1 -q:v 5 /sdcard/Download/santa_photo_tv_test.jpg -y\npython - <<'PY'\nimport base64\ns=base64.b64encode(open('/sdcard/Download/santa_photo_tv_test.jpg','rb').read()).decode()\nprint('B64LEN',len(s))\nfor i in range(0,len(s),7000): print('CHUNK',i//7000,s[i:i+7000])\nPY\necho '=== RECENT SANTA LOGS ==='\nadb logcat -d -s SantaAccessibility:I | tail -25"
 }
