@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-compare-santa-original-mask-330",
   "sequence": 330,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\nD=/storage/emulated/0/Download\nffmpeg -hide_banner -loglevel error -y -i \"$HOME/santa-overlay-tv/app/src/main/res/drawable-nodpi/santa_photo.png\" -vf \"scale=512:768:flags=lanczos,format=rgba,colorchannelmixer=aa=1\" -frames:v 1 \"$D/santa_ai_samples/keytest/source_512.png\"\nffmpeg -hide_banner -loglevel error -y -i \"$D/santa_ai_samples/keytest/source_512.png\" -f lavfi -i \"color=c=0x777777:s=512x768\" -filter_complex \"[1:v][0:v]overlay=shortest=1\" -frames:v 1 -q:v 2 \"$D/santa_ai_samples/keytest/source_gray.jpg\"\nffmpeg -hide_banner -loglevel error -y -ss 0.1 -i \"$D/alice_video.mp4\" -frames:v 1 -q:v 2 \"$D/santa_ai_samples/keytest/video_first.jpg\"\necho '--- SOURCE GRAY ---'\nbase64 -w0 \"$D/santa_ai_samples/keytest/source_gray.jpg\"\necho\necho '--- VIDEO FIRST ---'\nbase64 -w0 \"$D/santa_ai_samples/keytest/video_first.jpg\"\n"
+  "command": "set -e\nD=/storage/emulated/0/Download\nffmpeg -hide_banner -loglevel error -y -i \"$HOME/santa-overlay-tv/app/src/main/res/drawable-nodpi/santa_photo.png\" -vf \"scale=512:768:flags=lanczos,format=rgba,colorchannelmixer=aa=1\" -frames:v 1 \"$D/santa_ai_samples/keytest/source_512.png\"\nffmpeg -hide_banner -loglevel error -y -i \"$D/santa_ai_samples/keytest/source_512.png\" -f lavfi -i \"color=c=0x777777:s=512x768\" -filter_complex \"[1:v][0:v]overlay=shortest=1\" -frames:v 1 -q:v 2 \"$D/santa_ai_samples/keytest/source_gray.jpg\"\nffmpeg -hide_banner -loglevel error -y -ss 0.1 -i \"$D/alice_video.mp4\" -frames:v 1 -q:v 2 \"$D/santa_ai_samples/keytest/video_first.jpg\"\necho '--- SOURCE GRAY ---'\nbase64 -w0 \"$D/santa_ai_samples/keytest/source_gray.jpg\"\necho\necho '--- VIDEO FIRST ---'\nbase64 -w0 \"$D/santa_ai_samples/keytest/video_first.jpg\"\n",
+  "completed_at": "2026-11-30T19:59:11.931233+00:00"
 }
