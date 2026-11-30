@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-preview-original-alpha-cutout-345",
   "sequence": 345,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nffmpeg -y -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_Ded_Moroz.png -vf \"scale=256:384\" -frames:v 1 -q:v 3 /storage/emulated/0/Download/santa_ai_samples/original_cutout_preview.jpg\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/original_cutout_preview.jpg\n"
+  "command": "set -e\nffmpeg -y -hide_banner -loglevel error -i /storage/emulated/0/Download/Santa_Ded_Moroz.png -vf \"scale=256:384\" -frames:v 1 -q:v 3 /storage/emulated/0/Download/santa_ai_samples/original_cutout_preview.jpg\nbase64 -w0 /storage/emulated/0/Download/santa_ai_samples/original_cutout_preview.jpg\n",
+  "completed_at": "2026-11-30T20:18:50.873057+00:00"
 }
