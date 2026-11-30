@@ -1,12 +1,6 @@
 {
-  "version": 1,
-  "id": "20261130-check-sharp-adb-251",
-  "sequence": 251,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set +e\necho '--- Sharp ADB read-only connectivity check ---'\nADB=\"$(command -v adb 2>/dev/null)\"\nif [ -z \"$ADB\" ] && [ -x \"$ANDROID_HOME/platform-tools/adb\" ]; then ADB=\"$ANDROID_HOME/platform-tools/adb\"; fi\nif [ -z \"$ADB\" ]; then\n  echo 'ADB_NOT_INSTALLED'\n  if command -v nc >/dev/null 2>&1; then nc -zvw4 192.168.0.102 5555; else echo 'NETCAT_NOT_INSTALLED'; fi\n  exit 0\nfi\necho \"ADB=$ADB\"\ntimeout 10 \"$ADB\" connect 192.168.0.102:5555\necho '--- ADB devices ---'\n\"$ADB\" devices -l\necho '--- Read-only model check if connected ---'\nif \"$ADB\" -s 192.168.0.102:5555 get-state 2>/dev/null | grep -q device; then\n  \"$ADB\" -s 192.168.0.102:5555 shell getprop ro.product.model\n  \"$ADB\" -s 192.168.0.102:5555 shell getprop ro.build.version.release\nelse\n  echo 'SHARP_NOT_AVAILABLE_OVER_ADB'\nfi\n",
-  "created_at": "2026-11-30T16:47:00Z",
-  "completed_at": "2026-11-30T16:50:39.038822+00:00"
+  "id": "20261130-check-sharp-adb-104-252",
+  "sequence": 252,
+  "status": "ready",
+  "command": "set +e\necho '--- Sharp ADB probe: 192.168.0.104 ---'\nADB=\"$(command -v adb 2>/dev/null)\"\necho \"ADB=$ADB\"\nif [ -z \"$ADB\" ]; then echo 'ADB_NOT_INSTALLED'; exit 0; fi\necho '--- Basic network reachability ---'\nping -c 1 -W 2 192.168.0.104 2>&1 | tail -n 3\necho '--- Common ADB ports (TCP) ---'\npython - <<'PY'\nimport socket\nip='192.168.0.104'\nports=[5555,5556,5557,5558,37099,37100,37101,37102]\nfor p in ports:\n s=socket.socket(); s.settimeout(0.7)\n try:\n  s.connect((ip,p)); print(f'OPEN {ip}:{p}')\n except Exception as e:\n  print(f'CLOSED {ip}:{p} ({type(e).__name__})')\n finally: s.close()\nPY\necho '--- Try classic ADB port ---'\ntimeout 8 \"$ADB\" connect 192.168.0.104:5555 2>&1\necho '--- ADB devices ---'\n\"$ADB\" devices -l\necho '--- ADB mDNS services ---'\ntimeout 5 \"$ADB\" mdns services 2>&1\necho '--- Model/version if connected ---'\nif \"$ADB\" -s 192.168.0.104:5555 get-state 2>/dev/null | grep -q device; then\n \"$ADB\" -s 192.168.0.104:5555 shell getprop ro.product.model\n \"$ADB\" -s 192.168.0.104:5555 shell getprop ro.build.version.release\nelse echo 'SHARP_NOT_AVAILABLE_ON_CLASSIC_ADB_PORT'; fi\n"
 }
