@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261130-inspect-gif-alpha-and-slow-version-334",
   "sequence": 334,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\nfor f in /storage/emulated/0/Download/Santa_wave_preview.gif /storage/emulated/0/Download/Santa_wave_preview_slow.gif; do\n echo \"--- $f ---\"\n ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,nb_frames,duration -of default=noprint_wrappers=1 \"$f\"\n ffmpeg -hide_banner -loglevel info -i \"$f\" -vf \"alphaextract,signalstats,metadata=print\" -frames:v 1 -f null - 2>&1 | grep -E 'lavfi.signalstats.(YMIN|YMAX|YAVG)|Video:|Output' | tail -15 || true\n ffmpeg -hide_banner -loglevel error -i \"$f\" -vf \"select=eq(n\\\\,0),format=rgba\" -frames:v 1 -f rawvideo -pix_fmt rgba - | od -An -tu1 -N64\n done\n"
+  "command": "set -e\nfor f in /storage/emulated/0/Download/Santa_wave_preview.gif /storage/emulated/0/Download/Santa_wave_preview_slow.gif; do\n echo \"--- $f ---\"\n ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,nb_frames,duration -of default=noprint_wrappers=1 \"$f\"\n ffmpeg -hide_banner -loglevel info -i \"$f\" -vf \"alphaextract,signalstats,metadata=print\" -frames:v 1 -f null - 2>&1 | grep -E 'lavfi.signalstats.(YMIN|YMAX|YAVG)|Video:|Output' | tail -15 || true\n ffmpeg -hide_banner -loglevel error -i \"$f\" -vf \"select=eq(n\\\\,0),format=rgba\" -frames:v 1 -f rawvideo -pix_fmt rgba - | od -An -tu1 -N64\n done\n",
+  "completed_at": "2026-11-30T20:06:30.365975+00:00"
 }
