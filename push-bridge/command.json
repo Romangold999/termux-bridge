@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261130-inspect-real-santa-project-285",
   "sequence": 285,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "command": "cd ~/santa-overlay-tv\necho \"=== FILES ===\"; find app/src/main -type f | sort\necho \"=== SERVICE ===\"; cat app/src/main/java/ru/romgold/santaoverlay/SantaAccessibilityService.java\necho \"=== ACCESSIBILITY XML ===\"; cat app/src/main/res/xml/santa_accessibility_service.xml\necho \"=== MANIFEST ===\"; cat app/src/main/AndroidManifest.xml\necho \"=== GRADLE ===\"; cat app/build.gradle\necho \"=== SCREENSHOT SIZE ===\"; file ~/santa-final-check.png\necho \"=== PROJECT GIT ===\"; git status --short 2>/dev/null || true\necho \"=== TV POWER PROPERTIES ===\"; adb -s 192.168.0.104:5555 shell dumpsys power | head -100\necho \"=== DREAM SERVICE ===\"; adb -s 192.168.0.104:5555 shell cmd dream help 2>&1 | head -40",
   "approval": "approved",
