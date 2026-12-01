@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-wifi-audit-403",
-  "sequence": 403,
+  "id": "20261201-capsule-esdk-readonly-404",
+  "sequence": 404,
   "status": "completed",
-  "started_at": "2026-12-01T17:44:44.523868+00:00",
-  "finished_at": "2026-12-01T17:44:55.129394+00:00",
+  "started_at": "2026-12-01T17:48:49.953440+00:00",
+  "finished_at": "2026-12-01T17:49:25.889481+00:00",
   "exit_code": 0,
-  "stdout": "=== TCP OPEN PORTS ON VK CANDIDATE ===\n80 ''\n8081 'probe: timed out'\n8081 'probe: timed out'\n=== SSDP MULTICAST DISCOVERY ===\n=== MDNS SERVICE ENUMERATION ===\nNo mDNS response\n",
+  "stdout": "\\n=== 80 HTTP OPTIONS / ===\\n \n\\n=== 80 HTTP HEAD / ===\\n \n\\n=== 80 HTTP GET / ===\\n \n\\n=== 80 HTTP GET /info ===\\n \n\\n=== 80 HTTP GET /command ===\\n \n\\n=== 80 HTTP GET /health ===\\n \n\\n=== 80 HTTP GET /status ===\\n \nREAD-ERROR 8081 OPTIONS / TimeoutError('timed out')\n\\n=== 8081 HTTP OPTIONS / ===\\n \nREAD-ERROR 8081 HEAD / TimeoutError('timed out')\n\\n=== 8081 HTTP HEAD / ===\\n \nREAD-ERROR 8081 GET / TimeoutError('timed out')\n\\n=== 8081 HTTP GET / ===\\n \nREAD-ERROR 8081 GET /info TimeoutError('timed out')\n\\n=== 8081 HTTP GET /info ===\\n \nREAD-ERROR 8081 GET /command TimeoutError('timed out')\n\\n=== 8081 HTTP GET /command ===\\n \nREAD-ERROR 8081 GET /health TimeoutError('timed out')\n\\n=== 8081 HTTP GET /health ===\\n \nREAD-ERROR 8081 GET /status TimeoutError('timed out')\n\\n=== 8081 HTTP GET /status ===\\n \nCONNECT-ERROR 8081 True OPTIONS / TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True HEAD / TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET / TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /info TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /command TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /health TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /status TimeoutError('_ssl.c:1067: The handshake operation timed out')\n",
   "stderr": "",
   "error": null
 }
