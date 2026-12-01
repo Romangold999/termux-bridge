@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-capability-check-410",
   "sequence": 410,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "python - <<'PY'\nimport subprocess,importlib.util,os\nprint('### bluetooth tooling ###')\nfor p in ['termux-bluetooth-scaninfo','termux-bluetooth-connect','bluetoothctl','hcitool','btmgmt','adb','curl']:\n z=subprocess.run(['sh','-lc','command -v '+p],capture_output=True,text=True,timeout=3)\n print(p, z.stdout.strip() or 'not installed')\nprint('### python modules ###')\nfor p in ['bleak','bluepy','dbus','pydbus']:\n try: print(p, bool(importlib.util.find_spec(p)))\n except Exception as e: print(p,type(e).__name__)\nprint('### Android Bluetooth service (read-only) ###')\nfor args in [['dumpsys','bluetooth_manager'],['cmd','package','list','packages','com.termux.api']]:\n try:\n  z=subprocess.run(args,capture_output=True,text=True,timeout=5)\n  out=(z.stdout+' '+z.stderr).replace('\\n',' ')\n  print(' '.join(args), 'exit',z.returncode, out[:1200])\n except Exception as e: print(' '.join(args),type(e).__name__,str(e))\nPY"
+  "command": "python - <<'PY'\nimport subprocess,importlib.util,os\nprint('### bluetooth tooling ###')\nfor p in ['termux-bluetooth-scaninfo','termux-bluetooth-connect','bluetoothctl','hcitool','btmgmt','adb','curl']:\n z=subprocess.run(['sh','-lc','command -v '+p],capture_output=True,text=True,timeout=3)\n print(p, z.stdout.strip() or 'not installed')\nprint('### python modules ###')\nfor p in ['bleak','bluepy','dbus','pydbus']:\n try: print(p, bool(importlib.util.find_spec(p)))\n except Exception as e: print(p,type(e).__name__)\nprint('### Android Bluetooth service (read-only) ###')\nfor args in [['dumpsys','bluetooth_manager'],['cmd','package','list','packages','com.termux.api']]:\n try:\n  z=subprocess.run(args,capture_output=True,text=True,timeout=5)\n  out=(z.stdout+' '+z.stderr).replace('\\n',' ')\n  print(' '.join(args), 'exit',z.returncode, out[:1200])\n except Exception as e: print(' '.join(args),type(e).__name__,str(e))\nPY",
+  "completed_at": "2026-12-01T17:57:45.158037+00:00"
 }
