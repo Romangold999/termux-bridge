@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-install-ble-deps-412",
   "sequence": 412,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set -o pipefail\necho '### Update Termux package indexes ###'\npkg update -y\necho '### Upgrade Termux API package ###'\npkg install -y termux-api python python-pip clang libffi\necho '### Install Python BLE client library ###'\npython -m pip install --upgrade bleak\necho '### Verify installed packages and commands ###'\ndpkg-query -W -f='${Package} ${Version} ${Status}\\n' termux-api python python-pip clang libffi 2>&1 || true\npython - <<'PY'\nimport importlib.metadata as m\nfor n in ['bleak','dbus-next','pyjnius']:\n try: print(n,m.version(n))\n except Exception: print(n,'not installed')\nPY\necho '### Termux API executable list ###'\nfind \"$PREFIX/bin\" -maxdepth 1 -type f -name 'termux-*' -printf '%f\\n' 2>/dev/null | sort\n"
+  "command": "set -o pipefail\necho '### Update Termux package indexes ###'\npkg update -y\necho '### Upgrade Termux API package ###'\npkg install -y termux-api python python-pip clang libffi\necho '### Install Python BLE client library ###'\npython -m pip install --upgrade bleak\necho '### Verify installed packages and commands ###'\ndpkg-query -W -f='${Package} ${Version} ${Status}\\n' termux-api python python-pip clang libffi 2>&1 || true\npython - <<'PY'\nimport importlib.metadata as m\nfor n in ['bleak','dbus-next','pyjnius']:\n try: print(n,m.version(n))\n except Exception: print(n,'not installed')\nPY\necho '### Termux API executable list ###'\nfind \"$PREFIX/bin\" -maxdepth 1 -type f -name 'termux-*' -printf '%f\\n' 2>/dev/null | sort\n",
+  "completed_at": "2026-12-01T18:01:29.481500+00:00"
 }
