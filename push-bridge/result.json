@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-rebuild-442",
-  "sequence": 442,
-  "status": "failed",
-  "started_at": "2026-12-01T18:39:23.368147+00:00",
-  "finished_at": "2026-12-01T18:39:32.695879+00:00",
-  "exit_code": 1,
-  "stdout": "=== TERMUX TOOLS ===\n/data/data/com.termux/files/usr/bin/zipalign\n/data/data/com.termux/files/usr/bin/jarsigner\n/data/data/com.termux/files/usr/bin/keytool\nopenjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1)\njarsigner: Certificate chain not found for: androiddebugkey.  androiddebugkey must reference a valid KeyStore key entry containing a private key and corresponding public key certificate chain.\n",
-  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: /data/data/com.termux/files/home/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\n",
+  "id": "20261201-capsule-ble-keyinspect-443",
+  "sequence": 443,
+  "status": "completed",
+  "started_at": "2026-12-01T18:40:03.308476+00:00",
+  "finished_at": "2026-12-01T18:40:05.427831+00:00",
+  "exit_code": 0,
+  "stdout": "=== KEYSTORE ALIASES ===\nAlias name: capsulebridge\nEntry type: PrivateKeyEntry\n\t SHA256: D3:5D:69:6D:51:F2:08:9F:25:1B:75:F6:F8:EA:DC:95:8E:50:E7:F8:7E:04:87:E7:49:A4:F0:44:26:CF:93:11\n=== APK SIGNATURE ===\nPOSIX file permission and/or symlink attributes detected. These attributes are ignored when signing and are not protected by the signature.\n\nThis JAR file contains internal inconsistencies that may result in different contents when reading via JarFile and JarInputStream:\n- Manifest is missing when reading via JarInputStream\n- Entry AndroidManifest.xml is signed in JarFile but is not signed in JarInputStream\n- Entry resources.arsc is signed in JarFile but is not signed in JarInputStream\n- Entry classes.dex is signed in JarFile but is not signed in JarInputStream\n- Entry META-INF/MANIFEST.MF is signed in JarFile but is not signed in JarInputStream\n\nRe-run with the -verbose and -certs options for more details.\n\nThe signer certificate will expire on 2054-04-18.\n=== SIGNER TOOL FILES ===\n/data/data/com.termux/files/home/android-sdk/build-tools/34.0.0/apksigner\n/data/data/com.termux/files/home/android-sdk/build-tools/34.0.0/zipalign\n/data/data/com.termux/files/home/android-sdk/build-tools/34.0.0/lib/apksigner.jar\n/data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/apksigner\n/data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/zipalign\n/data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/lib/apksigner.jar\n/data/data/com.termux/files/home/android-sdk/build-tools/33.0.2/apksigner\n/data/data/com.termux/files/home/android-sdk/build-tools/33.0.2/zipalign\n/data/data/com.termux/files/home/android-sdk/build-tools/33.0.2/lib/apksigner.jar\n/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/apksigner\n/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/zipalign\n/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/lib/apksigner.jar\n=== DEX ===\n-rw-------. 1 u0_a564 u0_a564 20K Dec  1 21:39 /data/data/com.termux/files/home/capsule-ble/build/dex2/classes.dex\n    20132  2026-12-01 21:39   classes.dex\n",
+  "stderr": "",
   "error": null
 }
