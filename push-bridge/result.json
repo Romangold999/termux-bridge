@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-scan-434",
-  "sequence": 434,
+  "id": "20261201-capsule-ble-scan-results-435",
+  "sequence": 435,
   "status": "completed",
-  "started_at": "2026-12-01T18:32:37.137993+00:00",
-  "finished_at": "2026-12-01T18:32:37.317062+00:00",
+  "started_at": "2026-12-01T18:33:02.300372+00:00",
+  "finished_at": "2026-12-01T18:33:24.447370+00:00",
   "exit_code": 0,
-  "stdout": "=== BRIDGE STATUS ===\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":false,\"connected\":false,\"address\":\"\",\"last_error\":\"\"}\n=== BLE SCAN 20 SECONDS ===\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":true,\"connected\":false,\"address\":\"\",\"last_error\":\"\",\"message\":\"scan started\"}\n=== DEVICES ===\n{\"devices\":[],\"count\":0}\nBLE scan retry complete\n",
+  "stdout": "=== SCAN STATUS ===\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":false,\"connected\":false,\"address\":\"\",\"last_error\":\"\"}\n=== DISCOVERED DEVICES ===\n{\"devices\":[{\"name\":\"\",\"address\":\"76:19:09:70:25:17\",\"rssi\":-94,\"connectable\":true},{\"name\":\"\",\"address\":\"B8:BC:5B:83:F6:6F\",\"rssi\":-86,\"connectable\":false},{\"name\":\"\",\"address\":\"DE:D6:67:CF:A7:1A\",\"rssi\":-79,\"connectable\":false},{\"name\":\"\",\"address\":\"E6:2A:C5:70:5C:7E\",\"rssi\":-99,\"connectable\":false},{\"name\":\"\",\"address\":\"67:40:A2:0B:B8:61\",\"rssi\":-98,\"connectable\":true},{\"name\":\"\",\"address\":\"D5:A2:86:02:76:0F\",\"rssi\":-97,\"connectable\":false},{\"name\":\"\",\"address\":\"7B:88:D3:9B:75:C0\",\"rssi\":-79,\"connectable\":true},{\"name\":\"X6 Pro+\",\"address\":\"C1:EF:7F:21:95:93\",\"rssi\":-68,\"connectable\":true},{\"name\":\"\",\"address\":\"FA:51:38:DE:52:53\",\"rssi\":-93,\"connectable\":false},{\"name\":\"W400\",\"address\":\"E4:37:7C:EB:18:51\",\"rssi\":-100,\"connectable\":true},{\"name\":\"\",\"address\":\"4C:B4:61:FC:4B:56\",\"rssi\":-99,\"connectable\":true},{\"name\":\"\",\"address\":\"F8:E9:56:A9:58:23\",\"rssi\":-98,\"connectable\":false}],\"count\":12}\n",
   "stderr": "",
   "error": null
 }
