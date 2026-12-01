@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-scan-test-413",
-  "sequence": 413,
-  "status": "completed",
+  "id": "20261201-capsule-android-build-tools-414",
+  "sequence": 414,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\necho '### Android Bluetooth service state ###'\ndumpsys bluetooth_manager 2>&1 | head -100\necho '### Termux app Bluetooth permission state ###'\ndumpsys package com.termux 2>&1 | grep -i -E -C 2 'BLUETOOTH_SCAN|BLUETOOTH_CONNECT|BLUETOOTH|runtime permissions|granted=' | head -120\necho '### Android Bluetooth adapter via system service ###'\ncmd bluetooth_manager help 2>&1 | head -50\necho '### Bleak backend availability ###'\npython - <<'PY'\nimport asyncio, bleak, sys\nprint(\"Python:\",sys.version)\nprint(\"Bleak:\",bleak.__version__ if hasattr(bleak,\"__version__\") else \"installed\")\nfrom bleak import BleakScanner\nasync def main():\n try:\n  print(\"Starting passive BLE scan for 8 seconds; no writes/pairing.\")\n  ds=await BleakScanner.discover(timeout=8,return_adv=True)\n  print(\"DISCOVERED_COUNT\",len(ds))\n  for k,v in ds.items():\n   d,a=v\n   print(\"DEVICE\",d.address,repr(d.name),\"RSSI\",a.rssi,\"UUIDS\",a.service_uuids)\n except Exception as e:\n  print(\"BLEAK_SCAN_ERROR\",type(e).__name__,str(e))\nasyncio.run(main())\nPY\necho '### Bluetooth related Android packages ###'\npm list packages | grep -Ei 'bluetooth|termux' | head -80\n",
-  "completed_at": "2026-12-01T18:03:33.434217+00:00"
+  "command": "set +e\necho '### Android system utility availability ###'\nfor x in /system/bin/dumpsys /system/bin/cmd /system/bin/pm /system/bin/service; do if [ -x \"$x\" ]; then echo \"FOUND $x\"; else echo \"MISSING $x\"; fi; done\n/system/bin/dumpsys package com.termux 2>&1 | grep -i -E -C 2 'BLUETOOTH_SCAN|BLUETOOTH_CONNECT|BLUETOOTH|runtime permissions|granted=' | head -100\necho '### Build tool availability ###'\nfor x in java javac gradle kotlinc aapt aapt2 d8 dx sdkmanager adb; do command -v \"$x\" 2>/dev/null || true; done\njava -version 2>&1 | head -5\necho '### Home and Android SDK directories ###'\nprintf 'HOME=%s PREFIX=%s\\n' \"$HOME\" \"$PREFIX\"\nfor p in \"$HOME\"/Android \"$HOME\"/android-sdk \"$PREFIX\"/opt/android-sdk \"$PREFIX\"/share/android-sdk \"$HOME\"/.gradle; do [ -e \"$p\" ] && ls -ld \"$p\"; done\necho '### Relevant installed packages ###'\ndpkg-query -W -f='${Package} ${Version}\\n' 2>/dev/null | grep -Ei 'openjdk|gradle|android|aapt|kotlin|ecj|dx|d8' | head -100\necho '### Termux package candidates ###'\npkg search android-tools 2>&1 | head -40\npkg search openjdk 2>&1 | head -40\n"
 }
