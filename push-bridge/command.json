@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-maruya-probe-100-402",
   "sequence": 402,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "echo '=== HTTP 100 ==='; for path in / /favicon.ico /device /info /status /description.xml /upnp/root.xml /api /api/v1 /json /health /version; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.100$path\" | head -n 16; done; echo '=== HTTP 8081 ==='; for path in / /favicon.ico /device /info /status /description.xml /upnp/root.xml /api /api/v1 /json /health /version; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.100:8081$path\" | head -n 16; done; echo '=== CAST 130 ==='; for path in / /setup/eureka_info /ssdp/device-desc.xml /device-desc.xml; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.130:8008$path\" | head -n 24; done; echo '=== DNS ==='; for h in 100 130 132; do getent hosts 192.168.1.$h 2>&1 || true; done; echo '=== ARP ==='; cat /proc/net/arp 2>&1 | tail -n 10"
+  "command": "echo '=== HTTP 100 ==='; for path in / /favicon.ico /device /info /status /description.xml /upnp/root.xml /api /api/v1 /json /health /version; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.100$path\" | head -n 16; done; echo '=== HTTP 8081 ==='; for path in / /favicon.ico /device /info /status /description.xml /upnp/root.xml /api /api/v1 /json /health /version; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.100:8081$path\" | head -n 16; done; echo '=== CAST 130 ==='; for path in / /setup/eureka_info /ssdp/device-desc.xml /device-desc.xml; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.130:8008$path\" | head -n 24; done; echo '=== DNS ==='; for h in 100 130 132; do getent hosts 192.168.1.$h 2>&1 || true; done; echo '=== ARP ==='; cat /proc/net/arp 2>&1 | tail -n 10",
+  "completed_at": "2026-12-01T17:39:07.797387+00:00"
 }
