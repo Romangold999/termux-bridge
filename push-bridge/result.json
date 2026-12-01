@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-cloud-endpoint-check-409",
-  "sequence": 409,
+  "id": "20261201-capsule-ble-capability-check-410",
+  "sequence": 410,
   "status": "completed",
-  "started_at": "2026-12-01T17:57:11.383416+00:00",
-  "finished_at": "2026-12-01T17:57:11.930870+00:00",
+  "started_at": "2026-12-01T17:57:44.820781+00:00",
+  "finished_at": "2026-12-01T17:57:45.158037+00:00",
   "exit_code": 0,
-  "stdout": "### DNS ###\n('95.163.52.232', 443)\n('95.163.43.216', 443)\n### TLS TCP reachability only ###\n95.163.52.232 TCP 443 CONNECTED\n95.163.43.216 TCP 443 CONNECTED\n### local capture tooling ###\ntcpdump not installed\ntshark not installed\nss /data/data/com.termux/files/usr/bin/ss\nip /data/data/com.termux/files/usr/bin/ip\n### ARP/neighbours ###\nPermissionError [Errno 13] Permission denied: '/proc/net/arp'\n",
+  "stdout": "### bluetooth tooling ###\ntermux-bluetooth-scaninfo not installed\ntermux-bluetooth-connect not installed\nbluetoothctl not installed\nhcitool not installed\nbtmgmt not installed\nadb /data/data/com.termux/files/usr/bin/adb\ncurl /data/data/com.termux/files/usr/bin/curl\n### python modules ###\nbleak False\nbluepy False\ndbus False\npydbus False\n### Android Bluetooth service (read-only) ###\ndumpsys bluetooth_manager FileNotFoundError [Errno 2] No such file or directory: 'dumpsys'\ncmd package list packages com.termux.api exit 0 package:com.termux.api  \n",
   "stderr": "",
   "error": null
 }
