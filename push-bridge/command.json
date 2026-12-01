@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-esdk-passive-407",
   "sequence": 407,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "python - <<'PY'\nimport socket,time\nhost='192.168.1.100'; port=8081\ndef probe(label,payload=None):\n    print('###',label,'###')\n    s=socket.socket(); s.settimeout(2.5)\n    try:\n        s.connect((host,port)); print('TCP_CONNECTED')\n        if payload is None:\n            try:\n                b=s.recv(512)\n                print('BANNER',repr(b[:512]))\n            except Exception as e: print('NO_BANNER',type(e).__name__,str(e))\n        else:\n            s.sendall(payload)\n            try:\n                b=s.recv(2048)\n                print('RESPONSE',repr(b[:2048]))\n            except Exception as e: print('NO_RESPONSE',type(e).__name__,str(e))\n    except Exception as e: print('CONNECT_ERROR',type(e).__name__,str(e))\n    finally: s.close()\nprobe('passive-banner')\nprobe('single-http10-root',b'GET / HTTP/1.0\\r\\nHost: 192.168.1.100\\r\\nConnection: close\\r\\n\\r\\n')\nPY"
+  "command": "python - <<'PY'\nimport socket,time\nhost='192.168.1.100'; port=8081\ndef probe(label,payload=None):\n    print('###',label,'###')\n    s=socket.socket(); s.settimeout(2.5)\n    try:\n        s.connect((host,port)); print('TCP_CONNECTED')\n        if payload is None:\n            try:\n                b=s.recv(512)\n                print('BANNER',repr(b[:512]))\n            except Exception as e: print('NO_BANNER',type(e).__name__,str(e))\n        else:\n            s.sendall(payload)\n            try:\n                b=s.recv(2048)\n                print('RESPONSE',repr(b[:2048]))\n            except Exception as e: print('NO_RESPONSE',type(e).__name__,str(e))\n    except Exception as e: print('CONNECT_ERROR',type(e).__name__,str(e))\n    finally: s.close()\nprobe('passive-banner')\nprobe('single-http10-root',b'GET / HTTP/1.0\\r\\nHost: 192.168.1.100\\r\\nConnection: close\\r\\n\\r\\n')\nPY",
+  "completed_at": "2026-12-01T17:55:41.323197+00:00"
 }
