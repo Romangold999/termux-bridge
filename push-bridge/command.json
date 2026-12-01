@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-v2-scan-447",
-  "sequence": 447,
-  "status": "completed",
+  "id": "20261201-capsule-ble-close-scan-448",
+  "sequence": 448,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 100,
-  "command": "set +e\necho '=== APP STATUS ==='; capsule-ble status; S=$?\necho \"STATUS_EXIT=$S\"\nif [ \"$S\" -eq 0 ]; then echo '=== SCAN 35 SECONDS ==='; capsule-ble scan 35; sleep 37; echo '=== BLE DEVICES WITH ADVERTISEMENT DATA ==='; capsule-ble devices; fi",
-  "completed_at": "2026-12-01T18:51:05.235116+00:00"
+  "timeout_seconds": 110,
+  "command": "set +e\necho '=== APP STATUS ==='; capsule-ble status; S=$?\necho \"STATUS_EXIT=$S\"\nif [ \"$S\" -eq 0 ]; then\n  echo '=== SCAN 45 SECONDS ==='; capsule-ble scan 45\n  sleep 47\n  echo '=== DEVICES / ADVERTISEMENT DATA ==='; capsule-ble devices\nfi"
 }
