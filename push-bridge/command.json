@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-lan-wifi-details-399",
   "sequence": 399,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo 'TIME='$(date -Iseconds); echo 'TERMUX_API:'; command -v termux-wifi-connectioninfo || true; termux-wifi-connectioninfo 2>&1 || true; echo 'PROC_ROUTE:'; cat /proc/net/route 2>&1; echo 'PROC_ARP:'; cat /proc/net/arp 2>&1; echo 'IFCONFIG:'; toybox ifconfig 2>&1 || true; echo 'DUMPSYS_WIFI:'; dumpsys wifi 2>/dev/null | grep -iE 'SSID:|BSSID:|IP address|Gateway|Dhcp|mWifiInfo|WifiInfo|networkId' | head -n 50"
+  "command": "echo 'TIME='$(date -Iseconds); echo 'TERMUX_API:'; command -v termux-wifi-connectioninfo || true; termux-wifi-connectioninfo 2>&1 || true; echo 'PROC_ROUTE:'; cat /proc/net/route 2>&1; echo 'PROC_ARP:'; cat /proc/net/arp 2>&1; echo 'IFCONFIG:'; toybox ifconfig 2>&1 || true; echo 'DUMPSYS_WIFI:'; dumpsys wifi 2>/dev/null | grep -iE 'SSID:|BSSID:|IP address|Gateway|Dhcp|mWifiInfo|WifiInfo|networkId' | head -n 50",
+  "completed_at": "2026-12-01T17:33:26.747793+00:00"
 }
