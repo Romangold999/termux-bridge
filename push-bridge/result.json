@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-esdk-readonly-404",
-  "sequence": 404,
+  "id": "20261201-capsule-http-corrected-405",
+  "sequence": 405,
   "status": "completed",
-  "started_at": "2026-12-01T17:48:49.953440+00:00",
-  "finished_at": "2026-12-01T17:49:25.889481+00:00",
+  "started_at": "2026-12-01T17:51:42.828493+00:00",
+  "finished_at": "2026-12-01T17:51:59.123510+00:00",
   "exit_code": 0,
-  "stdout": "\\n=== 80 HTTP OPTIONS / ===\\n \n\\n=== 80 HTTP HEAD / ===\\n \n\\n=== 80 HTTP GET / ===\\n \n\\n=== 80 HTTP GET /info ===\\n \n\\n=== 80 HTTP GET /command ===\\n \n\\n=== 80 HTTP GET /health ===\\n \n\\n=== 80 HTTP GET /status ===\\n \nREAD-ERROR 8081 OPTIONS / TimeoutError('timed out')\n\\n=== 8081 HTTP OPTIONS / ===\\n \nREAD-ERROR 8081 HEAD / TimeoutError('timed out')\n\\n=== 8081 HTTP HEAD / ===\\n \nREAD-ERROR 8081 GET / TimeoutError('timed out')\n\\n=== 8081 HTTP GET / ===\\n \nREAD-ERROR 8081 GET /info TimeoutError('timed out')\n\\n=== 8081 HTTP GET /info ===\\n \nREAD-ERROR 8081 GET /command TimeoutError('timed out')\n\\n=== 8081 HTTP GET /command ===\\n \nREAD-ERROR 8081 GET /health TimeoutError('timed out')\n\\n=== 8081 HTTP GET /health ===\\n \nREAD-ERROR 8081 GET /status TimeoutError('timed out')\n\\n=== 8081 HTTP GET /status ===\\n \nCONNECT-ERROR 8081 True OPTIONS / TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True HEAD / TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET / TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /info TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /command TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /health TimeoutError('_ssl.c:1067: The handshake operation timed out')\nCONNECT-ERROR 8081 True GET /status TimeoutError('_ssl.c:1067: The handshake operation timed out')\n",
+  "stdout": "READ ERROR /info TimeoutError('timed out')\n\n=== GET /info ===\nHTTP/1.1 200 status\nConnection: close\nContent-Type: application/json\nContent-Length: 200\n\n{\n    \"bt_mac\": \"8A:5A:EC:D5:22:22\",\n    \"device_id\": \":c:d:rockchip:8353ee88bfbf2be51e8c6110841a5de7\",\n    \"serial\": \"0110ACE2729BACE6\",\n    \"version\": \"44.90\",\n    \"wifi_mac\": \"14:F5:F9:C9:6F:51\"\n}\n\nREAD ERROR /trace TimeoutError('timed out')\n\n=== GET /trace ===\nHTTP/1.1 404 status\nConnection: close\nContent-Type: text/plain\nContent-Length: 18\n\ncommand not found\n\nREAD ERROR /setup TimeoutError('timed out')\n\n=== GET /setup ===\nHTTP/1.1 404 status\nConnection: close\nContent-Type: text/plain\nContent-Length: 18\n\ncommand not found\n\nREAD ERROR /command TimeoutError('timed out')\n\n=== GET /command ===\nHTTP/1.1 404 status\nConnection: close\nContent-Type: text/plain\nContent-Length: 18\n\ncommand not found\n\n",
   "stderr": "",
   "error": null
 }
