@@ -6,5 +6,5 @@
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -eu; echo '=== BRIDGE STATUS ==='; capsule-ble status; echo '=== BLE SCAN 20 SECONDS ==='; capsule-ble scan 20; echo '=== DEVICES ==='; capsule-ble devices"
+  "command": "set -eu; echo '=== BRIDGE STATUS ==='; capsule-ble status; echo '=== BLE SCAN 20 SECONDS ==='; capsule-ble scan 20; echo '=== DEVICES ==='; capsule-ble devices; echo 'BLE scan retry complete'"
 }
