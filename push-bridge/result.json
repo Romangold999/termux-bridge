@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-esdk-passive-407",
-  "sequence": 407,
+  "id": "20261201-capsule-esdk-options-info-408",
+  "sequence": 408,
   "status": "completed",
-  "started_at": "2026-12-01T17:55:38.600126+00:00",
-  "finished_at": "2026-12-01T17:55:41.323197+00:00",
+  "started_at": "2026-12-01T17:56:09.360398+00:00",
+  "finished_at": "2026-12-01T17:56:09.608894+00:00",
   "exit_code": 0,
-  "stdout": "### passive-banner ###\nTCP_CONNECTED\nNO_BANNER TimeoutError timed out\n### single-http10-root ###\nTCP_CONNECTED\nRESPONSE b'HTTP/1.1 404 Not found\\r\\nServer: eSDK\\r\\nContent-Length: 0\\r\\nConnection: close\\r\\n\\r\\n'\n",
+  "stdout": "### OPTIONS-root ###\nHTTP/1.1 400 Bad Request\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n\n### GET-info ###\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n\n",
   "stderr": "",
   "error": null
 }
