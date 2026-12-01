@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-readsource-439",
-  "sequence": 439,
-  "status": "completed",
+  "id": "20261201-capsule-ble-buildtools-440",
+  "sequence": 440,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== SERVICE SOURCE ==='; cat \"$HOME/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java\"; echo '=== ACTIVITY SOURCE ==='; cat \"$HOME/capsule-ble/src/com/romangold999/capsulebridge/MainActivity.java\"; echo '=== MANIFEST ==='; cat \"$HOME/capsule-ble/AndroidManifest.xml\"; echo '=== BUILD TOOLS ==='; ls -la \"$HOME/capsule-ble\"; command -v d8; command -v aapt; command -v javac; echo '=== BUILD HISTORY ==='; history | tail -50",
-  "completed_at": "2026-12-01T18:37:06.467988+00:00"
+  "command": "echo '=== ANDROID BUILD TOOL SEARCH ==='; for x in aapt apktool d8 dx zipalign apksigner ecj javac; do printf '%-12s' \"$x\"; command -v \"$x\" || true; done; echo '=== SDK JARS / DEX TOOLS ==='; find \"$PREFIX\" /data/data/com.termux/files/home -maxdepth 6 \\( -name android.jar -o -name 'd8*.jar' -o -name 'dx*.jar' -o -name 'smali*.jar' -o -name 'baksmali*.jar' \\) -print 2>/dev/null | head -100; echo '=== BUILD DIRECTORY DETAILS ==='; find \"$HOME/capsule-ble/build\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null"
 }
