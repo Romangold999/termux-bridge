@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-first-start-433",
-  "sequence": 433,
+  "id": "20261201-capsule-ble-scan-434",
+  "sequence": 434,
   "status": "completed",
-  "started_at": "2026-12-01T18:31:14.349460+00:00",
-  "finished_at": "2026-12-01T18:31:15.880498+00:00",
+  "started_at": "2026-12-01T18:32:37.137993+00:00",
+  "finished_at": "2026-12-01T18:32:37.317062+00:00",
   "exit_code": 0,
-  "stdout": "=== PACKAGE ===\npackage:/data/app/~~Khq7fRnkcJsRjNONN5E-kw==/com.romangold999.capsulebridge-nTwgoqgp3iR1_Tw1aImJNA==/base.apk\n=== PERMISSIONS ===\nandroid.permission.BLUETOOTH_SCAN: Unknown command: check-permission\nandroid.permission.BLUETOOTH_CONNECT: Unknown command: check-permission\nandroid.permission.ACCESS_FINE_LOCATION: Unknown command: check-permission\nandroid.permission.POST_NOTIFICATIONS: Unknown command: check-permission\n=== START BRIDGE VIA TERMUX CLI ===\nGrant Nearby devices permission if Android asks.\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":false,\"connected\":false,\"address\":\"\",\"last_error\":\"\"}\n=== STATUS ===\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":false,\"connected\":false,\"address\":\"\",\"last_error\":\"\"}\n=== APP PROCESS ===\n",
+  "stdout": "=== BRIDGE STATUS ===\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":false,\"connected\":false,\"address\":\"\",\"last_error\":\"\"}\n=== BLE SCAN 20 SECONDS ===\n{\"service\":\"running\",\"port\":8765,\"bluetooth_supported\":true,\"bluetooth_enabled\":true,\"scanning\":true,\"connected\":false,\"address\":\"\",\"last_error\":\"\",\"message\":\"scan started\"}\n=== DEVICES ===\n{\"devices\":[],\"count\":0}\nBLE scan retry complete\n",
   "stderr": "",
   "error": null
 }
