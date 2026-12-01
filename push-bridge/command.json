@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-esdk-readonly-404",
-  "sequence": 404,
-  "status": "completed",
+  "id": "20261201-capsule-http-corrected-405",
+  "sequence": 405,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 180,
-  "command": "python - <<'PY'\nimport socket,ssl\nhost='192.168.1.100'\npaths=['/','/info','/command','/health','/status']\ndef request(port,method,path,use_tls=False):\n s=socket.create_connection((host,port),timeout=2)\n if use_tls:\n  ctx=ssl.create_default_context()\n  ctx.check_hostname=False\n  ctx.verify_mode=ssl.CERT_NONE\n  s=ctx.wrap_socket(s,server_hostname=host)\n s.settimeout(3)\n req=f'{method} {path} HTTP/1.1\\\\r\\\\nHost: {host}\\\\r\\\\nUser-Agent: capsule-readonly-audit/1.0\\\\r\\\\nAccept: */*\\\\r\\\\nConnection: close\\\\r\\\\n\\\\r\\\\n'\n s.sendall(req.encode())\n data=b''\n try:\n  while len(data)<5000:\n   part=s.recv(2048)\n   if not part: break\n   data+=part\n except Exception as e:\n  print('READ-ERROR',port,method,path,repr(e))\n s.close()\n print('\\\\n===',port,'TLS' if use_tls else 'HTTP',method,path,'===\\\\n',data[:3500].decode('utf-8','replace'))\nfor port in (80,8081):\n for tls in ((False,True) if port==8081 else (False,)):\n  for method,path in [('OPTIONS','/'),('HEAD','/'),('GET','/') ,('GET','/info'),('GET','/command'),('GET','/health'),('GET','/status')]:\n   try: request(port,method,path,tls)\n   except Exception as e: print('CONNECT-ERROR',port,tls,method,path,repr(e))\nPY",
-  "completed_at": "2026-12-01T17:49:25.889481+00:00"
+  "timeout_seconds": 120,
+  "command": "python - <<'PY'\nimport socket\nhost='192.168.1.100'\nfor path in ['/info','/trace','/setup','/command']:\n    s=socket.create_connection((host,80),timeout=3)\n    s.settimeout(4)\n    req=(\"GET \"+path+\" HTTP/1.1\\r\\nHost: \"+host+\"\\r\\nUser-Agent: capsule-readonly-audit/1.0\\r\\nAccept: */*\\r\\nConnection: close\\r\\n\\r\\n\")\n    s.sendall(req.encode('ascii'))\n    data=b''\n    try:\n        while len(data)<6000:\n            b=s.recv(2048)\n            if not b: break\n            data+=b\n    except Exception as e:\n        print(\"READ ERROR\",path,repr(e))\n    s.close()\n    print(\"\\n=== GET\",path,\"===\\n\"+data[:5000].decode('utf-8','replace'))\nPY"
 }
