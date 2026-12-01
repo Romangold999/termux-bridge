@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-keyinspect-443",
-  "sequence": 443,
-  "status": "completed",
+  "id": "20261201-capsule-ble-sign-444",
+  "sequence": 444,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -u; P=\"$HOME/capsule-ble\"; SDK=\"$HOME/android-sdk\"; echo '=== KEYSTORE ALIASES ==='; keytool -list -v -keystore \"$P/debug.keystore\" -storepass android 2>&1 | grep -E 'Alias name:|Entry type:|SHA256:'; echo '=== APK SIGNATURE ==='; jarsigner -verify -verbose \"$P/CapsuleBridge.apk\" 2>&1 | tail -12; echo '=== SIGNER TOOL FILES ==='; find \"$SDK/build-tools\" -maxdepth 3 -iname '*apksigner*' -o -iname 'zipalign' | head -40; echo '=== DEX ==='; ls -lh \"$P/build/dex2/classes.dex\"; unzip -l \"$P/CapsuleBridge-v2-aligned.apk\" | grep classes.dex",
-  "completed_at": "2026-12-01T18:40:05.427831+00:00"
+  "timeout_seconds": 120,
+  "command": "set -eu\nP=\"$HOME/capsule-ble\"; SDK=\"$HOME/android-sdk\"; SIGN=\"$SDK/build-tools/36.0.0/apksigner\"; echo '=== SIGN V2 ==='; \"$SIGN\" sign --ks \"$P/debug.keystore\" --ks-key-alias capsulebridge --ks-pass pass:android --key-pass pass:android --out \"$P/CapsuleBridge-v2.apk\" \"$P/CapsuleBridge-v2-aligned.apk\"; \"$SIGN\" verify --verbose --print-certs \"$P/CapsuleBridge-v2.apk\"; mkdir -p \"$HOME/storage/downloads\"; cp \"$P/CapsuleBridge-v2.apk\" \"$HOME/storage/downloads/CapsuleBridge-v2.apk\"; echo '=== PACKAGE ==='; aapt dump badging \"$P/CapsuleBridge-v2.apk\" | head -8; echo '=== APK ==='; ls -lh \"$HOME/storage/downloads/CapsuleBridge-v2.apk\"; echo '=== DEX CLASSES ==='; unzip -l \"$P/CapsuleBridge-v2.apk\" | grep classes.dex; echo '=== INSTALLED SIGNATURE COMPATIBILITY ==='; \"$SIGN\" verify --print-certs \"$P/CapsuleBridge.apk\" | grep -E 'Signer #1 certificate SHA-256 digest|Signer #1 certificate DN' ; \"$SIGN\" verify --print-certs \"$P/CapsuleBridge-v2.apk\" | grep -E 'Signer #1 certificate SHA-256 digest|Signer #1 certificate DN'"
 }
