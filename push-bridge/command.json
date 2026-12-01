@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-android-build-tools-414",
-  "sequence": 414,
-  "status": "completed",
+  "id": "20261201-capsule-sdk-inspect-415",
+  "sequence": 415,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\necho '### Android system utility availability ###'\nfor x in /system/bin/dumpsys /system/bin/cmd /system/bin/pm /system/bin/service; do if [ -x \"$x\" ]; then echo \"FOUND $x\"; else echo \"MISSING $x\"; fi; done\n/system/bin/dumpsys package com.termux 2>&1 | grep -i -E -C 2 'BLUETOOTH_SCAN|BLUETOOTH_CONNECT|BLUETOOTH|runtime permissions|granted=' | head -100\necho '### Build tool availability ###'\nfor x in java javac gradle kotlinc aapt aapt2 d8 dx sdkmanager adb; do command -v \"$x\" 2>/dev/null || true; done\njava -version 2>&1 | head -5\necho '### Home and Android SDK directories ###'\nprintf 'HOME=%s PREFIX=%s\\n' \"$HOME\" \"$PREFIX\"\nfor p in \"$HOME\"/Android \"$HOME\"/android-sdk \"$PREFIX\"/opt/android-sdk \"$PREFIX\"/share/android-sdk \"$HOME\"/.gradle; do [ -e \"$p\" ] && ls -ld \"$p\"; done\necho '### Relevant installed packages ###'\ndpkg-query -W -f='${Package} ${Version}\\n' 2>/dev/null | grep -Ei 'openjdk|gradle|android|aapt|kotlin|ecj|dx|d8' | head -100\necho '### Termux package candidates ###'\npkg search android-tools 2>&1 | head -40\npkg search openjdk 2>&1 | head -40\n",
-  "completed_at": "2026-12-01T18:04:14.553449+00:00"
+  "command": "set +e\necho '### Installed Android SDK platforms ###'\nls -la \"$HOME/android-sdk/platforms\" 2>&1\necho '### Installed Android build tools ###'\nls -la \"$HOME/android-sdk/build-tools\" 2>&1\necho '### SDK environment and Gradle cache ###'\nenv | grep -E 'ANDROID|JAVA_HOME|GRADLE' | sort\necho '### Termux manifest permissions ###'\n/system/bin/dumpsys package com.termux 2>&1 | grep -i -E -C 2 'BLUETOOTH_SCAN|BLUETOOTH_CONNECT|BLUETOOTH|runtime permissions|granted=' | head -140\necho '### Bluetooth manager dump (limited) ###'\n/system/bin/dumpsys bluetooth_manager 2>&1 | head -100\necho '### adb local devices ###'\nadb devices -l 2>&1 | head -30\n"
 }
