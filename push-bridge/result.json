@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-patch-build-441",
-  "sequence": 441,
+  "id": "20261201-capsule-ble-rebuild-442",
+  "sequence": 442,
   "status": "failed",
-  "started_at": "2026-12-01T18:38:32.753406+00:00",
-  "finished_at": "2026-12-01T18:38:42.258077+00:00",
-  "exit_code": 126,
-  "stdout": "",
-  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: /data/data/com.termux/files/home/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\nbash: line 40: /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/zipalign: cannot execute binary file: Exec format error\n",
+  "started_at": "2026-12-01T18:39:23.368147+00:00",
+  "finished_at": "2026-12-01T18:39:32.695879+00:00",
+  "exit_code": 1,
+  "stdout": "=== TERMUX TOOLS ===\n/data/data/com.termux/files/usr/bin/zipalign\n/data/data/com.termux/files/usr/bin/jarsigner\n/data/data/com.termux/files/usr/bin/keytool\nopenjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1)\njarsigner: Certificate chain not found for: androiddebugkey.  androiddebugkey must reference a valid KeyStore key entry containing a private key and corresponding public key certificate chain.\n",
+  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: /data/data/com.termux/files/home/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\n",
   "error": null
 }
