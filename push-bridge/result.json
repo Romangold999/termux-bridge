@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-capability-check-410",
-  "sequence": 410,
+  "id": "20261201-capsule-termux-api-inspect-411",
+  "sequence": 411,
   "status": "completed",
-  "started_at": "2026-12-01T17:57:44.820781+00:00",
-  "finished_at": "2026-12-01T17:57:45.158037+00:00",
+  "started_at": "2026-12-01T17:59:30.746884+00:00",
+  "finished_at": "2026-12-01T17:59:31.027700+00:00",
   "exit_code": 0,
-  "stdout": "### bluetooth tooling ###\ntermux-bluetooth-scaninfo not installed\ntermux-bluetooth-connect not installed\nbluetoothctl not installed\nhcitool not installed\nbtmgmt not installed\nadb /data/data/com.termux/files/usr/bin/adb\ncurl /data/data/com.termux/files/usr/bin/curl\n### python modules ###\nbleak False\nbluepy False\ndbus False\npydbus False\n### Android Bluetooth service (read-only) ###\ndumpsys bluetooth_manager FileNotFoundError [Errno 2] No such file or directory: 'dumpsys'\ncmd package list packages com.termux.api exit 0 package:com.termux.api  \n",
+  "stdout": "### Termux API package ###\ninstall ok installed 0.60.0\n### Bluetooth command files ###\n### Package metadata ###\ntermux-api:\n  Installed: 0.60.0\n  Candidate: 0.60.1\n  Version table:\n     0.60.1 500\n        500 https://packages-cf.termux.dev/apt/termux-main stable/main aarch64 Packages\n *** 0.60.0 100\n        100 /data/data/com.termux/files/usr/var/lib/dpkg/status\n### Bluetooth related Android packages ###\npackage:com.android.bluetoothmidiservice\npackage:com.termux.api\npackage:com.android.bluetooth\n### Termux API app metadata ###\n### Bluetooth adapter via API if available ###\n",
   "stderr": "",
   "error": null
 }
