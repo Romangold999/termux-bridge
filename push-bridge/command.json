@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-maruya-identify-401",
-  "sequence": 401,
-  "status": "completed",
+  "id": "20261201-maruya-probe-100-402",
+  "sequence": 402,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 150,
-  "command": "for h in 192.168.1.100 192.168.1.130 192.168.1.132; do echo \"===== HOST $h =====\"; nmap -n -sT -sV --version-light -T4 -p 80,81,443,554,8000,8008,8009,8080,8081,8090,8443,8888,9000,49152 \"$h\" 2>&1 | tail -n 55; done; echo '===== HTTP 192.168.1.100 ====='; for p in 80 81 8080 8090; do echo \"--- port $p ---\"; curl -m 5 -sS -D - \"http://192.168.1.100:$p/\" -o /tmp/maruya_http_$p.txt 2>&1 | head -n 18; head -c 700 /tmp/maruya_http_$p.txt 2>/dev/null; echo; done",
-  "completed_at": "2026-12-01T17:37:25.119735+00:00"
+  "timeout_seconds": 120,
+  "command": "echo '=== HTTP 100 ==='; for path in / /favicon.ico /device /info /status /description.xml /upnp/root.xml /api /api/v1 /json /health /version; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.100$path\" | head -n 16; done; echo '=== HTTP 8081 ==='; for path in / /favicon.ico /device /info /status /description.xml /upnp/root.xml /api /api/v1 /json /health /version; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.100:8081$path\" | head -n 16; done; echo '=== CAST 130 ==='; for path in / /setup/eureka_info /ssdp/device-desc.xml /device-desc.xml; do echo \"--- $path ---\"; curl -m 3 -sS -i \"http://192.168.1.130:8008$path\" | head -n 24; done; echo '=== DNS ==='; for h in 100 130 132; do getent hosts 192.168.1.$h 2>&1 || true; done; echo '=== ARP ==='; cat /proc/net/arp 2>&1 | tail -n 10"
 }
