@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-cli-fix-431",
-  "sequence": 431,
+  "id": "20261201-capsule-ble-install-state-432",
+  "sequence": 432,
   "status": "completed",
-  "started_at": "2026-12-01T18:28:25.180467+00:00",
-  "finished_at": "2026-12-01T18:28:25.392439+00:00",
+  "started_at": "2026-12-01T18:29:40.890846+00:00",
+  "finished_at": "2026-12-01T18:29:42.045723+00:00",
   "exit_code": 0,
-  "stdout": "=== CLI SYNTAX OK ===\nCommands: install | start | status | scan [seconds] | devices | connect MAC | services | read UUID | values | disconnect\n=== APK STILL PRESENT ===\n-rw-rw----. 1 u0_a208 media_rw 29099 Dec  1 21:25 /data/data/com.termux/files/home/storage/downloads/CapsuleBridge.apk\n=== PACKAGE INSTALL STATE ===\nNot installed yet (waiting for Android installer confirmation)\n",
+  "stdout": "=== CHECK PACKAGE ===\nNOT_INSTALLED\n=== REOPEN INSTALLER ===\nInstaller brought to foreground; Android requires confirmation.\n=== CURRENT ACTIVITY ===\n",
   "stderr": "",
   "error": null
 }
