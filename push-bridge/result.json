@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-d8-input-fix-425",
-  "sequence": 425,
-  "status": "completed",
-  "started_at": "2026-12-01T18:21:19.313456+00:00",
-  "finished_at": "2026-12-01T18:21:30.605694+00:00",
-  "exit_code": 0,
-  "stdout": "### D8 compile class files ###\n### AAPT2 link manifest ###\n### Package classes.dex ###\n### Sign APK ###\nVerifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Capsule BLE Bridge\nSigner #1 certificate SHA-256 digest: d35d696d51f2089f251b75f6f8eadc958e50e7f87e0487e749a4f04426cf9311\nSigner #1 certificate SHA-1 digest: 7fab9df9462ee22afdd0455acf666c12f2d039e5\nSigner #1 certificate MD5 digest: 68e1f531d1af167b70b4c1f45fa4ddca\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: db533ecd4af919645ebde968b2ec64d62f427e8508794d4b540856a9ac5d3271\nSigner #1 public key SHA-1 digest: d821539bff4e2dcfec954054ecd07a60791a30d4\nSigner #1 public key MD5 digest: be1c21b16dad5e20f1c3e48fa808b97f\n### APK summary ###\n-rw-------. 1 u0_a564 u0_a564 29K Dec  1 21:21 /data/data/com.termux/files/home/capsule-ble/CapsuleBridge.apk\npackage: name='com.romangold999.capsulebridge' versionCode='1' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\nsdkVersion:'26'\ntargetSdkVersion:'35'\nuses-permission: name='android.permission.BLUETOOTH' maxSdkVersion='30'\nuses-permission: name='android.permission.BLUETOOTH_ADMIN' maxSdkVersion='30'\nuses-permission: name='android.permission.ACCESS_FINE_LOCATION' maxSdkVersion='30'\nuses-permission: name='android.permission.BLUETOOTH_SCAN'\nuses-permission: name='android.permission.BLUETOOTH_CONNECT'\nuses-permission: name='android.permission.FOREGROUND_SERVICE'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE'\napplication: label='' icon=''\nlaunchable-activity: name='com.romangold999.capsulebridge.MainActivity'  label='' icon=''\nfeature-group: label=''\n  uses-feature-not-required: name='android.hardware.bluetooth_le'\n  uses-feature: name='android.hardware.bluetooth'\n",
-  "stderr": "",
+  "id": "20261201-capsule-ble-internet-permission-426",
+  "sequence": 426,
+  "status": "failed",
+  "started_at": "2026-12-01T18:22:59.030868+00:00",
+  "finished_at": "2026-12-01T18:23:07.713993+00:00",
+  "exit_code": 1,
+  "stdout": "### Compile resources and Java ###\n",
+  "stderr": "Note: /data/data/com.termux/files/home/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n/data/data/com.termux/files/home/capsule-ble/build/resources.zip@values_strings.arsc.flat: error: resource string/app_name does not override an existing resource.\n/data/data/com.termux/files/home/capsule-ble/build/resources.zip@values_strings.arsc.flat: note: define an <add-resource> tag or use --auto-add-overlay.\n/data/data/com.termux/files/home/capsule-ble/build/resources.zip@values_strings.arsc.flat: error: failed to merge resource table.\nerror: failed parsing overlays.\n",
   "error": null
 }
