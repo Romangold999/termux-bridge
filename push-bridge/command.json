@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-apk-toolchain-check-421",
-  "sequence": 421,
-  "status": "completed",
+  "id": "20261201-capsule-apk-native-packaging-422",
+  "sequence": 422,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set +e\necho '### Gradle distributions and wrappers ###'\nfind $HOME/.gradle/wrapper/dists -maxdepth 5 -type f -name gradle 2>/dev/null | head -30\nfind $HOME/.gradle/wrapper/dists -maxdepth 4 -type d 2>/dev/null | head -40\necho '### Android Gradle Plugin cache ###'\nfind $HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle -maxdepth 3 -type f 2>/dev/null | head -30\necho '### Android SDK build tools ###'\nfor d in $ANDROID_HOME/build-tools/*; do echo \"-- $d\"; ls -l \"$d\"/{aapt,aapt2,d8,zipalign,apksigner} 2>/dev/null; file \"$d\"/{aapt,aapt2,d8,zipalign,apksigner} 2>/dev/null; done\necho '### Platform details ###'\nls -l $ANDROID_HOME/platforms/android-*/android.jar\necho '### Existing APK project build patterns ###'\nfor f in $HOME/snake-game-apk/build.gradle $HOME/freight-calculator-apk/build.gradle $HOME/snake-game-apk/settings.gradle $HOME/freight-calculator-apk/settings.gradle; do [ -f \"$f\" ] && { echo \"### $f\"; sed -n '1,180p' \"$f\"; }; done\necho '### Network access to Gradle distribution metadata ###'\ncurl -ILsS --max-time 12 https://services.gradle.org/distributions/gradle-8.13-bin.zip | head -8\n",
-  "completed_at": "2026-12-01T18:16:27.484330+00:00"
+  "command": "set +e\necho '### Native Termux packaging commands ###'\nfor x in aapt aapt2 d8 dx zipalign apksigner ecj javac gradle; do p=$(command -v \"$x\" 2>/dev/null); [ -n \"$p\" ] && { echo \"$x=$p\"; file \"$p\"; }; done\necho '### Android tools packages ###'\npkg list-installed 2>/dev/null | grep -Ei 'android|aapt|gradle|ecj|dx|zip|apksigner|openjdk' | head -80\necho '### Existing Gradle executable locations ###'\nfind $PREFIX $HOME -type f \\( -name gradle -o -name gradle-*.jar -o -name 'com.android.tools.build-*.jar' \\) 2>/dev/null | head -100\necho '### SDK build-tools supporting jars and scripts ###'\nfind $ANDROID_HOME/build-tools -maxdepth 3 -type f \\( -name '*.jar' -o -name '*.sh' \\) 2>/dev/null | head -100\necho '### Existing app build configs ###'\nfind $HOME/snake-game-apk $HOME/freight-calculator-apk -maxdepth 3 -type f \\( -name '*.gradle' -o -name 'gradlew' -o -name 'gradle-wrapper.properties' \\) -print 2>/dev/null\necho '### Android SDK metadata ###'\nfor f in $ANDROID_HOME/platforms/android-34/source.properties $ANDROID_HOME/build-tools/36.0.0/source.properties; do [ -f \"$f\" ] && cat \"$f\"; done\necho '### APK tooling package search local cache ###'\nls -la $PREFIX/bin | grep -Ei 'aapt|apk|dex|gradle|zipalign|d8' | head -50\n"
 }
