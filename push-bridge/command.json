@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-http-corrected-405",
-  "sequence": 405,
-  "status": "completed",
+  "id": "20261201-capsule-safe-routes-406",
+  "sequence": 406,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport socket\nhost='192.168.1.100'\nfor path in ['/info','/trace','/setup','/command']:\n    s=socket.create_connection((host,80),timeout=3)\n    s.settimeout(4)\n    req=(\"GET \"+path+\" HTTP/1.1\\r\\nHost: \"+host+\"\\r\\nUser-Agent: capsule-readonly-audit/1.0\\r\\nAccept: */*\\r\\nConnection: close\\r\\n\\r\\n\")\n    s.sendall(req.encode('ascii'))\n    data=b''\n    try:\n        while len(data)<6000:\n            b=s.recv(2048)\n            if not b: break\n            data+=b\n    except Exception as e:\n        print(\"READ ERROR\",path,repr(e))\n    s.close()\n    print(\"\\n=== GET\",path,\"===\\n\"+data[:5000].decode('utf-8','replace'))\nPY",
-  "completed_at": "2026-12-01T17:51:59.123510+00:00"
+  "command": "python - <<'PY'\nimport socket\nhost='192.168.1.100'\npaths=['/','/status','/version','/api','/device','/health','/config','/settings','/volume','/playback','/trace/','/info/']\nfor path in paths:\n    try:\n        s=socket.create_connection((host,80),timeout=2)\n        s.settimeout(2)\n        req=(\"GET \"+path+\" HTTP/1.0\\r\\nHost: \"+host+\"\\r\\nUser-Agent: capsule-route-audit/1.0\\r\\nAccept: */*\\r\\n\\r\\n\")\n        s.sendall(req.encode('ascii'))\n        data=b''\n        while len(data)<2500:\n            try: b=s.recv(2500-len(data))\n            except socket.timeout: break\n            if not b: break\n            data+=b\n        s.close()\n        head,_,body=data.partition(b'\\r\\n\\r\\n')\n        print('\\n###',path,'###')\n        print(head.decode('utf-8','replace')[:700])\n        print(body.decode('utf-8','replace')[:500])\n    except Exception as e: print('\\n###',path,'### ERROR',repr(e))\n\nPY"
 }
