@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-source-438",
   "sequence": 438,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== CAPSULE PROJECT TREE ==='; find \"$HOME/capsule-ble\" -maxdepth 5 -type f -printf '%p\\n' 2>/dev/null | head -120; echo '=== PROJECT DIR ==='; ls -la \"$HOME/capsule-ble\"; echo '=== SOURCE REFERENCES ==='; grep -RInE 'ScanResult|ScanCallback|onScanResult|BluetoothGatt|advertis|connectable|/devices|/scan' \"$HOME/capsule-ble\" --exclude='*.apk' --exclude='*.idsig' 2>/dev/null | head -180"
+  "command": "echo '=== CAPSULE PROJECT TREE ==='; find \"$HOME/capsule-ble\" -maxdepth 5 -type f -printf '%p\\n' 2>/dev/null | head -120; echo '=== PROJECT DIR ==='; ls -la \"$HOME/capsule-ble\"; echo '=== SOURCE REFERENCES ==='; grep -RInE 'ScanResult|ScanCallback|onScanResult|BluetoothGatt|advertis|connectable|/devices|/scan' \"$HOME/capsule-ble\" --exclude='*.apk' --exclude='*.idsig' 2>/dev/null | head -180",
+  "completed_at": "2026-12-01T18:36:35.113743+00:00"
 }
