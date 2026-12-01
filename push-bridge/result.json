@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-native-apk-tools-417",
-  "sequence": 417,
+  "id": "20261201-capsule-d8-test-418",
+  "sequence": 418,
   "status": "completed",
-  "started_at": "2026-12-01T18:06:07.356343+00:00",
-  "finished_at": "2026-12-01T18:06:08.231117+00:00",
+  "started_at": "2026-12-01T18:06:50.435373+00:00",
+  "finished_at": "2026-12-01T18:06:51.516283+00:00",
   "exit_code": 0,
-  "stdout": "### Termux native Android packaging tools ###\naapt=/data/data/com.termux/files/usr/bin/aapt\n/data/data/com.termux/files/usr/bin/aapt: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), stripped\naapt2=/data/data/com.termux/files/usr/bin/aapt2\n/data/data/com.termux/files/usr/bin/aapt2: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), stripped\nd8=\nzip=/data/data/com.termux/files/usr/bin/zip\n/data/data/com.termux/files/usr/bin/zip: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r29 (14206865), stripped\nzipalign=/data/data/com.termux/files/usr/bin/zipalign\n/data/data/com.termux/files/usr/bin/zipalign: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), stripped\napksigner=\njarsigner=/data/data/com.termux/files/usr/bin/jarsigner\n/data/data/com.termux/files/usr/bin/jarsigner: symbolic link to /data/data/com.termux/files/usr/etc/alternatives/jarsigner\nkeytool=/data/data/com.termux/files/usr/bin/keytool\n/data/data/com.termux/files/usr/bin/keytool: symbolic link to /data/data/com.termux/files/usr/etc/alternatives/keytool\n### SDK D8 and apksigner script headers ###\n#!/bin/bash\n#\n# Copyright (C) 2017 The Android Open Source Project\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n#!/bin/bash\n#\n# Copyright (C) 2016 The Android Open Source Project\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n### Native package tool versions ###\nAndroid Asset Packaging Tool, v0.2-android-16.0.0_r4\nAndroid Asset Packaging Tool (aapt) 2.20-android-16.0.0_r4\nbash: line 10: d8: command not found\nbash: line 11: apksigner: command not found\n### Java signing tools ###\nUsage: jarsigner [options] jar-file alias\n       jarsigner -verify [options] jar-file [alias...]\n       jarsigner -version\n\n",
+  "stdout": "### D8 runtime ###\nD8 8.10.9-dev (build a7ad18a70460b799d0482e497c109a75bf7f91de from go/r8bot (luci-r8-custom-ci-archive-0-mt8s))\n### APK signer runtime ###\n0.9\n### zipalign runtime ###\nzipalign: invalid option -- h\nERROR: unknown flag -?\nZip alignment utility\nCopyright (C) 2009 The Android Open Source Project\n\nUsage: zipalign [-f] [-p] [-P <pagesize_kb>] [-v] [-z] <align> infile.zip outfile.zip\n       zipalign -c [-p] [-P <pagesize_kb>] [-v] <align> infile.zip\n\n### aapt packaging help ###\nERROR: Unknown flag '-h'\nAndroid Asset Packaging Tool\n\nUsage:\n aapt l[ist] [-v] [-a] file.{zip,jar,apk}\n   List contents of Zip-compatible archive.\n\n aapt d[ump] [--values] [--include-meta-data] WHAT file.{apk} [asset [asset ...]]\n   strings          Print the contents of the resource table string pool in the APK.\n   badging          Print the label and icon for the app declared in APK.\n",
   "stderr": "",
   "error": null
 }
