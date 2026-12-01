@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-apk-build-env-420",
-  "sequence": 420,
-  "status": "completed",
+  "id": "20261201-capsule-apk-toolchain-check-421",
+  "sequence": 421,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set +e\necho '### Pushbridge health ###'\npushbridge status 2>&1\ncurl -sS -m 12 -i https://fresh-valley-b07ff48b.tunnl.gg/health 2>&1 | head -20\necho '### Android build environment ###'\necho HOME=$HOME PREFIX=$PREFIX ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT\njava -version 2>&1 | head -4\njavac -version 2>&1\ngradle --version 2>&1 | head -18\necho '### SDK candidates ###'\nfor d in $ANDROID_HOME $ANDROID_SDK_ROOT $HOME/Android/Sdk $PREFIX/share/android-sdk $PREFIX/opt/android-sdk $HOME/.android/sdk; do [ -n \"$d\" ] && [ -d \"$d\" ] && echo \"SDK=$d\" && ls -la \"$d\" | head -20; done\necho '### SDK platform jars ###'\nfind $HOME $PREFIX -path '*/platforms/android-*/android.jar' -o -path '*/build-tools/*/aapt2' -o -path '*/build-tools/*/d8' 2>/dev/null | head -80\necho '### Existing project dirs ###'\nls -la $HOME | head -80\necho '### Gradle cache / Android plugin ###'\nls -la $HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle 2>&1 | head -30\necho '### Installed package candidate ###'\n/system/bin/pm list packages 2>/dev/null | grep -Ei 'capsula|blebridge|termux' | head -40\n",
-  "completed_at": "2026-12-01T18:15:11.950406+00:00"
+  "command": "set +e\necho '### Gradle distributions and wrappers ###'\nfind $HOME/.gradle/wrapper/dists -maxdepth 5 -type f -name gradle 2>/dev/null | head -30\nfind $HOME/.gradle/wrapper/dists -maxdepth 4 -type d 2>/dev/null | head -40\necho '### Android Gradle Plugin cache ###'\nfind $HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle -maxdepth 3 -type f 2>/dev/null | head -30\necho '### Android SDK build tools ###'\nfor d in $ANDROID_HOME/build-tools/*; do echo \"-- $d\"; ls -l \"$d\"/{aapt,aapt2,d8,zipalign,apksigner} 2>/dev/null; file \"$d\"/{aapt,aapt2,d8,zipalign,apksigner} 2>/dev/null; done\necho '### Platform details ###'\nls -l $ANDROID_HOME/platforms/android-*/android.jar\necho '### Existing APK project build patterns ###'\nfor f in $HOME/snake-game-apk/build.gradle $HOME/freight-calculator-apk/build.gradle $HOME/snake-game-apk/settings.gradle $HOME/freight-calculator-apk/settings.gradle; do [ -f \"$f\" ] && { echo \"### $f\"; sed -n '1,180p' \"$f\"; }; done\necho '### Network access to Gradle distribution metadata ###'\ncurl -ILsS --max-time 12 https://services.gradle.org/distributions/gradle-8.13-bin.zip | head -8\n"
 }
