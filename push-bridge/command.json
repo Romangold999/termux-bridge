@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-install-state-432",
   "sequence": 432,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u; PKG='com.romangold999.capsulebridge'; echo '=== CHECK PACKAGE ==='; if pm list packages | grep -Fx \"package:$PKG\"; then echo INSTALLED; else echo NOT_INSTALLED; echo '=== REOPEN INSTALLER ==='; termux-open \"$HOME/storage/downloads/CapsuleBridge.apk\"; echo 'Installer brought to foreground; Android requires confirmation.'; fi; echo '=== CURRENT ACTIVITY ==='; dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -3 || true"
+  "command": "set -u; PKG='com.romangold999.capsulebridge'; echo '=== CHECK PACKAGE ==='; if pm list packages | grep -Fx \"package:$PKG\"; then echo INSTALLED; else echo NOT_INSTALLED; echo '=== REOPEN INSTALLER ==='; termux-open \"$HOME/storage/downloads/CapsuleBridge.apk\"; echo 'Installer brought to foreground; Android requires confirmation.'; fi; echo '=== CURRENT ACTIVITY ==='; dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -3 || true",
+  "completed_at": "2026-12-01T18:29:42.045723+00:00"
 }
