@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-cloud-endpoint-check-409",
   "sequence": 409,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "python - <<'PY'\nimport socket,subprocess\nhost='vc.go.mail.ru'\nprint('### DNS ###')\ntry:\n for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM):\n  print(x[4])\nexcept Exception as e: print(type(e).__name__,str(e))\nprint('### TLS TCP reachability only ###')\ntry:\n infos=socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)\n seen=set()\n for fam,typ,proto,canon,addr in infos:\n  if addr[0] in seen: continue\n  seen.add(addr[0]); s=socket.socket(fam,typ,proto); s.settimeout(4)\n  try: s.connect(addr); print(addr[0],'TCP 443 CONNECTED')\n  except Exception as e: print(addr[0],type(e).__name__,str(e))\n  finally: s.close()\nexcept Exception as e: print(type(e).__name__,str(e))\nprint('### local capture tooling ###')\nfor p in ['tcpdump','tshark','ss','ip']:\n try:\n  z=subprocess.run(['sh','-lc','command -v '+p],capture_output=True,text=True,timeout=3)\n  print(p, z.stdout.strip() or 'not installed')\n except Exception as e: print(p,type(e).__name__)\nprint('### ARP/neighbours ###')\ntry:\n print(open('/proc/net/arp').read()[:4000])\nexcept Exception as e: print(type(e).__name__,str(e))\nPY"
+  "command": "python - <<'PY'\nimport socket,subprocess\nhost='vc.go.mail.ru'\nprint('### DNS ###')\ntry:\n for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM):\n  print(x[4])\nexcept Exception as e: print(type(e).__name__,str(e))\nprint('### TLS TCP reachability only ###')\ntry:\n infos=socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)\n seen=set()\n for fam,typ,proto,canon,addr in infos:\n  if addr[0] in seen: continue\n  seen.add(addr[0]); s=socket.socket(fam,typ,proto); s.settimeout(4)\n  try: s.connect(addr); print(addr[0],'TCP 443 CONNECTED')\n  except Exception as e: print(addr[0],type(e).__name__,str(e))\n  finally: s.close()\nexcept Exception as e: print(type(e).__name__,str(e))\nprint('### local capture tooling ###')\nfor p in ['tcpdump','tshark','ss','ip']:\n try:\n  z=subprocess.run(['sh','-lc','command -v '+p],capture_output=True,text=True,timeout=3)\n  print(p, z.stdout.strip() or 'not installed')\n except Exception as e: print(p,type(e).__name__)\nprint('### ARP/neighbours ###')\ntry:\n print(open('/proc/net/arp').read()[:4000])\nexcept Exception as e: print(type(e).__name__,str(e))\nPY",
+  "completed_at": "2026-12-01T17:57:11.930870+00:00"
 }
