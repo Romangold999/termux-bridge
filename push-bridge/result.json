@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-artifact-check-428",
-  "sequence": 428,
+  "id": "20261201-capsule-ble-open-installer-429",
+  "sequence": 429,
   "status": "completed",
-  "started_at": "2026-12-01T18:25:00.413121+00:00",
-  "finished_at": "2026-12-01T18:25:01.614827+00:00",
+  "started_at": "2026-12-01T18:25:34.519384+00:00",
+  "finished_at": "2026-12-01T18:25:36.530049+00:00",
   "exit_code": 0,
-  "stdout": "### CLI smoke test ###\nCapsule BLE Bridge — команды Termux:\n  capsule-ble install       установить APK (один раз)\n  capsule-ble start         запустить фоновый мост\n  capsule-ble status        состояние\n  capsule-ble scan [сек]    BLE-поиск (3–30 сек)\n  capsule-ble devices       найденные устройства\n  capsule-ble connect MAC   подключиться\n  capsule-ble services      GATT-сервисы и свойства\n  capsule-ble read UUID     запросить чтение\n  capsule-ble values        прочитанные значения\n  capsule-ble disconnect    отключиться\n### APK signature verification ###\nVerifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n### Installed state ###\nCapsule BLE Bridge not installed yet\n### Installer helper ###\n/data/data/com.termux/files/usr/bin/termux-open\n### Shared downloads availability ###\nCOPIED_TO=/data/data/com.termux/files/home/storage/downloads/CapsuleBridge.apk\n-rw-rw----. 1 u0_a208 media_rw 29K Dec  1 21:25 /data/data/com.termux/files/home/storage/downloads/CapsuleBridge.apk\n### Artifact checksum ###\n8494a7c7d7342027b0eb54b8ea7d9d4726873e5dc81443accc3ee4ac3b1582d1  /data/data/com.termux/files/home/capsule-ble/CapsuleBridge.apk\n",
+  "stdout": "Installer launch requested. User confirmation is required by Android.\n",
   "stderr": "",
   "error": null
 }
