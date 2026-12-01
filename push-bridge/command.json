@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-native-apk-tools-417",
   "sequence": 417,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\necho '### Termux native Android packaging tools ###'\nfor x in aapt aapt2 d8 zip zipalign apksigner jarsigner keytool; do p=\"$(command -v \"$x\" 2>/dev/null)\"; echo \"$x=$p\"; [ -n \"$p\" ] && file \"$p\" 2>&1 | head -1; done\necho '### SDK D8 and apksigner script headers ###'\nhead -5 \"$HOME/android-sdk/build-tools/36.0.0/d8\" 2>&1\nhead -5 \"$HOME/android-sdk/build-tools/36.0.0/apksigner\" 2>&1\necho '### Native package tool versions ###'\naapt version 2>&1 | head -5\naapt2 version 2>&1 | head -5\nd8 --version 2>&1 | head -5\napksigner version 2>&1 | head -5\necho '### Java signing tools ###'\njarsigner -help 2>&1 | head -4\n"
+  "command": "set +e\necho '### Termux native Android packaging tools ###'\nfor x in aapt aapt2 d8 zip zipalign apksigner jarsigner keytool; do p=\"$(command -v \"$x\" 2>/dev/null)\"; echo \"$x=$p\"; [ -n \"$p\" ] && file \"$p\" 2>&1 | head -1; done\necho '### SDK D8 and apksigner script headers ###'\nhead -5 \"$HOME/android-sdk/build-tools/36.0.0/d8\" 2>&1\nhead -5 \"$HOME/android-sdk/build-tools/36.0.0/apksigner\" 2>&1\necho '### Native package tool versions ###'\naapt version 2>&1 | head -5\naapt2 version 2>&1 | head -5\nd8 --version 2>&1 | head -5\napksigner version 2>&1 | head -5\necho '### Java signing tools ###'\njarsigner -help 2>&1 | head -4\n",
+  "completed_at": "2026-12-01T18:06:08.231117+00:00"
 }
