@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-termux-native-ble-route-419",
   "sequence": 419,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\necho '### Termux identity and privilege ###'\nid\ncommand -v su; su -c id 2>&1 | head -5\necho '### Termux package manifest Bluetooth permissions ###'\n/system/bin/pm path com.termux\nAPK=$(/system/bin/pm path com.termux 2>/dev/null | head -1 | cut -d: -f2)\n/data/data/com.termux/files/usr/bin/aapt dump permissions \"$APK\" 2>&1 | grep -i -E 'BLUETOOTH|LOCATION' | head -40\necho '### Package manager Bluetooth permission declarations ###'\n/system/bin/pm list permissions -f 2>&1 | grep -i -A 3 -B 1 'BLUETOOTH_SCAN\\|BLUETOOTH_CONNECT' | head -80\necho '### Termux appops ###'\n/system/bin/cmd appops get com.termux 2>&1 | grep -i -E 'bluetooth|nearby|location' | head -40\necho '### Android app_process binaries ###'\nls -l /system/bin/app_process* /system/bin/dalvikvm 2>&1\necho '### Bluetooth shell command help ###'\n/system/bin/cmd bluetooth_manager help 2>&1 | head -80\necho '### Android shell permission grants (read only) ###'\n/system/bin/dumpsys package com.termux 2>&1 | head -100\n"
+  "command": "set +e\necho '### Termux identity and privilege ###'\nid\ncommand -v su; su -c id 2>&1 | head -5\necho '### Termux package manifest Bluetooth permissions ###'\n/system/bin/pm path com.termux\nAPK=$(/system/bin/pm path com.termux 2>/dev/null | head -1 | cut -d: -f2)\n/data/data/com.termux/files/usr/bin/aapt dump permissions \"$APK\" 2>&1 | grep -i -E 'BLUETOOTH|LOCATION' | head -40\necho '### Package manager Bluetooth permission declarations ###'\n/system/bin/pm list permissions -f 2>&1 | grep -i -A 3 -B 1 'BLUETOOTH_SCAN\\|BLUETOOTH_CONNECT' | head -80\necho '### Termux appops ###'\n/system/bin/cmd appops get com.termux 2>&1 | grep -i -E 'bluetooth|nearby|location' | head -40\necho '### Android app_process binaries ###'\nls -l /system/bin/app_process* /system/bin/dalvikvm 2>&1\necho '### Bluetooth shell command help ###'\n/system/bin/cmd bluetooth_manager help 2>&1 | head -80\necho '### Android shell permission grants (read only) ###'\n/system/bin/dumpsys package com.termux 2>&1 | head -100\n",
+  "completed_at": "2026-12-01T18:09:25.906929+00:00"
 }
