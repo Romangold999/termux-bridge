@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-d8-test-418",
-  "sequence": 418,
+  "id": "20261201-termux-native-ble-route-419",
+  "sequence": 419,
   "status": "completed",
-  "started_at": "2026-12-01T18:06:50.435373+00:00",
-  "finished_at": "2026-12-01T18:06:51.516283+00:00",
+  "started_at": "2026-12-01T18:09:24.986576+00:00",
+  "finished_at": "2026-12-01T18:09:25.906929+00:00",
   "exit_code": 0,
-  "stdout": "### D8 runtime ###\nD8 8.10.9-dev (build a7ad18a70460b799d0482e497c109a75bf7f91de from go/r8bot (luci-r8-custom-ci-archive-0-mt8s))\n### APK signer runtime ###\n0.9\n### zipalign runtime ###\nzipalign: invalid option -- h\nERROR: unknown flag -?\nZip alignment utility\nCopyright (C) 2009 The Android Open Source Project\n\nUsage: zipalign [-f] [-p] [-P <pagesize_kb>] [-v] [-z] <align> infile.zip outfile.zip\n       zipalign -c [-p] [-P <pagesize_kb>] [-v] <align> infile.zip\n\n### aapt packaging help ###\nERROR: Unknown flag '-h'\nAndroid Asset Packaging Tool\n\nUsage:\n aapt l[ist] [-v] [-a] file.{zip,jar,apk}\n   List contents of Zip-compatible archive.\n\n aapt d[ump] [--values] [--include-meta-data] WHAT file.{apk} [asset [asset ...]]\n   strings          Print the contents of the resource table string pool in the APK.\n   badging          Print the label and icon for the app declared in APK.\n",
+  "stdout": "### Termux identity and privilege ###\nuid=10564(u0_a564) gid=10564(u0_a564) groups=10564(u0_a564),3003(inet),9997(everybody),20564(u0_a564_cache),50564(all_a564) context=u:r:untrusted_app_27:s0:c52,c258,c512,c768\n/data/data/com.termux/files/usr/bin/su\nNo su program found on this device. Termux\ndoes not supply tools for rooting, see e.g.\nhttp://www.androidcentral.com/root for\ninformation about rooting Android.\n### Termux package manifest Bluetooth permissions ###\npackage:/data/app/~~VaHmuB2gVAEaqklgk7DC3w==/com.termux-eenIe8xlishLMR0JT8jvsw==/base.apk\n### Package manager Bluetooth permission declarations ###\n### Termux appops ###\n### Android app_process binaries ###\nls: cannot access '/system/bin/app_process*': No such file or directory\nls: cannot access '/system/bin/dalvikvm': No such file or directory\n### Bluetooth shell command help ###\n### Android shell permission grants (read only) ###\nPermission Denial: can't dump PackageManager from from pid=19857, uid=10564 due to missing android.permission.DUMP permission\n",
   "stderr": "",
   "error": null
 }
