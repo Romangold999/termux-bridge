@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-artifact-check-428",
   "sequence": 428,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\nBASE=\"$HOME/capsule-ble\"; APK=\"$BASE/CapsuleBridge.apk\"\necho '### CLI smoke test ###'\ncapsule-ble help\necho '### APK signature verification ###'\njava -jar \"$HOME/android-sdk/build-tools/36.0.0/lib/apksigner.jar\" verify --verbose \"$APK\"\necho '### Installed state ###'\n/system/bin/pm list packages | grep -F 'com.romangold999.capsulebridge' || echo 'Capsule BLE Bridge not installed yet'\necho '### Installer helper ###'\ncommand -v termux-open || true\necho '### Shared downloads availability ###'\nif [ -d \"$HOME/storage/downloads\" ]; then\n  cp \"$APK\" \"$HOME/storage/downloads/CapsuleBridge.apk\"\n  echo \"COPIED_TO=$HOME/storage/downloads/CapsuleBridge.apk\"\n  ls -lh \"$HOME/storage/downloads/CapsuleBridge.apk\"\nelse\n  echo 'Shared storage Downloads directory not available; APK remains in Termux home.'\nfi\necho '### Artifact checksum ###'\nsha256sum \"$APK\"\n"
+  "command": "set -e\nBASE=\"$HOME/capsule-ble\"; APK=\"$BASE/CapsuleBridge.apk\"\necho '### CLI smoke test ###'\ncapsule-ble help\necho '### APK signature verification ###'\njava -jar \"$HOME/android-sdk/build-tools/36.0.0/lib/apksigner.jar\" verify --verbose \"$APK\"\necho '### Installed state ###'\n/system/bin/pm list packages | grep -F 'com.romangold999.capsulebridge' || echo 'Capsule BLE Bridge not installed yet'\necho '### Installer helper ###'\ncommand -v termux-open || true\necho '### Shared downloads availability ###'\nif [ -d \"$HOME/storage/downloads\" ]; then\n  cp \"$APK\" \"$HOME/storage/downloads/CapsuleBridge.apk\"\n  echo \"COPIED_TO=$HOME/storage/downloads/CapsuleBridge.apk\"\n  ls -lh \"$HOME/storage/downloads/CapsuleBridge.apk\"\nelse\n  echo 'Shared storage Downloads directory not available; APK remains in Termux home.'\nfi\necho '### Artifact checksum ###'\nsha256sum \"$APK\"\n",
+  "completed_at": "2026-12-01T18:25:01.614827+00:00"
 }
