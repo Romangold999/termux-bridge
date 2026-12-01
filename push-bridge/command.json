@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-open-installer-429",
   "sequence": 429,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "termux-open \"$HOME/storage/downloads/CapsuleBridge.apk\" && echo 'Installer launch requested. User confirmation is required by Android.'"
+  "command": "termux-open \"$HOME/storage/downloads/CapsuleBridge.apk\" && echo 'Installer launch requested. User confirmation is required by Android.'",
+  "completed_at": "2026-12-01T18:25:36.530049+00:00"
 }
