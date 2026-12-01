@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-scan-results-435",
   "sequence": 435,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -eu; sleep 22; echo '=== SCAN STATUS ==='; capsule-ble status; echo '=== DISCOVERED DEVICES ==='; capsule-ble devices"
+  "command": "set -eu; sleep 22; echo '=== SCAN STATUS ==='; capsule-ble status; echo '=== DISCOVERED DEVICES ==='; capsule-ble devices",
+  "completed_at": "2026-12-01T18:33:24.447370+00:00"
 }
