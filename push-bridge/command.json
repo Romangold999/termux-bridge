@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-v2-scan-446",
   "sequence": 446,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 100,
-  "command": "set -eu\nPKG=com.romangold999.capsulebridge\necho '=== INSTALLED APK ==='; dumpsys package \"$PKG\" | grep -E 'versionCode=|versionName=|firstInstallTime|lastUpdateTime' | head -8\necho '=== RESTART BRIDGE ==='; am force-stop \"$PKG\"; am start -n \"$PKG/.MainActivity\"; sleep 3\necho '=== STATUS ==='; capsule-ble status\necho '=== SCAN 35 SECONDS ==='; capsule-ble scan 35; sleep 37\necho '=== BLE DEVICES WITH ADVERTISEMENT DATA ==='; capsule-ble devices"
+  "command": "set -eu\nPKG=com.romangold999.capsulebridge\necho '=== INSTALLED APK ==='; dumpsys package \"$PKG\" | grep -E 'versionCode=|versionName=|firstInstallTime|lastUpdateTime' | head -8\necho '=== RESTART BRIDGE ==='; am force-stop \"$PKG\"; am start -n \"$PKG/.MainActivity\"; sleep 3\necho '=== STATUS ==='; capsule-ble status\necho '=== SCAN 35 SECONDS ==='; capsule-ble scan 35; sleep 37\necho '=== BLE DEVICES WITH ADVERTISEMENT DATA ==='; capsule-ble devices",
+  "completed_at": "2026-12-01T18:49:39.277056+00:00"
 }
