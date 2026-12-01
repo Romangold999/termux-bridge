@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-buildtools-440",
-  "sequence": 440,
-  "status": "completed",
-  "started_at": "2026-12-01T18:37:38.644708+00:00",
-  "finished_at": "2026-12-01T18:37:40.938358+00:00",
-  "exit_code": 0,
-  "stdout": "=== ANDROID BUILD TOOL SEARCH ===\naapt        /data/data/com.termux/files/usr/bin/aapt\napktool     d8          dx          zipalign    /data/data/com.termux/files/usr/bin/zipalign\napksigner   ecj         javac       /data/data/com.termux/files/usr/bin/javac\n=== SDK JARS / DEX TOOLS ===\n/data/data/com.termux/files/home/android-sdk/build-tools/34.0.0/lib/d8.jar\n/data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/lib/d8.jar\n/data/data/com.termux/files/home/android-sdk/build-tools/33.0.2/lib/d8.jar\n/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/lib/d8.jar\n/data/data/com.termux/files/home/android-sdk/platforms/android-34/android.jar\n/data/data/com.termux/files/home/android-sdk/platforms/android-36/android.jar\n=== BUILD DIRECTORY DETAILS ===\n/data/data/com.termux/files/home/capsule-ble/build/dex/classes.dex 18384 bytes\n/data/data/com.termux/files/home/capsule-ble/build/base.apk 2087 bytes\n/data/data/com.termux/files/home/capsule-ble/build/unsigned.apk 20621 bytes\n/data/data/com.termux/files/home/capsule-ble/build/aligned.apk 20624 bytes\n/data/data/com.termux/files/home/capsule-ble/build/resources.zip 418 bytes\n",
-  "stderr": "",
+  "id": "20261201-capsule-ble-patch-build-441",
+  "sequence": 441,
+  "status": "failed",
+  "started_at": "2026-12-01T18:38:32.753406+00:00",
+  "finished_at": "2026-12-01T18:38:42.258077+00:00",
+  "exit_code": 126,
+  "stdout": "",
+  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: /data/data/com.termux/files/home/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\nbash: line 40: /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/zipalign: cannot execute binary file: Exec format error\n",
   "error": null
 }
