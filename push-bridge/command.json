@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-install-ble-deps-412",
-  "sequence": 412,
-  "status": "completed",
+  "id": "20261201-capsule-ble-scan-test-413",
+  "sequence": 413,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 900,
-  "command": "set -o pipefail\necho '### Update Termux package indexes ###'\npkg update -y\necho '### Upgrade Termux API package ###'\npkg install -y termux-api python python-pip clang libffi\necho '### Install Python BLE client library ###'\npython -m pip install --upgrade bleak\necho '### Verify installed packages and commands ###'\ndpkg-query -W -f='${Package} ${Version} ${Status}\\n' termux-api python python-pip clang libffi 2>&1 || true\npython - <<'PY'\nimport importlib.metadata as m\nfor n in ['bleak','dbus-next','pyjnius']:\n try: print(n,m.version(n))\n except Exception: print(n,'not installed')\nPY\necho '### Termux API executable list ###'\nfind \"$PREFIX/bin\" -maxdepth 1 -type f -name 'termux-*' -printf '%f\\n' 2>/dev/null | sort\n",
-  "completed_at": "2026-12-01T18:01:29.481500+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\necho '### Android Bluetooth service state ###'\ndumpsys bluetooth_manager 2>&1 | head -100\necho '### Termux app Bluetooth permission state ###'\ndumpsys package com.termux 2>&1 | grep -i -E -C 2 'BLUETOOTH_SCAN|BLUETOOTH_CONNECT|BLUETOOTH|runtime permissions|granted=' | head -120\necho '### Android Bluetooth adapter via system service ###'\ncmd bluetooth_manager help 2>&1 | head -50\necho '### Bleak backend availability ###'\npython - <<'PY'\nimport asyncio, bleak, sys\nprint(\"Python:\",sys.version)\nprint(\"Bleak:\",bleak.__version__ if hasattr(bleak,\"__version__\") else \"installed\")\nfrom bleak import BleakScanner\nasync def main():\n try:\n  print(\"Starting passive BLE scan for 8 seconds; no writes/pairing.\")\n  ds=await BleakScanner.discover(timeout=8,return_adv=True)\n  print(\"DISCOVERED_COUNT\",len(ds))\n  for k,v in ds.items():\n   d,a=v\n   print(\"DEVICE\",d.address,repr(d.name),\"RSSI\",a.rssi,\"UUIDS\",a.service_uuids)\n except Exception as e:\n  print(\"BLEAK_SCAN_ERROR\",type(e).__name__,str(e))\nasyncio.run(main())\nPY\necho '### Bluetooth related Android packages ###'\npm list packages | grep -Ei 'bluetooth|termux' | head -80\n"
 }
