@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-esdk-options-info-408",
-  "sequence": 408,
+  "id": "20261201-capsule-cloud-endpoint-check-409",
+  "sequence": 409,
   "status": "completed",
-  "started_at": "2026-12-01T17:56:09.360398+00:00",
-  "finished_at": "2026-12-01T17:56:09.608894+00:00",
+  "started_at": "2026-12-01T17:57:11.383416+00:00",
+  "finished_at": "2026-12-01T17:57:11.930870+00:00",
   "exit_code": 0,
-  "stdout": "### OPTIONS-root ###\nHTTP/1.1 400 Bad Request\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n\n### GET-info ###\nHTTP/1.1 404 Not found\nServer: eSDK\nContent-Length: 0\nConnection: close\n\n\n",
+  "stdout": "### DNS ###\n('95.163.52.232', 443)\n('95.163.43.216', 443)\n### TLS TCP reachability only ###\n95.163.52.232 TCP 443 CONNECTED\n95.163.43.216 TCP 443 CONNECTED\n### local capture tooling ###\ntcpdump not installed\ntshark not installed\nss /data/data/com.termux/files/usr/bin/ss\nip /data/data/com.termux/files/usr/bin/ip\n### ARP/neighbours ###\nPermissionError [Errno 13] Permission denied: '/proc/net/arp'\n",
   "stderr": "",
   "error": null
 }
