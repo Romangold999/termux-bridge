@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-source-438",
-  "sequence": 438,
-  "status": "completed",
+  "id": "20261201-capsule-ble-readsource-439",
+  "sequence": 439,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== CAPSULE PROJECT TREE ==='; find \"$HOME/capsule-ble\" -maxdepth 5 -type f -printf '%p\\n' 2>/dev/null | head -120; echo '=== PROJECT DIR ==='; ls -la \"$HOME/capsule-ble\"; echo '=== SOURCE REFERENCES ==='; grep -RInE 'ScanResult|ScanCallback|onScanResult|BluetoothGatt|advertis|connectable|/devices|/scan' \"$HOME/capsule-ble\" --exclude='*.apk' --exclude='*.idsig' 2>/dev/null | head -180",
-  "completed_at": "2026-12-01T18:36:35.113743+00:00"
+  "command": "echo '=== SERVICE SOURCE ==='; cat \"$HOME/capsule-ble/src/com/romangold999/capsulebridge/CapsuleBridgeService.java\"; echo '=== ACTIVITY SOURCE ==='; cat \"$HOME/capsule-ble/src/com/romangold999/capsulebridge/MainActivity.java\"; echo '=== MANIFEST ==='; cat \"$HOME/capsule-ble/AndroidManifest.xml\"; echo '=== BUILD TOOLS ==='; ls -la \"$HOME/capsule-ble\"; command -v d8; command -v aapt; command -v javac; echo '=== BUILD HISTORY ==='; history | tail -50"
 }
