@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-lan-scan-maruya-400",
   "sequence": 400,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "echo 'SCAN=192.168.1.0/24'; echo 'NMAP_HOST_DISCOVERY'; nmap -sn -PE -PS22,80,443,554,8000,8080 --reason 192.168.1.0/24 2>&1 | tail -n 100; echo 'TCP_CONNECT_DISCOVERY'; nmap -n -sT -Pn --open -T4 --top-ports 30 192.168.1.0/24 2>&1 | tail -n 160"
+  "command": "echo 'SCAN=192.168.1.0/24'; echo 'NMAP_HOST_DISCOVERY'; nmap -sn -PE -PS22,80,443,554,8000,8080 --reason 192.168.1.0/24 2>&1 | tail -n 100; echo 'TCP_CONNECT_DISCOVERY'; nmap -n -sT -Pn --open -T4 --top-ports 30 192.168.1.0/24 2>&1 | tail -n 160",
+  "completed_at": "2026-12-01T17:35:48.963580+00:00"
 }
