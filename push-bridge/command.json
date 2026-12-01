@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-install-state-432",
-  "sequence": 432,
-  "status": "completed",
+  "id": "20261201-capsule-ble-first-start-433",
+  "sequence": 433,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -u; PKG='com.romangold999.capsulebridge'; echo '=== CHECK PACKAGE ==='; if pm list packages | grep -Fx \"package:$PKG\"; then echo INSTALLED; else echo NOT_INSTALLED; echo '=== REOPEN INSTALLER ==='; termux-open \"$HOME/storage/downloads/CapsuleBridge.apk\"; echo 'Installer brought to foreground; Android requires confirmation.'; fi; echo '=== CURRENT ACTIVITY ==='; dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -3 || true",
-  "completed_at": "2026-12-01T18:29:42.045723+00:00"
+  "command": "set -u; PKG='com.romangold999.capsulebridge'; echo '=== PACKAGE ==='; pm path \"$PKG\" 2>&1 || true; echo '=== PERMISSIONS ==='; for p in android.permission.BLUETOOTH_SCAN android.permission.BLUETOOTH_CONNECT android.permission.ACCESS_FINE_LOCATION android.permission.POST_NOTIFICATIONS; do printf '%s: ' \"$p\"; cmd package check-permission \"$p\" \"$PKG\" 0 2>&1 || true; done; echo '=== START BRIDGE VIA TERMUX CLI ==='; capsule-ble start 2>&1 || true; echo '=== STATUS ==='; capsule-ble status 2>&1 || true; echo '=== APP PROCESS ==='; pidof com.romangold999.capsulebridge || true"
 }
