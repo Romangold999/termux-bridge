@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-capsule-sdk-inspect-415",
-  "sequence": 415,
-  "status": "completed",
-  "started_at": "2026-12-01T18:04:40.370971+00:00",
-  "finished_at": "2026-12-01T18:04:40.626873+00:00",
-  "exit_code": 0,
-  "stdout": "### Installed Android SDK platforms ###\ntotal 14\ndrwx------. 4 u0_a564 u0_a564 3452 Apr 29  2026 .\ndrwx------. 8 u0_a564 u0_a564 3452 Apr 29  2026 ..\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 android-34\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 android-36\n### Installed Android build tools ###\ntotal 21\ndrwx------. 6 u0_a564 u0_a564 3452 Nov 29 01:39 .\ndrwx------. 8 u0_a564 u0_a564 3452 Apr 29  2026 ..\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 33.0.2\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 34.0.0\ndrwx------. 6 u0_a564 u0_a564 3452 Nov 29 01:39 35.0.0\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 36.0.0\n### SDK environment and Gradle cache ###\nANDROID_ART_ROOT=/apex/com.android.art\nANDROID_DATA=/data\nANDROID_HOME=/data/data/com.termux/files/home/android-sdk\nANDROID_I18N_ROOT=/apex/com.android.i18n\nANDROID_ROOT=/system\nANDROID_TZDATA_ROOT=/apex/com.android.tzdata\nANDROID__BUILD_VERSION_SDK=34\nJAVA_HOME=/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk/\n### Termux manifest permissions ###\n### Bluetooth manager dump (limited) ###\n### adb local devices ###\n* daemon not running; starting now at tcp:5037\n* daemon started successfully\nList of devices attached\n\n",
-  "stderr": "",
+  "id": "20261201-capsule-scanner-build-416",
+  "sequence": 416,
+  "status": "failed",
+  "started_at": "2026-12-01T18:05:20.738628+00:00",
+  "finished_at": "2026-12-01T18:05:20.781824+00:00",
+  "exit_code": 126,
+  "stdout": "### Required SDK tools ###\nOK /data/data/com.termux/files/home/android-sdk/platforms/android-34/android.jar\nOK /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/aapt\nOK /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/d8\nOK /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/zipalign\nOK /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/apksigner\n### Build tool versions ###\n",
+  "stderr": "bash: line 6: /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/aapt: cannot execute binary file: Exec format error\n",
   "error": null
 }
