@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-lan-wifi-details-399",
-  "sequence": 399,
-  "status": "completed",
+  "id": "20261201-lan-scan-maruya-400",
+  "sequence": 400,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "echo 'TIME='$(date -Iseconds); echo 'TERMUX_API:'; command -v termux-wifi-connectioninfo || true; termux-wifi-connectioninfo 2>&1 || true; echo 'PROC_ROUTE:'; cat /proc/net/route 2>&1; echo 'PROC_ARP:'; cat /proc/net/arp 2>&1; echo 'IFCONFIG:'; toybox ifconfig 2>&1 || true; echo 'DUMPSYS_WIFI:'; dumpsys wifi 2>/dev/null | grep -iE 'SSID:|BSSID:|IP address|Gateway|Dhcp|mWifiInfo|WifiInfo|networkId' | head -n 50",
-  "completed_at": "2026-12-01T17:33:26.747793+00:00"
+  "timeout_seconds": 180,
+  "command": "echo 'SCAN=192.168.1.0/24'; echo 'NMAP_HOST_DISCOVERY'; nmap -sn -PE -PS22,80,443,554,8000,8080 --reason 192.168.1.0/24 2>&1 | tail -n 100; echo 'TCP_CONNECT_DISCOVERY'; nmap -n -sT -Pn --open -T4 --top-ports 30 192.168.1.0/24 2>&1 | tail -n 160"
 }
