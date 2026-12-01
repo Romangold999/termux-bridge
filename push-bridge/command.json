@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261201-capsule-ble-permissions-436",
-  "sequence": 436,
-  "status": "completed",
+  "id": "20261201-capsule-ble-inspect-437",
+  "sequence": 437,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 100,
-  "command": "set -u; PKG='com.romangold999.capsulebridge'; echo '=== ANDROID BLUETOOTH PERMISSIONS ==='; for p in android.permission.BLUETOOTH_SCAN android.permission.BLUETOOTH_CONNECT android.permission.ACCESS_FINE_LOCATION android.permission.POST_NOTIFICATIONS; do printf '%s: ' \"$p\"; cmd package check-permission \"$p\" \"$PKG\" 0 2>&1 || true; done; echo '=== BRIDGE STATUS ==='; capsule-ble status; echo '=== SCAN AGAIN 30s ==='; capsule-ble scan 30; sleep 32; echo '=== RESULTS ==='; capsule-ble devices",
-  "completed_at": "2026-12-01T18:34:36.381719+00:00"
+  "timeout_seconds": 60,
+  "command": "echo '=== CLI SCRIPT ==='; sed -n '1,260p' \"$PREFIX/bin/capsule-ble\"; echo '=== RELATED PROJECT FILES ==='; find \"$HOME\" -maxdepth 4 -type f \\( -iname '*Capsule*' -o -iname '*ble*' \\) 2>/dev/null | head -80; echo '=== API STATUS ==='; for p in /status /devices /services /values; do echo \"--- $p\"; curl -sS --max-time 3 \"http://127.0.0.1:8765$p\" | head -c 1500; echo; done"
 }
