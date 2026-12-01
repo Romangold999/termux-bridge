@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-ble-close-scan-448",
   "sequence": 448,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 110,
-  "command": "set +e\necho '=== APP STATUS ==='; capsule-ble status; S=$?\necho \"STATUS_EXIT=$S\"\nif [ \"$S\" -eq 0 ]; then\n  echo '=== SCAN 45 SECONDS ==='; capsule-ble scan 45\n  sleep 47\n  echo '=== DEVICES / ADVERTISEMENT DATA ==='; capsule-ble devices\nfi"
+  "command": "set +e\necho '=== APP STATUS ==='; capsule-ble status; S=$?\necho \"STATUS_EXIT=$S\"\nif [ \"$S\" -eq 0 ]; then\n  echo '=== SCAN 45 SECONDS ==='; capsule-ble scan 45\n  sleep 47\n  echo '=== DEVICES / ADVERTISEMENT DATA ==='; capsule-ble devices\nfi",
+  "completed_at": "2026-12-01T18:53:40.904030+00:00"
 }
