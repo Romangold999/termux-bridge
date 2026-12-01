@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261201-capsule-scanner-build-416",
   "sequence": 416,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\nSDK=\"$HOME/android-sdk\"\necho '### Required SDK tools ###'\nfor f in \"$SDK/platforms/android-34/android.jar\" \"$SDK/build-tools/36.0.0/aapt\" \"$SDK/build-tools/36.0.0/d8\" \"$SDK/build-tools/36.0.0/zipalign\" \"$SDK/build-tools/36.0.0/apksigner\"; do [ -x \"$f\" ] || [ -f \"$f\" ] || { echo \"MISSING $f\"; exit 2; }; echo \"OK $f\"; done\necho '### Build tool versions ###'\n\"$SDK/build-tools/36.0.0/aapt\" version\n\"$SDK/build-tools/36.0.0/d8\" --version\n\"$SDK/build-tools/36.0.0/apksigner\" version\necho '### Android platform API ###'\nls -lh \"$SDK/platforms/android-34/android.jar\"\necho '### Available storage access ###'\nls -ld \"$HOME/storage/shared\" 2>&1 || true\n"
+  "command": "set -e\nSDK=\"$HOME/android-sdk\"\necho '### Required SDK tools ###'\nfor f in \"$SDK/platforms/android-34/android.jar\" \"$SDK/build-tools/36.0.0/aapt\" \"$SDK/build-tools/36.0.0/d8\" \"$SDK/build-tools/36.0.0/zipalign\" \"$SDK/build-tools/36.0.0/apksigner\"; do [ -x \"$f\" ] || [ -f \"$f\" ] || { echo \"MISSING $f\"; exit 2; }; echo \"OK $f\"; done\necho '### Build tool versions ###'\n\"$SDK/build-tools/36.0.0/aapt\" version\n\"$SDK/build-tools/36.0.0/d8\" --version\n\"$SDK/build-tools/36.0.0/apksigner\" version\necho '### Android platform API ###'\nls -lh \"$SDK/platforms/android-34/android.jar\"\necho '### Available storage access ###'\nls -ld \"$HOME/storage/shared\" 2>&1 || true\n",
+  "completed_at": "2026-12-01T18:05:20.781824+00:00"
 }
