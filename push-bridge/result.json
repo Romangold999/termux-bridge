@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261201-lan-discovery-maruya-398",
-  "sequence": 398,
+  "id": "20261201-lan-wifi-details-399",
+  "sequence": 399,
   "status": "completed",
-  "started_at": "2026-12-01T17:32:52.055583+00:00",
-  "finished_at": "2026-12-01T17:32:52.287733+00:00",
+  "started_at": "2026-12-01T17:33:25.138357+00:00",
+  "finished_at": "2026-12-01T17:33:26.747793+00:00",
   "exit_code": 0,
-  "stdout": "TIME=2026-12-01T20:32:52+03:00\nINTERFACES:\nROUTES:\nNEIGHBORS:\nTOOLS:\n/data/data/com.termux/files/usr/bin/nmap\n/data/data/com.termux/files/usr/bin/ping\n/data/data/com.termux/files/usr/bin/ip\nWIFI_PROPS:\n[init.svc.wificond]: [running]\n[init.svc.wlan_assistant]: [running]\n[mediatek.wlan.ctia]: [0]\n[persist.log.tag.PowerHalWifiMonitor]: [I]\n[persist.vendor.connsys.wifi_fw_ver]: [231117172901000]\n[persist.vendor.viwifi_support]: [1]\n[ro.build.wifi.ssid]: [TANK2]\n[ro.build.wifip2pDN]: [TANK2]\n[ro.mediatek.wlan.p2p]: [1]\n[ro.mediatek.wlan.wsc]: [1]\n[ro.telephony.iwlan_operation_mode]: [AP-assisted]\n[ro.vendor.connsys.dedicated.log.port]: [bt,wifi,gps,mcu]\n[ro.vendor.mtk_tb_wifi_3g_mode]: [0]\n[ro.vendor.wifi.sap.concurrent.iface]: [ap1]\n[ro.vendor.wifi.sap.interface]: [ap0]\n[ro.vendor.wlan.standalone.log]: [y]\n[ro.wifi.channels]: [TANK2]\n[sys.wifitracing.started]: [1]\n[vendor.wlan.driver.version]: [1_0_1]\n[vendor.wlan.firmware.version]: [t-neptune-main-soc2_2-2118-MOET_SOC2_2_E1_MT6631_ASIC_MINIROM-20231117172901]\n",
-  "stderr": "Cannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n",
+  "stdout": "TIME=2026-12-01T20:33:25+03:00\nTERMUX_API:\n/data/data/com.termux/files/usr/bin/termux-wifi-connectioninfo\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5745,\n  \"ip\": \"192.168.1.199\",\n  \"link_speed_mbps\": 390,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -45,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\nPROC_ROUTE:\ncat: /proc/net/route: Permission denied\nPROC_ARP:\ncat: /proc/net/arp: Permission denied\nIFCONFIG:\nbash: line 1: toybox: command not found\nDUMPSYS_WIFI:\n",
+  "stderr": "",
   "error": null
 }
