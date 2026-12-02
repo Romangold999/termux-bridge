@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-postreboot-check-513",
   "sequence": 513,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "echo '=== WAIT FOR SHARP AFTER REBOOT ==='; timeout 120 adb -s 192.168.0.104:5555 wait-for-device; rc=$?; echo \"ADB_WAIT_EXIT=$rc\"; if [ \"$rc\" -eq 0 ]; then echo '=== BOOT UPTIME ==='; adb -s 192.168.0.104:5555 shell uptime; echo '=== RAM AND ZRAM ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== ANOKI / VPN / MSX ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[a]noki|[a]cr.controller|[b]yedpi|[m]sx|[d]e.benzac\" || true'; else echo 'TV ADB did not return within 120 seconds'; fi"
+  "command": "echo '=== WAIT FOR SHARP AFTER REBOOT ==='; timeout 120 adb -s 192.168.0.104:5555 wait-for-device; rc=$?; echo \"ADB_WAIT_EXIT=$rc\"; if [ \"$rc\" -eq 0 ]; then echo '=== BOOT UPTIME ==='; adb -s 192.168.0.104:5555 shell uptime; echo '=== RAM AND ZRAM ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== ANOKI / VPN / MSX ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[a]noki|[a]cr.controller|[b]yedpi|[m]sx|[d]e.benzac\" || true'; else echo 'TV ADB did not return within 120 seconds'; fi",
+  "completed_at": "2026-12-02T22:50:56.020632+00:00"
 }
