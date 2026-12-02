@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-ram-watch-524",
-  "sequence": 524,
-  "status": "completed",
+  "id": "20261203-sharp-webview-diagnostic-525",
+  "sequence": 525,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===DEVICE_AND_FOREGROUND===; date; uptime; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -3; echo ===SAMPLES===; for n in 1 2 3 4 5 6 7 8; do echo ---SAMPLE_$n---; date +%T; grep -E \"MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapCached|SwapTotal|SwapFree\" /proc/meminfo; echo TOP_RSS; ps -A -o PID,RSS,NAME --sort=-RSS | head -13; echo LOAD; cat /proc/loadavg; sleep 12; done; echo ===FINAL_CPU===; dumpsys cpuinfo | head -18'",
-  "completed_at": "2026-12-02T23:15:40.317912+00:00"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===PROCESS_TREE===; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -E \"(^USER|9298|8819|9266|webview|msx)\"; echo ===PID9298_STATUS===; cat /proc/9298/status 2>&1; echo ===PID9298_CMDLINE===; tr \"\\\\000\" \" \" < /proc/9298/cmdline 2>&1; echo; echo ===PID9298_CGROUP===; cat /proc/9298/cgroup 2>&1; echo ===PID9298_SMAPS_ROLLUP===; cat /proc/9298/smaps_rollup 2>&1; echo ===WEBVIEW_MEMINFO===; dumpsys meminfo 9298 2>&1 | head -90; echo ===MSX_MEMINFO===; dumpsys meminfo 9266 2>&1 | head -70; echo ===WEBVIEW_PROVIDER===; dumpsys webviewupdate 2>&1 | head -80; echo ===ACTIVITY_PROCESSES_MATCH===; dumpsys activity processes 2>&1 | grep -i -B5 -A10 -E \"9298|8819|webview|de.benzac.msx\" | head -180; echo ===ACTIVITY_TOP===; dumpsys activity top 2>&1 | head -120; echo ===CODEC_SERVICE===; dumpsys media.codec 2>&1 | head -100; echo ===SURFACEFLINGER_LAYERS===; dumpsys SurfaceFlinger --list 2>&1 | head -100; echo ===END==='"
 }
