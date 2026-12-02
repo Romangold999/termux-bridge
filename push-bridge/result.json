@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-contrast-69-489",
-  "sequence": 489,
+  "id": "20261202-sharp-tv-sharpness-14-490",
+  "sequence": 490,
   "status": "completed",
-  "started_at": "2026-12-02T21:08:34.819742+00:00",
-  "finished_at": "2026-12-02T21:08:36.746569+00:00",
+  "started_at": "2026-12-02T21:12:37.952944+00:00",
+  "finished_at": "2026-12-02T21:12:40.001105+00:00",
   "exit_code": 0,
-  "stdout": "FOREGROUND_BEFORE:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nCONTRAST=69\nSATURATION=77\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
+  "stdout": "FOREGROUND_BEFORE:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nSHARPNESS=14\nCONTRAST=69\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
   "stderr": "",
   "error": null
 }
