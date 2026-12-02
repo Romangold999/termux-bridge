@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-msx-restart-495",
   "sequence": 495,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 45,
-  "command": "set -u\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nA=\"adb -s $TV\"\necho '=== BEFORE ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\n$A shell am force-stop de.benzac.msx\nsleep 2\necho '=== LAUNCH ==='\n$A shell monkey -p de.benzac.msx 1\nsleep 8\necho '=== AFTER ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== MSX PROCESS ==='\n$A shell ps -A -o PID,RSS,STAT,NAME | grep -E 'de.benzac.msx|sandboxed_process' || true\necho '=== MEMORY ==='\n$A shell cat /proc/meminfo | grep -E 'MemAvailable|MemFree|SwapFree|SwapTotal' || true\n"
+  "command": "set -u\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nA=\"adb -s $TV\"\necho '=== BEFORE ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\n$A shell am force-stop de.benzac.msx\nsleep 2\necho '=== LAUNCH ==='\n$A shell monkey -p de.benzac.msx 1\nsleep 8\necho '=== AFTER ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== MSX PROCESS ==='\n$A shell ps -A -o PID,RSS,STAT,NAME | grep -E 'de.benzac.msx|sandboxed_process' || true\necho '=== MEMORY ==='\n$A shell cat /proc/meminfo | grep -E 'MemAvailable|MemFree|SwapFree|SwapTotal' || true\n",
+  "completed_at": "2026-12-02T22:21:21.172893+00:00"
 }
