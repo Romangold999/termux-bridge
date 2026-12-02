@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-anoki-check-508",
   "sequence": 508,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "echo '=== ADB TARGET ==='; adb devices -l; echo '=== TV ANOKI PACKAGES ==='; adb -s 192.168.0.104:5555 shell 'pm list packages -u | grep -iE \"anoki|acr\" || true'; echo '=== TV ANOKI PROCESSES ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[a]noki|[a]cr.controller\" || true'; echo '=== TV SWAP ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== TV SWAP PSS ==='; adb -s 192.168.0.104:5555 shell 'dumpsys meminfo -a 2>/dev/null | grep -i -B 1 -A 1 -E \"anoki|TOTAL SWAP PSS\" | head -100'"
+  "command": "echo '=== ADB TARGET ==='; adb devices -l; echo '=== TV ANOKI PACKAGES ==='; adb -s 192.168.0.104:5555 shell 'pm list packages -u | grep -iE \"anoki|acr\" || true'; echo '=== TV ANOKI PROCESSES ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[a]noki|[a]cr.controller\" || true'; echo '=== TV SWAP ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== TV SWAP PSS ==='; adb -s 192.168.0.104:5555 shell 'dumpsys meminfo -a 2>/dev/null | grep -i -B 1 -A 1 -E \"anoki|TOTAL SWAP PSS\" | head -100'",
+  "completed_at": "2026-12-02T22:41:29.107700+00:00"
 }
