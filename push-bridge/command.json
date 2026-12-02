@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-anoki-autostart-audit-522",
   "sequence": 522,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===ANOKI_PACKAGE_DETAILS===; dumpsys package tv.anoki.acr.controller | grep -i -A8 -B4 -E \"ACRControllerBootReceiver|Activity Resolver Table|Service Resolver Table|Receiver Resolver Table|User 0:|codePath=|versionName|enabled=|stopped=\"; echo ===ANOKI_APP_OPS===; cmd appops get tv.anoki.acr.controller 2>&1; echo ===ANOKI_SETTINGS_KEYS===; settings list global 2>/dev/null | grep -i anoki || true; settings list secure 2>/dev/null | grep -i anoki || true; settings list system 2>/dev/null | grep -i anoki || true; echo ===ANOKI_UI_ACTIVITIES===; cmd package resolve-activity --brief tv.anoki.acr.controller 2>&1; echo ===RUNNING_ANOKI_SERVICES===; dumpsys activity services tv.anoki.acr.controller 2>&1 | head -100; echo ===RECENT_ANOKI_LOGS===; logcat -d -t 1500 2>/dev/null | grep -i anoki | tail -50'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===ANOKI_PACKAGE_DETAILS===; dumpsys package tv.anoki.acr.controller | grep -i -A8 -B4 -E \"ACRControllerBootReceiver|Activity Resolver Table|Service Resolver Table|Receiver Resolver Table|User 0:|codePath=|versionName|enabled=|stopped=\"; echo ===ANOKI_APP_OPS===; cmd appops get tv.anoki.acr.controller 2>&1; echo ===ANOKI_SETTINGS_KEYS===; settings list global 2>/dev/null | grep -i anoki || true; settings list secure 2>/dev/null | grep -i anoki || true; settings list system 2>/dev/null | grep -i anoki || true; echo ===ANOKI_UI_ACTIVITIES===; cmd package resolve-activity --brief tv.anoki.acr.controller 2>&1; echo ===RUNNING_ANOKI_SERVICES===; dumpsys activity services tv.anoki.acr.controller 2>&1 | head -100; echo ===RECENT_ANOKI_LOGS===; logcat -d -t 1500 2>/dev/null | grep -i anoki | tail -50'",
+  "completed_at": "2026-12-02T23:02:46.120558+00:00"
 }
