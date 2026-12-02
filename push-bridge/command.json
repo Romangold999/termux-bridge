@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261202-sharp-picture-audit-470",
   "sequence": 470,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
