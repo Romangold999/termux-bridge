@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261202-sharp-stop-overlay-audit-462",
   "sequence": 462,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== BEFORE ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\nadb -s \"$TV\" shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree'\necho '=== STOP USER-APPROVED SANTA OVERLAY ==='\nadb -s \"$TV\" shell am force-stop ru.romgold.santaoverlay 2>&1\nsleep 3\necho '=== AFTER ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\nadb -s \"$TV\" shell pidof ru.romgold.santaoverlay\nadb -s \"$TV\" shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree'\necho '=== STORAGE ==='\nadb -s \"$TV\" shell df -h /data\necho '=== MEMORY TOP PROCESSES ==='\nadb -s \"$TV\" shell dumpsys meminfo | grep -E '^[[:space:]]*[0-9,]+K: (ru\\.ivi|ru\\.romgold|llc\\.itdev|com\\.google\\.android\\.apps\\.mediashell|com\\.google\\.android\\.gms|com\\.android\\.vending|com\\.google\\.android\\.katniss|de\\.benzac|io\\.romgold)' | head -30\necho '=== CPU SNAPSHOT ==='\nadb -s \"$TV\" shell top -b -n 1 | head -22\necho '=== END ==='",
-  "dispatch_retry": 1
+  "dispatch_retry": 1,
+  "completed_at": "2026-12-02T19:51:25.024504+00:00"
 }
