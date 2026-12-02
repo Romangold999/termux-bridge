@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-tv-screenshot-decode-475",
   "sequence": 475,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "python - <<'PY'\nfrom PIL import Image\nimport base64,io,os\np=os.path.expanduser('~/.cache/sharp_tv_capture.png')\nraw=open(p,'rb').read()\nsig=b'\\x89PNG\\r\\n\\x1a\\n'\ni=raw.find(sig)\nprint('raw_bytes=%d png_offset=%d' % (len(raw),i))\nif i<0: raise SystemExit('PNG signature not found')\nim=Image.open(io.BytesIO(raw[i:])).convert('RGB')\nim.thumbnail((960,540))\nb=io.BytesIO(); im.save(b,format='JPEG',quality=48,optimize=True)\nprint('SCREENSHOT_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\nprint('SCREENSHOT_INFO=%dx%d bytes=%d' % (im.width,im.height,len(b.getvalue())))\nPY"
+  "command": "python - <<'PY'\nfrom PIL import Image\nimport base64,io,os\np=os.path.expanduser('~/.cache/sharp_tv_capture.png')\nraw=open(p,'rb').read()\nsig=b'\\x89PNG\\r\\n\\x1a\\n'\ni=raw.find(sig)\nprint('raw_bytes=%d png_offset=%d' % (len(raw),i))\nif i<0: raise SystemExit('PNG signature not found')\nim=Image.open(io.BytesIO(raw[i:])).convert('RGB')\nim.thumbnail((960,540))\nb=io.BytesIO(); im.save(b,format='JPEG',quality=48,optimize=True)\nprint('SCREENSHOT_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\nprint('SCREENSHOT_INFO=%dx%d bytes=%d' % (im.width,im.height,len(b.getvalue())))\nPY",
+  "completed_at": "2026-12-02T20:31:19.781347+00:00"
 }
