@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-msx-ad-live-532",
   "sequence": 532,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===TIME===; date; echo ===MSX_PROCESS===; pidof de.benzac.msx; ps -A -o PID,PPID,NAME,ARGS | grep -E \"de.benzac.msx|webview.*sandboxed\" | grep -v grep; echo ===FOREGROUND===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -5; echo ===AUDIO_FOCUS===; dumpsys audio | grep -i -A5 -B3 \"de.benzac.msx\\|Audio Focus stack\" | tail -45; echo ===MEDIA_SESSION===; dumpsys media_session | grep -i -A4 -B2 \"de.benzac.msx\\|active sessions\\|Audio playback\" | tail -45; echo ===MEMORY===; grep -E \"MemAvailable|SwapFree|SwapTotal\" /proc/meminfo; echo ===LIVE_CODEC_LOGS===; logcat -d -t 450 | grep -i -E \"de.benzac.msx|MediaCodec|OMX.MS.AVC|MS_OMX|MSTAR_VDEC|BufferShield|CronetUrlRequest|chromium.*(error|warn)|ANR|FATAL EXCEPTION\" | tail -110'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===TIME===; date; echo ===MSX_PROCESS===; pidof de.benzac.msx; ps -A -o PID,PPID,NAME,ARGS | grep -E \"de.benzac.msx|webview.*sandboxed\" | grep -v grep; echo ===FOREGROUND===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -5; echo ===AUDIO_FOCUS===; dumpsys audio | grep -i -A5 -B3 \"de.benzac.msx\\|Audio Focus stack\" | tail -45; echo ===MEDIA_SESSION===; dumpsys media_session | grep -i -A4 -B2 \"de.benzac.msx\\|active sessions\\|Audio playback\" | tail -45; echo ===MEMORY===; grep -E \"MemAvailable|SwapFree|SwapTotal\" /proc/meminfo; echo ===LIVE_CODEC_LOGS===; logcat -d -t 450 | grep -i -E \"de.benzac.msx|MediaCodec|OMX.MS.AVC|MS_OMX|MSTAR_VDEC|BufferShield|CronetUrlRequest|chromium.*(error|warn)|ANR|FATAL EXCEPTION\" | tail -110'",
+  "completed_at": "2026-12-02T23:32:19.250773+00:00"
 }
