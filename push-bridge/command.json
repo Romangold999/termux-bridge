@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261202-sharp-tv-playback-diagnostics-453",
   "sequence": 453,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set +e\nTV=192.168.0.104:5555\necho '=== ADB AND FOREGROUND ==='\nadb -s \"$TV\" get-state\nadb -s \"$TV\" shell 'date; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity|Resumed:\" | tail -5'\necho '=== NETWORK ROUTE ==='\nadb -s \"$TV\" shell 'ip route; ip -s link 2>/dev/null | head -35; dumpsys wifi | grep -iE \"SSID:|mWifiInfo|Supplicant state|RSSI|Link speed|frequency|NetworkCapabilities\" | head -25'\necho '=== GATEWAY PING ==='\nadb -s \"$TV\" shell 'ping -c 8 -W 2 192.168.0.1 2>&1 | tail -5'\necho '=== INTERNET PING ==='\nadb -s \"$TV\" shell 'ping -c 8 -W 2 1.1.1.1 2>&1 | tail -5'\necho '=== DNS TEST ==='\nadb -s \"$TV\" shell 'ping -c 2 -W 3 google.com 2>&1 | tail -5'\necho '=== MEDIA SESSION ==='\nadb -s \"$TV\" shell 'dumpsys media_session | grep -iE \"active=true|package=|state=|playbackState|position|buffered|speed=\" | head -45'\necho '=== CPU SNAPSHOTS ==='\nadb -s \"$TV\" shell 'top -b -n 3 -d 2 2>/dev/null | grep -E \"de.benzac.msx|webview:sandboxed|Tasks:\" | tail -24'\necho '=== RECENT MEDIA/WEBVIEW ERRORS ==='\nadb -s \"$TV\" shell 'logcat -d -t 1800 2>/dev/null | grep -iE \"MediaCodec|NuPlayer|ExoPlayer|MediaPlayer|AudioTrack|chromium|WebView|de.benzac.msx|ANR in|FATAL EXCEPTION|buffer.*(empty|underflow)|underrun|timed out|I/O error|No space left\" | tail -100'\necho '=== STORAGE ==='\nadb -s \"$TV\" shell 'df -h /data'\necho '=== END ==='",
-  "dispatch_retry": 1
+  "dispatch_retry": 1,
+  "completed_at": "2026-12-02T19:33:26.981903+00:00"
 }
