@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-webview-diagnostic-525",
-  "sequence": 525,
-  "status": "completed",
+  "id": "20261203-sharp-memory-source-526",
+  "sequence": 526,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===PROCESS_TREE===; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -E \"(^USER|9298|8819|9266|webview|msx)\"; echo ===PID9298_STATUS===; cat /proc/9298/status 2>&1; echo ===PID9298_CMDLINE===; tr \"\\\\000\" \" \" < /proc/9298/cmdline 2>&1; echo; echo ===PID9298_CGROUP===; cat /proc/9298/cgroup 2>&1; echo ===PID9298_SMAPS_ROLLUP===; cat /proc/9298/smaps_rollup 2>&1; echo ===WEBVIEW_MEMINFO===; dumpsys meminfo 9298 2>&1 | head -90; echo ===MSX_MEMINFO===; dumpsys meminfo 9266 2>&1 | head -70; echo ===WEBVIEW_PROVIDER===; dumpsys webviewupdate 2>&1 | head -80; echo ===ACTIVITY_PROCESSES_MATCH===; dumpsys activity processes 2>&1 | grep -i -B5 -A10 -E \"9298|8819|webview|de.benzac.msx\" | head -180; echo ===ACTIVITY_TOP===; dumpsys activity top 2>&1 | head -120; echo ===CODEC_SERVICE===; dumpsys media.codec 2>&1 | head -100; echo ===SURFACEFLINGER_LAYERS===; dumpsys SurfaceFlinger --list 2>&1 | head -100; echo ===END==='",
-  "completed_at": "2026-12-02T23:17:58.436716+00:00"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===TIME_LOAD===; date; cat /proc/loadavg; echo ===WEBVIEW_MAPS_SUMMARY===; cat /proc/9298/smaps 2>&1 | awk \"/^[0-9a-f]+-[0-9a-f]+/ {n++; split(\\\\$0,a,\\\\\\\" \\\\\\\"); name=a[6]; if(name==\\\\\\\"\\\\\\\") name=\\\\\\\"[anon]\\\\\\\"; count[name]++;} /^[Rr]ss:/ {rss+=\\\\$2} /^Pss:/ {pss+=\\\\$2} /^Private_Dirty:/ {pd+=\\\\$2} /^Shared_Dirty:/ {sd+=\\\\$2} END {printf \\\\\\\"maps=%d total_rss=%dKiB pss=%dKiB private_dirty=%dKiB shared_dirty=%dKiB\\\\\\\\n\\\\\\\",n,rss,pss,pd,sd; for(k in count) printf \\\\\\\"%6d %s\\\\\\\\n\\\\\\\",count[k],k}\" 2>&1 | head -80; echo ===FD_TYPES===; ls -l /proc/9298/fd 2>&1 | head -100; echo ===THREADS===; for t in /proc/9298/task/*; do tid=${t##*/}; printf \"%s \" \"$tid\"; cat \"$t/comm\" 2>/dev/null | tr \"\\\\n\" \" \"; printf \" wchan=\"; cat \"$t/wchan\" 2>/dev/null; done | head -80; echo ===WEBVIEW_IO===; cat /proc/9298/io 2>&1; echo ===PRESSURE===; for p in cpu memory io; do echo ---$p---; cat /proc/pressure/$p 2>&1; done; echo ===TASKS_UNINTERRUPTIBLE===; ps -A -o PID,PPID,STAT,WCHAN:32,NAME | awk \"$3 ~ /D/ {print}\" | head -80; echo ===MEDIA_SERVICES===; for s in media.resource_manager media.metrics media.extractor media.player media.audio_flinger; do echo ---$s---; dumpsys $s 2>&1 | head -45; done; echo ===CODEC_PROCESSES===; ps -A -o PID,PPID,STAT,RSS,NAME | grep -Ei \"codec|omx|c2|media\" | head -100; echo ===END==='"
 }
