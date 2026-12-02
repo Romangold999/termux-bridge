@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-safe-background-trim-460",
-  "sequence": 460,
+  "id": "20261202-sharp-storage-cache-audit-461",
+  "sequence": 461,
   "status": "completed",
-  "started_at": "2026-12-02T19:45:17.732349+00:00",
-  "finished_at": "2026-12-02T19:45:27.706077+00:00",
+  "started_at": "2026-12-02T19:49:27.908188+00:00",
+  "finished_at": "2026-12-02T19:49:29.609413+00:00",
   "exit_code": 0,
-  "stdout": "=== SAFETY CHECK BEFORE ===\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\n=== STOP ONLY CACHED BACKGROUND APPS (NO DATA/CACHE DELETION) ===\n=== WAIT ===\n=== FOREGROUND AFTER ===\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\n=== MEMORY AFTER ===\nMemTotal:        1381984 kB\nMemFree:           37784 kB\nMemAvailable:      68172 kB\nSwapTotal:        511996 kB\nSwapFree:          70340 kB\n=== TOP APP PROCESSES AFTER ===\n    167,552K: ru.ivi.client (pid 27147 / activities)\n     26,052K: ru.romgold.santaoverlay (pid 22575)\n     25,288K: com.google.android.gms (pid 22714)\n     21,144K: com.google.android.apps.mediashell (pid 13372)\n     17,960K: llc.itdev.incy:vpn (pid 23054)\n     13,768K: com.android.vending (pid 27299)\n     12,436K: com.google.android.katniss:interactor (pid 13292)\n        167,552K: ru.ivi.client (pid 27147 / activities)\n         26,052K: ru.romgold.santaoverlay (pid 22575)\n         25,288K: com.google.android.gms (pid 22714)\n         21,144K: com.google.android.apps.mediashell (pid 13372)\n         17,960K: llc.itdev.incy:vpn (pid 23054)\n         13,768K: com.android.vending (pid 27299)\n         12,436K: com.google.android.katniss:interactor (pid 13292)\n    231,984K: ru.ivi.client (pid 27147 / activities)\n     32,852K: ru.romgold.santaoverlay (pid 22575)\n     28,697K: com.android.vending (pid 27299)\n     27,172K: com.google.android.gms (pid 22714)\n     21,755K: com.google.android.katniss:interactor (pid 13292)\n     18,437K: llc.itdev.incy:vpn (pid 23054)\n=== END ===\n",
+  "stdout": "=== FOREGROUND ===\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\n=== DATA PARTITION ===\nFilesystem            Size  Used Avail Use% Mounted on\n/dev/block/mmcblk0p31 4.2G  3.7G  450M  90% /data/user/0\n=== APP CACHE SIZES (TOP 25) ===\n=== LARGE APP DATA DIRECTORIES (TOP 25) ===\n=== USER APP PACKAGE DETAILS ===\n--- llc.itdev.incy\n    codePath=/data/app/~~_oJAPV29jxZ_-WtbwBKAYQ==/llc.itdev.incy-uYScPO8q0wFR0aWpJrYjRA==\n    versionName=4.0.3\n    firstInstallTime=2026-11-18 23:09:09\n--- ru.romgold.santaoverlay\n    codePath=/data/app/~~sFFJWoG-2Kgv2X2FAsPM-g==/ru.romgold.santaoverlay-fLwNzGzdFTzcwofk6MBPGg==\n    versionName=1.0\n    firstInstallTime=2026-11-30 20:16:47\n22575\n--- ru.ivi.client\n    codePath=/data/app/~~15AlcnmIZsCa5cJXr9OJZg==/ru.ivi.client-qSvF8QTFOaMsr3CFW_iL8g==\n    versionName=26.11.3\n    firstInstallTime=2026-03-02 01:12:50\n27147\n--- de.benzac.msx\n    codePath=/data/app/~~CkclG2R6ygyjWbh1kuM9dg==/de.benzac.msx-34pUsdOYGu6ITSQ6hUEodA==\n    versionName=0.1.168\n    firstInstallTime=2026-03-19 09:42:18\n--- io.romgold.freemytv.blue.standalone\n    codePath=/data/app/~~oJFIgef70Mu7qkUdA2mkiQ==/io.romgold.freemytv.blue.standalone-Gpebn29pIpPwacqcZK01Pg==\n    versionName=1.5.2-blue\n    firstInstallTime=2026-11-10 18:01:32\n=== END ===\n",
   "stderr": "",
   "error": null
 }
