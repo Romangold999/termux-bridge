@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-anoki-inspect-505",
   "sequence": 505,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== ANOKI PACKAGES ==='; pm list packages | grep -i anoki; echo '=== ANOKI PROCESSES ==='; ps -A | grep -i '[a]noki'; echo '=== PACKAGE STATE ==='; for p in $(pm list packages | grep -i anoki | cut -d: -f2); do echo \"--- $p\"; dumpsys package \"$p\" | grep -E 'User 0:|enabled=|stopped=' | head -8; done"
+  "command": "echo '=== ANOKI PACKAGES ==='; pm list packages | grep -i anoki; echo '=== ANOKI PROCESSES ==='; ps -A | grep -i '[a]noki'; echo '=== PACKAGE STATE ==='; for p in $(pm list packages | grep -i anoki | cut -d: -f2); do echo \"--- $p\"; dumpsys package \"$p\" | grep -E 'User 0:|enabled=|stopped=' | head -8; done",
+  "completed_at": "2026-12-02T22:39:23.444963+00:00"
 }
