@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-reboot-512",
   "sequence": 512,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== REBOOTING SHARP TV ==='; adb -s 192.168.0.104:5555 reboot"
+  "command": "echo '=== REBOOTING SHARP TV ==='; adb -s 192.168.0.104:5555 reboot",
+  "completed_at": "2026-12-02T22:49:58.554006+00:00"
 }
