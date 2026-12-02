@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-kinopoisk-verify-518",
   "sequence": 518,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo PACKAGE_CHECK; pm list packages | grep -i kinopoisk || echo ABSENT; echo PROCESS_CHECK; ps -A -o PID,NAME | grep -i kinopoisk || echo NO_PROCESS; echo USER_PACKAGE_STATE; dumpsys package ru.kinopoisk.tv 2>&1 | grep -E \"Unable to find package|Package \\[\" | head -5'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo PACKAGE_CHECK; pm list packages | grep -i kinopoisk || echo ABSENT; echo PROCESS_CHECK; ps -A -o PID,NAME | grep -i kinopoisk || echo NO_PROCESS; echo USER_PACKAGE_STATE; dumpsys package ru.kinopoisk.tv 2>&1 | grep -E \"Unable to find package|Package \\[\" | head -5'",
+  "completed_at": "2026-12-02T22:57:30.776663+00:00"
 }
