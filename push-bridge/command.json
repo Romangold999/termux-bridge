@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-multiframe-audit-476",
-  "sequence": 476,
-  "status": "completed",
+  "id": "20261202-sharp-tv-picture-namespace-audit-477",
+  "sequence": 477,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -e\nTV=192.168.0.104:5555\nD=\"$HOME/.cache/sharpframes\"\nmkdir -p \"$D\"\nadb connect \"$TV\" >/dev/null 2>&1 || true\nfor n in 1 2 3; do\n  adb -s \"$TV\" shell screencap -p \"/sdcard/sharp_frame_$n.png\"\n  adb -s \"$TV\" pull \"/sdcard/sharp_frame_$n.png\" \"$D/frame_$n.png\" >/dev/null\n  adb -s \"$TV\" shell rm -f \"/sdcard/sharp_frame_$n.png\"\n  [ \"$n\" = 3 ] || sleep 2\ndone\necho '=== DISPLAY / VIDEO STATE ==='\nadb -s \"$TV\" shell dumpsys display | grep -Ei 'DisplayDeviceInfo|modeId|refreshRate|HDR|supportedModes' | head -20 || true\nadb -s \"$TV\" shell dumpsys media.metrics | grep -Ei 'codec|video|hdr|width|height' | tail -25 || true\necho '=== PICTURE SETTINGS ==='\nfor k in picture_backlight picture_brightness picture_contrast picture_saturation picture_sharpness picture_color_temperature picture_gamma picture_auto_backlight picture_film_mode tv_picture_advance_video_dnr tv_picture_advance_video_mjc_effect tv_picture_advance_video_mpeg_nr tv_picture_video_adaptive_luma_control tv_picture_video_local_contrast_control tv_picture_video_noise_reduction; do\n printf '%s=' \"$k\"; adb -s \"$TV\" shell settings get system \"$k\" 2>/dev/null | tr -d '\\r'\ndone\necho '=== FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2\npython - <<'PY'\nfrom PIL import Image\nimport base64,io,os\nd=os.path.expanduser('~/.cache/sharpframes')\nfor n in (1,2,3):\n im=Image.open(f'{d}/frame_{n}.png').convert('RGB')\n im.thumbnail((960,540))\n b=io.BytesIO(); im.save(b,format='JPEG',quality=48,optimize=True)\n print(f'FRAME_{n}_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\n print(f'FRAME_{n}_INFO={im.width}x{im.height}')\nPY",
-  "completed_at": "2026-12-02T20:34:17.931277+00:00"
+  "timeout_seconds": 90,
+  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== SAVED BASELINE FILE ==='\nadb -s \"$TV\" shell cat /sdcard/Download/Sharp_TV_picture_backup_2026-12-02.txt\necho '=== LIVE PICTURE KEYS BY NAMESPACE ==='\nfor ns in system global secure; do\n echo \"--- $ns ---\"\n adb -s \"$TV\" shell settings list \"$ns\" | grep -Ei 'picture|saturation|sharpness|backlight|contrast|gamma|color_temp|film_mode|mjc|dnr|mpeg_nr|luma|local_contrast|blue_stretch|flesh_tone|color_tune' || true\ndone\necho '=== FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2"
 }
