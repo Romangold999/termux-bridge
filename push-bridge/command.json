@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-tv-picture-namespace-audit-477",
   "sequence": 477,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== SAVED BASELINE FILE ==='\nadb -s \"$TV\" shell cat /sdcard/Download/Sharp_TV_picture_backup_2026-12-02.txt\necho '=== LIVE PICTURE KEYS BY NAMESPACE ==='\nfor ns in system global secure; do\n echo \"--- $ns ---\"\n adb -s \"$TV\" shell settings list \"$ns\" | grep -Ei 'picture|saturation|sharpness|backlight|contrast|gamma|color_temp|film_mode|mjc|dnr|mpeg_nr|luma|local_contrast|blue_stretch|flesh_tone|color_tune' || true\ndone\necho '=== FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2"
+  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== SAVED BASELINE FILE ==='\nadb -s \"$TV\" shell cat /sdcard/Download/Sharp_TV_picture_backup_2026-12-02.txt\necho '=== LIVE PICTURE KEYS BY NAMESPACE ==='\nfor ns in system global secure; do\n echo \"--- $ns ---\"\n adb -s \"$TV\" shell settings list \"$ns\" | grep -Ei 'picture|saturation|sharpness|backlight|contrast|gamma|color_temp|film_mode|mjc|dnr|mpeg_nr|luma|local_contrast|blue_stretch|flesh_tone|color_tune' || true\ndone\necho '=== FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2",
+  "completed_at": "2026-12-02T20:35:50.734086+00:00"
 }
