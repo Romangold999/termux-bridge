@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-sharp-anoki-stop-509",
-  "sequence": 509,
+  "id": "20261203-sharp-anoki-verify-510",
+  "sequence": 510,
   "status": "completed",
-  "started_at": "2026-12-02T22:42:32.539231+00:00",
-  "finished_at": "2026-12-02T22:42:49.394583+00:00",
+  "started_at": "2026-12-02T22:43:51.785571+00:00",
+  "finished_at": "2026-12-02T22:44:09.775946+00:00",
   "exit_code": 0,
-  "stdout": "=== FORCE STOP ANOKI ON SHARP ===\n=== PROCESS AFTER STOP ===\nu0_a70        13852   2375 3316768      0 0                   0 S tv.anoki.acr.controller\n=== PACKAGE STATE ===\n    User 0: ceDataInode=48698 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=3 instant=false virtual=false\n    User 0:\n  User 0:\n=== MEMORY AFTER STOP ===\nMemAvailable:      37148 kB\nSwapCached:         8024 kB\nSwapTotal:        511996 kB\nSwapFree:             16 kB\n=== CONNECTIVITY / PLAYER PROCESSES ===\nu0_a144       11527   2375 1444552  13624 0                   0 D de.benzac.msx\n",
+  "stdout": "=== WAIT AND RECHECK ANOKI ===\nu0_a70        13852   2375 3316768      0 0                   0 S tv.anoki.acr.controller\n=== PID 13852 ===\ntv.anoki.acr.controller                                                     \n=== PACKAGE STATE ===\n    User 0: ceDataInode=48698 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=3 instant=false virtual=false\n=== MEMORY ===\nMemAvailable:      35588 kB\nSwapCached:         7556 kB\nSwapTotal:        511996 kB\nSwapFree:              0 kB\n=== VPN AND MSX ===\nu0_a144       11527   2375 1438628  15212 0                   0 S de.benzac.msx\n",
   "stderr": "",
   "error": null
 }
