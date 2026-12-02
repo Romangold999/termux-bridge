@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-anoki-inspect-505",
-  "sequence": 505,
+  "id": "20261203-anoki-verify-506",
+  "sequence": 506,
   "status": "completed",
-  "started_at": "2026-12-02T22:39:23.250272+00:00",
-  "finished_at": "2026-12-02T22:39:23.444963+00:00",
+  "started_at": "2026-12-02T22:39:51.087882+00:00",
+  "finished_at": "2026-12-02T22:39:51.223966+00:00",
   "exit_code": 0,
-  "stdout": "=== ANOKI PACKAGES ===\n=== ANOKI PROCESSES ===\n=== PACKAGE STATE ===\n",
-  "stderr": "",
+  "stdout": "=== ALL PACKAGES INCLUDING DISABLED ===\npackage:com.arlosoft.macrodroid.connectivityhelper\npackage:com.arlosoft.macrodroid\n=== PROCESS CHECK ===\n=== ACTIVITY SERVICES ===\n=== SWAP SUMMARY ===\nMemAvailable:    5219840 kB\nSwapTotal:       6624248 kB\nSwapFree:        2758556 kB\n",
+  "stderr": "bash: line 1: dumpsys: command not found\n",
   "error": null
 }
