@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261202-sharp-video-freeze-528",
-  "sequence": 528,
-  "status": "completed",
+  "id": "20261203-sharp-audio-loop-529",
+  "sequence": 529,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===NOW===; date; echo ===TOP===; top -b -n 1 2>&1 | head -22; echo ===MSX_THREADS===; top -H -b -n 1 -p 9266 2>&1 | head -45; echo ===WEBVIEW_THREADS===; top -H -b -n 1 -p 9298 2>&1 | head -45; echo ===THREAD_STATES===; ps -A -T -o PID,TID,STAT,PCPU,WCHAN,NAME --sort=-PCPU 2>&1 | head -65; echo ===ACTIVITY===; dumpsys activity activities 2>&1 | grep -E \"mResumedActivity|topResumedActivity|de.benzac.msx|SandboxedProcess\" | head -25; echo ===CODECS===; dumpsys media.codec 2>&1 | head -100; echo ===RESOURCE===; dumpsys media.resource_manager 2>&1 | head -70; echo ===ERROR_LOG===; logcat -d -t 500 2>&1 | grep -iE \"de.benzac.msx|9298|chromium|webview|MediaCodec|OMX|VDEC|ANR|watchdog|error|exception\" | tail -100; echo ===END==='",
-  "completed_at": "2026-12-02T23:24:30.154525+00:00"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===PROCESSES===; ps -A | grep -Ei \"msx|webview|audio|media\"; echo ===AUDIO_FOCUS===; dumpsys audio | head -180; echo ===MEDIA_SESSION===; dumpsys media_session | head -140; echo ===ACTIVITY===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity|Hist #0\" | head -20'"
 }
