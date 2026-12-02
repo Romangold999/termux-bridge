@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-kernel-slab-498",
   "sequence": 498,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 35,
-  "command": "set -u\nTV=192.168.0.104:5555\nA=\"adb -s $TV\"\necho '=== SLAB SUMMARY ==='\n$A shell cat /proc/meminfo | grep -E 'Slab|SReclaimable|SUnreclaim|KernelStack|PageTables|VmallocUsed|Percpu|CmaTotal|CmaFree' || true\necho '=== SLABINFO ACCESS ==='\n$A shell sh -c 'head -3 /proc/slabinfo 2>&1; grep -E \"^(kmalloc-|skbuff|dentry|inode_cache|file_lock|task_struct|anon_vma|vm_area_struct|buffer_head|ext4|ashmem|ion|dma_buf|sg_table|binder|radix_tree|xarray)\" /proc/slabinfo 2>/dev/null | sort -k3,3nr | head -30' || true\necho '=== VMSTAT KERNEL COUNTERS ==='\n$A shell cat /proc/vmstat | grep -E '^(nr_slab_reclaimable|nr_slab_unreclaimable|nr_kernel_stack|nr_page_table_pages|nr_vmscan_write|pgscan|pgsteal|pswpin|pswpout|allocstall)' | head -50 || true\necho '=== DMESG PERMISSION CHECK ==='\n$A shell dmesg 2>&1 | tail -15 || true\n"
+  "command": "set -u\nTV=192.168.0.104:5555\nA=\"adb -s $TV\"\necho '=== SLAB SUMMARY ==='\n$A shell cat /proc/meminfo | grep -E 'Slab|SReclaimable|SUnreclaim|KernelStack|PageTables|VmallocUsed|Percpu|CmaTotal|CmaFree' || true\necho '=== SLABINFO ACCESS ==='\n$A shell sh -c 'head -3 /proc/slabinfo 2>&1; grep -E \"^(kmalloc-|skbuff|dentry|inode_cache|file_lock|task_struct|anon_vma|vm_area_struct|buffer_head|ext4|ashmem|ion|dma_buf|sg_table|binder|radix_tree|xarray)\" /proc/slabinfo 2>/dev/null | sort -k3,3nr | head -30' || true\necho '=== VMSTAT KERNEL COUNTERS ==='\n$A shell cat /proc/vmstat | grep -E '^(nr_slab_reclaimable|nr_slab_unreclaimable|nr_kernel_stack|nr_page_table_pages|nr_vmscan_write|pgscan|pgsteal|pswpin|pswpout|allocstall)' | head -50 || true\necho '=== DMESG PERMISSION CHECK ==='\n$A shell dmesg 2>&1 | tail -15 || true\n",
+  "completed_at": "2026-12-02T22:23:27.106006+00:00"
 }
