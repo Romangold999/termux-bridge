@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-zram-details-504",
-  "sequence": 504,
-  "status": "completed",
+  "id": "20261203-anoki-inspect-505",
+  "sequence": 505,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 45,
-  "command": "set +e\nadb -s 192.168.0.104:5555 shell sh -s <<'TV'\nfor f in /sys/block/zram0/disksize /sys/block/zram0/mm_stat /sys/block/zram0/comp_algorithm /sys/block/zram0/backing_dev /sys/block/zram0/initstate /sys/block/zram0/mem_limit /sys/block/zram0/max_comp_streams /sys/block/zram0/stat /sys/block/zram0/uevent; do\n echo \"--- $f\"; cat \"$f\" 2>&1\ndone\necho '=== ZRAM DIRECTORY PERMISSIONS ==='\nls -la /sys/block/zram0 2>&1\necho '=== SWAP DEVICE CAPACITY ==='\ncat /sys/class/block/zram0/size 2>&1\necho '=== PROCESS SWAP TOPS (CURRENT SNAPSHOT) ==='\ndumpsys meminfo -a 2>/dev/null | awk '/^\\*\\* MEMINFO in pid/ {h=$0} /TOTAL SWAP PSS:/ {v=$0; if (match(v, /[0-9]+$/)) {n=substr(v,RSTART,RLENGTH); if(n+0>2000) print h \"\\n\" v}}'\nTV\n",
-  "completed_at": "2026-12-02T22:36:02.663253+00:00"
+  "timeout_seconds": 60,
+  "command": "echo '=== ANOKI PACKAGES ==='; pm list packages | grep -i anoki; echo '=== ANOKI PROCESSES ==='; ps -A | grep -i '[a]noki'; echo '=== PACKAGE STATE ==='; for p in $(pm list packages | grep -i anoki | cut -d: -f2); do echo \"--- $p\"; dumpsys package \"$p\" | grep -E 'User 0:|enabled=|stopped=' | head -8; done"
 }
