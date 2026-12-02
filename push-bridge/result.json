@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-screenshot-472",
-  "sequence": 472,
+  "id": "20261202-sharp-tv-screenshot-473",
+  "sequence": 473,
   "status": "failed",
-  "started_at": "2026-12-02T20:29:21.973427+00:00",
-  "finished_at": "2026-12-02T20:29:22.036168+00:00",
+  "started_at": "2026-12-02T20:30:02.314659+00:00",
+  "finished_at": "2026-12-02T20:30:06.619892+00:00",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "bash: line 4: /tmp/sharp_tv_capture.png: No such file or directory\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/site-packages/PIL/Image.py\", line 3730, in open\n    raise UnidentifiedImageError(msg)\nPIL.UnidentifiedImageError: cannot identify image file '/data/data/com.termux/files/home/.cache/sharp_tv_capture.png'\n",
   "error": null
 }
