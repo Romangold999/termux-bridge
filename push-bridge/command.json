@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-load-cpu-527",
-  "sequence": 527,
-  "status": "completed",
+  "id": "20261202-sharp-video-freeze-528",
+  "sequence": 528,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===CPU_TOP===; top -b -n 1 2>&1 | head -55; echo ===PS_CPU_SORT===; ps -A -o PID,PPID,STAT,PRI,NI,PCY,%CPU,%MEM,RSS,WCHAN,NAME --sort=-%CPU 2>&1 | head -45; echo ===WEBVIEW_MAP_LINES===; cat /proc/9298/smaps 2>&1 | grep -E \"^[0-9a-f].*|^Rss:|^Pss:|^Private_Dirty:|^Shared_Dirty:\" | head -150; echo ===WEBVIEW_MAPS===; head -50 /proc/9298/maps 2>&1; echo ===MEMORY_PRESSURE_DUMPSYS===; dumpsys meminfo | head -65; echo ===RESOURCE_MANAGER===; dumpsys media.resource_manager 2>&1 | head -55; echo ===CPUINFO_NOW===; dumpsys cpuinfo | head -24; echo ===END==='",
-  "completed_at": "2026-12-02T23:21:41.893968+00:00"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===NOW===; date; echo ===TOP===; top -b -n 1 2>&1 | head -22; echo ===MSX_THREADS===; top -H -b -n 1 -p 9266 2>&1 | head -45; echo ===WEBVIEW_THREADS===; top -H -b -n 1 -p 9298 2>&1 | head -45; echo ===THREAD_STATES===; ps -A -T -o PID,TID,STAT,PCPU,WCHAN,NAME --sort=-PCPU 2>&1 | head -65; echo ===ACTIVITY===; dumpsys activity activities 2>&1 | grep -E \"mResumedActivity|topResumedActivity|de.benzac.msx|SandboxedProcess\" | head -25; echo ===CODECS===; dumpsys media.codec 2>&1 | head -100; echo ===RESOURCE===; dumpsys media.resource_manager 2>&1 | head -70; echo ===ERROR_LOG===; logcat -d -t 500 2>&1 | grep -iE \"de.benzac.msx|9298|chromium|webview|MediaCodec|OMX|VDEC|ANR|watchdog|error|exception\" | tail -100; echo ===END==='"
 }
