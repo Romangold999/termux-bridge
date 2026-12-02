@@ -3,8 +3,6 @@ on:
   push:
     branches:
       - push-bridge
-    paths:
-      - 'push-bridge/command.json'
 permissions:
   contents: read
   id-token: write
