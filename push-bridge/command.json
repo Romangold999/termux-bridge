@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-swap-pid-497",
   "sequence": 497,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 40,
-  "command": "set -u\nTV=192.168.0.104:5555\nA=\"adb -s $TV\"\necho '=== CURRENT TOP PROCESSES ==='\n$A shell ps -A -o PID,RSS,STAT,NAME | sort -k2,2nr | head -18\necho '=== SWAP PER MAJOR PID ==='\nfor p in 11527 11578 2837 9143 13372 3578 2375 29952 13852 13292 3486 2562; do\n echo \"--- PID $p\"\n $A shell sh -c \"grep -E '^(Name|VmRSS|VmSwap|RssAnon|RssFile|RssShmem):' /proc/$p/status 2>/dev/null\" || true\ndone\necho '=== ZRAM DEVICES ==='\n$A shell ls -l /sys/block 2>/dev/null | grep -E 'zram|ram' || true\necho '=== ZRAM STATS ==='\n$A shell sh -c 'cat /sys/block/zram0/mm_stat 2>/dev/null; cat /sys/block/zram0/disksize 2>/dev/null; cat /sys/block/zram0/comp_algorithm 2>/dev/null' || true\necho '=== SWAP DEVICE INFO ==='\n$A shell cat /proc/swaps 2>&1 || true\necho '=== MEMORY NOW ==='\n$A shell cat /proc/meminfo | grep -E 'MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached|AnonPages|Slab|SReclaimable|SUnreclaim' || true\n"
+  "command": "set -u\nTV=192.168.0.104:5555\nA=\"adb -s $TV\"\necho '=== CURRENT TOP PROCESSES ==='\n$A shell ps -A -o PID,RSS,STAT,NAME | sort -k2,2nr | head -18\necho '=== SWAP PER MAJOR PID ==='\nfor p in 11527 11578 2837 9143 13372 3578 2375 29952 13852 13292 3486 2562; do\n echo \"--- PID $p\"\n $A shell sh -c \"grep -E '^(Name|VmRSS|VmSwap|RssAnon|RssFile|RssShmem):' /proc/$p/status 2>/dev/null\" || true\ndone\necho '=== ZRAM DEVICES ==='\n$A shell ls -l /sys/block 2>/dev/null | grep -E 'zram|ram' || true\necho '=== ZRAM STATS ==='\n$A shell sh -c 'cat /sys/block/zram0/mm_stat 2>/dev/null; cat /sys/block/zram0/disksize 2>/dev/null; cat /sys/block/zram0/comp_algorithm 2>/dev/null' || true\necho '=== SWAP DEVICE INFO ==='\n$A shell cat /proc/swaps 2>&1 || true\necho '=== MEMORY NOW ==='\n$A shell cat /proc/meminfo | grep -E 'MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached|AnonPages|Slab|SReclaimable|SUnreclaim' || true\n",
+  "completed_at": "2026-12-02T22:22:48.070187+00:00"
 }
