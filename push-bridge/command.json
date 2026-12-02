@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-msx-stutter-diagnostic-493",
-  "sequence": 493,
-  "status": "completed",
+  "id": "20261203-sharp-msx-memory-triage-494",
+  "sequence": 494,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 50,
-  "command": "set -u\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nA=\"adb -s $TV\"\necho '=== TIME / FOREGROUND ==='\n$A shell date\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== MEMORY ==='\n$A shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|Cached|Dirty|Writeback'\necho '=== TOP PROCESSES ==='\n$A shell top -b -n 1 -m 18 2>/dev/null | head -26\necho '=== MEDIA / MSX PROCESSES ==='\n$A shell ps -A -o USER,PID,PPID,VSZ,RSS,STAT,NAME 2>/dev/null | grep -Ei 'mediashell|media.codec|media.swcodec|mediastation|msx|media3|exo|ivi|vpn|anoki' | head -60\necho '=== STORAGE ==='\n$A shell df -h /data /cache /sdcard 2>/dev/null\necho '=== NETWORK ==='\n$A shell dumpsys wifi | grep -Ei 'RSSI|Link speed|frequency|Supplicant state|NetworkInfo|SSID' | head -25\n$A shell dumpsys connectivity | grep -Ei 'NetworkAgentInfo|VALIDATED|INTERNET|TRANSPORT_VPN' | head -25\necho '=== MEDIA CODEC ==='\n$A shell dumpsys media.codec 2>/dev/null | grep -Ei 'decoder|omx|c2\\.|state|client|video' | head -60\necho '=== RECENT MEDIA ERRORS ==='\n$A shell logcat -d -t 500 2>/dev/null | grep -Ei 'MediaCodec|ACodec|CCodec|NuPlayer|ExoPlayer|PlaybackException|OMX|decoder|underrun|dropped frame|ANR|FATAL EXCEPTION|buffer queue' | tail -100\necho '=== THERMAL ==='\n$A shell dumpsys thermalservice 2>/dev/null | head -50\necho '=== FOREGROUND END ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true",
-  "completed_at": "2026-12-02T22:15:21.873536+00:00"
+  "timeout_seconds": 40,
+  "command": "set -u\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nA=\"adb -s $TV\"\necho '=== FOREGROUND ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== PROCESS MEMORY ==='\n$A shell dumpsys meminfo | head -100\necho '=== PROCESS DETAILS ==='\n$A shell ps -A -o USER,PID,PPID,VSZ,RSS,STAT,NAME 2>/dev/null | sort -k5,5nr | head -30\necho '=== SWAP / ZRAM ==='\n$A shell cat /proc/swaps\n$A shell cat /sys/block/zram0/mm_stat 2>/dev/null || true\necho '=== STORAGE IO ==='\n$A shell cat /proc/diskstats | grep mmcblk0 | head -5\necho '=== APP STANDBY / CACHED ==='\n$A shell dumpsys activity processes | grep -Ei 'ProcessRecord|curProcState|oomAdj|de.benzac.msx|sandboxed_process|mediashell|launcher|play.google|googlequicksearch|anoki' | head -100\necho '=== FOREGROUND END ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true"
 }
