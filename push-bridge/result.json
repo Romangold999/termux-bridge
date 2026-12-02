@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-sharp-reboot-512",
-  "sequence": 512,
+  "id": "20261203-sharp-postreboot-check-513",
+  "sequence": 513,
   "status": "completed",
-  "started_at": "2026-12-02T22:49:54.108060+00:00",
-  "finished_at": "2026-12-02T22:49:58.554006+00:00",
+  "started_at": "2026-12-02T22:50:33.199731+00:00",
+  "finished_at": "2026-12-02T22:50:56.020632+00:00",
   "exit_code": 0,
-  "stdout": "=== REBOOTING SHARP TV ===\n",
+  "stdout": "=== WAIT FOR SHARP AFTER REBOOT ===\nADB_WAIT_EXIT=0\n=== BOOT UPTIME ===\n 01:50:56 up 0 min,  0 users,  load average: 32.28, 7.67, 2.54\n=== RAM AND ZRAM ===\nMemTotal:        1381984 kB\nMemFree:          150368 kB\nMemAvailable:     576804 kB\nSwapCached:         1088 kB\nSwapTotal:        511996 kB\nSwapFree:         499580 kB\n=== ANOKI / VPN / MSX ===\nu0_a70         4076   2357 1210292  64088 0                   0 S tv.anoki.acr.controller\n",
   "stderr": "",
   "error": null
 }
