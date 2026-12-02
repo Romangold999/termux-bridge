@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261202-sharp-tv-diagnostics-451",
   "sequence": 451,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set +e\nTV=192.168.0.104:5555\necho '=== HIGH CPU PROCESS IDENTIFICATION ==='\nadb -s \"$TV\" shell 'pm path de.benzac.msx; dumpsys package de.benzac.msx | grep -iE \"versionName|versionCode|application-label|firstInstallTime|lastUpdateTime\" | head -15; dumpsys activity processes | grep -A8 -B3 \"de.benzac.msx\" | head -50'\necho '=== PROCESS MEMORY ==='\nadb -s \"$TV\" shell 'dumpsys meminfo 26417 | head -45; dumpsys meminfo 26457 | head -45'\necho '=== TOP SECOND SAMPLE ==='\nadb -s \"$TV\" shell 'top -b -n 2 -d 1 2>/dev/null | tail -25'\necho '=== RECENT SYSTEM ERRORS ==='\nadb -s \"$TV\" logcat -d -t 1800 2>/dev/null | grep -iE 'FATAL EXCEPTION|ANR in |am_anr|am_crash|lowmemorykiller|lmkd|Watchdog|OutOfMemoryError' | tail -80\necho '=== INSTALLED USER APPS ==='\nadb -s \"$TV\" shell 'pm list packages -3'\necho '=== DISK STATUS ==='\nadb -s \"$TV\" shell 'dumpsys diskstats 2>/dev/null | head -50; df -h /data'\necho '=== END ==='",
-  "dispatch_retry": 1
+  "dispatch_retry": 1,
+  "completed_at": "2026-12-02T19:23:37.294114+00:00"
 }
