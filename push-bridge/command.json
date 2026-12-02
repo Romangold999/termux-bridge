@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-tv-diagnostics-452",
   "sequence": 452,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\nTV=192.168.0.104:5555\necho '=== APP LABEL AND INSTALL SOURCE ==='\nadb -s \"$TV\" shell 'pm list packages -3 -i | grep -F de.benzac.msx; dumpsys package de.benzac.msx | grep -iE \"applicationInfo|labelRes|nonLocalizedLabel|installerPackageName|initiatingPackageName|originatingPackageName|versionName|firstInstallTime|lastUpdateTime\" | head -35; cmd package resolve-activity --brief de.benzac.msx'\necho '=== PACKAGE DUMP HEADER ==='\nadb -s \"$TV\" shell 'dumpsys package de.benzac.msx | head -100'\necho '=== CURRENT FOREGROUND APP ==='\nadb -s \"$TV\" shell 'dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity|Resumed:\" | tail -10'\necho '=== FRESH CPU SAMPLES ==='\nadb -s \"$TV\" shell 'top -b -n 3 -d 2 2>/dev/null | grep -E \"de.benzac.msx|webview:sandboxed|Tasks:|CPU:\" | tail -35'\necho '=== APP DATA SIZE ==='\nadb -s \"$TV\" shell 'du -sh /data/user/0/de.benzac.msx /data/user/0/com.google.android.webview 2>/dev/null'\necho '=== END ==='"
+  "command": "set +e\nTV=192.168.0.104:5555\necho '=== APP LABEL AND INSTALL SOURCE ==='\nadb -s \"$TV\" shell 'pm list packages -3 -i | grep -F de.benzac.msx; dumpsys package de.benzac.msx | grep -iE \"applicationInfo|labelRes|nonLocalizedLabel|installerPackageName|initiatingPackageName|originatingPackageName|versionName|firstInstallTime|lastUpdateTime\" | head -35; cmd package resolve-activity --brief de.benzac.msx'\necho '=== PACKAGE DUMP HEADER ==='\nadb -s \"$TV\" shell 'dumpsys package de.benzac.msx | head -100'\necho '=== CURRENT FOREGROUND APP ==='\nadb -s \"$TV\" shell 'dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity|Resumed:\" | tail -10'\necho '=== FRESH CPU SAMPLES ==='\nadb -s \"$TV\" shell 'top -b -n 3 -d 2 2>/dev/null | grep -E \"de.benzac.msx|webview:sandboxed|Tasks:|CPU:\" | tail -35'\necho '=== APP DATA SIZE ==='\nadb -s \"$TV\" shell 'du -sh /data/user/0/de.benzac.msx /data/user/0/com.google.android.webview 2>/dev/null'\necho '=== END ==='",
+  "completed_at": "2026-12-02T19:28:20.394883+00:00"
 }
