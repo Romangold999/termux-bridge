@@ -7,5 +7,5 @@
   "approval": "not_required",
   "timeout_seconds": 60,
   "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== SAFETY CHECK BEFORE ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\necho '=== STOP ONLY CACHED BACKGROUND APPS (NO DATA/CACHE DELETION) ==='\nadb -s \"$TV\" shell am kill com.google.android.katniss 2>&1\nadb -s \"$TV\" shell am kill com.android.vending 2>&1\necho '=== WAIT ==='\nsleep 3\necho '=== FOREGROUND AFTER ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\necho '=== MEMORY AFTER ==='\nadb -s \"$TV\" shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree'\necho '=== TOP APP PROCESSES AFTER ==='\nadb -s \"$TV\" shell dumpsys meminfo | grep -E '^[[:space:]]*[0-9,]+K: (ru\\.ivi|ru\\.romgold|llc\\.itdev|com\\.google\\.android\\.apps\\.mediashell|com\\.google\\.android\\.gms|com\\.android\\.vending|com\\.google\\.android\\.katniss)' | head -20\necho '=== END ==='",
-  "dispatch_retry": 1
+  "dispatch_retry": 2
 }
