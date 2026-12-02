@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-disable-anoki-autostart-521",
   "sequence": 521,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===DISABLE_ANOKI_BOOT_RECEIVER===; pm disable-user --user 0 tv.anoki.acr.controller/.ACRControllerBootReceiver; echo ===VERIFY_COMPONENT===; dumpsys package tv.anoki.acr.controller 2>&1 | grep -A5 -B3 -E \"ACRControllerBootReceiver|disabledComponents\"; echo ===VERIFY_PACKAGE_STATE===; pm list packages -d | grep -F tv.anoki.acr.controller || true; echo ===VERIFY_APP_PROCESS===; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -F tv.anoki.acr.controller || echo NO_ANOKI_PROCESS'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===DISABLE_ANOKI_BOOT_RECEIVER===; pm disable-user --user 0 tv.anoki.acr.controller/.ACRControllerBootReceiver; echo ===VERIFY_COMPONENT===; dumpsys package tv.anoki.acr.controller 2>&1 | grep -A5 -B3 -E \"ACRControllerBootReceiver|disabledComponents\"; echo ===VERIFY_PACKAGE_STATE===; pm list packages -d | grep -F tv.anoki.acr.controller || true; echo ===VERIFY_APP_PROCESS===; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -F tv.anoki.acr.controller || echo NO_ANOKI_PROCESS'",
+  "completed_at": "2026-12-02T23:01:06.362485+00:00"
 }
