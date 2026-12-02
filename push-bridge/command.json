@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-live-check-514",
-  "sequence": 514,
-  "status": "completed",
+  "id": "20261203-sharp-process-vpn-check-515",
+  "sequence": 515,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "echo '=== ADB ==='; timeout 25 adb -s 192.168.0.104:5555 wait-for-device; rc=$?; echo ADB_WAIT_EXIT=$rc; if [ \"$rc\" -ne 0 ]; then exit 2; fi; echo '=== TIME / UPTIME ==='; adb -s 192.168.0.104:5555 shell 'date; uptime'; echo '=== RAM / ZRAM ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== TARGET PROCESSES ==='; adb -s 192.168.0.104:5555 shell 'ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -iE \"[a]noki|[a]cr.controller|[b]yedpi|[m]sx|[d]e.benzac|[v]pn\" || true'; echo '=== VPN STATE ==='; adb -s 192.168.0.104:5555 shell 'dumpsys connectivity | grep -iE \"VPN|TRANSPORT_VPN|VpnConfig|tun[0-9]\" | head -35; echo ---INTERFACES---; ip -brief addr 2>/dev/null | grep -iE \"tun|ppp|wg|tap\" || true'; echo '=== MSX PACKAGE ==='; adb -s 192.168.0.104:5555 shell 'pm list packages | grep -iE \"benzac|mediastation|msx\" || true'; echo '=== ANOKI PACKAGE / BOOT RECEIVERS ==='; adb -s 192.168.0.104:5555 shell 'dumpsys package tv.anoki.acr.controller | grep -iE \"User 0:|enabled=|stopped=|BOOT_COMPLETED|LOCKED_BOOT_COMPLETED|receiver\" | head -45'",
-  "completed_at": "2026-12-02T22:52:41.919126+00:00"
+  "command": "echo '=== TOP CPU ==='; adb -s 192.168.0.104:5555 shell 'top -b -n 1 -m 18 2>/dev/null | head -28'; echo '=== TOP RSS ==='; adb -s 192.168.0.104:5555 shell 'ps -A -o USER,PID,PPID,STAT,RSS,NAME | sort -nr -k5 | head -20'; echo '=== ZRAM DETAILS ==='; adb -s 192.168.0.104:5555 shell 'cat /proc/swaps; cat /sys/block/zram0/mm_stat 2>/dev/null; cat /proc/pressure/memory 2>/dev/null'; echo '=== VPN SERVICE ==='; adb -s 192.168.0.104:5555 shell 'dumpsys vpn 2>&1 | head -90; echo ---VPN PACKAGES---; pm list packages | grep -iE \"vpn|wireguard|openvpn|byedpi|v2ray|clash|sing|proxy|tun\" || true'; echo '=== NETWORK ROUTES ==='; adb -s 192.168.0.104:5555 shell 'ip route; ip -6 route | head -15'"
 }
