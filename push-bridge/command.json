@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-ram-watch-524",
   "sequence": 524,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===DEVICE_AND_FOREGROUND===; date; uptime; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -3; echo ===SAMPLES===; for n in 1 2 3 4 5 6 7 8; do echo ---SAMPLE_$n---; date +%T; grep -E \"MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapCached|SwapTotal|SwapFree\" /proc/meminfo; echo TOP_RSS; ps -A -o PID,RSS,NAME --sort=-RSS | head -13; echo LOAD; cat /proc/loadavg; sleep 12; done; echo ===FINAL_CPU===; dumpsys cpuinfo | head -18'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===DEVICE_AND_FOREGROUND===; date; uptime; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -3; echo ===SAMPLES===; for n in 1 2 3 4 5 6 7 8; do echo ---SAMPLE_$n---; date +%T; grep -E \"MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapCached|SwapTotal|SwapFree\" /proc/meminfo; echo TOP_RSS; ps -A -o PID,RSS,NAME --sort=-RSS | head -13; echo LOAD; cat /proc/loadavg; sleep 12; done; echo ===FINAL_CPU===; dumpsys cpuinfo | head -18'",
+  "completed_at": "2026-12-02T23:15:40.317912+00:00"
 }
