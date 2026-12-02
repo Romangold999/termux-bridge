@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-sharp-kinopoisk-inspect-516",
-  "sequence": 516,
-  "status": "completed",
-  "started_at": "2026-12-02T22:56:31.545102+00:00",
-  "finished_at": "2026-12-02T22:56:32.389431+00:00",
-  "exit_code": 0,
-  "stdout": "package:/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==/base.apk=ru.kinopoisk.tv uid:10106\npackage:/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==/base.apk\npackage:/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==/split_config.armeabi_v7a.apk\npackage:/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==/split_config.ru.apk\npackage:/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==/split_config.xhdpi.apk\n      android.intent.action.BOOT_COMPLETED:\n          Action: \"android.intent.action.BOOT_COMPLETED\"\n          Action: \"android.intent.action.BOOT_COMPLETED\"\n  Package [ru.kinopoisk.tv] (28458aa):\n    userId=10106\n    codePath=/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==\n    resourcePath=/data/app/~~LRe8IT05sMgQB21srf5f_Q==/ru.kinopoisk.tv-69yWYpBmAbdSctooY0yVvQ==\n    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]\n    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE HAS_DOMAIN_URLS PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]\n    firstInstallTime=2024-05-14 23:58:41\n    lastUpdateTime=2026-11-30 06:50:16\n    installerPackageName=com.android.vending\n    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]\n      android.permission.RECEIVE_BOOT_COMPLETED\n      android.permission.RECEIVE_BOOT_COMPLETED: granted=true\n    User 0: ceDataInode=8068 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false\n        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|AUTO_REVOKED]\nu0_a106        6634   2357 S      90404 ru.kinopoisk.tv\n",
+  "id": "20261203-sharp-remove-kinopoisk-517",
+  "sequence": 517,
+  "status": "failed",
+  "started_at": "2026-12-02T22:56:55.295097+00:00",
+  "finished_at": "2026-12-02T22:56:58.150528+00:00",
+  "exit_code": 1,
+  "stdout": "Success\n---VERIFY_PACKAGE---\nPACKAGE_NOT_INSTALLED_FOR_USER_0\n---VERIFY_PROCESS---\nNO_KINOPOISK_PROCESS\n---VERIFY_PATH---\n",
   "stderr": "",
   "error": null
 }
