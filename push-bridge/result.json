@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-saturation-74-484",
-  "sequence": 484,
+  "id": "20261202-sharp-tv-brightness-read-485",
+  "sequence": 485,
   "status": "completed",
-  "started_at": "2026-12-02T20:55:51.279605+00:00",
-  "finished_at": "2026-12-02T20:55:53.302144+00:00",
+  "started_at": "2026-12-02T20:59:11.869410+00:00",
+  "finished_at": "2026-12-02T20:59:13.156163+00:00",
   "exit_code": 0,
-  "stdout": "SATURATION=74\nLOCAL_CONTRAST=1\nFOREGROUND_BEFORE:    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
+  "stdout": "picture_backlight=94\npicture_brightness=61\npicture_contrast=67\npicture_saturation=74\npicture_sharpness=12\ntv_picture_video_local_contrast_control=1\ntv_picture_video_adaptive_luma_control=1\nFOREGROUND:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
   "stderr": "",
   "error": null
 }
