@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-sharp-remove-kinopoisk-517",
-  "sequence": 517,
-  "status": "failed",
-  "started_at": "2026-12-02T22:56:55.295097+00:00",
-  "finished_at": "2026-12-02T22:56:58.150528+00:00",
-  "exit_code": 1,
-  "stdout": "Success\n---VERIFY_PACKAGE---\nPACKAGE_NOT_INSTALLED_FOR_USER_0\n---VERIFY_PROCESS---\nNO_KINOPOISK_PROCESS\n---VERIFY_PATH---\n",
+  "id": "20261203-sharp-kinopoisk-verify-518",
+  "sequence": 518,
+  "status": "completed",
+  "started_at": "2026-12-02T22:57:30.323602+00:00",
+  "finished_at": "2026-12-02T22:57:30.776663+00:00",
+  "exit_code": 0,
+  "stdout": "PACKAGE_CHECK\nABSENT\nPROCESS_CHECK\nNO_PROCESS\nUSER_PACKAGE_STATE\n  Unable to find package: ru.kinopoisk.tv\n  Unable to find package: ru.kinopoisk.tv\n",
   "stderr": "",
   "error": null
 }
