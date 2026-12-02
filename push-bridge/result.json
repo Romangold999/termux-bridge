@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-local-contrast-on-483",
-  "sequence": 483,
+  "id": "20261202-sharp-tv-saturation-74-484",
+  "sequence": 484,
   "status": "completed",
-  "started_at": "2026-12-02T20:53:34.404704+00:00",
-  "finished_at": "2026-12-02T20:53:36.281821+00:00",
+  "started_at": "2026-12-02T20:55:51.279605+00:00",
+  "finished_at": "2026-12-02T20:55:53.302144+00:00",
   "exit_code": 0,
-  "stdout": "BEFORE:    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nLOCAL_CONTRAST=1\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
+  "stdout": "SATURATION=74\nLOCAL_CONTRAST=1\nFOREGROUND_BEFORE:    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
   "stderr": "",
   "error": null
 }
