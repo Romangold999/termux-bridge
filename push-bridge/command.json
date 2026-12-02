@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "20261202-sharp-deep-resource-audit-463",
-  "sequence": 463,
-  "status": "completed",
+  "id": "20261202-sharp-codec-swap-audit-464",
+  "sequence": 464,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== THIRD-PARTY PACKAGES ==='\nadb -s \"$TV\" shell pm list packages -3 -f\necho '=== DISABLED PACKAGES ==='\nadb -s \"$TV\" shell pm list packages -d\necho '=== RUNNING APP PROCESSES ==='\nadb -s \"$TV\" shell dumpsys activity processes | grep -E 'ProcessRecord\\{|oom_adj=|curProcState=' | head -100\necho '=== TOP MEMORY ==='\nadb -s \"$TV\" shell dumpsys meminfo | head -90\necho '=== BOOT / UPTIME ==='\nadb -s \"$TV\" shell cat /proc/uptime\necho '=== WIFI LINK ==='\nadb -s \"$TV\" shell dumpsys wifi | grep -E 'SSID:|RSSI:|Link speed:|Frequency:' | head -12\necho '=== END ==='",
-  "dispatch_retry": 1,
-  "completed_at": "2026-12-02T19:52:12.153541+00:00"
+  "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== FOREGROUND / PLAYBACK ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -5\nadb -s \"$TV\" shell dumpsys media_session | grep -E -i 'package=|state=|playing|position|duration|metadata|title=' | head -45\necho '=== MEMORY / SWAP ==='\nadb -s \"$TV\" shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached|Active\\(|Inactive\\(|Dirty|Writeback|SReclaimable|SUnreclaim'\necho '=== VM PRESSURE COUNTERS ==='\nadb -s \"$TV\" shell cat /proc/vmstat | grep -E '^(pswpin|pswpout|pgmajfault|allocstall|pgscan|pgsteal|workingset_refault)' | head -35\necho '=== MEDIA CODEC DUMP ==='\nadb -s \"$TV\" shell dumpsys media.codec 2>&1 | grep -E -i -C 3 'ru.ivi|decoder|encoder|OMX\\.|c2\\.|state|component|mime|video/|audio/' | head -180\necho '=== MEDIA METRICS ==='\nadb -s \"$TV\" shell dumpsys media.metrics 2>&1 | tail -100\necho '=== RECENT MEDIA / MEMORY ERRORS ==='\nadb -s \"$TV\" logcat -d -t 1600 2>/dev/null | grep -Ei 'Codec2|OMX|ACodec|MediaCodec|CCodec|decoder|underrun|buffering|dropped frame|frame drop|lmkd|lowmemory|kswapd|I/O error' | tail -100\necho '=== CPU SNAPSHOTS ==='\nfor i in 1 2 3; do adb -s \"$TV\" shell top -b -n 1 2>/dev/null | head -18; sleep 2; done\necho '=== END ==='"
 }
