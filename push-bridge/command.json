@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-tv-sharpness-14-490",
   "sequence": 490,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 45,
-  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nadb -s \"$TV\" get-state >/dev/null\nprintf 'FOREGROUND_BEFORE:\\n'; adb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -1 || true\nadb -s \"$TV\" shell settings put global picture_sharpness 14\nsleep 1\nprintf 'SHARPNESS='; adb -s \"$TV\" shell settings get global picture_sharpness | tr -d '\\r'\nprintf 'CONTRAST='; adb -s \"$TV\" shell settings get global picture_contrast | tr -d '\\r'\nprintf 'FOREGROUND_AFTER:\\n'; adb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -1 || true"
+  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nadb -s \"$TV\" get-state >/dev/null\nprintf 'FOREGROUND_BEFORE:\\n'; adb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -1 || true\nadb -s \"$TV\" shell settings put global picture_sharpness 14\nsleep 1\nprintf 'SHARPNESS='; adb -s \"$TV\" shell settings get global picture_sharpness | tr -d '\\r'\nprintf 'CONTRAST='; adb -s \"$TV\" shell settings get global picture_contrast | tr -d '\\r'\nprintf 'FOREGROUND_AFTER:\\n'; adb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -1 || true",
+  "completed_at": "2026-12-02T21:12:40.001105+00:00"
 }
