@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261202-sharp-tv-optimization-audit-455",
   "sequence": 455,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set +e\nTV=192.168.0.104:5555\necho '=== DEVICE MEMORY ==='\nadb -s \"$TV\" shell 'cat /proc/meminfo | head -15; echo ---; dumpsys meminfo | head -35'\necho '=== STORAGE PARTITIONS ==='\nadb -s \"$TV\" shell 'df -h'\necho '=== PACKAGE STORAGE REPORT ==='\nadb -s \"$TV\" shell 'dumpsys diskstats 2>/dev/null | grep -iE \"App Size|App Data|App Cache|Package|External|Downloads|Photos|Videos|System\" | head -80'\necho '=== USER INSTALLED APPS ==='\nadb -s \"$TV\" shell 'pm list packages -3 -i'\necho '=== APP STANDBY AND BACKGROUND RESTRICTIONS ==='\nadb -s \"$TV\" shell 'am get-standby-bucket ru.ivi.client; am get-standby-bucket de.benzac.msx; dumpsys deviceidle | grep -iE \"mState=|mLightState=|mEnabled=\" | head -10'\necho '=== WIFI SAVED NETWORK DETAIL ==='\nadb -s \"$TV\" shell 'cmd wifi status 2>&1 | head -40; dumpsys wifi | grep -iE \"SSID:|BSSID:|frequency:|mWifiInfo|WifiConfiguration|TP-Link_5B0C_5G\" | head -45'\necho '=== BACKGROUND CPU TOP ==='\nadb -s \"$TV\" shell 'top -b -n 3 -d 2 2>/dev/null | head -45'\necho '=== APP VERSIONS ==='\nadb -s \"$TV\" shell 'dumpsys package ru.ivi.client | grep -E \"versionName=|versionCode=|firstInstallTime|lastUpdateTime\"; dumpsys package de.benzac.msx | grep -E \"versionName=|versionCode=|firstInstallTime|lastUpdateTime\"'\necho '=== END ==='",
-  "dispatch_retry": 1
+  "dispatch_retry": 1,
+  "completed_at": "2026-12-02T19:36:39.122093+00:00"
 }
