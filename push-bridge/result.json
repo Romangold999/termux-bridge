@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-anoki-check-507",
-  "sequence": 507,
+  "id": "20261203-sharp-anoki-check-508",
+  "sequence": 508,
   "status": "completed",
-  "started_at": "2026-12-02T22:40:44.157834+00:00",
-  "finished_at": "2026-12-02T22:40:44.320964+00:00",
+  "started_at": "2026-12-02T22:41:17.977881+00:00",
+  "finished_at": "2026-12-02T22:41:29.107700+00:00",
   "exit_code": 0,
-  "stdout": "=== TIME ===\nThu Dec  3 01:40:44 MSK 2026\n=== ANOKI PACKAGES ===\npackage:com.arlosoft.macrodroid.connectivityhelper\npackage:com.arlosoft.macrodroid\n=== ANOKI PROCESSES ===\n=== SWAP ===\nMemAvailable:    5371716 kB\nSwapCached:        12192 kB\nSwapTotal:       6624248 kB\nSwapFree:        2883132 kB\n=== SWAP PSS ANOKI/WEBVIEW/MSX ===\n",
+  "stdout": "=== ADB TARGET ===\nList of devices attached\n192.168.0.104:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n=== TV ANOKI PACKAGES ===\npackage:tv.anoki.acr.controller\n=== TV ANOKI PROCESSES ===\nu0_a70        13852   2375 3316768      0 0                   0 S tv.anoki.acr.controller\n=== TV SWAP ===\nMemAvailable:      68872 kB\nSwapCached:         5840 kB\nSwapTotal:        511996 kB\nSwapFree:           4444 kB\n=== TV SWAP PSS ===\n \n           TOTAL PSS:   301266            TOTAL RSS:   182256       TOTAL SWAP PSS:   134118\n \n--\n \n           TOTAL PSS:    20401            TOTAL RSS:    18936       TOTAL SWAP PSS:    11433\n \n--\n \n           TOTAL PSS:    20127            TOTAL RSS:    11312       TOTAL SWAP PSS:    17376\n \n--\n \n           TOTAL PSS:     8854            TOTAL RSS:     8532       TOTAL SWAP PSS:     8190\n \n--\n \n           TOTAL PSS:    11221            TOTAL RSS:    13412       TOTAL SWAP PSS:     6403\n \n--\n \n           TOTAL PSS:   109086            TOTAL RSS:   117728       TOTAL SWAP PSS:     9234\n \n--\n \n           TOTAL PSS:    16715            TOTAL RSS:     8720       TOTAL SWAP PSS:    15930\n \n--\n \n           TOTAL PSS:     4527            TOTAL RSS:     7908       TOTAL SWAP PSS:     4061\n \n--\n \n           TOTAL PSS:     7633            TOTAL RSS:     8212       TOTAL SWAP PSS:     7063\n \n--\n \n           TOTAL PSS:     7499            TOTAL RSS:     8680       TOTAL SWAP PSS:     6849\n \n--\n \n           TOTAL PSS:     4293            TOTAL RSS:     7792       TOTAL SWAP PSS:     3853\n \n--\n \n           TOTAL PSS:     4994            TOTAL RSS:     8144       TOTAL SWAP PSS:     4496\n \n--\n \n           TOTAL PSS:     5557            TOTAL RSS:     7848       TOTAL SWAP PSS:     5086\n \n--\n\n** MEMINFO in pid 13852 [tv.anoki.acr.controller] **\n                   Pss      Pss   Shared  Private   Shared  Private  SwapPss      Rss     Heap     Heap     Heap\n--\n \n           TOTAL PSS:    60221            TOTAL RSS:    16220       TOTAL SWAP PSS:    51368\n \n--\n \n           TOTAL PSS:     6481            TOTAL RSS:     8912       TOTAL SWAP PSS:     5471\n \n--\n \n           TOTAL PSS:     4812            TOTAL RSS:     8660       TOTAL SWAP PSS:     3932\n \n--\n \n           TOTAL PSS:     8490            TOTAL RSS:     9964       TOTAL SWAP PSS:     6652\n \n--\n \n           TOTAL PSS:     5153            TOTAL RSS:     8124       TOTAL SWAP PSS:     4328\n \n--\n \n           TOTAL PSS:    15285            TOTAL RSS:    11872       TOTAL SWAP PSS:    11219\n \n",
   "stderr": "",
   "error": null
 }
