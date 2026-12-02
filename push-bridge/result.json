@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-screenshot-473",
-  "sequence": 473,
-  "status": "failed",
-  "started_at": "2026-12-02T20:30:02.314659+00:00",
-  "finished_at": "2026-12-02T20:30:06.619892+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/site-packages/PIL/Image.py\", line 3730, in open\n    raise UnidentifiedImageError(msg)\nPIL.UnidentifiedImageError: cannot identify image file '/data/data/com.termux/files/home/.cache/sharp_tv_capture.png'\n",
+  "id": "20261202-sharp-tv-capture-diagnose-474",
+  "sequence": 474,
+  "status": "completed",
+  "started_at": "2026-12-02T20:30:39.008571+00:00",
+  "finished_at": "2026-12-02T20:30:44.412482+00:00",
+  "exit_code": 0,
+  "stdout": "=== ADB ===\nList of devices attached\n192.168.0.104:5555     device product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\nalready connected to 192.168.0.104:5555\n=== CAPTURE ===\nexit=0 size=2047688\n/data/data/com.termux/files/home/.cache/sharp_tv_capture.png: data\n 49 6e 69 74 20 77 72 61 70 70 65 72 20 73 79 73\n 20 6d 75 74 65 78 20 73 75 63 63 65 73 73 66 75\n=== FOREGROUND ===\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\n",
+  "stderr": "",
   "error": null
 }
