@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-kinopoisk-inspect-516",
-  "sequence": 516,
-  "status": "completed",
+  "id": "20261203-sharp-remove-kinopoisk-517",
+  "sequence": 517,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'pm list packages -f -U | grep -i kinopoisk; pm path ru.kinopoisk.tv; dumpsys package ru.kinopoisk.tv | grep -iE \"Package \\\\[|codePath=|resourcePath=|flags=|privateFlags=|userId=|enabled=|stopped=|installed=|hidden=|suspended=|installerPackageName|firstInstallTime|lastUpdateTime|BOOT_COMPLETED\" | head -80; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -i kinopoisk'",
-  "completed_at": "2026-12-02T22:56:32.389431+00:00"
+  "command": "adb -s 192.168.0.104:5555 shell 'am force-stop ru.kinopoisk.tv; pm uninstall --user 0 ru.kinopoisk.tv; echo ---VERIFY_PACKAGE---; pm list packages -U | grep -i kinopoisk || echo PACKAGE_NOT_INSTALLED_FOR_USER_0; echo ---VERIFY_PROCESS---; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -i kinopoisk || echo NO_KINOPOISK_PROCESS; echo ---VERIFY_PATH---; pm path ru.kinopoisk.tv 2>&1'"
 }
