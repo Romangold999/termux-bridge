@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-memory-source-526",
-  "sequence": 526,
-  "status": "completed",
+  "id": "20261203-sharp-load-cpu-527",
+  "sequence": 527,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===TIME_LOAD===; date; cat /proc/loadavg; echo ===WEBVIEW_MAPS_SUMMARY===; cat /proc/9298/smaps 2>&1 | awk \"/^[0-9a-f]+-[0-9a-f]+/ {n++; split(\\\\$0,a,\\\\\\\" \\\\\\\"); name=a[6]; if(name==\\\\\\\"\\\\\\\") name=\\\\\\\"[anon]\\\\\\\"; count[name]++;} /^[Rr]ss:/ {rss+=\\\\$2} /^Pss:/ {pss+=\\\\$2} /^Private_Dirty:/ {pd+=\\\\$2} /^Shared_Dirty:/ {sd+=\\\\$2} END {printf \\\\\\\"maps=%d total_rss=%dKiB pss=%dKiB private_dirty=%dKiB shared_dirty=%dKiB\\\\\\\\n\\\\\\\",n,rss,pss,pd,sd; for(k in count) printf \\\\\\\"%6d %s\\\\\\\\n\\\\\\\",count[k],k}\" 2>&1 | head -80; echo ===FD_TYPES===; ls -l /proc/9298/fd 2>&1 | head -100; echo ===THREADS===; for t in /proc/9298/task/*; do tid=${t##*/}; printf \"%s \" \"$tid\"; cat \"$t/comm\" 2>/dev/null | tr \"\\\\n\" \" \"; printf \" wchan=\"; cat \"$t/wchan\" 2>/dev/null; done | head -80; echo ===WEBVIEW_IO===; cat /proc/9298/io 2>&1; echo ===PRESSURE===; for p in cpu memory io; do echo ---$p---; cat /proc/pressure/$p 2>&1; done; echo ===TASKS_UNINTERRUPTIBLE===; ps -A -o PID,PPID,STAT,WCHAN:32,NAME | awk \"$3 ~ /D/ {print}\" | head -80; echo ===MEDIA_SERVICES===; for s in media.resource_manager media.metrics media.extractor media.player media.audio_flinger; do echo ---$s---; dumpsys $s 2>&1 | head -45; done; echo ===CODEC_PROCESSES===; ps -A -o PID,PPID,STAT,RSS,NAME | grep -Ei \"codec|omx|c2|media\" | head -100; echo ===END==='",
-  "completed_at": "2026-12-02T23:20:51.844094+00:00"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===CPU_TOP===; top -b -n 1 2>&1 | head -55; echo ===PS_CPU_SORT===; ps -A -o PID,PPID,STAT,PRI,NI,PCY,%CPU,%MEM,RSS,WCHAN,NAME --sort=-%CPU 2>&1 | head -45; echo ===WEBVIEW_MAP_LINES===; cat /proc/9298/smaps 2>&1 | grep -E \"^[0-9a-f].*|^Rss:|^Pss:|^Private_Dirty:|^Shared_Dirty:\" | head -150; echo ===WEBVIEW_MAPS===; head -50 /proc/9298/maps 2>&1; echo ===MEMORY_PRESSURE_DUMPSYS===; dumpsys meminfo | head -65; echo ===RESOURCE_MANAGER===; dumpsys media.resource_manager 2>&1 | head -55; echo ===CPUINFO_NOW===; dumpsys cpuinfo | head -24; echo ===END==='"
 }
