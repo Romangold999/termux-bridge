@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-screenshot-472",
-  "sequence": 472,
-  "status": "failed",
+  "id": "20261202-sharp-tv-screenshot-473",
+  "sequence": 473,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nadb -s \"$TV\" exec-out screencap -p > /tmp/sharp_tv_capture.png\npython - <<'PY'\nfrom PIL import Image\nimport base64,io\nim=Image.open('/tmp/sharp_tv_capture.png').convert('RGB')\nim.thumbnail((960,540))\nb=io.BytesIO(); im.save(b,format='JPEG',quality=55,optimize=True)\nprint('SCREENSHOT_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\nprint('SCREENSHOT_INFO=%dx%d bytes=%d' % (im.width,im.height,len(b.getvalue())))\nPY\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2",
-  "completed_at": "2026-12-02T20:29:22.036168+00:00"
+  "command": "set -e\nTV=192.168.0.104:5555\nmkdir -p \"$HOME/.cache\"\nadb connect \"$TV\" >/dev/null 2>&1 || true\nadb -s \"$TV\" exec-out screencap -p > \"$HOME/.cache/sharp_tv_capture.png\"\npython - <<'PY'\nfrom PIL import Image\nimport base64,io,os\np=os.path.expanduser('~/.cache/sharp_tv_capture.png')\nim=Image.open(p).convert('RGB')\nim.thumbnail((960,540))\nb=io.BytesIO(); im.save(b,format='JPEG',quality=48,optimize=True)\nprint('SCREENSHOT_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\nprint('SCREENSHOT_INFO=%dx%d bytes=%d' % (im.width,im.height,len(b.getvalue())))\nPY\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2"
 }
