@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-anoki-check-507",
   "sequence": 507,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '=== TIME ==='; date; echo '=== ANOKI PACKAGES ==='; pm list packages -u | grep -iE 'anoki|acr' || true; echo '=== ANOKI PROCESSES ==='; ps -A | grep -iE '[a]noki|[a]cr.controller' || true; echo '=== SWAP ==='; grep -E '^(MemAvailable|SwapTotal|SwapFree|SwapCached):' /proc/meminfo; echo '=== SWAP PSS ANOKI/WEBVIEW/MSX ==='; dumpsys meminfo -a 2>/dev/null | awk '/^\\*\\* MEMINFO/{p=$0} /TOTAL SWAP PSS/{if (p ~ /anoki|webview|msx|mediashell/i) print p \"\\n\" $0}'"
+  "command": "echo '=== TIME ==='; date; echo '=== ANOKI PACKAGES ==='; pm list packages -u | grep -iE 'anoki|acr' || true; echo '=== ANOKI PROCESSES ==='; ps -A | grep -iE '[a]noki|[a]cr.controller' || true; echo '=== SWAP ==='; grep -E '^(MemAvailable|SwapTotal|SwapFree|SwapCached):' /proc/meminfo; echo '=== SWAP PSS ANOKI/WEBVIEW/MSX ==='; dumpsys meminfo -a 2>/dev/null | awk '/^\\*\\* MEMINFO/{p=$0} /TOTAL SWAP PSS/{if (p ~ /anoki|webview|msx|mediashell/i) print p \"\\n\" $0}'",
+  "completed_at": "2026-12-02T22:40:44.320964+00:00"
 }
