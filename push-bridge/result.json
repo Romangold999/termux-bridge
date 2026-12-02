@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-restore-baseline-480",
-  "sequence": 480,
+  "id": "20261202-sharp-tv-capture-diagnostic-481",
+  "sequence": 481,
   "status": "completed",
-  "started_at": "2026-12-02T20:45:44.160275+00:00",
-  "finished_at": "2026-12-02T20:45:46.593304+00:00",
+  "started_at": "2026-12-02T20:47:12.412124+00:00",
+  "finished_at": "2026-12-02T20:47:17.725325+00:00",
   "exit_code": 0,
-  "stdout": "CONNECTED:\n192.168.0.104:5555\tdevice\nRESTORED_VALUES:\npicture_saturation=70\npicture_sharpness=12\npicture_contrast=67\ntv_picture_video_local_contrast_control=0\ntv_picture_video_adaptive_luma_control=1\nFOREGROUND:\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\n",
-  "stderr": "",
+  "stdout": "Init wrapper sys mutex successful. Pid:1108\nopen mma dev failed\nFILE:\n-rw-------. 1 u0_a564 u0_a564 1152083 Dec  2 23:47 /data/data/com.termux/files/home/.cache/sharp-capture-check/frame.png\n/data/data/com.termux/files/home/.cache/sharp-capture-check/frame.png: PNG image data, 1920 x 1080, 8-bit/color RGBA, non-interlaced\nPNG_HEADER:\n 89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52\nIMAGE_OK PNG (1920, 1080) RGBA\nFOREGROUND:\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\nSETTINGS:\npicture_saturation=70\npicture_sharpness=12\npicture_contrast=67\n",
+  "stderr": "/sdcard/Download/bridge_check.png: 1 file pulled, 0 skipped. 2.2 MB/s (1152083 bytes in 0.504s)\n",
   "error": null
 }
