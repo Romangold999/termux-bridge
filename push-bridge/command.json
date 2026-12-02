@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-tv-capture-diagnostic-481",
   "sequence": 481,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nTMP=\"$HOME/.cache/sharp-capture-check\"; mkdir -p \"$TMP\"\nadb -s \"$TV\" shell screencap -p /sdcard/Download/bridge_check.png\nadb -s \"$TV\" pull /sdcard/Download/bridge_check.png \"$TMP/frame.png\" >/dev/null\necho \"FILE:\"; ls -l \"$TMP/frame.png\"; file \"$TMP/frame.png\"\necho \"PNG_HEADER:\"; od -An -tx1 -N16 \"$TMP/frame.png\"\npython - \"$TMP/frame.png\" <<'PY'\nfrom PIL import Image\nimport sys\nim=Image.open(sys.argv[1]); im.verify()\nim=Image.open(sys.argv[1]); print(\"IMAGE_OK\", im.format, im.size, im.mode)\nPY\nadb -s \"$TV\" shell rm -f /sdcard/Download/bridge_check.png\necho \"FOREGROUND:\"; adb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2 || true\necho \"SETTINGS:\"; for k in picture_saturation picture_sharpness picture_contrast; do printf '%s=' \"$k\"; adb -s \"$TV\" shell settings get global \"$k\" | tr -d '\\r'; done"
+  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nTMP=\"$HOME/.cache/sharp-capture-check\"; mkdir -p \"$TMP\"\nadb -s \"$TV\" shell screencap -p /sdcard/Download/bridge_check.png\nadb -s \"$TV\" pull /sdcard/Download/bridge_check.png \"$TMP/frame.png\" >/dev/null\necho \"FILE:\"; ls -l \"$TMP/frame.png\"; file \"$TMP/frame.png\"\necho \"PNG_HEADER:\"; od -An -tx1 -N16 \"$TMP/frame.png\"\npython - \"$TMP/frame.png\" <<'PY'\nfrom PIL import Image\nimport sys\nim=Image.open(sys.argv[1]); im.verify()\nim=Image.open(sys.argv[1]); print(\"IMAGE_OK\", im.format, im.size, im.mode)\nPY\nadb -s \"$TV\" shell rm -f /sdcard/Download/bridge_check.png\necho \"FOREGROUND:\"; adb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2 || true\necho \"SETTINGS:\"; for k in picture_saturation picture_sharpness picture_contrast; do printf '%s=' \"$k\"; adb -s \"$TV\" shell settings get global \"$k\" | tr -d '\\r'; done",
+  "completed_at": "2026-12-02T20:47:17.725325+00:00"
 }
