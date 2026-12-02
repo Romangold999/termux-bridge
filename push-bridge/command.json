@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-stop-msx-530",
   "sequence": 530,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'am force-stop de.benzac.msx; sleep 2; echo ===MSX_PROCESS_CHECK===; pidof de.benzac.msx || echo MSX_PROCESS_STOPPED; echo ===AUDIO_FOCUS_CHECK===; dumpsys audio 2>/dev/null | grep -A5 -B2 \"Audio Focus stack entries\"; echo ===FOREGROUND===; dumpsys activity activities | grep mResumedActivity | head -1'"
+  "command": "adb -s 192.168.0.104:5555 shell 'am force-stop de.benzac.msx; sleep 2; echo ===MSX_PROCESS_CHECK===; pidof de.benzac.msx || echo MSX_PROCESS_STOPPED; echo ===AUDIO_FOCUS_CHECK===; dumpsys audio 2>/dev/null | grep -A5 -B2 \"Audio Focus stack entries\"; echo ===FOREGROUND===; dumpsys activity activities | grep mResumedActivity | head -1'",
+  "completed_at": "2026-12-02T23:29:08.115403+00:00"
 }
