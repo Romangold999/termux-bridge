@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-app-audit-499",
   "sequence": 499,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 55,
-  "command": "set -u\nTV=192.168.0.104:5555\nA=\"adb -s $TV\"\necho '=== CONNECT / FOREGROUND ==='\nadb connect \"$TV\" 2>&1 || true\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== MEMORY AND SWAP ==='\n$A shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached|AnonPages|Slab|SReclaimable|SUnreclaim|KernelStack|PageTables' || true\necho '=== RUNNING APP PROCESSES ==='\n$A shell ps -A -o PID,RSS,STAT,NAME | sort -k2,2nr | head -35\necho '=== THIRD PARTY PACKAGES ==='\n$A shell pm list packages -3 -f 2>&1 || true\necho '=== DISABLED USER PACKAGES ==='\n$A shell pm list packages -d -f 2>&1 || true\necho '=== ENABLED PACKAGES OUTSIDE SYSTEM ==='\n$A shell pm list packages -e -3 2>&1 || true\necho '=== STORAGE SUMMARY ==='\n$A shell df -h /data /cache /sdcard 2>/dev/null || true\necho '=== PACKAGE SIZES: NON SYSTEM ==='\n$A shell pm list packages -3 | sed 's/^package://' | while read p; do echo \"--- $p\"; $A shell pm path \"$p\" 2>/dev/null | head -1; done\n"
+  "command": "set -u\nTV=192.168.0.104:5555\nA=\"adb -s $TV\"\necho '=== CONNECT / FOREGROUND ==='\nadb connect \"$TV\" 2>&1 || true\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== MEMORY AND SWAP ==='\n$A shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|SwapCached|AnonPages|Slab|SReclaimable|SUnreclaim|KernelStack|PageTables' || true\necho '=== RUNNING APP PROCESSES ==='\n$A shell ps -A -o PID,RSS,STAT,NAME | sort -k2,2nr | head -35\necho '=== THIRD PARTY PACKAGES ==='\n$A shell pm list packages -3 -f 2>&1 || true\necho '=== DISABLED USER PACKAGES ==='\n$A shell pm list packages -d -f 2>&1 || true\necho '=== ENABLED PACKAGES OUTSIDE SYSTEM ==='\n$A shell pm list packages -e -3 2>&1 || true\necho '=== STORAGE SUMMARY ==='\n$A shell df -h /data /cache /sdcard 2>/dev/null || true\necho '=== PACKAGE SIZES: NON SYSTEM ==='\n$A shell pm list packages -3 | sed 's/^package://' | while read p; do echo \"--- $p\"; $A shell pm path \"$p\" 2>/dev/null | head -1; done\n",
+  "completed_at": "2026-12-02T22:26:15.449960+00:00"
 }
