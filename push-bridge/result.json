@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-sharpness-14-490",
-  "sequence": 490,
+  "id": "20261202-sharp-tv-saturation-75-491",
+  "sequence": 491,
   "status": "completed",
-  "started_at": "2026-12-02T21:12:37.952944+00:00",
-  "finished_at": "2026-12-02T21:12:40.001105+00:00",
+  "started_at": "2026-12-02T21:25:47.422385+00:00",
+  "finished_at": "2026-12-02T21:25:49.270262+00:00",
   "exit_code": 0,
-  "stdout": "FOREGROUND_BEFORE:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nSHARPNESS=14\nCONTRAST=69\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
+  "stdout": "FOREGROUND_BEFORE:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nSATURATION_BEFORE=77\nSATURATION_AFTER=75\nFOREGROUND_AFTER:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\n",
   "stderr": "",
   "error": null
 }
