@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-audio-loop-529",
   "sequence": 529,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===PROCESSES===; ps -A | grep -Ei \"msx|webview|audio|media\"; echo ===AUDIO_FOCUS===; dumpsys audio | head -180; echo ===MEDIA_SESSION===; dumpsys media_session | head -140; echo ===ACTIVITY===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity|Hist #0\" | head -20'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===PROCESSES===; ps -A | grep -Ei \"msx|webview|audio|media\"; echo ===AUDIO_FOCUS===; dumpsys audio | head -180; echo ===MEDIA_SESSION===; dumpsys media_session | head -140; echo ===ACTIVITY===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity|Hist #0\" | head -20'",
+  "completed_at": "2026-12-02T23:27:17.826967+00:00"
 }
