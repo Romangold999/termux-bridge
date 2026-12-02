@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-anoki-verify-506",
-  "sequence": 506,
+  "id": "20261203-anoki-check-507",
+  "sequence": 507,
   "status": "completed",
-  "started_at": "2026-12-02T22:39:51.087882+00:00",
-  "finished_at": "2026-12-02T22:39:51.223966+00:00",
+  "started_at": "2026-12-02T22:40:44.157834+00:00",
+  "finished_at": "2026-12-02T22:40:44.320964+00:00",
   "exit_code": 0,
-  "stdout": "=== ALL PACKAGES INCLUDING DISABLED ===\npackage:com.arlosoft.macrodroid.connectivityhelper\npackage:com.arlosoft.macrodroid\n=== PROCESS CHECK ===\n=== ACTIVITY SERVICES ===\n=== SWAP SUMMARY ===\nMemAvailable:    5219840 kB\nSwapTotal:       6624248 kB\nSwapFree:        2758556 kB\n",
-  "stderr": "bash: line 1: dumpsys: command not found\n",
+  "stdout": "=== TIME ===\nThu Dec  3 01:40:44 MSK 2026\n=== ANOKI PACKAGES ===\npackage:com.arlosoft.macrodroid.connectivityhelper\npackage:com.arlosoft.macrodroid\n=== ANOKI PROCESSES ===\n=== SWAP ===\nMemAvailable:    5371716 kB\nSwapCached:        12192 kB\nSwapTotal:       6624248 kB\nSwapFree:        2883132 kB\n=== SWAP PSS ANOKI/WEBVIEW/MSX ===\n",
+  "stderr": "",
   "error": null
 }
