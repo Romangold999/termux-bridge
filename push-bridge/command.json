@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-tv-pq-interface-audit-478",
   "sequence": 478,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== PQ / DISPLAY SERVICES ==='\nadb -s \"$TV\" shell service list | grep -Ei 'pq|picture|display|tv|mstar|media' | head -100 || true\necho '=== TV SETTINGS PACKAGE COMPONENTS ==='\nadb -s \"$TV\" shell dumpsys package com.android.tv.settings | grep -Ei 'Receiver|Service|Activity|permission|picture|display|sound' | head -180 || true\necho '=== RELATED SYSTEM PACKAGES ==='\nadb -s \"$TV\" shell pm list packages -s | grep -Ei 'mstar|mediatek|cvte|picture|tv.settings|factory' || true\necho '=== LIVE VALUES AND FOREGROUND (NO WRITES) ==='\nadb -s \"$TV\" shell settings get global picture_saturation\nadb -s \"$TV\" shell settings get global picture_sharpness\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2"
+  "command": "set -e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\necho '=== PQ / DISPLAY SERVICES ==='\nadb -s \"$TV\" shell service list | grep -Ei 'pq|picture|display|tv|mstar|media' | head -100 || true\necho '=== TV SETTINGS PACKAGE COMPONENTS ==='\nadb -s \"$TV\" shell dumpsys package com.android.tv.settings | grep -Ei 'Receiver|Service|Activity|permission|picture|display|sound' | head -180 || true\necho '=== RELATED SYSTEM PACKAGES ==='\nadb -s \"$TV\" shell pm list packages -s | grep -Ei 'mstar|mediatek|cvte|picture|tv.settings|factory' || true\necho '=== LIVE VALUES AND FOREGROUND (NO WRITES) ==='\nadb -s \"$TV\" shell settings get global picture_saturation\nadb -s \"$TV\" shell settings get global picture_sharpness\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2",
+  "completed_at": "2026-12-02T20:43:25.737838+00:00"
 }
