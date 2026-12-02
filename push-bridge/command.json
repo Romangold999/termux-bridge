@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-anoki-stop-509",
   "sequence": 509,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "echo '=== FORCE STOP ANOKI ON SHARP ==='; adb -s 192.168.0.104:5555 shell am force-stop tv.anoki.acr.controller; sleep 3; echo '=== PROCESS AFTER STOP ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[a]noki|[a]cr.controller\" || true'; echo '=== PACKAGE STATE ==='; adb -s 192.168.0.104:5555 shell dumpsys package tv.anoki.acr.controller | grep -E 'User 0:|stopped=|enabled=' | head -10; echo '=== MEMORY AFTER STOP ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== CONNECTIVITY / PLAYER PROCESSES ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[b]yedpi|[m]sx|[d]e.benzac\" || true'"
+  "command": "echo '=== FORCE STOP ANOKI ON SHARP ==='; adb -s 192.168.0.104:5555 shell am force-stop tv.anoki.acr.controller; sleep 3; echo '=== PROCESS AFTER STOP ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[a]noki|[a]cr.controller\" || true'; echo '=== PACKAGE STATE ==='; adb -s 192.168.0.104:5555 shell dumpsys package tv.anoki.acr.controller | grep -E 'User 0:|stopped=|enabled=' | head -10; echo '=== MEMORY AFTER STOP ==='; adb -s 192.168.0.104:5555 shell 'grep -E \"^(MemAvailable|SwapTotal|SwapFree|SwapCached):\" /proc/meminfo'; echo '=== CONNECTIVITY / PLAYER PROCESSES ==='; adb -s 192.168.0.104:5555 shell 'ps -A | grep -iE \"[b]yedpi|[m]sx|[d]e.benzac\" || true'",
+  "completed_at": "2026-12-02T22:42:49.394583+00:00"
 }
