@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "id": "20261202-sharp-background-app-identification-459",
-  "sequence": 459,
-  "status": "completed",
+  "id": "20261202-sharp-safe-background-trim-460",
+  "sequence": 460,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== USER INSTALLED APP LABELS ==='\nadb -s \"$TV\" shell pm list packages -3 | sed 's/package://' | while read p; do echo \"--- $p\"; adb -s \"$TV\" shell dumpsys package \"$p\" | grep -m1 -E 'application-label:|versionName=|firstInstallTime=|lastUpdateTime='; done\necho '=== ACTIVE NON-SYSTEM PROCESSES WITH PSS ==='\nadb -s \"$TV\" shell dumpsys meminfo | grep -E '^[[:space:]]*[0-9,]+K:'\necho '=== PACKAGE PROCESS IDS ==='\nfor p in ru.romgold.santaoverlay llc.itdev.incy ru.ivi.client de.benzac.msx io.romgold.freemytv.blue.standalone com.google.android.apps.mediashell com.google.android.katniss com.android.vending; do echo -n \"$p \"; adb -s \"$TV\" shell pidof \"$p\"; done\necho '=== END ==='",
-  "dispatch_retry": 2,
-  "completed_at": "2026-12-02T19:44:43.385069+00:00"
+  "timeout_seconds": 60,
+  "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== SAFETY CHECK BEFORE ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\necho '=== STOP ONLY CACHED BACKGROUND APPS (NO DATA/CACHE DELETION) ==='\nadb -s \"$TV\" shell am kill com.google.android.katniss 2>&1\nadb -s \"$TV\" shell am kill com.android.vending 2>&1\necho '=== WAIT ==='\nsleep 3\necho '=== FOREGROUND AFTER ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\necho '=== MEMORY AFTER ==='\nadb -s \"$TV\" shell cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree'\necho '=== TOP APP PROCESSES AFTER ==='\nadb -s \"$TV\" shell dumpsys meminfo | grep -E '^[[:space:]]*[0-9,]+K: (ru\\.ivi|ru\\.romgold|llc\\.itdev|com\\.google\\.android\\.apps\\.mediashell|com\\.google\\.android\\.gms|com\\.android\\.vending|com\\.google\\.android\\.katniss)' | head -20\necho '=== END ==='",
+  "dispatch_retry": 1
 }
