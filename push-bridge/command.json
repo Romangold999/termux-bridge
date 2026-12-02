@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-msx-memory-triage-494",
   "sequence": 494,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 40,
-  "command": "set -u\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nA=\"adb -s $TV\"\necho '=== FOREGROUND ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== PROCESS MEMORY ==='\n$A shell dumpsys meminfo | head -100\necho '=== PROCESS DETAILS ==='\n$A shell ps -A -o USER,PID,PPID,VSZ,RSS,STAT,NAME 2>/dev/null | sort -k5,5nr | head -30\necho '=== SWAP / ZRAM ==='\n$A shell cat /proc/swaps\n$A shell cat /sys/block/zram0/mm_stat 2>/dev/null || true\necho '=== STORAGE IO ==='\n$A shell cat /proc/diskstats | grep mmcblk0 | head -5\necho '=== APP STANDBY / CACHED ==='\n$A shell dumpsys activity processes | grep -Ei 'ProcessRecord|curProcState|oomAdj|de.benzac.msx|sandboxed_process|mediashell|launcher|play.google|googlequicksearch|anoki' | head -100\necho '=== FOREGROUND END ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true"
+  "command": "set -u\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1 || true\nA=\"adb -s $TV\"\necho '=== FOREGROUND ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true\necho '=== PROCESS MEMORY ==='\n$A shell dumpsys meminfo | head -100\necho '=== PROCESS DETAILS ==='\n$A shell ps -A -o USER,PID,PPID,VSZ,RSS,STAT,NAME 2>/dev/null | sort -k5,5nr | head -30\necho '=== SWAP / ZRAM ==='\n$A shell cat /proc/swaps\n$A shell cat /sys/block/zram0/mm_stat 2>/dev/null || true\necho '=== STORAGE IO ==='\n$A shell cat /proc/diskstats | grep mmcblk0 | head -5\necho '=== APP STANDBY / CACHED ==='\n$A shell dumpsys activity processes | grep -Ei 'ProcessRecord|curProcState|oomAdj|de.benzac.msx|sandboxed_process|mediashell|launcher|play.google|googlequicksearch|anoki' | head -100\necho '=== FOREGROUND END ==='\n$A shell dumpsys activity activities | grep -m1 mResumedActivity || true",
+  "completed_at": "2026-12-02T22:16:08.892496+00:00"
 }
