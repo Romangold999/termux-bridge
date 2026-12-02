@@ -21,7 +21,7 @@ jobs:
       - name: Send authenticated GitHub OIDC event to Termux
         run: |
           python3 - <<'PY'
-          import json, os, time, urllib.parse, urllib.request
+          import json, os, time, urllib.error, urllib.parse, urllib.request
           with open("push-bridge/command.json", encoding="utf-8") as f:
               command = json.load(f)
           if command.get("status") != "ready":
@@ -43,8 +43,13 @@ jobs:
           req = urllib.request.Request(tunnel_url.rstrip("/") + "/webhook", data=body,
               method="POST", headers={"Content-Type":"application/json","Authorization":"Bearer "+oidc,
               "User-Agent":"GitHub-Actions-Termux-Push-Bridge"})
-          with urllib.request.urlopen(req, timeout=30) as response:
-              answer=response.read(2000).decode("utf-8","replace")
-              print("Termux response:",response.status,answer)
-              if response.status not in (200,202): raise SystemExit("Termux rejected event.")
+          try:
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  answer=response.read(2000).decode("utf-8","replace")
+                  print("Termux response:",response.status,answer)
+                  if response.status not in (200,202): raise SystemExit("Termux rejected event.")
+          except urllib.error.HTTPError as error:
+              detail=error.read(2000).decode("utf-8","replace")
+              print("Termux HTTP error:",error.code,detail)
+              raise
           PY
