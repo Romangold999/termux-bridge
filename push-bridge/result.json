@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-capture-diagnostic-481",
-  "sequence": 481,
+  "id": "20261202-sharp-tv-pq-factorial-482",
+  "sequence": 482,
   "status": "completed",
-  "started_at": "2026-12-02T20:47:12.412124+00:00",
-  "finished_at": "2026-12-02T20:47:17.725325+00:00",
+  "started_at": "2026-12-02T20:49:08.496878+00:00",
+  "finished_at": "2026-12-02T20:51:00.632892+00:00",
   "exit_code": 0,
-  "stdout": "Init wrapper sys mutex successful. Pid:1108\nopen mma dev failed\nFILE:\n-rw-------. 1 u0_a564 u0_a564 1152083 Dec  2 23:47 /data/data/com.termux/files/home/.cache/sharp-capture-check/frame.png\n/data/data/com.termux/files/home/.cache/sharp-capture-check/frame.png: PNG image data, 1920 x 1080, 8-bit/color RGBA, non-interlaced\nPNG_HEADER:\n 89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52\nIMAGE_OK PNG (1920, 1080) RGBA\nFOREGROUND:\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\nSETTINGS:\npicture_saturation=70\npicture_sharpness=12\npicture_contrast=67\n",
-  "stderr": "/sdcard/Download/bridge_check.png: 1 file pulled, 0 skipped. 2.2 MB/s (1152083 bytes in 0.504s)\n",
+  "stdout": "RESTORED:\npicture_saturation=70\npicture_sharpness=12\npicture_contrast=67\ntv_picture_video_local_contrast_control=0\ntv_picture_video_adaptive_luma_control=1\nFOREGROUND:\n    mResumedActivity: ActivityRecord{c3718f u0 ru.ivi.client/.activity.MainActivity t15591}\nANALYSIS:\nrun mean_luma luma_sd mean_saturation edge_delta\n0 27.5391 39.1385 63.6981 0.3366\n1 16.5891 26.6564 75.4355 0.5848\n2 12.2601 20.1579 83.9816 0.7086\n3 15.0697 24.6150 75.7605 0.5973\n4 16.5000 25.6028 72.4483 0.6214\n5 19.9721 28.3009 65.9725 0.4762\n6 22.3153 29.0326 60.3795 0.3447\n7 23.7693 33.9359 64.7871 0.5471\n8 25.7043 35.7559 59.3862 0.4197\n9 23.0163 34.0264 65.4799 0.3735\n10 15.9775 25.1497 72.2089 0.6367\n11 9.1429 19.7076 78.6350 0.3344\n12 8.4899 17.0354 77.5797 0.3260\n13 24.3213 33.0791 63.6079 0.4571\n14 12.5604 15.3609 83.0426 0.4711\n15 23.1677 33.0500 62.1394 0.4162\nUNIQUE_FRAME_METRICS 16 of 16\n",
+  "stderr": "<stdin>:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n",
   "error": null
 }
