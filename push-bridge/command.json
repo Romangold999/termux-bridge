@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261202-sharp-storage-cache-audit-461",
   "sequence": 461,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3\necho '=== DATA PARTITION ==='\nadb -s \"$TV\" shell df -h /data\necho '=== APP CACHE SIZES (TOP 25) ==='\nadb -s \"$TV\" shell su -c 'du -sk /data/user/0/*/cache /data/user_de/0/*/cache 2>/dev/null | sort -nr | head -25'\necho '=== LARGE APP DATA DIRECTORIES (TOP 25) ==='\nadb -s \"$TV\" shell su -c 'du -sk /data/user/0/* 2>/dev/null | sort -nr | head -25'\necho '=== USER APP PACKAGE DETAILS ==='\nfor p in llc.itdev.incy ru.romgold.santaoverlay ru.ivi.client de.benzac.msx io.romgold.freemytv.blue.standalone; do\n echo \"--- $p\"\n adb -s \"$TV\" shell dumpsys package \"$p\" | grep -m3 -E 'versionName=|firstInstallTime=|lastUpdateTime=|codePath='\n adb -s \"$TV\" shell pidof \"$p\"\ndone\necho '=== END ==='",
-  "dispatch_retry": 2
+  "dispatch_retry": 2,
+  "completed_at": "2026-12-02T19:49:29.609413+00:00"
 }
