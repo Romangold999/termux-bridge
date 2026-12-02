@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261202-sharp-background-audit-467",
   "sequence": 467,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== TV / FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -8\necho '=== TOP CPU SNAPSHOT ==='\nadb -s \"$TV\" shell top -b -n 1 -m 25 2>&1 | head -75\necho '=== PROCESS LIST (TOP BY RSS IF SUPPORTED) ==='\nadb -s \"$TV\" shell ps -A -o USER,PID,PPID,NAME 2>/dev/null | head -100\necho '=== MEMORY SUMMARY AND PROCESS BREAKDOWN ==='\nadb -s \"$TV\" shell dumpsys meminfo 2>&1 | head -260\necho '=== PERSISTENT PROCESSES ==='\nadb -s \"$TV\" shell dumpsys activity processes 2>/dev/null | grep -E 'PERS #[0-9]+:|TOP #[0-9]+:|FGS #[0-9]+:|ProcessRecord.*(TOP|FGS|PER)' | head -100\necho '=== DISABLED USER PACKAGES ==='\nadb -s \"$TV\" shell pm list packages -d 2>&1 | head -100\necho '=== ivi / VPN / SANTA / ANOKI CHECK ==='\nadb -s \"$TV\" shell dumpsys activity processes 2>/dev/null | grep -E -B2 -A3 'ru\\.ivi|ivi|llc\\.itdev\\.incy:vpn|santaoverlay|tv\\.anoki\\.acr\\.controller' | head -100\necho '=== END ==='"
+  "command": "set +e\nTV=192.168.0.104:5555\nadb connect \"$TV\" >/dev/null 2>&1\necho '=== TV / FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -8\necho '=== TOP CPU SNAPSHOT ==='\nadb -s \"$TV\" shell top -b -n 1 -m 25 2>&1 | head -75\necho '=== PROCESS LIST (TOP BY RSS IF SUPPORTED) ==='\nadb -s \"$TV\" shell ps -A -o USER,PID,PPID,NAME 2>/dev/null | head -100\necho '=== MEMORY SUMMARY AND PROCESS BREAKDOWN ==='\nadb -s \"$TV\" shell dumpsys meminfo 2>&1 | head -260\necho '=== PERSISTENT PROCESSES ==='\nadb -s \"$TV\" shell dumpsys activity processes 2>/dev/null | grep -E 'PERS #[0-9]+:|TOP #[0-9]+:|FGS #[0-9]+:|ProcessRecord.*(TOP|FGS|PER)' | head -100\necho '=== DISABLED USER PACKAGES ==='\nadb -s \"$TV\" shell pm list packages -d 2>&1 | head -100\necho '=== ivi / VPN / SANTA / ANOKI CHECK ==='\nadb -s \"$TV\" shell dumpsys activity processes 2>/dev/null | grep -E -B2 -A3 'ru\\.ivi|ivi|llc\\.itdev\\.incy:vpn|santaoverlay|tv\\.anoki\\.acr\\.controller' | head -100\necho '=== END ==='",
+  "completed_at": "2026-12-02T20:09:46.101919+00:00"
 }
