@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261202-save-sharp-picture-backup-471",
-  "sequence": 471,
-  "status": "completed",
-  "started_at": "2026-12-02T20:25:52.897812+00:00",
-  "finished_at": "2026-12-02T20:25:53.959306+00:00",
-  "exit_code": 0,
-  "stdout": "=== BACKUP FILE ===\n-rw-rw---- 1 root everybody 4048 2026-12-02 23:25 /sdcard/Download/Sharp_TV_picture_backup_2026-12-02.txt\n99 /sdcard/Download/Sharp_TV_picture_backup_2026-12-02.txt\nSHARP AQUOS_TVE19A — BACKUP ИСХОДНЫХ НАСТРОЕК ИЗОБРАЖЕНИЯ\nДата фиксации: 2026-12-02\nУстройство: SHARP AQUOS_TVE19A\nAndroid: 11\nBuild: RTOB.250721.001\nИсточник: read-only ADB audit #470\nТекущий экран: ru.ivi.client/.activity.MainActivity (ivi на переднем плане)\nВАЖНО: это снимок исходных значений ДО каких-либо изменений. Значения не редактировались.\n\n[Инструкция]\n1. Этот файл — контрольная копия исходного состояния.\n2. Перед изменениями сохранить новый снимок с датой.\n3. Менять только один параметр за раз и сверять изображение.\n4. Для возврата использовать значения из этого файла; не менять настройки баланса белого/цветовых каналов без необходимости.\n5. Снимок не содержит аппаратные калибровочные данные панели и не гарантирует, что запись этих ключей напрямую безопасна.\n=== PLAYBACK STILL FOREGROUND ===\n    mResumedActivity: ActivityRecord{3c499d1 u0 ru.ivi.client/.activity.MainActivity t15584}\n",
-  "stderr": "",
+  "id": "20261202-sharp-tv-screenshot-472",
+  "sequence": 472,
+  "status": "failed",
+  "started_at": "2026-12-02T20:29:21.973427+00:00",
+  "finished_at": "2026-12-02T20:29:22.036168+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "bash: line 4: /tmp/sharp_tv_capture.png: No such file or directory\n",
   "error": null
 }
