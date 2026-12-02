@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-netflix-inspect-519",
   "sequence": 519,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'echo ===NETFLIX_PACKAGE===; pm list packages -f -U | grep -i netflix || true; echo ===APK_PATH===; pm path com.netflix.ninja 2>&1; echo ===PACKAGE_FLAGS===; dumpsys package com.netflix.ninja 2>&1 | grep -iE \"Package \\\\[|codePath=|resourcePath=|flags=|privateFlags=|userId=|firstInstallTime|lastUpdateTime|installerPackageName|BOOT_COMPLETED|installed=|enabled=\" | head -80; echo ===PROCESS===; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -i netflix || echo NO_NETFLIX_PROCESS'"
+  "command": "adb -s 192.168.0.104:5555 shell 'echo ===NETFLIX_PACKAGE===; pm list packages -f -U | grep -i netflix || true; echo ===APK_PATH===; pm path com.netflix.ninja 2>&1; echo ===PACKAGE_FLAGS===; dumpsys package com.netflix.ninja 2>&1 | grep -iE \"Package \\\\[|codePath=|resourcePath=|flags=|privateFlags=|userId=|firstInstallTime|lastUpdateTime|installerPackageName|BOOT_COMPLETED|installed=|enabled=\" | head -80; echo ===PROCESS===; ps -A -o USER,PID,PPID,STAT,RSS,NAME | grep -i netflix || echo NO_NETFLIX_PROCESS'",
+  "completed_at": "2026-12-02T22:59:13.427055+00:00"
 }
