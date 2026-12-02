@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261202-sharp-tv-screenshot-decode-475",
-  "sequence": 475,
-  "status": "completed",
+  "id": "20261202-sharp-tv-multiframe-audit-476",
+  "sequence": 476,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "python - <<'PY'\nfrom PIL import Image\nimport base64,io,os\np=os.path.expanduser('~/.cache/sharp_tv_capture.png')\nraw=open(p,'rb').read()\nsig=b'\\x89PNG\\r\\n\\x1a\\n'\ni=raw.find(sig)\nprint('raw_bytes=%d png_offset=%d' % (len(raw),i))\nif i<0: raise SystemExit('PNG signature not found')\nim=Image.open(io.BytesIO(raw[i:])).convert('RGB')\nim.thumbnail((960,540))\nb=io.BytesIO(); im.save(b,format='JPEG',quality=48,optimize=True)\nprint('SCREENSHOT_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\nprint('SCREENSHOT_INFO=%dx%d bytes=%d' % (im.width,im.height,len(b.getvalue())))\nPY",
-  "completed_at": "2026-12-02T20:31:19.781347+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\nTV=192.168.0.104:5555\nD=\"$HOME/.cache/sharpframes\"\nmkdir -p \"$D\"\nadb connect \"$TV\" >/dev/null 2>&1 || true\nfor n in 1 2 3; do\n  adb -s \"$TV\" shell screencap -p \"/sdcard/sharp_frame_$n.png\"\n  adb -s \"$TV\" pull \"/sdcard/sharp_frame_$n.png\" \"$D/frame_$n.png\" >/dev/null\n  adb -s \"$TV\" shell rm -f \"/sdcard/sharp_frame_$n.png\"\n  [ \"$n\" = 3 ] || sleep 2\ndone\necho '=== DISPLAY / VIDEO STATE ==='\nadb -s \"$TV\" shell dumpsys display | grep -Ei 'DisplayDeviceInfo|modeId|refreshRate|HDR|supportedModes' | head -20 || true\nadb -s \"$TV\" shell dumpsys media.metrics | grep -Ei 'codec|video|hdr|width|height' | tail -25 || true\necho '=== PICTURE SETTINGS ==='\nfor k in picture_backlight picture_brightness picture_contrast picture_saturation picture_sharpness picture_color_temperature picture_gamma picture_auto_backlight picture_film_mode tv_picture_advance_video_dnr tv_picture_advance_video_mjc_effect tv_picture_advance_video_mpeg_nr tv_picture_video_adaptive_luma_control tv_picture_video_local_contrast_control tv_picture_video_noise_reduction; do\n printf '%s=' \"$k\"; adb -s \"$TV\" shell settings get system \"$k\" 2>/dev/null | tr -d '\\r'\ndone\necho '=== FOREGROUND ==='\nadb -s \"$TV\" shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -2\npython - <<'PY'\nfrom PIL import Image\nimport base64,io,os\nd=os.path.expanduser('~/.cache/sharpframes')\nfor n in (1,2,3):\n im=Image.open(f'{d}/frame_{n}.png').convert('RGB')\n im.thumbnail((960,540))\n b=io.BytesIO(); im.save(b,format='JPEG',quality=48,optimize=True)\n print(f'FRAME_{n}_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode())\n print(f'FRAME_{n}_INFO={im.width}x{im.height}')\nPY"
 }
