@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-sharp-swap-backend-503",
   "sequence": 503,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\nadb -s 192.168.0.104:5555 shell sh -s <<'TV'\necho '=== SWAP DEVICE AND BLOCK DEVICES ==='\nls -la /sys/block 2>&1\nls -la /sys/class/block 2>&1\necho '=== ZRAM SYSFS CANDIDATES ==='\nfind /sys -maxdepth 4 \\( -iname '*zram*' -o -iname '*swap*' \\) 2>/dev/null | head -100\necho '=== SWAP DEVICE NODES ==='\nls -la /dev/block 2>&1\nls -la /dev/block/by-name 2>&1\necho '=== SWAP MOUNTS AND PROC SWAPS ==='\ncat /proc/swaps 2>&1\ncat /proc/mounts 2>/dev/null | grep -i swap\necho '=== PROCESS SWAP PSS TOTALS ==='\ndumpsys meminfo -a 2>/dev/null | awk '/^\\*\\* MEMINFO in pid/ {h=$0} /TOTAL SWAP PSS:/ {print h; print $0}' | head -100\necho '=== MEMORY PRESSURE FILES ==='\nls -la /proc/pressure /sys/fs/cgroup 2>&1\nTV\n"
+  "command": "set +e\nadb -s 192.168.0.104:5555 shell sh -s <<'TV'\necho '=== SWAP DEVICE AND BLOCK DEVICES ==='\nls -la /sys/block 2>&1\nls -la /sys/class/block 2>&1\necho '=== ZRAM SYSFS CANDIDATES ==='\nfind /sys -maxdepth 4 \\( -iname '*zram*' -o -iname '*swap*' \\) 2>/dev/null | head -100\necho '=== SWAP DEVICE NODES ==='\nls -la /dev/block 2>&1\nls -la /dev/block/by-name 2>&1\necho '=== SWAP MOUNTS AND PROC SWAPS ==='\ncat /proc/swaps 2>&1\ncat /proc/mounts 2>/dev/null | grep -i swap\necho '=== PROCESS SWAP PSS TOTALS ==='\ndumpsys meminfo -a 2>/dev/null | awk '/^\\*\\* MEMINFO in pid/ {h=$0} /TOTAL SWAP PSS:/ {print h; print $0}' | head -100\necho '=== MEMORY PRESSURE FILES ==='\nls -la /proc/pressure /sys/fs/cgroup 2>&1\nTV\n",
+  "completed_at": "2026-12-02T22:35:06.627148+00:00"
 }
