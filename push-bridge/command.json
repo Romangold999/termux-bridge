@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-rear-camera-shot-545",
   "sequence": 545,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "f=\"$HOME/.cache/pushbridge-rear-camera-20261203.jpg\"; termux-camera-photo \"$f\" && python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-rear-camera-20261203.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'"
+  "command": "f=\"$HOME/.cache/pushbridge-rear-camera-20261203.jpg\"; termux-camera-photo \"$f\" && python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-rear-camera-20261203.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
+  "completed_at": "2026-12-03T01:37:47.453150+00:00"
 }
