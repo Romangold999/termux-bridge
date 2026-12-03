@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-msx-playback-watch-533",
-  "sequence": 533,
+  "id": "20261203-tv-standby-534",
+  "sequence": 534,
   "status": "completed",
-  "started_at": "2026-12-02T23:33:01.952193+00:00",
-  "finished_at": "2026-12-02T23:33:05.442006+00:00",
+  "started_at": "2026-12-03T01:03:05.096527+00:00",
+  "finished_at": "2026-12-03T01:03:13.591439+00:00",
   "exit_code": 0,
-  "stdout": "===CLOCK===\nThu Dec  3 02:33:05 MSK 2026\n===PROCESS_CPU===\nTasks: 409 total,   2 running, 407 sleeping,   0 stopped,   0 zombie\n  Mem:  1381984K total,  1283740K used,    98244K free,   8204288 buffers\n Swap:   511996K total,   276340K used,   235656K free,   225548K cached\n400%cpu 114%user   0%nice  84%sys 192%idle   0%iow   0%irq  11%sirq   0%host\n%CPU\n70.2\n37.8\n29.7\n29.7\n 8.1\n 8.1\n 5.4\n 5.4\n 5.4\n 5.4\n 2.7\n 2.7\n 2.7\n 2.7\n 2.7\n 2.7\n 2.7\n===MEMORY===\nMemAvailable:     268652 kB\nSwapTotal:        511996 kB\nSwapFree:         235656 kB\n===FOREGROUND===\n    mResumedActivity: ActivityRecord{7173aa3 u0 de.benzac.msx/de.benzac.tvx.activities.MainActivity t15601}\n===AUDIO_SESSION===\n===FOCUS===\n===RECENT_DECODER_EVENTS===\n",
+  "stdout": "===POWER_STATE===\n  mWakefulness=Asleep\nDisplay Power: state=OFF\n===FOREGROUND===\n",
   "stderr": "",
   "error": null
 }
