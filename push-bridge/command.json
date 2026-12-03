@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-camera-shot-541",
-  "sequence": 541,
-  "status": "failed",
+  "id": "20261203-camera-debug-542",
+  "sequence": 542,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "f=\"$HOME/.cache/pushbridge-camera-shot.jpg\"; mkdir -p \"$HOME/.cache\"; termux-camera-photo -c 0 \"$f\" && python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"CAPTURED\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
-  "completed_at": "2026-12-03T01:31:03.726907+00:00"
+  "command": "f=\"$HOME/.cache/pushbridge-camera-shot.jpg\"; ls -l \"$f\"; file \"$f\"; od -An -tx1 -N32 \"$f\"; termux-camera-photo -c 0 \"$f\" 2>&1; echo CAMERA_EXIT:$?; ls -l \"$f\"; file \"$f\"; od -An -tx1 -N32 \"$f\""
 }
