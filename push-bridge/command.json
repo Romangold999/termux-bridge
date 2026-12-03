@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-find-warranty-photos-549",
   "sequence": 549,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nROOT=\"$HOME/storage/shared\"\necho '--- storage access ---'\n[ -d \"$ROOT\" ] && echo \"shared storage available: $ROOT\" || echo \"shared storage unavailable: $ROOT\"\necho '--- recent image files ---'\nfor d in \"$ROOT/DCIM/Camera\" \"$ROOT/Pictures\" \"$ROOT/Download\" \"$ROOT/DCIM/Screenshots\"; do\n  [ -d \"$d\" ] || continue\n  find \"$d\" -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) -printf '%T@\\t%s\\t%p\\n' 2>/dev/null\ndone | sort -nr | head -30\necho '--- OCR tools ---'\ncommand -v tesseract || true\nif command -v tesseract >/dev/null 2>&1; then tesseract --list-langs 2>/dev/null || true; fi\n"
+  "command": "set -eu\nROOT=\"$HOME/storage/shared\"\necho '--- storage access ---'\n[ -d \"$ROOT\" ] && echo \"shared storage available: $ROOT\" || echo \"shared storage unavailable: $ROOT\"\necho '--- recent image files ---'\nfor d in \"$ROOT/DCIM/Camera\" \"$ROOT/Pictures\" \"$ROOT/Download\" \"$ROOT/DCIM/Screenshots\"; do\n  [ -d \"$d\" ] || continue\n  find \"$d\" -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) -printf '%T@\\t%s\\t%p\\n' 2>/dev/null\ndone | sort -nr | head -30\necho '--- OCR tools ---'\ncommand -v tesseract || true\nif command -v tesseract >/dev/null 2>&1; then tesseract --list-langs 2>/dev/null || true; fi\n",
+  "completed_at": "2026-12-03T13:32:48.285229+00:00"
 }
