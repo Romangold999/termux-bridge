@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261203-warranty-ocr-refine-551",
   "sequence": 551,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
