@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-camera-latest-538",
   "sequence": 538,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "python3 -c 'import glob,os; fs=[p for p in glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")) if os.path.splitext(p)[1].lower() in (\".jpg\",\".jpeg\",\".png\",\".webp\")]; p=max(fs,key=os.path.getmtime); print(p,os.path.getsize(p),int(os.path.getmtime(p)))'"
+  "command": "python3 -c 'import glob,os; fs=[p for p in glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")) if os.path.splitext(p)[1].lower() in (\".jpg\",\".jpeg\",\".png\",\".webp\")]; p=max(fs,key=os.path.getmtime); print(p,os.path.getsize(p),int(os.path.getmtime(p)))'",
+  "completed_at": "2026-12-03T01:28:14.246460+00:00"
 }
