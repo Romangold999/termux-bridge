@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-tv-standby-534",
   "sequence": 534,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
-  "command": "adb -s 192.168.0.104:5555 shell 'input keyevent 26; sleep 3; echo ===POWER_STATE===; dumpsys power | grep -E \"Display Power: state|mWakefulness=|Wakefulness:\" | head -8; echo ===FOREGROUND===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -2'"
+  "command": "adb -s 192.168.0.104:5555 shell 'input keyevent 26; sleep 3; echo ===POWER_STATE===; dumpsys power | grep -E \"Display Power: state|mWakefulness=|Wakefulness:\" | head -8; echo ===FOREGROUND===; dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | tail -2'",
+  "completed_at": "2026-12-03T01:03:13.591439+00:00"
 }
