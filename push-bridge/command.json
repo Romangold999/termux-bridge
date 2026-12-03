@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-camera-image-539",
   "sequence": 539,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "python3 -c 'from PIL import Image; import base64,io,os; p=\"/data/data/com.termux/files/home/storage/dcim/Camera/IMG_20261201_221654_587.jpg\"; im=Image.open(p).convert(\"RGB\"); im.thumbnail((512,512)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=40,optimize=True); print(\"PHOTO\",os.path.basename(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'"
+  "command": "python3 -c 'from PIL import Image; import base64,io,os; p=\"/data/data/com.termux/files/home/storage/dcim/Camera/IMG_20261201_221654_587.jpg\"; im=Image.open(p).convert(\"RGB\"); im.thumbnail((512,512)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=40,optimize=True); print(\"PHOTO\",os.path.basename(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
+  "completed_at": "2026-12-03T01:28:48.468559+00:00"
 }
