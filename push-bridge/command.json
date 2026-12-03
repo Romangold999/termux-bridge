@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-camera-latest-538",
-  "sequence": 538,
-  "status": "completed",
+  "id": "20261203-camera-image-539",
+  "sequence": 539,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "python3 -c 'import glob,os; fs=[p for p in glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")) if os.path.splitext(p)[1].lower() in (\".jpg\",\".jpeg\",\".png\",\".webp\")]; p=max(fs,key=os.path.getmtime); print(p,os.path.getsize(p),int(os.path.getmtime(p)))'",
-  "completed_at": "2026-12-03T01:28:14.246460+00:00"
+  "timeout_seconds": 120,
+  "command": "python3 -c 'from PIL import Image; import base64,io,os; p=\"/data/data/com.termux/files/home/storage/dcim/Camera/IMG_20261201_221654_587.jpg\"; im=Image.open(p).convert(\"RGB\"); im.thumbnail((512,512)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=40,optimize=True); print(\"PHOTO\",os.path.basename(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'"
 }
