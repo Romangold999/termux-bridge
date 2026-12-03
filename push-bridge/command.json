@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261203-ocr-warranty-photos-550",
   "sequence": 550,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
