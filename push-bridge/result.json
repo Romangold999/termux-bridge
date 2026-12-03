@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-tv-standby-534",
-  "sequence": 534,
-  "status": "completed",
-  "started_at": "2026-12-03T01:03:05.096527+00:00",
-  "finished_at": "2026-12-03T01:03:13.591439+00:00",
-  "exit_code": 0,
-  "stdout": "===POWER_STATE===\n  mWakefulness=Asleep\nDisplay Power: state=OFF\n===FOREGROUND===\n",
-  "stderr": "",
+  "id": "20261203-tv-sleep-readonly-535",
+  "sequence": 535,
+  "status": "failed",
+  "started_at": "2026-12-03T01:06:14.464820+00:00",
+  "finished_at": "2026-12-03T01:06:14.607570+00:00",
+  "exit_code": 1,
+  "stdout": "===ADB_DEVICE===\nList of devices attached\n192.168.0.104:5555     offline product:tcbrae_a model:AQUOS_TVE19A device:sindang transport_id:1\n\n===READ_ONLY_POWER_CHECK===\n",
+  "stderr": "error: device offline\nadb: device offline\n",
   "error": null
 }
