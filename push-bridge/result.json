@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-camera-debug-542",
-  "sequence": 542,
+  "id": "20261203-camera-shot-543",
+  "sequence": 543,
   "status": "completed",
-  "started_at": "2026-12-03T01:31:50.547385+00:00",
-  "finished_at": "2026-12-03T01:31:52.281850+00:00",
+  "started_at": "2026-12-03T01:32:26.578540+00:00",
+  "finished_at": "2026-12-03T01:32:33.669421+00:00",
   "exit_code": 0,
-  "stdout": "-rw-------. 1 u0_a564 u0_a564 0 Dec  3 04:31 /data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg\n/data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg: empty\nCAMERA_EXIT:0\n-rw-------. 1 u0_a564 u0_a564 0 Dec  3 04:31 /data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg\n/data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg: empty\n",
+  "stdout": "CAMERA_EXIT:0\n-rw-------. 1 u0_a564 u0_a564 5172576 Dec  3 04:32 /data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg\n/data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg: JPEG image data, Exif standard: [TIFF image data, little-endian, direntries=19, width=9000, height=12000, description=, manufacturer=OBLUE, model=TANK2, orientation=[*0*], xresolution=342, yresolution=350, resolutionunit=2, software=MediaTek Camera Application, datetime=2026:12:03 04:32:30], baseline, precision 8, 9000x12000, components 3\nSIZE 5172576\n",
   "stderr": "",
   "error": null
 }
