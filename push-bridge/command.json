@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-camera-shot-543",
   "sequence": 543,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "f=\"$HOME/.cache/pushbridge-camera-shot.jpg\"; rm -f \"$f\"; termux-camera-photo \"$f\" 2>&1; rc=$?; sleep 3; echo CAMERA_EXIT:$rc; ls -l \"$f\"; file \"$f\"; python3 -c 'import os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); print(\"SIZE\",os.path.getsize(p))'"
+  "command": "f=\"$HOME/.cache/pushbridge-camera-shot.jpg\"; rm -f \"$f\"; termux-camera-photo \"$f\" 2>&1; rc=$?; sleep 3; echo CAMERA_EXIT:$rc; ls -l \"$f\"; file \"$f\"; python3 -c 'import os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); print(\"SIZE\",os.path.getsize(p))'",
+  "completed_at": "2026-12-03T01:32:33.669421+00:00"
 }
