@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-camera-shot-541",
   "sequence": 541,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "f=\"$HOME/.cache/pushbridge-camera-shot.jpg\"; mkdir -p \"$HOME/.cache\"; termux-camera-photo -c 0 \"$f\" && python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"CAPTURED\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'"
+  "command": "f=\"$HOME/.cache/pushbridge-camera-shot.jpg\"; mkdir -p \"$HOME/.cache\"; termux-camera-photo -c 0 \"$f\" && python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"CAPTURED\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
+  "completed_at": "2026-12-03T01:31:03.726907+00:00"
 }
