@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-camera-cli-diagnostics-547",
-  "sequence": 547,
-  "status": "completed",
+  "id": "20261203-clean-black-camera-photos-548",
+  "sequence": 548,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "echo '--- termux-camera-photo ---'; termux-camera-photo --help 2>&1; echo '--- termux-torch ---'; termux-torch --help 2>&1; echo '--- camera info ---'; termux-camera-info 2>&1",
-  "completed_at": "2026-12-03T01:40:22.131828+00:00"
+  "command": "set -eu\nD=\"$HOME/.cache\"\nfind \"$D\" -maxdepth 1 -type f \\( -name 'pushbridge-camera-shot.jpg' -o -name 'pushbridge-rear-camera-20261203.jpg' -o -name 'pushbridge-rear-flash-20261203.jpg' \\) -print -delete\n echo '--- remaining matching camera files ---'\nfind \"$D\" -maxdepth 1 -type f \\( -name 'pushbridge-camera-shot.jpg' -o -name 'pushbridge-rear-camera-20261203.jpg' -o -name 'pushbridge-rear-flash-20261203.jpg' \\) -print\n echo '--- cleanup complete ---'"
 }
