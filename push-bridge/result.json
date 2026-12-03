@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-camera-shot-541",
-  "sequence": 541,
-  "status": "failed",
-  "started_at": "2026-12-03T01:31:02.174372+00:00",
-  "finished_at": "2026-12-03T01:31:03.726907+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"CAPTURED\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())\n                                                                                                                ~~~~~~~~~~^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/site-packages/PIL/Image.py\", line 3730, in open\n    raise UnidentifiedImageError(msg)\nPIL.UnidentifiedImageError: cannot identify image file '/data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg'\n",
+  "id": "20261203-camera-debug-542",
+  "sequence": 542,
+  "status": "completed",
+  "started_at": "2026-12-03T01:31:50.547385+00:00",
+  "finished_at": "2026-12-03T01:31:52.281850+00:00",
+  "exit_code": 0,
+  "stdout": "-rw-------. 1 u0_a564 u0_a564 0 Dec  3 04:31 /data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg\n/data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg: empty\nCAMERA_EXIT:0\n-rw-------. 1 u0_a564 u0_a564 0 Dec  3 04:31 /data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg\n/data/data/com.termux/files/home/.cache/pushbridge-camera-shot.jpg: empty\n",
+  "stderr": "",
   "error": null
 }
