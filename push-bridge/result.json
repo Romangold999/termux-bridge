@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-camera-latest-536",
-  "sequence": 536,
+  "id": "20261203-camera-latest-537",
+  "sequence": 537,
   "status": "failed",
-  "started_at": "2026-12-03T01:26:51.319935+00:00",
-  "finished_at": "2026-12-03T01:26:51.545153+00:00",
+  "started_at": "2026-12-03T01:27:32.536239+00:00",
+  "finished_at": "2026-12-03T01:27:36.559696+00:00",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "  File \"<string>\", line 1\n    import os,glob,json,base64,io,sys\\nfrom pathlib import Path\\nd=Path.home()/\"storage/dcim/Camera\"\\nfs=[p for p in d.iterdir() if p.is_file() and p.suffix.lower() in (\".jpg\",\".jpeg\",\".png\",\".webp\")] if d.exists() else []\\nif not fs:\\n print(\"CAMERA_DIR_MISSING_OR_EMPTY\",str(d));sys.exit(2)\\np=max(fs,key=lambda x:x.stat().st_mtime)\\nst=p.stat()\\nprint(\"PHOTO\",p.name,\"BYTES\",st.st_size,\"MTIME\",int(st.st_mtime))\\ntry:\\n from PIL import Image\\n im=Image.open(p).convert(\"RGB\")\\n im.thumbnail((640,640))\\n b=io.BytesIO();im.save(b,format=\"JPEG\",quality=55,optimize=True)\\n s=base64.b64encode(b.getvalue()).decode()\\n print(\"JPEG_B64\",s)\\nexcept Exception as e:\\n print(\"IMAGE_PROCESSING_ERROR\",type(e).__name__,str(e)[:200])\n                                      ^\nSyntaxError: unexpected character after line continuation character\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import glob,os,base64,io; from PIL import Image; p=max(glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")),key=os.path.getmtime); im=Image.open(p).convert(\"RGB\"); im.thumbnail((640,640)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=45,optimize=True); print(\"PHOTO\",os.path.basename(p),\"BYTES\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())\n                                                                                                                                              ~~~~~~~~~~^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/site-packages/PIL/Image.py\", line 3730, in open\n    raise UnidentifiedImageError(msg)\nPIL.UnidentifiedImageError: cannot identify image file '/data/data/com.termux/files/home/storage/dcim/Camera/VID_20261202_130406_114.mp4'\n",
   "error": null
 }
