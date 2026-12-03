@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-tv-sleep-readonly-535",
   "sequence": 535,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "adb -s 192.168.0.104:5555 get-state; echo ===ADB_DEVICE===; adb devices -l; echo ===READ_ONLY_POWER_CHECK===; adb -s 192.168.0.104:5555 shell 'date; dumpsys power | grep -E \"mWakefulness=|Display Power: state\" | head -5; echo ===BOOT===; uptime; echo ===NETWORK===; ip addr show wlan0 2>/dev/null | head -8' "
+  "command": "adb -s 192.168.0.104:5555 get-state; echo ===ADB_DEVICE===; adb devices -l; echo ===READ_ONLY_POWER_CHECK===; adb -s 192.168.0.104:5555 shell 'date; dumpsys power | grep -E \"mWakefulness=|Display Power: state\" | head -5; echo ===BOOT===; uptime; echo ===NETWORK===; ip addr show wlan0 2>/dev/null | head -8' ",
+  "completed_at": "2026-12-03T01:06:14.607570+00:00"
 }
