@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-rear-camera-flash-546",
-  "sequence": 546,
-  "status": "completed",
+  "id": "20261203-camera-cli-diagnostics-547",
+  "sequence": 547,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "f=\"$HOME/.cache/pushbridge-rear-flash-20261203.jpg\"; termux-torch on && sleep 2; termux-camera-photo \"$f\"; rc=$?; termux-torch off >/dev/null 2>&1; if [ \"$rc\" -ne 0 ]; then exit \"$rc\"; fi; python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-rear-flash-20261203.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=55,optimize=True); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
-  "completed_at": "2026-12-03T01:38:57.008160+00:00"
+  "timeout_seconds": 60,
+  "command": "echo '--- termux-camera-photo ---'; termux-camera-photo --help 2>&1; echo '--- termux-torch ---'; termux-torch --help 2>&1; echo '--- camera info ---'; termux-camera-info 2>&1"
 }
