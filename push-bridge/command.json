@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-camera-latest-537",
   "sequence": 537,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "python3 -c 'import glob,os,base64,io; from PIL import Image; p=max(glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")),key=os.path.getmtime); im=Image.open(p).convert(\"RGB\"); im.thumbnail((640,640)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=45,optimize=True); print(\"PHOTO\",os.path.basename(p),\"BYTES\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'"
+  "command": "python3 -c 'import glob,os,base64,io; from PIL import Image; p=max(glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")),key=os.path.getmtime); im=Image.open(p).convert(\"RGB\"); im.thumbnail((640,640)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=45,optimize=True); print(\"PHOTO\",os.path.basename(p),\"BYTES\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
+  "completed_at": "2026-12-03T01:27:36.559696+00:00"
 }
