@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261203-camera-latest-537",
-  "sequence": 537,
-  "status": "failed",
-  "started_at": "2026-12-03T01:27:32.536239+00:00",
-  "finished_at": "2026-12-03T01:27:36.559696+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import glob,os,base64,io; from PIL import Image; p=max(glob.glob(os.path.expanduser(\"~/storage/dcim/Camera/*\")),key=os.path.getmtime); im=Image.open(p).convert(\"RGB\"); im.thumbnail((640,640)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=45,optimize=True); print(\"PHOTO\",os.path.basename(p),\"BYTES\",os.path.getsize(p)); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())\n                                                                                                                                              ~~~~~~~~~~^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/site-packages/PIL/Image.py\", line 3730, in open\n    raise UnidentifiedImageError(msg)\nPIL.UnidentifiedImageError: cannot identify image file '/data/data/com.termux/files/home/storage/dcim/Camera/VID_20261202_130406_114.mp4'\n",
+  "id": "20261203-camera-latest-538",
+  "sequence": 538,
+  "status": "completed",
+  "started_at": "2026-12-03T01:28:13.237273+00:00",
+  "finished_at": "2026-12-03T01:28:14.246460+00:00",
+  "exit_code": 0,
+  "stdout": "/data/data/com.termux/files/home/storage/dcim/Camera/IMG_20261201_221654_587.jpg 2614885 1796152614\n",
+  "stderr": "",
   "error": null
 }
