@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261203-read-captured-photo-544",
   "sequence": 544,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=50,optimize=True); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'"
+  "command": "python3 -c 'from PIL import Image; import base64,io,os; p=os.path.expanduser(\"~/.cache/pushbridge-camera-shot.jpg\"); im=Image.open(p).convert(\"RGB\"); im.thumbnail((720,720)); b=io.BytesIO(); im.save(b,format=\"JPEG\",quality=50,optimize=True); print(\"JPEG_B64\",base64.b64encode(b.getvalue()).decode())'",
+  "completed_at": "2026-12-03T01:33:41.372301+00:00"
 }
