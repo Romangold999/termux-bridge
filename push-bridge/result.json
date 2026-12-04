@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261204-renovation-js-562",
-  "sequence": 562,
-  "status": "completed",
-  "started_at": "2026-12-04T21:06:38.808602+00:00",
-  "finished_at": "2026-12-04T21:06:39.327159+00:00",
-  "exit_code": 0,
-  "stdout": "APP_JS_WRITTEN=9660\n",
+  "id": "20261204-renovation-verify-563",
+  "sequence": 563,
+  "status": "timeout",
+  "started_at": "2026-12-04T21:07:17.479613+00:00",
+  "finished_at": "2026-12-04T21:08:17.569550+00:00",
+  "exit_code": 124,
+  "stdout": "index.html 2767 bytes\nstyles.css 9194 bytes\napp.js 9660 bytes\nREADME.md 1216 bytes\nSERVER_PID=7075\nHTTP_INDEX=200\nHTTP_CSS=200\nHTTP_JS=200\n",
   "stderr": "",
-  "error": null
+  "error": "Timeout after 60 seconds; process group terminated"
 }
