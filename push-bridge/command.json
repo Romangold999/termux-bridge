@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-launch-verify-629",
-  "sequence": 629,
-  "status": "acknowledged",
+  "id": "20261205-renovation-architecture-audit-630",
+  "sequence": 630,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\necho '=== COMPILED NATIVE CALLBACK ==='\njavap -classpath android/build/classes -c -p ru.romgold.renovationmaster.MainActivity | grep -A28 -B4 -E 'onPageFinished|evaluateJavascript|masterDemoBtn'\necho '=== APK / DOWNLOAD MATCH ==='\ncmp -s android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk && echo APK_DOWNLOAD_MATCH_OK\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify android/build/renovation-master-debug.apk && echo APK_SIGNATURE_OK\necho '=== MANIFEST VERSION ==='\naapt dump badging android/build/renovation-master-debug.apk | grep \"package:\"\necho '=== ASSET ORDER ==='\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -o 'data-master-tab=\"[^\"]*\"[^<]*' | head -6\necho '=== SHA256 ==='\nsha256sum /sdcard/Download/RenovationMaster-debug.apk\nnode --check app.js && node tests/smoke.js",
-  "completed_at": "2026-12-04T22:50:03.042884+00:00"
+  "command": "cd ~/customer-renovation-portal && set -e\necho '=== TASK 628 RESULT BUILD ==='\ncat android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== APK DETAILS ==='\naapt dump badging android/build/renovation-master-debug.apk | grep -E 'package:|application-label'\nsha256sum android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\necho '=== SOURCE NAV ROOTS ==='\ngrep -nE 'id=\"(login|app|masterApp)\"|masterExitBtn|masterDemoBtn|mode.*master' index.html app.js\necho '=== BUILD FILES ==='\nls -la android/build | head -30\necho '=== SMOKE ==='\nnode tests/smoke.js"
 }
