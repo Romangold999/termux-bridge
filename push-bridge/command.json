@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-launch-diagnostic-635",
-  "sequence": 635,
-  "status": "acknowledged",
+  "id": "20261205-renovation-master-launch-diagnostic-636",
+  "sequence": 636,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== PACKAGE INSTALLED ==='\npm path ru.romgold.renovationmaster\necho '=== PACKAGE DETAILS ==='\ndumpsys package ru.romgold.renovationmaster | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|primaryCpuAbi|enabled=' | head -20\necho '=== ACTIVITY RESOLUTION ==='\ncmd package resolve-activity --brief ru.romgold.renovationmaster\necho '=== RECENT APP EXIT INFO ==='\ndumpsys activity exit-info ru.romgold.renovationmaster 2>&1 | tail -60\necho '=== REPRODUCE LAUNCH ==='\nam start -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 4\necho '=== PROCESS AFTER LAUNCH ==='\npidof ru.romgold.renovationmaster || true\necho '=== RELEVANT LOGCAT ==='\nlogcat -d -t 5000 2>&1 | grep -E -i -C 3 'FATAL EXCEPTION|AndroidRuntime|ru.romgold.renovationmaster|chromium|WebView|crash|Fatal signal|UnsatisfiedLinkError|ClassNotFoundException|NoClassDefFoundError|SecurityException' | tail -180\necho '=== END DIAGNOSTIC ==='",
-  "completed_at": "2026-12-04T23:03:42.996161+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== MANIFEST ==='\nsed -n '1,240p' android/AndroidManifest.xml\necho '=== MAIN ACTIVITY SOURCE ==='\nsed -n '1,300p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== PACKAGE AND LAUNCHER INFO ==='\npm list packages -U | grep -F 'ru.romgold.renovationmaster' || true\ncmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.romgold.renovationmaster 2>&1\necho '=== LAUNCH AS ANDROID USER 0 ==='\nam start -W --user 0 -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 2\necho '=== PROCESS SNAPSHOT ==='\nps -A | grep -E 'renovationmaster|webview' || true\necho '=== LOGCAT ACTIVITY AND CRASH EVENTS ==='\nlogcat -d -v threadtime -t 10000 2>&1 | grep -E -i -C 4 'ru.romgold.renovationmaster|AndroidRuntime|ActivityTaskManager|ActivityManager|chromium|WebView|Fatal signal|Process .* has died|Force finishing|Unable to start' | tail -260\necho '=== END ==='"
 }
