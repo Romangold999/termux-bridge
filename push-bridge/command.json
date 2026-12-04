@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-dex-completeness-check-632",
   "sequence": 632,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
