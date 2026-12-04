@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-chromium-home-584",
   "sequence": 584,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set +e\necho \"TMPDIR=$TMPDIR HOME=$HOME\"\nOUT=\"$HOME/renovation-portal-mobile.png\"; LOG=\"$HOME/renovation-chromium.log\"\nchromium-browser --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --run-all-compositor-stages-before-draw --virtual-time-budget=3000 --window-size=390,844 --screenshot=\"$OUT\" http://127.0.0.1:8080/ >\"$LOG\" 2>&1\nRC=$?\necho \"CHROMIUM_EXIT=$RC\"\necho '=== LOG ==='; tail -15 \"$LOG\"\necho '=== OUTPUT ==='; ls -l \"$OUT\" 2>&1\n"
+  "command": "cd ~/customer-renovation-portal && set +e\necho \"TMPDIR=$TMPDIR HOME=$HOME\"\nOUT=\"$HOME/renovation-portal-mobile.png\"; LOG=\"$HOME/renovation-chromium.log\"\nchromium-browser --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --run-all-compositor-stages-before-draw --virtual-time-budget=3000 --window-size=390,844 --screenshot=\"$OUT\" http://127.0.0.1:8080/ >\"$LOG\" 2>&1\nRC=$?\necho \"CHROMIUM_EXIT=$RC\"\necho '=== LOG ==='; tail -15 \"$LOG\"\necho '=== OUTPUT ==='; ls -l \"$OUT\" 2>&1\n",
+  "completed_at": "2026-12-04T21:53:36.597931+00:00"
 }
