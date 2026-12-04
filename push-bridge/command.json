@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261203-sharp-tv-power-on-552",
-  "sequence": 552,
-  "status": "acknowledged",
+  "id": "20261204-github-traffic-auth-check-553",
+  "sequence": 553,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== ADB CLIENT ==='\ncommand -v adb || exit 20\nadb devices -l\necho '=== KNOWN TV ADDRESSES ==='\nfor ip in 192.168.0.104 192.168.0.103; do\n  if timeout 3 bash -c \":</dev/tcp/$ip/5555\" 2>/dev/null; then\n    echo \"ADB_PORT_OPEN $ip\"\n    adb connect \"$ip:5555\"\n  else\n    echo \"ADB_PORT_CLOSED $ip\"\n  fi\ndone\necho '=== DEVICES AFTER CONNECT ==='\nadb devices -l\nfor dev in $(adb devices | awk 'NR>1 && $2==\"device\" {print $1}'); do\n  echo \"=== DEVICE $dev POWER ===\"\n  state=$(adb -s \"$dev\" shell dumpsys power 2>/dev/null | grep -m1 -E 'mWakefulness=|Display Power: state=')\n  echo \"$state\"\n  if echo \"$state\" | grep -qi 'Asleep\\|Dozing\\|OFF'; then\n    adb -s \"$dev\" shell input keyevent KEYCODE_WAKEUP\n    sleep 2\n    adb -s \"$dev\" shell dumpsys power 2>/dev/null | grep -m1 -E 'mWakefulness=|Display Power: state='\n  else\n    echo 'Already awake or power state unclear; no toggle sent'\n  fi\ndone",
-  "completed_at": "2026-12-03T17:13:23.959894+00:00"
+  "command": "set +e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== GH CLI ==='\nif command -v gh >/dev/null 2>&1; then\n  gh --version | head -n 1\n  gh auth status 2>&1\n  printf '%s\\n' '=== TRAFFIC API VIA GH ==='\n  gh api repos/Romangold999/ChatGPT-Remote-Hands/traffic/views 2>&1\nelse\n  echo 'GH_CLI_NOT_INSTALLED'\nfi\nprintf '%s\\n' '=== CURL ==='\ncommand -v curl || true\nprintf '%s\\n' '=== PYTHON ==='\ncommand -v python || true"
 }
