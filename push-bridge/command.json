@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-reference-details-575",
-  "sequence": 575,
-  "status": "acknowledged",
+  "id": "20261205-pushbridge-logs-576",
+  "sequence": 576,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e; F=~/smeta-pro-remont/remont-master-site/index.html; echo '=== REFERENCE HTML HEAD AND CSS ==='; sed -n '1,95p' \"$F\"; echo '=== REFERENCE BODY / SCREEN STRUCTURE ==='; grep -nE '<body|<main|<header|<nav|class=\"screen|id=\"|<script|function |addEventListener|localStorage' \"$F\" | head -180; echo '=== REFERENCE JS TAIL ==='; tail -n 120 \"$F\"; echo '=== BRANCH / COMMIT INFO (READ ONLY) ==='; git -C ~/smeta-pro-remont log -1 --oneline --decorate; git -C ~/smeta-pro-remont branch -vv; echo '=== ASSETS ==='; find ~/remont-master-upload/repo/remont-master-site/assets -maxdepth 2 -type f -printf '%P %s bytes\\n' 2>/dev/null; echo '=== EXISTING APP SERVER ==='; curl -sS -m 5 -o /dev/null -w 'LOCAL_HTTP=%{http_code}\\n' http://127.0.0.1:8080/; pushbridge status 2>&1",
-  "completed_at": "2026-12-04T21:44:41.265785+00:00"
+  "command": "echo '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; echo '=== PUSHBRIDGE LOGS (LAST 60 LINES) ==='; pushbridge logs 2>&1 | tail -n 60"
 }
