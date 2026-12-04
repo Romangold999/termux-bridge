@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-chromium-home-584",
-  "sequence": 584,
-  "status": "acknowledged",
+  "id": "20261205-renovation-screenshot-inspect-585",
+  "sequence": 585,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set +e\necho \"TMPDIR=$TMPDIR HOME=$HOME\"\nOUT=\"$HOME/renovation-portal-mobile.png\"; LOG=\"$HOME/renovation-chromium.log\"\nchromium-browser --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --run-all-compositor-stages-before-draw --virtual-time-budget=3000 --window-size=390,844 --screenshot=\"$OUT\" http://127.0.0.1:8080/ >\"$LOG\" 2>&1\nRC=$?\necho \"CHROMIUM_EXIT=$RC\"\necho '=== LOG ==='; tail -15 \"$LOG\"\necho '=== OUTPUT ==='; ls -l \"$OUT\" 2>&1\n",
-  "completed_at": "2026-12-04T21:53:36.597931+00:00"
+  "command": "python - <<'PY'\nfrom pathlib import Path\np=Path.home()/'renovation-portal-mobile.png'\nprint('SCREENSHOT_EXISTS',p.exists())\nif p.exists():\n try:\n  from PIL import Image\n  im=Image.open(p).convert('RGB')\n  print('SCREENSHOT_SIZE',im.size)\n  pts=[(5,5),(im.width//2,5),(5,im.height//2),(im.width//2,im.height//2),(im.width//2,im.height-5)]\n  print('PIXELS',[im.getpixel(x) for x in pts])\n except Exception as e: print('PIL_ERROR',repr(e))\nPY\necho '=== OPTIONAL OCR ==='\nif command -v tesseract >/dev/null 2>&1; then tesseract \"$HOME/renovation-portal-mobile.png\" stdout 2>/dev/null | head -35; else echo 'TESSERACT_NOT_INSTALLED'; fi\necho '=== AVAILABLE APK BUILD TOOLS ==='\nfor x in gradle aapt apksigner adb; do command -v \"$x\" 2>/dev/null || true; done\necho '=== RUNNING APP SERVER ==='\nps -p 7456 -o pid=,args= 2>/dev/null || true\ncurl -sS -o /dev/null -w 'LOCAL_HTTP=%{http_code}\\n' http://127.0.0.1:8080/"
 }
