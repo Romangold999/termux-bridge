@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261204-renovation-server-check-564",
   "sequence": 564,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "echo '=== PORTAL FILES ==='; ls -l \"$HOME/customer-renovation-portal\"/{index.html,styles.css,app.js,README.md}; echo '=== SERVER ==='; pgrep -af 'http.server 8080' || true; echo '=== TUNNEL TOOLS ==='; command -v ssh; command -v setsid; echo '=== PORT ==='; (curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/ || true)"
+  "command": "echo '=== PORTAL FILES ==='; ls -l \"$HOME/customer-renovation-portal\"/{index.html,styles.css,app.js,README.md}; echo '=== SERVER ==='; pgrep -af 'http.server 8080' || true; echo '=== TUNNEL TOOLS ==='; command -v ssh; command -v setsid; echo '=== PORT ==='; (curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/ || true)",
+  "completed_at": "2026-12-04T21:08:59.604063+00:00"
 }
