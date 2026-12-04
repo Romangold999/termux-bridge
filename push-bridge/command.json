@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-projects-ui-fix-620",
   "sequence": 620,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
