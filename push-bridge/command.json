@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-projects-tab-fix-618",
-  "sequence": 618,
-  "status": "acknowledged",
+  "id": "20261205-renovation-projects-ui-fix-619",
+  "sequence": 619,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== APP TAIL ===' && nl -ba app.js | tail -35 && echo '=== MASTER CSS ===' && nl -ba styles.css | sed -n '18,40p' && echo '=== CURRENT SCREEN ===' && chromium-browser --headless --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,844 --screenshot=/tmp/renovation-master.png 'file://'$PWD'/index.html?mode=master' >/tmp/chrome-out.txt 2>&1; tesseract /tmp/renovation-master.png stdout 2>/dev/null | head -80",
-  "completed_at": "2026-12-04T22:35:03.345903+00:00"
+  "command": "cd ~/customer-renovation-portal && echo '=== ANDROID FILES ===' && find android -maxdepth 3 -type f | sort | head -80 && echo '=== BUILD README ===' && cat android/README.md && echo '=== PROJECT README BUILD REFERENCES ===' && grep -nEi 'aapt|d8|apksigner|zipalign|ANDROID_HOME|build-tools|javac|APK' README.md android/README.md"
 }
