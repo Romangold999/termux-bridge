@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-backend-audit-652",
-  "sequence": 652,
-  "status": "acknowledged",
+  "id": "20261205-renovation-ui-review-653",
+  "sequence": 653,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\ncd ~/customer-renovation-portal || exit 90\necho '=== BACKEND TREE ==='\nfind backend -maxdepth 6 -type f -print | sort\necho '=== BACKEND README ==='\nsed -n '1,260p' backend/README.md\necho '=== SUPABASE SQL ==='\nsed -n '1,320p' backend/supabase/schema.sql\necho '=== SUPABASE CONFIG ==='\ncat backend/supabase/config.toml\necho '=== EDGE FUNCTIONS ==='\nfind backend/supabase/functions -type f -maxdepth 5 -print 2>/dev/null\nfor f in $(find backend/supabase/functions -type f -maxdepth 5 2>/dev/null); do echo \"--- $f\"; sed -n '1,260p' \"$f\"; done\necho '=== APP SOURCE DIFFERENCES ==='\nsha256sum app.js android/assets/app.js index.html android/assets/index.html styles.css android/assets/styles.css\necho '=== TEST SOURCE ==='\nsed -n '1,320p' tests/smoke.js\necho '=== SUPABASE CLI ==='\ncommand -v supabase\nsupabase --version 2>&1\nsupabase projects list 2>&1 | sed -E 's/(access_token|service_role|anon_key)[^[:space:]]*/[REDACTED]/Ig' | head -100\necho '=== CONFIG PRESENCE ONLY ==='\nfor v in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY; do eval 'x=${'\"$v\"'+yes}'; echo \"$v present=$x\"; done\necho '=== ANDROID APP ENTRY ==='\ngrep -nE 'supabase|MASTER_KEY|SHARED_KEY|masterShow|masterDemoBtn|mode=|reportForm|projectForm|loginBtn|saveMaster' android/assets/app.js | head -180\necho '=== END ==='",
-  "completed_at": "2026-12-04T23:37:32.200152+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== HTML LOGIN AND APP ROOTS ==='\ngrep -nE 'login|accessCode|demoBtn|masterDemoBtn|masterApp|masterContent|script|nav|master-tab' index.html\necho '=== HTML FULL ==='\nsed -n '1,300p' index.html\necho '=== SCHEMA REMAINDER ==='\nsed -n '300,620p' backend/supabase/schema.sql\necho '=== BACKEND CONFIG SAMPLE ==='\ncat backend/.env.example\necho '=== NETWORK / DEPLOY TOOLS ==='\nfor x in node npm python php git supabase; do command -v \"$x\" || true; done\necho '=== AVAILABLE NODE MODULES ==='\nnode -e \"for(const x of ['@supabase/supabase-js','playwright','puppeteer','http-server'])try{console.log(x,require.resolve(x))}catch(e){console.log(x,'missing')}\"\necho '=== HTTP SERVER PROCESS ==='\nps -ef | grep -E '[h]ttp.server|[n]ode|[p]ython.*http' | head -40\necho '=== END ==='"
 }
