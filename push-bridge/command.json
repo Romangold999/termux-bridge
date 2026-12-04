@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-master-monkey-webview-638",
   "sequence": 638,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\necho '=== WEBVIEW PROVIDER PACKAGES ==='\npm list packages | grep -Ei 'webview|chrome' || true\necho '=== WEBVIEW GLOBAL SETTING ==='\nsettings get global webview_provider 2>&1\necho '=== WEBVIEW PROVIDER SERVICE ==='\ncmd webviewupdate getCurrentWebViewPackage 2>&1\necho '=== LAUNCH VIA MONKEY ==='\nmonkey -p ru.romgold.renovationmaster -c android.intent.category.LAUNCHER 1 2>&1\nsleep 5\necho '=== APP PROCESS ==='\nps -A | grep -E 'renovationmaster|webview' || true\necho '=== PACKAGE ACTIVITY STATE ==='\ncmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.romgold.renovationmaster 2>&1\necho '=== LOGCAT ALL ==='\nlogcat -b all -d -v threadtime -t 20000 2>&1 | grep -E -i -C 6 'renovationmaster|WebViewFactory|WebView|chromium|AndroidRuntime|FATAL|Fatal signal|ActivityTaskManager|ActivityManager|No WebView|provider' | tail -360\necho '=== END ==='"
+  "command": "set +e\necho '=== WEBVIEW PROVIDER PACKAGES ==='\npm list packages | grep -Ei 'webview|chrome' || true\necho '=== WEBVIEW GLOBAL SETTING ==='\nsettings get global webview_provider 2>&1\necho '=== WEBVIEW PROVIDER SERVICE ==='\ncmd webviewupdate getCurrentWebViewPackage 2>&1\necho '=== LAUNCH VIA MONKEY ==='\nmonkey -p ru.romgold.renovationmaster -c android.intent.category.LAUNCHER 1 2>&1\nsleep 5\necho '=== APP PROCESS ==='\nps -A | grep -E 'renovationmaster|webview' || true\necho '=== PACKAGE ACTIVITY STATE ==='\ncmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.romgold.renovationmaster 2>&1\necho '=== LOGCAT ALL ==='\nlogcat -b all -d -v threadtime -t 20000 2>&1 | grep -E -i -C 6 'renovationmaster|WebViewFactory|WebView|chromium|AndroidRuntime|FATAL|Fatal signal|ActivityTaskManager|ActivityManager|No WebView|provider' | tail -360\necho '=== END ==='",
+  "completed_at": "2026-12-04T23:06:06.376445+00:00"
 }
