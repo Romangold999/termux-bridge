@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-theme-verify-580",
   "sequence": 580,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== LIVE SERVER PROCESS ===' && ps -ef | grep -E '[h]ttp.server|[n]ode.*server|[p]ython.*8080' || true && echo '=== HTTP HEADERS ===' && curl -sSI http://127.0.0.1:8080/ | head -8 && curl -sSI http://127.0.0.1:8080/styles.css | head -8 && echo '=== BROWSER TOOLS ===' && for x in chromium-browser chromium google-chrome playwright; do command -v \"$x\" 2>/dev/null || true; done && node -e \"for(const x of ['playwright','puppeteer','jsdom'])try{console.log(x,require.resolve(x))}catch(e){}\" && echo '=== HTML THEME META ===' && grep -o 'name=\"theme-color\" content=\"[^\"]*\"' index.html && echo '=== LOCAL STORAGE DATA MODEL ===' && grep -nE 'MASTER_KEY|masterSeed|const data=|function masterShow|function show\\(' app.js"
+  "command": "cd ~/customer-renovation-portal && echo '=== LIVE SERVER PROCESS ===' && ps -ef | grep -E '[h]ttp.server|[n]ode.*server|[p]ython.*8080' || true && echo '=== HTTP HEADERS ===' && curl -sSI http://127.0.0.1:8080/ | head -8 && curl -sSI http://127.0.0.1:8080/styles.css | head -8 && echo '=== BROWSER TOOLS ===' && for x in chromium-browser chromium google-chrome playwright; do command -v \"$x\" 2>/dev/null || true; done && node -e \"for(const x of ['playwright','puppeteer','jsdom'])try{console.log(x,require.resolve(x))}catch(e){}\" && echo '=== HTML THEME META ===' && grep -o 'name=\"theme-color\" content=\"[^\"]*\"' index.html && echo '=== LOCAL STORAGE DATA MODEL ===' && grep -nE 'MASTER_KEY|masterSeed|const data=|function masterShow|function show\\(' app.js",
+  "completed_at": "2026-12-04T21:50:48.668649+00:00"
 }
