@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-backend-audit-652",
   "sequence": 652,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
