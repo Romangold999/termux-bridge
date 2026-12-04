@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261204-renovation-public-check-567",
-  "sequence": 567,
+  "id": "20261204-renovation-public-content-568",
+  "sequence": 568,
   "status": "completed",
-  "started_at": "2026-12-04T21:10:51.800792+00:00",
-  "finished_at": "2026-12-04T21:10:53.327049+00:00",
+  "started_at": "2026-12-04T21:11:30.324870+00:00",
+  "finished_at": "2026-12-04T21:11:34.351153+00:00",
   "exit_code": 0,
-  "stdout": "LOCAL=200\nPUBLIC=200\nSERVER_PID=7456\nTUNNEL_PROCESS=7731 ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:8080 nokey@localhost.run\n",
-  "stderr": "grep: /tmp/renovation-preview.html: No such file or directory\n",
+  "stdout": "<title>Ремонт рядом — кабинет заказчика</title>\nCSS=200\nJS=200\n",
+  "stderr": "",
   "error": null
 }
