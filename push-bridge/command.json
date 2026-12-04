@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-package-arm-tools-650",
-  "sequence": 650,
-  "status": "acknowledged",
+  "id": "20261205-renovation-project-audit-651",
+  "sequence": 651,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd ~/customer-renovation-portal\nSDK=\"$HOME/android-sdk\"; PLATFORM=\"$SDK/platforms/android-34\"; W=\"$PWD/android/build/v014-clean\"\nAAPT=\"$(command -v aapt)\"; ZIPALIGN=\"$(command -v zipalign)\"\necho \"AAPT=$AAPT\"; \"$AAPT\" version\necho \"ZIPALIGN=$ZIPALIGN\"\n\"$AAPT\" package -f -M android/AndroidManifest.xml -S android/res -A android/assets -I \"$PLATFORM/android.jar\" -F \"$W/base.apk\"\n(cd \"$W/dex36\" && zip -q -j \"$W/base.apk\" classes.dex)\n\"$ZIPALIGN\" -f -p 4 \"$W/base.apk\" \"$W/aligned.apk\"\n\"$SDK/build-tools/34.0.0/apksigner\" sign --ks \"$HOME/.android/debug.keystore\" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out \"$W/RenovationMaster-0.1.4.apk\" \"$W/aligned.apk\"\n\"$SDK/build-tools/34.0.0/apksigner\" verify --verbose --print-certs \"$W/RenovationMaster-0.1.4.apk\"\n\"$AAPT\" dump badging \"$W/RenovationMaster-0.1.4.apk\" | head -15\nunzip -t \"$W/RenovationMaster-0.1.4.apk\" | tail -2\nnode --check app.js\nnode tests/smoke.js\ncp \"$W/RenovationMaster-0.1.4.apk\" /sdcard/Download/RenovationMaster-0.1.4.apk\nsha256sum \"$W/RenovationMaster-0.1.4.apk\" /sdcard/Download/RenovationMaster-0.1.4.apk\necho CLEAN_REBUILD_014_SUCCESS",
-  "completed_at": "2026-12-04T23:25:21.466331+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal || exit 90\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1\necho '=== PROJECT TREE ==='\nfind . -maxdepth 3 -type f ! -path './android/build/*' ! -path './node_modules/*' ! -path './.git/*' | sort | head -250\necho '=== GIT STATUS ==='\ngit status --short --branch 2>&1\necho '=== ROOT PACKAGE ==='\ncat package.json 2>&1\necho '=== README ==='\nsed -n '1,240p' README.md 2>&1\necho '=== APP SOURCE HEAD ==='\nsed -n '1,260p' app.js 2>&1\necho '=== SERVER FILES ==='\nfor f in server.js api.js supabase/schema.sql supabase/config.toml; do if [ -f \"$f\" ]; then echo \"--- $f\"; sed -n '1,240p' \"$f\"; fi; done\necho '=== END AUDIT ==='"
 }
