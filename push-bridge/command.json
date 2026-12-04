@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-launch-crash-640",
   "sequence": 640,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nexport PATH=\"$PATH:$PREFIX/bin\"\necho '=== PACKAGE DUMP ==='\npm dump ru.romgold.renovationmaster 2>&1 | grep -E -i -C 2 'versionName|versionCode|MainActivity|enabled=|exported=|targetSdk|processName|codePath' | head -160\necho '=== CLEAR LOG ==='\nlogcat -c 2>&1 || true\necho '=== FORCE STOP ==='\nam force-stop ru.romgold.renovationmaster 2>&1\necho '=== START WAIT ==='\nam start -W -n ru.romgold.renovationmaster/ru.romgold.renovationmaster.MainActivity 2>&1\nsleep 2\necho '=== PID CHECK ==='\npidof ru.romgold.renovationmaster 2>&1 || true\nps -A -o USER,PID,PPID,NAME,ARGS 2>&1 | grep -E -i 'renovation|webview|chromium' | grep -v grep || true\necho '=== CRASH LOG ==='\nlogcat -b crash -d -v threadtime -t 500 2>&1 | tail -300\necho '=== MAIN LOG ==='\nlogcat -b main -d -v threadtime -t 2500 2>&1 | grep -E -i -C 8 'renovationmaster|AndroidRuntime|FATAL|Fatal signal|chromium|WebView|ActivityTaskManager|ActivityManager|Exception|Error' | tail -500\necho '=== EVENTS ==='\nlogcat -b events -d -v threadtime -t 1200 2>&1 | grep -E -i 'am_|wm_|crash|anr|renovation' | tail -200\necho '=== END ==='"
+  "command": "set +e\nexport PATH=\"$PATH:$PREFIX/bin\"\necho '=== PACKAGE DUMP ==='\npm dump ru.romgold.renovationmaster 2>&1 | grep -E -i -C 2 'versionName|versionCode|MainActivity|enabled=|exported=|targetSdk|processName|codePath' | head -160\necho '=== CLEAR LOG ==='\nlogcat -c 2>&1 || true\necho '=== FORCE STOP ==='\nam force-stop ru.romgold.renovationmaster 2>&1\necho '=== START WAIT ==='\nam start -W -n ru.romgold.renovationmaster/ru.romgold.renovationmaster.MainActivity 2>&1\nsleep 2\necho '=== PID CHECK ==='\npidof ru.romgold.renovationmaster 2>&1 || true\nps -A -o USER,PID,PPID,NAME,ARGS 2>&1 | grep -E -i 'renovation|webview|chromium' | grep -v grep || true\necho '=== CRASH LOG ==='\nlogcat -b crash -d -v threadtime -t 500 2>&1 | tail -300\necho '=== MAIN LOG ==='\nlogcat -b main -d -v threadtime -t 2500 2>&1 | grep -E -i -C 8 'renovationmaster|AndroidRuntime|FATAL|Fatal signal|chromium|WebView|ActivityTaskManager|ActivityManager|Exception|Error' | tail -500\necho '=== EVENTS ==='\nlogcat -b events -d -v threadtime -t 1200 2>&1 | grep -E -i 'am_|wm_|crash|anr|renovation' | tail -200\necho '=== END ==='",
+  "completed_at": "2026-12-04T23:10:05.495381+00:00"
 }
