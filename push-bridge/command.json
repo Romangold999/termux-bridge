@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-reference-audit-574",
   "sequence": 574,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e; for D in ~/smeta-pro-remont/remont-master-site ~/remont-master-upload/repo/remont-master-site ~/remont-master-upload ~/smeta-pro-remont ~/smeta-pro; do echo \"=== $D ===\"; if [ -d \"$D\" ]; then ls -la \"$D\" | head -80; echo '-- git --'; git -C \"$D\" status --short --branch 2>&1 | head -20; git -C \"$D\" remote -v 2>&1 | head -6; echo '-- files --'; find \"$D\" -maxdepth 2 -type f -not -path '*/.git/*' -printf '%P %s bytes\\n' 2>/dev/null | head -100; fi; done; echo '=== DESIGN TOKENS / BRAND CLUES ==='; grep -RniE 'background:|--[a-z-]+:|#0b1220|#172338|#64d7ff|font-family|Ремонт рядом' ~/smeta-pro-remont/remont-master-site ~/remont-master-upload/repo/remont-master-site ~/smeta-pro-remont 2>/dev/null | head -100; echo '=== SERVER TUNNEL LOG END ==='; tail -n 25 ~/customer-renovation-portal/tunnel.log; echo '=== CURRENT URL STATUS ==='; pushbridge status 2>&1"
+  "command": "set +e; for D in ~/smeta-pro-remont/remont-master-site ~/remont-master-upload/repo/remont-master-site ~/remont-master-upload ~/smeta-pro-remont ~/smeta-pro; do echo \"=== $D ===\"; if [ -d \"$D\" ]; then ls -la \"$D\" | head -80; echo '-- git --'; git -C \"$D\" status --short --branch 2>&1 | head -20; git -C \"$D\" remote -v 2>&1 | head -6; echo '-- files --'; find \"$D\" -maxdepth 2 -type f -not -path '*/.git/*' -printf '%P %s bytes\\n' 2>/dev/null | head -100; fi; done; echo '=== DESIGN TOKENS / BRAND CLUES ==='; grep -RniE 'background:|--[a-z-]+:|#0b1220|#172338|#64d7ff|font-family|Ремонт рядом' ~/smeta-pro-remont/remont-master-site ~/remont-master-upload/repo/remont-master-site ~/smeta-pro-remont 2>/dev/null | head -100; echo '=== SERVER TUNNEL LOG END ==='; tail -n 25 ~/customer-renovation-portal/tunnel.log; echo '=== CURRENT URL STATUS ==='; pushbridge status 2>&1",
+  "completed_at": "2026-12-04T21:43:53.434195+00:00"
 }
