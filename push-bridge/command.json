@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-final-doc-audit-612",
   "sequence": 612,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== GITIGNORE ==='; cat -A .gitignore; echo '=== ENV EXAMPLE ==='; cat -A backend/.env.example; echo '=== README ==='; sed -n '1,100p' README.md; echo '=== ANDROID README ==='; cat android/README.md; echo '=== SQL HASH FUNCTION ==='; sed -n '180,198p' backend/supabase/schema.sql; echo '=== APK ==='; ls -lh android/build/renovation-master-debug.apk"
+  "command": "cd ~/customer-renovation-portal && echo '=== GITIGNORE ==='; cat -A .gitignore; echo '=== ENV EXAMPLE ==='; cat -A backend/.env.example; echo '=== README ==='; sed -n '1,100p' README.md; echo '=== ANDROID README ==='; cat android/README.md; echo '=== SQL HASH FUNCTION ==='; sed -n '180,198p' backend/supabase/schema.sql; echo '=== APK ==='; ls -lh android/build/renovation-master-debug.apk",
+  "completed_at": "2026-12-04T22:24:26.508045+00:00"
 }
