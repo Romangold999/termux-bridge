@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261204-renovation-server-start-565",
-  "sequence": 565,
-  "status": "acknowledged",
+  "id": "20261204-renovation-preview-tunnel-566",
+  "sequence": 566,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 30,
-  "command": "set -e; APP=\"$HOME/customer-renovation-portal\"; cd \"$APP\"; setsid -f python -m http.server 8080 --bind 127.0.0.1 </dev/null >server.log 2>&1; sleep 2; echo SERVER=$(pgrep -af 'python -m http.server 8080' | head -1); echo HTTP=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)",
-  "completed_at": "2026-12-04T21:09:30.057310+00:00"
+  "timeout_seconds": 25,
+  "command": "set -e; APP=\"$HOME/customer-renovation-portal\"; cd \"$APP\"; setsid -f ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:8080 nokey@localhost.run >tunnel.log 2>&1; sleep 8; echo '=== TUNNEL LOG ==='; tail -20 tunnel.log; echo '=== URLS ==='; grep -Eo 'https://[A-Za-z0-9.-]+' tunnel.log | tail -3 || true"
 }
