@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-signing-tools-check-623",
   "sequence": 623,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo \"ZIPALIGN=$(command -v zipalign || true)\" && if command -v zipalign >/dev/null 2>&1; then file \"$(command -v zipalign)\"; zipalign -h 2>&1 | head -3; fi && echo \"APKSIGNER=$(command -v apksigner || true)\" && if command -v apksigner >/dev/null 2>&1; then file \"$(command -v apksigner)\"; fi && java -version 2>&1 | head -3 && cd ~/customer-renovation-portal && \"$ANDROID_HOME/build-tools/35.0.0/apksigner\" version 2>&1 | head -3"
+  "command": "echo \"ZIPALIGN=$(command -v zipalign || true)\" && if command -v zipalign >/dev/null 2>&1; then file \"$(command -v zipalign)\"; zipalign -h 2>&1 | head -3; fi && echo \"APKSIGNER=$(command -v apksigner || true)\" && if command -v apksigner >/dev/null 2>&1; then file \"$(command -v apksigner)\"; fi && java -version 2>&1 | head -3 && cd ~/customer-renovation-portal && \"$ANDROID_HOME/build-tools/35.0.0/apksigner\" version 2>&1 | head -3",
+  "completed_at": "2026-12-04T22:39:59.460166+00:00"
 }
