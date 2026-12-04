@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-shared-demo-data-586",
-  "sequence": 586,
+  "id": "20261205-renovation-sync-test-587",
+  "sequence": 587,
   "status": "completed",
-  "started_at": "2026-12-04T21:55:36.746185+00:00",
-  "finished_at": "2026-12-04T21:55:37.302388+00:00",
+  "started_at": "2026-12-04T21:56:40.904462+00:00",
+  "finished_at": "2026-12-04T21:56:41.865770+00:00",
   "exit_code": 0,
-  "stdout": "SHARED_DEMO_DATA_SYNC_ADDED\n=== SYNC CODE ===\n25:const SHARED_KEY='renovationPortalDataV1';\n40:try{masterData=JSON.parse(localStorage.getItem(SHARED_KEY)||localStorage.getItem(MASTER_KEY))||structuredClone(masterSeed)}catch(e){masterData=JSON.parse(JSON.stringify(masterSeed))}\n41:function syncCustomerData(){\n45: data.stages=stages.map((x,i)=>[x.name||('Этап '+(i+1)),x.description||'Информация по этапу будет добавлена мастером.',x.date||'Срок не указан',x.status==='Завершено'?'done':x.status==='В работе'?'active':'planned']);\n47: data.reports=reports.map(x=>[x.title||x.name||'Фотоотчёт',x.date||'Добавлен мастером',(Number(x.count)||0)+' файлов · '+(x.note||'Без комментария'),'▧']);\n51:function saveMaster(){\n52: syncCustomerData();\n54: localStorage.setItem(SHARED_KEY,payload);\n57:syncCustomerData();\n=== APP HTTP ===\nindex 200\njs 200\n",
+  "stdout": "MASTER_CUSTOMER_SYNC_TEST_OK\nSHARED_KEY true STAGES 4 EXPENSES 2\n=== HTTP CHECK ===\nindex 200\napp.js 200\n",
   "stderr": "",
   "error": null
 }
