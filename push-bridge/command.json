@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-architecture-audit-630",
   "sequence": 630,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\necho '=== TASK 628 RESULT BUILD ==='\ncat android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== APK DETAILS ==='\naapt dump badging android/build/renovation-master-debug.apk | grep -E 'package:|application-label'\nsha256sum android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\necho '=== SOURCE NAV ROOTS ==='\ngrep -nE 'id=\"(login|app|masterApp)\"|masterExitBtn|masterDemoBtn|mode.*master' index.html app.js\necho '=== BUILD FILES ==='\nls -la android/build | head -30\necho '=== SMOKE ==='\nnode tests/smoke.js"
+  "command": "cd ~/customer-renovation-portal && set -e\necho '=== TASK 628 RESULT BUILD ==='\ncat android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== APK DETAILS ==='\naapt dump badging android/build/renovation-master-debug.apk | grep -E 'package:|application-label'\nsha256sum android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\necho '=== SOURCE NAV ROOTS ==='\ngrep -nE 'id=\"(login|app|masterApp)\"|masterExitBtn|masterDemoBtn|mode.*master' index.html app.js\necho '=== BUILD FILES ==='\nls -la android/build | head -30\necho '=== SMOKE ==='\nnode tests/smoke.js",
+  "completed_at": "2026-12-04T22:53:30.434364+00:00"
 }
