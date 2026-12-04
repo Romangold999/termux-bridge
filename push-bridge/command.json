@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261204-renovation-public-check-567",
   "sequence": 567,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "set -e; URL='https://99fedf57b526ec.app.lhr.life'; echo LOCAL=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/); echo PUBLIC=$(curl -L -s -o /tmp/renovation-preview.html -w '%{http_code}' \"$URL/\"); grep -o '<title>[^<]*</title>' /tmp/renovation-preview.html | head -1; echo SERVER_PID=$(pgrep -f 'python -m http.server 8080' | head -1); echo TUNNEL_PROCESS=$(pgrep -af 'ssh.*localhost.run' | head -1)"
+  "command": "set -e; URL='https://99fedf57b526ec.app.lhr.life'; echo LOCAL=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/); echo PUBLIC=$(curl -L -s -o /tmp/renovation-preview.html -w '%{http_code}' \"$URL/\"); grep -o '<title>[^<]*</title>' /tmp/renovation-preview.html | head -1; echo SERVER_PID=$(pgrep -f 'python -m http.server 8080' | head -1); echo TUNNEL_PROCESS=$(pgrep -af 'ssh.*localhost.run' | head -1)",
+  "completed_at": "2026-12-04T21:10:53.327049+00:00"
 }
