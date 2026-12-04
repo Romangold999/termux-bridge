@@ -1,1 +1,11 @@
-{"version":1,"id":"20261204-renovation-app-env-558","sequence":558,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -e\nprintf '%s\\n' '=== PUSHBRIDGE ==='\npushbridge status 2>&1 || true\nprintf '%s\\n' '=== SYSTEM ==='\nuname -a\nprintf 'HOME=%s\\n' \"$HOME\"\nprintf 'NODE='; node --version 2>/dev/null || true\nprintf 'NPM='; npm --version 2>/dev/null || true\nprintf 'PYTHON='; python --version 2>/dev/null || true\nprintf '%s\\n' '=== TOP LEVEL HOME ==='\nls -la \"$HOME\" | head -80\nprintf '%s\\n' '=== STORAGE ==='\nls -ld \"$HOME/storage/shared/Download\" 2>/dev/null || true\nprintf '%s\\n' '=== SPACE ==='\ndf -h \"$HOME\" | tail -2"}
+{
+  "version": 1,
+  "id": "20261204-renovation-app-env-558",
+  "sequence": 558,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -e\nprintf '%s\\n' '=== PUSHBRIDGE ==='\npushbridge status 2>&1 || true\nprintf '%s\\n' '=== SYSTEM ==='\nuname -a\nprintf 'HOME=%s\\n' \"$HOME\"\nprintf 'NODE='; node --version 2>/dev/null || true\nprintf 'NPM='; npm --version 2>/dev/null || true\nprintf 'PYTHON='; python --version 2>/dev/null || true\nprintf '%s\\n' '=== TOP LEVEL HOME ==='\nls -la \"$HOME\" | head -80\nprintf '%s\\n' '=== STORAGE ==='\nls -ld \"$HOME/storage/shared/Download\" 2>/dev/null || true\nprintf '%s\\n' '=== SPACE ==='\ndf -h \"$HOME\" | tail -2",
+  "completed_at": "2026-12-04T20:56:48.841938+00:00"
+}
