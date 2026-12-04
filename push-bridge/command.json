@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-projects-ui-build-621",
   "sequence": 621,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
