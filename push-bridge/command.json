@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-ui-review-653",
   "sequence": 653,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== HTML LOGIN AND APP ROOTS ==='\ngrep -nE 'login|accessCode|demoBtn|masterDemoBtn|masterApp|masterContent|script|nav|master-tab' index.html\necho '=== HTML FULL ==='\nsed -n '1,300p' index.html\necho '=== SCHEMA REMAINDER ==='\nsed -n '300,620p' backend/supabase/schema.sql\necho '=== BACKEND CONFIG SAMPLE ==='\ncat backend/.env.example\necho '=== NETWORK / DEPLOY TOOLS ==='\nfor x in node npm python php git supabase; do command -v \"$x\" || true; done\necho '=== AVAILABLE NODE MODULES ==='\nnode -e \"for(const x of ['@supabase/supabase-js','playwright','puppeteer','http-server'])try{console.log(x,require.resolve(x))}catch(e){console.log(x,'missing')}\"\necho '=== HTTP SERVER PROCESS ==='\nps -ef | grep -E '[h]ttp.server|[n]ode|[p]ython.*http' | head -40\necho '=== END ==='"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== HTML LOGIN AND APP ROOTS ==='\ngrep -nE 'login|accessCode|demoBtn|masterDemoBtn|masterApp|masterContent|script|nav|master-tab' index.html\necho '=== HTML FULL ==='\nsed -n '1,300p' index.html\necho '=== SCHEMA REMAINDER ==='\nsed -n '300,620p' backend/supabase/schema.sql\necho '=== BACKEND CONFIG SAMPLE ==='\ncat backend/.env.example\necho '=== NETWORK / DEPLOY TOOLS ==='\nfor x in node npm python php git supabase; do command -v \"$x\" || true; done\necho '=== AVAILABLE NODE MODULES ==='\nnode -e \"for(const x of ['@supabase/supabase-js','playwright','puppeteer','http-server'])try{console.log(x,require.resolve(x))}catch(e){console.log(x,'missing')}\"\necho '=== HTTP SERVER PROCESS ==='\nps -ef | grep -E '[h]ttp.server|[n]ode|[p]ython.*http' | head -40\necho '=== END ==='",
+  "completed_at": "2026-12-04T23:38:27.472563+00:00"
 }
