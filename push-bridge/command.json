@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261204-renovation-preview-tunnel-566",
   "sequence": 566,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 25,
-  "command": "set -e; APP=\"$HOME/customer-renovation-portal\"; cd \"$APP\"; setsid -f ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:8080 nokey@localhost.run >tunnel.log 2>&1; sleep 8; echo '=== TUNNEL LOG ==='; tail -20 tunnel.log; echo '=== URLS ==='; grep -Eo 'https://[A-Za-z0-9.-]+' tunnel.log | tail -3 || true"
+  "command": "set -e; APP=\"$HOME/customer-renovation-portal\"; cd \"$APP\"; setsid -f ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:8080 nokey@localhost.run >tunnel.log 2>&1; sleep 8; echo '=== TUNNEL LOG ==='; tail -20 tunnel.log; echo '=== URLS ==='; grep -Eo 'https://[A-Za-z0-9.-]+' tunnel.log | tail -3 || true",
+  "completed_at": "2026-12-04T21:10:10.400288+00:00"
 }
