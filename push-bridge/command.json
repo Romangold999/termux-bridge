@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-dark-gold-theme-579",
   "sequence": 579,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
