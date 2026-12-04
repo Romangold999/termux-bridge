@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-native-master-launch-build-628",
   "sequence": 628,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
