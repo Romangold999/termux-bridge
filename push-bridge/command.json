@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-crash-logcat-639",
   "sequence": 639,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nexport PATH=\"$PATH:$PREFIX/bin\"\necho '=== PACKAGE ==='\npm path ru.romgold.renovationmaster 2>&1\npm dump ru.romgold.renovationmaster 2>&1 | grep -E 'versionName|versionCode|codePath|resourcePath|primaryCpuAbi|MainActivity|enabled=' | head -80\necho '=== WEBVIEW PROVIDER ==='\nsettings get global webview_provider 2>&1\ncmd webviewupdate getCurrentWebViewPackage 2>&1\necho '=== RESOLVE LAUNCH ==='\ncmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.romgold.renovationmaster 2>&1\necho '=== LAUNCH ==='\nam start -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 4\necho '=== PROCESS ==='\nps -A | grep -Ei 'renovationmaster|webview' || true\necho '=== CRASH BUFFER ==='\nlogcat -b crash -d -v threadtime -t 300 2>&1 | tail -240\necho '=== SYSTEM LOG FILTER ==='\nlogcat -b all -d -v threadtime -t 12000 2>&1 | grep -E -i -C 5 'renovationmaster|AndroidRuntime|FATAL EXCEPTION|Fatal signal|chromium|WebViewFactory|WebView|ActivityTaskManager|ActivityManager|No WebView|provider' | tail -360\necho '=== END ==='"
+  "command": "set +e\nexport PATH=\"$PATH:$PREFIX/bin\"\necho '=== PACKAGE ==='\npm path ru.romgold.renovationmaster 2>&1\npm dump ru.romgold.renovationmaster 2>&1 | grep -E 'versionName|versionCode|codePath|resourcePath|primaryCpuAbi|MainActivity|enabled=' | head -80\necho '=== WEBVIEW PROVIDER ==='\nsettings get global webview_provider 2>&1\ncmd webviewupdate getCurrentWebViewPackage 2>&1\necho '=== RESOLVE LAUNCH ==='\ncmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.romgold.renovationmaster 2>&1\necho '=== LAUNCH ==='\nam start -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 4\necho '=== PROCESS ==='\nps -A | grep -Ei 'renovationmaster|webview' || true\necho '=== CRASH BUFFER ==='\nlogcat -b crash -d -v threadtime -t 300 2>&1 | tail -240\necho '=== SYSTEM LOG FILTER ==='\nlogcat -b all -d -v threadtime -t 12000 2>&1 | grep -E -i -C 5 'renovationmaster|AndroidRuntime|FATAL EXCEPTION|Fatal signal|chromium|WebViewFactory|WebView|ActivityTaskManager|ActivityManager|No WebView|provider' | tail -360\necho '=== END ==='",
+  "completed_at": "2026-12-04T23:08:21.976679+00:00"
 }
