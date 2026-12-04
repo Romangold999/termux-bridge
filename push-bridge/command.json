@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-ui-details-578",
   "sequence": 578,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== INDEX HTML ===' && sed -n '1,180p' index.html && echo '=== JS MASTER RENDERER ===' && sed -n '1,115p' app.js && echo '=== REFERENCE HTML TOKENS/SECTIONS ===' && python - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('~/smeta-pro-remont/remont-master-site/index.html').expanduser(); s=p.read_text(errors='ignore')\nfor pat in [r'<body[^>]*>',r'<header[^>]*>',r'<nav[^>]*>',r'<main[^>]*>',r'\\.bottom-nav[^}]*\\}',r'\\.app-header[^}]*\\}',r'\\.brand[^}]*\\}',r'\\.btn-primary[^}]*\\}']:\n print('\\nPATTERN',pat)\n for x in re.findall(pat,s,re.I|re.S)[:5]: print(x[:500])\nprint('\\nTEXT',re.sub(r'<[^>]+>',' ',s)[:1600])\nPY"
+  "command": "cd ~/customer-renovation-portal && echo '=== INDEX HTML ===' && sed -n '1,180p' index.html && echo '=== JS MASTER RENDERER ===' && sed -n '1,115p' app.js && echo '=== REFERENCE HTML TOKENS/SECTIONS ===' && python - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('~/smeta-pro-remont/remont-master-site/index.html').expanduser(); s=p.read_text(errors='ignore')\nfor pat in [r'<body[^>]*>',r'<header[^>]*>',r'<nav[^>]*>',r'<main[^>]*>',r'\\.bottom-nav[^}]*\\}',r'\\.app-header[^}]*\\}',r'\\.brand[^}]*\\}',r'\\.btn-primary[^}]*\\}']:\n print('\\nPATTERN',pat)\n for x in re.findall(pat,s,re.I|re.S)[:5]: print(x[:500])\nprint('\\nTEXT',re.sub(r'<[^>]+>',' ',s)[:1600])\nPY",
+  "completed_at": "2026-12-04T21:48:49.705848+00:00"
 }
