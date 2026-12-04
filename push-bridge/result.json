@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-theme-verify-580",
-  "sequence": 580,
+  "id": "20261205-renovation-browser-preflight-581",
+  "sequence": 581,
   "status": "completed",
-  "started_at": "2026-12-04T21:50:48.208429+00:00",
-  "finished_at": "2026-12-04T21:50:48.668649+00:00",
+  "started_at": "2026-12-04T21:51:30.891619+00:00",
+  "finished_at": "2026-12-04T21:51:32.124894+00:00",
   "exit_code": 0,
-  "stdout": "=== LIVE SERVER PROCESS ===\nu0_a564   7456     1  0  2022 ?        00:00:01 python -m http.server 8080 --bind 127.0.0.1\n=== HTTP HEADERS ===\nHTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.10\nDate: Fri, 04 Dec 2026 21:50:48 GMT\nContent-type: text/html\nContent-Length: 4424\nLast-Modified: Fri, 04 Dec 2026 21:16:24 GMT\n\nHTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.10\nDate: Fri, 04 Dec 2026 21:50:48 GMT\nContent-type: text/css\nContent-Length: 19344\nLast-Modified: Fri, 04 Dec 2026 21:50:02 GMT\n\n=== BROWSER TOOLS ===\n/data/data/com.termux/files/usr/bin/chromium-browser\n/data/data/com.termux/files/usr/bin/playwright\n=== HTML THEME META ===\nname=\"theme-color\" content=\"#101a2b\"\n=== LOCAL STORAGE DATA MODEL ===\n2:const data={progress:45,spent:385000,budget:860000,paid:420000,\n8:function show(tab='home'){\n24:const MASTER_KEY='renovationMasterDemoV1';\n25:const masterSeed={\n39:try{masterData=JSON.parse(localStorage.getItem(MASTER_KEY))||structuredClone(masterSeed)}catch(e){masterData=JSON.parse(JSON.stringify(masterSeed))}\n40:function saveMaster(){localStorage.setItem(MASTER_KEY,JSON.stringify(masterData))}\n42:function masterShow(tab='overview'){\n",
+  "stdout": "THEME_COLOR_UPDATED\n=== PLAYWRIGHT VERSION ===\nThis installation of Playwright does not include Node.js. Set PLAYWRIGHT_NODEJS_PATH pointing to Node.js executable.\n=== NODE PLAYWRIGHT MODULE ===\nPLAYWRIGHT_MODULE_UNAVAILABLE Cannot find module 'playwright'\n=== CSS SELECTOR COVERAGE ===\nOK .login-card{background:linear-gradient(145deg,#252a2c,#\nOK .sidebar{background:linear-gradient(180deg,#1b1e20,#141\nOK .master-app\nOK .nav-item.active{background:#30291e;color:#f0cc86\nTHEME_META True\n",
   "stderr": "",
   "error": null
 }
