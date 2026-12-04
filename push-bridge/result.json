@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-projects-ui-fix-620",
-  "sequence": 620,
-  "status": "completed",
-  "started_at": "2026-12-04T22:37:22.804537+00:00",
-  "finished_at": "2026-12-04T22:37:22.939109+00:00",
-  "exit_code": 0,
-  "stdout": "ANDROID_HOME=/data/data/com.termux/files/home/android-sdk\ntotal 21\ndrwx------. 6 u0_a564 u0_a564 3452 Nov 29 01:39 .\ndrwx------. 8 u0_a564 u0_a564 3452 Apr 29  2026 ..\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 33.0.2\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 34.0.0\ndrwx------. 6 u0_a564 u0_a564 3452 Nov 29 01:39 35.0.0\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 36.0.0\ntotal 14\ndrwx------. 4 u0_a564 u0_a564 3452 Apr 29  2026 .\ndrwx------. 8 u0_a564 u0_a564 3452 Apr 29  2026 ..\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 android-34\ndrwx------. 6 u0_a564 u0_a564 3452 Apr 29  2026 android-36\ntotal 19889\ndrwx------. 6 u0_a564 u0_a564    3452 Nov 29 01:39 .\ndrwx------. 6 u0_a564 u0_a564    3452 Nov 29 01:39 ..\n-rw-------. 1 u0_a564 u0_a564 1068025 Nov 29 01:39 NOTICE.txt\n-rwx--x--x. 1 u0_a564 u0_a564 1541752 Nov 29 01:39 aapt\n-rwx--x--x. 1 u0_a564 u0_a564 6299424 Nov 29 01:39 aapt2\n-rw-------. 1 u0_a564 u0_a564     343 Nov 29 01:39 aarch64-linux-android-ld\n-rwx--x--x. 1 u0_a564 u0_a564 4847544 Nov 29 01:39 aidl\n-rwx--x--x. 1 u0_a564 u0_a564    2959 Nov 29 01:39 apksigner\n-rw-------. 1 u0_a564 u0_a564     343 Nov 29 01:39 arm-linux-androideabi-ld\n-rwx--x--x. 1 u0_a564 u0_a564   38776 Nov 29 01:39 bcc_compat\n-rw-------. 1 u0_a564 u0_a564   15149 Nov 29 01:39 core-lambda-stubs.jar\n-rwx--x--x. 1 u0_a564 u0_a564    2678 Nov 29 01:39 d8\n-rwx--x--x. 1 u0_a564 u0_a564 3620016 Nov 29 01:39 dexdump\n-rw-------. 1 u0_a564 u0_a564     343 Nov 29 01:39 i686-linux-android-ld\ndrwx------. 2 u0_a564 u0_a564    3452 Nov 29 01:39 lib\ndrwx------. 2 u0_a564 u0_a564    3452 Nov 29 01:39 lib64\n-rwx--x--x. 1 u0_a564 u0_a564     647 Nov 29 01:39 lld\ndrwx------. 2 u0_a564 u0_a564    3452 Nov 29 01:39 lld-bin\n-rwx--x--x. 1 u0_a564 u0_a564 1056448 Nov 29 01:39 llvm-rs-cc\n-rw-------. 1 u0_a564 u0_a564     343 Nov 29 01:39 mipsel-linux-android-ld\n-rw-------. 1 u0_a564 u0_a564   18510 Nov 29 01:39 package.xml\ndrwx------. 5 u0_a564 u0_a564    3452 Nov 29 01:39 renderscript\n-rw-------. 1 u0_a564 u0_a564      17 Nov 29 01:39 runtime.properties\n-rw-------. 1 u0_a564 u0_a564      63 Nov 29 01:39 source.properties\n-rwx--x--x. 1 u0_a564 u0_a564 1498360 Nov 29 01:39 split-select\n-rw-------. 1 u0_a564 u0_a564     343 Nov 29 01:39 x86_64-linux-android-ld\n-rwx--x--x. 1 u0_a564 u0_a564  273032 Nov 29 01:39 zipalign\n=== KEYSTORE ===\n-rw-------. 1 u0_a564 u0_a564 2618 Nov 29 01:45 /data/data/com.termux/files/home/.android/debug.keystore\n=== APK BUILD CONTENTS ===\n-rw-------. 1 u0_a564 u0_a564  27K Dec  5 01:20 android/build/aligned.apk\n-rw-------. 1 u0_a564 u0_a564  27K Dec  5 01:20 android/build/base.apk\n-rw-------. 1 u0_a564 u0_a564 4.1K Dec  5 01:20 android/build/dex/classes.dex\n-rw-------. 1 u0_a564 u0_a564  33K Dec  5 01:20 android/build/renovation-master-debug.apk\n",
-  "stderr": "ls: cannot access '/data/data/com.termux/files/home/android-sdk/platforms/android-35': No such file or directory\n",
+  "id": "20261205-renovation-projects-ui-build-621",
+  "sequence": 621,
+  "status": "failed",
+  "started_at": "2026-12-04T22:38:33.403240+00:00",
+  "finished_at": "2026-12-04T22:38:39.410214+00:00",
+  "exit_code": 126,
+  "stdout": "",
+  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\nbash: line 28: /data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/aapt: cannot execute binary file: Exec format error\n",
   "error": null
 }
