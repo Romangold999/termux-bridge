@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-projects-ui-build-621",
-  "sequence": 621,
-  "status": "failed",
-  "started_at": "2026-12-04T22:38:33.403240+00:00",
-  "finished_at": "2026-12-04T22:38:39.410214+00:00",
-  "exit_code": 126,
-  "stdout": "",
-  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\nbash: line 28: /data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/aapt: cannot execute binary file: Exec format error\n",
+  "id": "20261205-renovation-aapt-diagnosis-622",
+  "sequence": 622,
+  "status": "completed",
+  "started_at": "2026-12-04T22:39:15.457019+00:00",
+  "finished_at": "2026-12-04T22:39:15.714868+00:00",
+  "exit_code": 0,
+  "stdout": "TERMUX_AAPT=/data/data/com.termux/files/usr/bin/aapt\n/data/data/com.termux/files/usr/bin/aapt: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), stripped\nAndroid Asset Packaging Tool, v0.2-android-16.0.0_r4\nSDK_AAPT:\n/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/aapt: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.24, not stripped\nZIP=/data/data/com.termux/files/usr/bin/zip\nJAVAC=/data/data/com.termux/files/usr/bin/javac\nD8=/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/d8: Bourne-Again shell script, ASCII text executable\nZIPALIGN=/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/zipalign: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.24, not stripped\nAPK_SIGNER=/data/data/com.termux/files/home/android-sdk/build-tools/35.0.0/apksigner: Bourne-Again shell script, ASCII text executable\n=== MANIFEST ===\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    package=\"ru.romgold.renovationmaster\" android:versionCode=\"2\" android:versionName=\"0.1.1\">\n    <uses-sdk android:minSdkVersion=\"23\" android:targetSdkVersion=\"34\" />\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n    <application\n        android:allowBackup=\"false\"\n        android:label=\"Ремонт рядом — мастер\"\n        android:icon=\"@drawable/app_icon\"\n        android:roundIcon=\"@drawable/app_icon\"\n        android:theme=\"@style/AppTheme\"\n        android:usesCleartextTraffic=\"false\">\n        <activity\n            android:name=\".MainActivity\"\n            android:configChanges=\"orientation|screenSize|keyboardHidden\"\n            android:exported=\"true\"\n            android:screenOrientation=\"portrait\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.MAIN\" />\n                <category android:name=\"android.intent.category.LAUNCHER\" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>",
+  "stderr": "",
   "error": null
 }
