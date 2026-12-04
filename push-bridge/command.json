@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-apk-to-downloads-613",
   "sequence": 613,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nSRC=\"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\"\nDEST=\"/sdcard/Download/RenovationMaster-debug.apk\"\nif [ ! -f \"$SRC\" ]; then echo \"APK_SOURCE_MISSING: $SRC\"; exit 2; fi\nif [ ! -d \"/sdcard/Download\" ]; then echo \"DOWNLOADS_FOLDER_NOT_ACCESSIBLE\"; ls -ld /sdcard /sdcard/Download 2>&1 || true; exit 3; fi\ncp \"$SRC\" \"$DEST\"\nchmod 644 \"$DEST\"\necho \"APK_COPIED_TO_DOWNLOADS\"\nls -lh \"$DEST\"\necho \"SOURCE_SHA256=$(sha256sum \"$SRC\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SHA256=$(sha256sum \"$DEST\" | cut -d' ' -f1)\"\ncmp -s \"$SRC\" \"$DEST\" && echo \"BYTE_FOR_BYTE_MATCH_OK\"\n"
+  "command": "set -e\nSRC=\"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\"\nDEST=\"/sdcard/Download/RenovationMaster-debug.apk\"\nif [ ! -f \"$SRC\" ]; then echo \"APK_SOURCE_MISSING: $SRC\"; exit 2; fi\nif [ ! -d \"/sdcard/Download\" ]; then echo \"DOWNLOADS_FOLDER_NOT_ACCESSIBLE\"; ls -ld /sdcard /sdcard/Download 2>&1 || true; exit 3; fi\ncp \"$SRC\" \"$DEST\"\nchmod 644 \"$DEST\"\necho \"APK_COPIED_TO_DOWNLOADS\"\nls -lh \"$DEST\"\necho \"SOURCE_SHA256=$(sha256sum \"$SRC\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SHA256=$(sha256sum \"$DEST\" | cut -d' ' -f1)\"\ncmp -s \"$SRC\" \"$DEST\" && echo \"BYTE_FOR_BYTE_MATCH_OK\"\n",
+  "completed_at": "2026-12-04T22:25:10.001974+00:00"
 }
