@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-schema-audit-600",
-  "sequence": 600,
+  "id": "20261205-renovation-invitation-function-601",
+  "sequence": 601,
   "status": "completed",
-  "started_at": "2026-12-04T22:11:26.347727+00:00",
-  "finished_at": "2026-12-04T22:11:26.483855+00:00",
+  "started_at": "2026-12-04T22:12:39.790860+00:00",
+  "finished_at": "2026-12-04T22:12:39.947861+00:00",
   "exit_code": 0,
-  "stdout": "=== SQL VALIDATION TOOLS ===\n=== SCHEMA STRUCTURE ===\ntables 11\nRLS enabled 11\npolicies 26\nfunctions 5\nprofiles table= True rls= True\nprojects table= True rls= True\nproject_members table= True rls= True\nproject_invitations table= True rls= True\nstages table= True rls= True\nexpenses table= True rls= True\nestimates table= True rls= True\nestimate_items table= True rls= True\nreports table= True rls= True\nreport_files table= True rls= True\nactivity_log table= True rls= True\nservice_role_literal_present False\nsql_ends_semicolon True\n=== BACKEND FILES ===\n/data/data/com.termux/files/home/customer-renovation-portal/backend/README.md 1455 bytes\n/data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/schema.sql 15315 bytes\n",
+  "stdout": "EDGE_FUNCTION_BYTES 3344\nSCHEMA_HASH_MODE True\n/data/data/com.termux/files/home/customer-renovation-portal/backend/README.md 1826 bytes\n/data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/config.toml 58 bytes\n/data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/functions/create-project-invitation/index.ts 3344 bytes\n/data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/schema.sql 15328 bytes\n",
   "stderr": "",
   "error": null
 }
