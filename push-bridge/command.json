@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-signing-tools-check-623",
   "sequence": 623,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
