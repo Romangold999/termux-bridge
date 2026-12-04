@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-signing-tools-check-623",
-  "sequence": 623,
-  "status": "acknowledged",
+  "id": "20261205-renovation-projects-ui-rebuild-624",
+  "sequence": 624,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "echo \"ZIPALIGN=$(command -v zipalign || true)\" && if command -v zipalign >/dev/null 2>&1; then file \"$(command -v zipalign)\"; zipalign -h 2>&1 | head -3; fi && echo \"APKSIGNER=$(command -v apksigner || true)\" && if command -v apksigner >/dev/null 2>&1; then file \"$(command -v apksigner)\"; fi && java -version 2>&1 | head -3 && cd ~/customer-renovation-portal && \"$ANDROID_HOME/build-tools/35.0.0/apksigner\" version 2>&1 | head -3",
-  "completed_at": "2026-12-04T22:39:59.460166+00:00"
+  "timeout_seconds": 180,
+  "command": "cd ~/customer-renovation-portal && set -euo pipefail\nANDROID_JAR=\"$ANDROID_HOME/platforms/android-34/android.jar\"\nBT=\"$ANDROID_HOME/build-tools/35.0.0\"\nmkdir -p android/build/classes android/build/dex\njavac -encoding UTF-8 -source 8 -target 8 -classpath \"$ANDROID_JAR\" -d android/build/classes android/src/ru/romgold/renovationmaster/MainActivity.java\n\"$BT/d8\" --lib \"$ANDROID_JAR\" --min-api 23 --output android/build/dex android/build/classes/ru/romgold/renovationmaster/MainActivity.class\naapt package -f -M android/AndroidManifest.xml -S android/res -A android/assets -I \"$ANDROID_JAR\" -F android/build/base.apk\n(cd android/build/dex && zip -q -u ../base.apk classes.dex)\nzipalign -f 4 android/build/base.apk android/build/aligned.apk\n\"$BT/apksigner\" sign --ks \"$HOME/.android/debug.keystore\" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out android/build/renovation-master-debug.apk android/build/aligned.apk\n\"$BT/apksigner\" verify android/build/renovation-master-debug.apk\ncmp -s index.html android/assets/index.html\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -q 'data-master-tab=\"customers\">Проекты'\ncp android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\necho \"=== APK METADATA ===\"\naapt dump badging android/build/renovation-master-debug.apk | grep -E \"package:|application-label\"\necho \"=== SHA256 ===\"\nsha256sum android/build/renovation-master-debug.apk\necho \"PROJECTS_TAB_IN_APK_OK\"\necho \"DOWNLOAD_COPY_OK\"\nnode --check app.js\nnode tests/smoke.js"
 }
