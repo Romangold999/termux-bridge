@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-projects-apk-final-check-625",
   "sequence": 625,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\nAPK=android/build/renovation-master-debug.apk\nDL=/sdcard/Download/RenovationMaster-debug.apk\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$APK\"\ncmp -s \"$APK\" \"$DL\"\nunzip -p \"$APK\" assets/index.html | grep -q 'data-master-tab=\"customers\">Проекты'\nunzip -p \"$APK\" assets/index.html | grep -q 'кабинет мастера'\nnode --check app.js && node tests/smoke.js\necho \"APK_SIGNATURE_OK\"\necho \"DOWNLOAD_MATCH_OK\"\necho \"PROJECTS_TAB_AND_MASTER_LABEL_OK\"\necho \"APK_SHA256=$(sha256sum \"$APK\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SIZE=$(stat -c %s \"$DL\")\""
+  "command": "cd ~/customer-renovation-portal && set -e\nAPK=android/build/renovation-master-debug.apk\nDL=/sdcard/Download/RenovationMaster-debug.apk\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$APK\"\ncmp -s \"$APK\" \"$DL\"\nunzip -p \"$APK\" assets/index.html | grep -q 'data-master-tab=\"customers\">Проекты'\nunzip -p \"$APK\" assets/index.html | grep -q 'кабинет мастера'\nnode --check app.js && node tests/smoke.js\necho \"APK_SIGNATURE_OK\"\necho \"DOWNLOAD_MATCH_OK\"\necho \"PROJECTS_TAB_AND_MASTER_LABEL_OK\"\necho \"APK_SHA256=$(sha256sum \"$APK\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SIZE=$(stat -c %s \"$DL\")\"",
+  "completed_at": "2026-12-04T22:41:54.493703+00:00"
 }
