@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-estimate-data-fix-595",
-  "sequence": 595,
+  "id": "20261205-renovation-estimate-editor-596",
+  "sequence": 596,
   "status": "completed",
-  "started_at": "2026-12-04T22:06:16.239078+00:00",
-  "finished_at": "2026-12-04T22:06:16.773305+00:00",
+  "started_at": "2026-12-04T22:07:03.701271+00:00",
+  "finished_at": "2026-12-04T22:07:04.214735+00:00",
   "exit_code": 0,
-  "stdout": "PROJECT_ESTIMATE_DATA_OK\n",
+  "stdout": "MASTER_ESTIMATE_EDITOR_ADDED\napp.js:15:if(tab==='estimate')c.innerHTML='<div class=\"section-heading\"><div><h1>Смета работ</h1><p>Состав работ, стоимость и состояние выполнения</p></div></div><div class=\"panel\"><div class=\"panel-title\"><h3>Согласованная смета</h3><span class=\"tag\">Версия 1 · 18.11.2026</span></div><table class=\"table\"><thead><tr><th>Наименование</th><th>Тип</th><th>Стоимость</th><th>Статус</th></tr></thead><tbody>'+data.estimate.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td class=\"amount\">'+money(x[2])+'</td><td><span class=\"tag\">'+x[3]+'</span></td></tr>').join('')+'</tbody></table><div class=\"money-line\" style=\"margin-top:12px\"><span>Итого по смете</span><b>'+money(data.estimate.reduce((sum,x)=>sum+Number(x[2]||0),0))+'</b></div></div>';\napp.js:87: if(tab==='estimate'){\napp.js:90:  c.innerHTML='<section class=\"master-panel\"><div class=\"master-panel-head\"><h3>Смета · '+project.name+'</h3><b>'+masterMoney(total)+'</b></div>'+(items.length?'<div class=\"master-list\">'+items.map(x=>'<div class=\"master-row\"><div><b>'+x.name+'</b><small>'+x.category+' · '+x.status+'</small></div><strong>'+masterMoney(Number(x.amount))+'</strong></div>').join('')+'</div>':'<div class=\"master-empty\">Смета пока не заполнена</div>')+'</section><section class=\"master-panel\"><h3>Добавить позицию сметы</h3><form id=\"estimateForm\" class=\"master-form\"><label>Наименование<input name=\"name\" required placeholder=\"Например, штукатурка стен\"></label><label>Стоимость, ₽<input name=\"amount\" required type=\"number\" min=\"0\" step=\"1\" placeholder=\"0\"></label><label>Категория<select name=\"category\"><option>Работа</option><option>Материалы</option><option>Услуги</option></select></label><label>Статус<select name=\"status\"><option>Запланировано</option><option>В работе</option><option>Выполнено</option></select></label><button type=\"submit\">Добавить в смету</button></form></section>';\napp.js:111: if(f.id==='estimateForm'){activeProject().estimate.push({name:String(fd.get('name')).trim(),category:String(fd.get('category')),amount:Number(fd.get('amount')),status:String(fd.get('status'))});saveMaster();masterShow('estimate')}\nindex.html:7:  <nav class=\"master-tabs\"><button class=\"master-tab active\" data-master-tab=\"overview\">Обзор</button><button class=\"master-tab\" data-master-tab=\"stages\">Этапы работ</button><button class=\"master-tab\" data-master-tab=\"finance\">Расходы</button><button class=\"master-tab\" data-master-tab=\"reports\">Фотоотчёты</button><button class=\"master-tab\" data-master-tab=\"estimate\">Смета</button><button class=\"master-tab\" data-master-tab=\"customers\">Заказчики</button></nav>\n",
   "stderr": "",
   "error": null
 }
