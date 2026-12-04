@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-master-launch-verify-629",
   "sequence": 629,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
