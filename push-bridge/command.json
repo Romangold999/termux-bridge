@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-sdk-and-backend-check-589",
   "sequence": 589,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo '=== SDK PLATFORMS ==='; ls -1 \"$ANDROID_HOME/platforms\" 2>/dev/null || true\necho '=== SDK BUILD TOOLS ==='; ls -1 \"$ANDROID_HOME/build-tools\" 2>/dev/null || true\necho '=== APK UTILITIES ==='; for x in d8 zipalign apksigner aapt2; do command -v \"$x\" 2>/dev/null || find \"$ANDROID_HOME/build-tools\" -name \"$x\" -type f 2>/dev/null | tail -2; done\necho '=== ANDROID JAR ==='; find \"$ANDROID_HOME/platforms\" -maxdepth 2 -name android.jar -type f 2>/dev/null | tail -3\necho '=== SUPABASE CONNECTIVITY (NO AUTH) ==='; for u in https://supabase.com https://api.supabase.com; do echo \"$u\"; curl -L -I -sS --max-time 12 \"$u\" | head -3 || true; done\necho '=== WEBVIEW ANDROID PACKAGES ==='; find \"$ANDROID_HOME/platforms\" -maxdepth 1 -type d 2>/dev/null | wc -l"
+  "command": "echo '=== SDK PLATFORMS ==='; ls -1 \"$ANDROID_HOME/platforms\" 2>/dev/null || true\necho '=== SDK BUILD TOOLS ==='; ls -1 \"$ANDROID_HOME/build-tools\" 2>/dev/null || true\necho '=== APK UTILITIES ==='; for x in d8 zipalign apksigner aapt2; do command -v \"$x\" 2>/dev/null || find \"$ANDROID_HOME/build-tools\" -name \"$x\" -type f 2>/dev/null | tail -2; done\necho '=== ANDROID JAR ==='; find \"$ANDROID_HOME/platforms\" -maxdepth 2 -name android.jar -type f 2>/dev/null | tail -3\necho '=== SUPABASE CONNECTIVITY (NO AUTH) ==='; for u in https://supabase.com https://api.supabase.com; do echo \"$u\"; curl -L -I -sS --max-time 12 \"$u\" | head -3 || true; done\necho '=== WEBVIEW ANDROID PACKAGES ==='; find \"$ANDROID_HOME/platforms\" -maxdepth 1 -type d 2>/dev/null | wc -l",
+  "completed_at": "2026-12-04T21:59:15.630100+00:00"
 }
