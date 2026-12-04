@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-projects-ui-rebuild-624",
-  "sequence": 624,
-  "status": "acknowledged",
+  "id": "20261205-renovation-projects-apk-final-check-625",
+  "sequence": 625,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "cd ~/customer-renovation-portal && set -euo pipefail\nANDROID_JAR=\"$ANDROID_HOME/platforms/android-34/android.jar\"\nBT=\"$ANDROID_HOME/build-tools/35.0.0\"\nmkdir -p android/build/classes android/build/dex\njavac -encoding UTF-8 -source 8 -target 8 -classpath \"$ANDROID_JAR\" -d android/build/classes android/src/ru/romgold/renovationmaster/MainActivity.java\n\"$BT/d8\" --lib \"$ANDROID_JAR\" --min-api 23 --output android/build/dex android/build/classes/ru/romgold/renovationmaster/MainActivity.class\naapt package -f -M android/AndroidManifest.xml -S android/res -A android/assets -I \"$ANDROID_JAR\" -F android/build/base.apk\n(cd android/build/dex && zip -q -u ../base.apk classes.dex)\nzipalign -f 4 android/build/base.apk android/build/aligned.apk\n\"$BT/apksigner\" sign --ks \"$HOME/.android/debug.keystore\" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out android/build/renovation-master-debug.apk android/build/aligned.apk\n\"$BT/apksigner\" verify android/build/renovation-master-debug.apk\ncmp -s index.html android/assets/index.html\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -q 'data-master-tab=\"customers\">Проекты'\ncp android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\necho \"=== APK METADATA ===\"\naapt dump badging android/build/renovation-master-debug.apk | grep -E \"package:|application-label\"\necho \"=== SHA256 ===\"\nsha256sum android/build/renovation-master-debug.apk\necho \"PROJECTS_TAB_IN_APK_OK\"\necho \"DOWNLOAD_COPY_OK\"\nnode --check app.js\nnode tests/smoke.js",
-  "completed_at": "2026-12-04T22:41:05.126553+00:00"
+  "timeout_seconds": 120,
+  "command": "cd ~/customer-renovation-portal && set -e\nAPK=android/build/renovation-master-debug.apk\nDL=/sdcard/Download/RenovationMaster-debug.apk\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$APK\"\ncmp -s \"$APK\" \"$DL\"\nunzip -p \"$APK\" assets/index.html | grep -q 'data-master-tab=\"customers\">Проекты'\nunzip -p \"$APK\" assets/index.html | grep -q 'кабинет мастера'\nnode --check app.js && node tests/smoke.js\necho \"APK_SIGNATURE_OK\"\necho \"DOWNLOAD_MATCH_OK\"\necho \"PROJECTS_TAB_AND_MASTER_LABEL_OK\"\necho \"APK_SHA256=$(sha256sum \"$APK\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SIZE=$(stat -c %s \"$DL\")\""
 }
