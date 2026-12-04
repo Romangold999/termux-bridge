@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261204-copilot-flashlight-audit-556",
   "sequence": 556,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1\nprintf '%s\\n' '=== PUSHBRIDGE LOG (last 120 lines) ==='\ntail -n 120 ~/.config/termux-push-bridge/bridge.log 2>&1\nprintf '%s\\n' '=== CAMERA TORCH STATE (if exposed) ==='\ndumpsys media.camera 2>/dev/null | grep -i -C 3 -E 'torch|flashlight' | tail -n 80\nprintf '%s\\n' '=== FLASHLIGHT SERVICE ==='\ndumpsys flashlight 2>&1 | head -n 60"
+  "command": "set +e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1\nprintf '%s\\n' '=== PUSHBRIDGE LOG (last 120 lines) ==='\ntail -n 120 ~/.config/termux-push-bridge/bridge.log 2>&1\nprintf '%s\\n' '=== CAMERA TORCH STATE (if exposed) ==='\ndumpsys media.camera 2>/dev/null | grep -i -C 3 -E 'torch|flashlight' | tail -n 80\nprintf '%s\\n' '=== FLASHLIGHT SERVICE ==='\ndumpsys flashlight 2>&1 | head -n 60",
+  "completed_at": "2026-12-04T01:41:48.771185+00:00"
 }
