@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-docs-newlines-fix-614",
   "sequence": 614,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\nroot=Path.home()/'customer-renovation-portal'\n(root/'.gitignore').write_text(\"\\n\".join([\n \"android/build/\",\"*.keystore\",\".env\",\".env.*\",\"!.env.example\",\n \"server.log\",\"tunnel.log\",\"*.bak-*\",\".DS_Store\"\n ])+\"\\n\")\n(root/'backend/.env.example').write_text(\"\\n\".join([\n \"SUPABASE_URL=https://YOUR_PROJECT.supabase.co\",\n \"SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY\",\n \"SUPABASE_SERVICE_ROLE_KEY=SERVER_ONLY_NEVER_IN_APP\",\n \"PORTAL_APP_URL=https://YOUR_PORTAL_DOMAIN\"\n ])+\"\\n\")\np=root/'backend/supabase/schema.sql'\ns=p.read_text()\ns=s.replace(\"extensions.digest(invite_token,'sha256')\",\"digest(invite_token,'sha256')\")\np.write_text(s)\nprint('GITIGNORE_LINES',len((root/'.gitignore').read_text().splitlines()))\nprint('ENV_LINES',len((root/'backend/.env.example').read_text().splitlines()))\nprint('SQL_HASH_LOOKUP', \"encode(digest(invite_token,'sha256'),'hex')\" in p.read_text())\nPY\necho '=== GITIGNORE ==='; cat .gitignore\necho '=== ENV TEMPLATE ==='; cat backend/.env.example\n"
+  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\nroot=Path.home()/'customer-renovation-portal'\n(root/'.gitignore').write_text(\"\\n\".join([\n \"android/build/\",\"*.keystore\",\".env\",\".env.*\",\"!.env.example\",\n \"server.log\",\"tunnel.log\",\"*.bak-*\",\".DS_Store\"\n ])+\"\\n\")\n(root/'backend/.env.example').write_text(\"\\n\".join([\n \"SUPABASE_URL=https://YOUR_PROJECT.supabase.co\",\n \"SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY\",\n \"SUPABASE_SERVICE_ROLE_KEY=SERVER_ONLY_NEVER_IN_APP\",\n \"PORTAL_APP_URL=https://YOUR_PORTAL_DOMAIN\"\n ])+\"\\n\")\np=root/'backend/supabase/schema.sql'\ns=p.read_text()\ns=s.replace(\"extensions.digest(invite_token,'sha256')\",\"digest(invite_token,'sha256')\")\np.write_text(s)\nprint('GITIGNORE_LINES',len((root/'.gitignore').read_text().splitlines()))\nprint('ENV_LINES',len((root/'backend/.env.example').read_text().splitlines()))\nprint('SQL_HASH_LOOKUP', \"encode(digest(invite_token,'sha256'),'hex')\" in p.read_text())\nPY\necho '=== GITIGNORE ==='; cat .gitignore\necho '=== ENV TEMPLATE ==='; cat backend/.env.example\n",
+  "completed_at": "2026-12-04T22:25:53.130646+00:00"
 }
