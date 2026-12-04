@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-browser-preflight-581",
   "sequence": 581,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\np=Path('index.html'); s=p.read_text()\ns=s.replace('name=\"theme-color\" content=\"#101a2b\"','name=\"theme-color\" content=\"#111315\"')\np.write_text(s)\nprint('THEME_COLOR_UPDATED')\nPY\nnode --check app.js\necho '=== PLAYWRIGHT VERSION ==='\nplaywright --version 2>&1 | head -2 || true\necho '=== NODE PLAYWRIGHT MODULE ==='\nnode - <<'JS'\ntry { const p=require('playwright'); console.log('PLAYWRIGHT_MODULE_OK',typeof p.chromium); }\ncatch(e) { console.log('PLAYWRIGHT_MODULE_UNAVAILABLE',e.message.split('\\n')[0]); }\nJS\necho '=== CSS SELECTOR COVERAGE ==='\npython - <<'PY'\nfrom pathlib import Path\ns=Path('styles.css').read_text()\nfor x in ['.login-card{background:linear-gradient(145deg,#252a2c,#1b1f21)','.sidebar{background:linear-gradient(180deg,#1b1e20,#141718)','.master-app','.nav-item.active{background:#30291e;color:#f0cc86']:\n print(('OK ' if x in s else 'MISSING ')+x[:55])\nprint('THEME_META', 'content=\"#111315\"' in Path('index.html').read_text())\nPY"
+  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\np=Path('index.html'); s=p.read_text()\ns=s.replace('name=\"theme-color\" content=\"#101a2b\"','name=\"theme-color\" content=\"#111315\"')\np.write_text(s)\nprint('THEME_COLOR_UPDATED')\nPY\nnode --check app.js\necho '=== PLAYWRIGHT VERSION ==='\nplaywright --version 2>&1 | head -2 || true\necho '=== NODE PLAYWRIGHT MODULE ==='\nnode - <<'JS'\ntry { const p=require('playwright'); console.log('PLAYWRIGHT_MODULE_OK',typeof p.chromium); }\ncatch(e) { console.log('PLAYWRIGHT_MODULE_UNAVAILABLE',e.message.split('\\n')[0]); }\nJS\necho '=== CSS SELECTOR COVERAGE ==='\npython - <<'PY'\nfrom pathlib import Path\ns=Path('styles.css').read_text()\nfor x in ['.login-card{background:linear-gradient(145deg,#252a2c,#1b1f21)','.sidebar{background:linear-gradient(180deg,#1b1e20,#141718)','.master-app','.nav-item.active{background:#30291e;color:#f0cc86']:\n print(('OK ' if x in s else 'MISSING ')+x[:55])\nprint('THEME_META', 'content=\"#111315\"' in Path('index.html').read_text())\nPY",
+  "completed_at": "2026-12-04T21:51:32.124894+00:00"
 }
