@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-master-apk-build-606",
   "sequence": 606,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
