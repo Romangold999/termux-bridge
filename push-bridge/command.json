@@ -1,1 +1,11 @@
-{"version":1,"id":"20261204-save-clipboard-text-557","sequence":557,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -e\nOUT=\"$HOME/storage/shared/Download/clipboard-2026-12-04.txt\"\nmkdir -p \"$HOME/storage/shared/Download\"\nif ! command -v termux-clipboard-get >/dev/null 2>&1; then echo 'ERROR: termux-clipboard-get is not installed'; exit 127; fi\nTMP=\"$HOME/.clipboard-export-557.tmp\"\ntermux-clipboard-get > \"$TMP\"\ncp \"$TMP\" \"$OUT\"\nrm -f \"$TMP\"\nprintf 'FILE=%s\\nBYTES=' \"$OUT\"\nwc -c < \"$OUT\"\nprintf 'SHA256='\nsha256sum \"$OUT\" | cut -d ' ' -f1\nprintf 'STATUS=written\\n'"}
+{
+  "version": 1,
+  "id": "20261204-save-clipboard-text-557",
+  "sequence": 557,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -e\nOUT=\"$HOME/storage/shared/Download/clipboard-2026-12-04.txt\"\nmkdir -p \"$HOME/storage/shared/Download\"\nif ! command -v termux-clipboard-get >/dev/null 2>&1; then echo 'ERROR: termux-clipboard-get is not installed'; exit 127; fi\nTMP=\"$HOME/.clipboard-export-557.tmp\"\ntermux-clipboard-get > \"$TMP\"\ncp \"$TMP\" \"$OUT\"\nrm -f \"$TMP\"\nprintf 'FILE=%s\\nBYTES=' \"$OUT\"\nwc -c < \"$OUT\"\nprintf 'SHA256='\nsha256sum \"$OUT\" | cut -d ' ' -f1\nprintf 'STATUS=written\\n'",
+  "completed_at": "2026-12-04T20:05:37.183740+00:00"
+}
