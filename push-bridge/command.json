@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-apk-build-audit-644",
-  "sequence": 644,
-  "status": "acknowledged",
+  "id": "20261205-renovation-native-bytecode-check-645",
+  "sequence": 645,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== AAPT BADGING ==='\naapt dump badging android/build/renovation-master-debug.apk 2>&1\necho '=== AAPT XMLTREE ==='\naapt dump xmltree android/build/renovation-master-debug.apk AndroidManifest.xml 2>&1 | head -180\necho '=== APKANALYZER MANIFEST ==='\napkanalyzer manifest print android/build/renovation-master-debug.apk 2>&1\necho '=== APKANALYZER DEX ==='\napkanalyzer dex list android/build/renovation-master-debug.apk 2>&1\napkanalyzer dex packages --defined-only android/build/renovation-master-debug.apk 2>&1 | head -100\necho '=== BUILD DIRECTORY ==='\nfind android/build -maxdepth 4 -type f -printf '%p %s bytes\\n' | sort\necho '=== CLASS FILES ==='\nfind android/build/classes -type f -print\necho '=== DEX FILES ==='\nfind android/build/dex -type f -print\necho '=== SOURCE TREE ==='\nfind android/src -type f -maxdepth 6 -print -exec sed -n '1,240p' {} \\;\necho '=== SHELL HISTORY BUILD REFERENCES ==='\ngrep -RniE 'd8|dx |javac|aapt|zipalign|apksigner|android.jar|renovation-master-debug' ~/.bash_history ~/customer-renovation-portal 2>/dev/null | head -200\necho '=== WEBVIEW ASSET REFERENCES ==='\ngrep -nE '<script|<link|localStorage|masterShow|masterApp|masterContent' android/assets/index.html | head -100\necho '=== END ==='",
-  "completed_at": "2026-12-04T23:19:03.076263+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== JAVA AND DEX TOOL VERSIONS ==='\njava -version 2>&1\njavac -version 2>&1\nd8 --version 2>&1\ndx --version 2>&1\necho '=== CLASS FILE VERSION ==='\njavap -verbose android/build/classes/ru/romgold/renovationmaster/MainActivity.class 2>&1 | grep -E 'major version|minor version|flags:|this_class|super_class'\necho '=== NATIVE BYTECODE ==='\njavap -classpath android/build/classes -c -p ru.romgold.renovationmaster.MainActivity 2>&1\necho '=== INNER CLASS BYTECODE ==='\njavap -classpath android/build/classes -c -p 'ru.romgold.renovationmaster.MainActivity$1' 2>&1\njavap -classpath android/build/classes -c -p 'ru.romgold.renovationmaster.MainActivity$2' 2>&1\necho '=== DEX TOOL HELP ==='\napkanalyzer dex code --help 2>&1 | head -100\necho '=== DEX CLASS CHECK ==='\napkanalyzer dex packages --defined-only android/build/renovation-master-debug.apk 2>&1\necho '=== RESOURCE TABLE ==='\naapt dump resources android/build/renovation-master-debug.apk 2>&1 | head -160\necho '=== BUILD SDK PATHS ==='\nprintf 'ANDROID_HOME=%s\\nANDROID_SDK_ROOT=%s\\n' \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\"\nls -l ~/android-sdk/platforms 2>&1\necho '=== END ==='"
 }
