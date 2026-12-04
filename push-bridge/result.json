@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-customer-separation-final-633",
-  "sequence": 633,
+  "id": "20261205-renovation-master-launch-bytecode-634",
+  "sequence": 634,
   "status": "completed",
-  "started_at": "2026-12-04T22:56:53.918381+00:00",
-  "finished_at": "2026-12-04T22:56:56.186963+00:00",
+  "started_at": "2026-12-04T22:57:44.810028+00:00",
+  "finished_at": "2026-12-04T22:57:46.174450+00:00",
   "exit_code": 0,
-  "stdout": "=== MASTER ENTRY IN DEX ===\n=== APK AND CUSTOMER PAGE STRUCTURE ===\ndata-master-tab=\"overview\" data-master-tab=\"customers\" data-master-tab=\"stages\" data-master-tab=\"finance\" data-master-tab=\"reports\" data-master-tab=\"estimate\" \nNO_MASTER_LOGIN_BUTTON\nCUSTOMER_PAGE_HAS_NO_MASTER_LOGIN_BUTTON\n=== JS + SMOKE ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== PACKAGE ===\npackage: name='ru.romgold.renovationmaster' versionCode='4' versionName='0.1.3' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\nAPK_SIGNATURE_OK\nDOWNLOAD_MATCH_OK\n828d245872bacee5e13ccf7d911ed958dad3fc57fc11cccd44c26fb526f37c8a  /sdcard/Download/RenovationMaster-debug.apk\n",
-  "stderr": "12-05 01:56:54.989 17844 17844 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
+  "stdout": "=== COMPILED MASTER WEBVIEW CLIENT CALLBACK ===\n       6: invokespecial #7                  // Method android/webkit/WebViewClient.\"<init>\":()V\n       9: return\n\n  public void onPageFinished(android.webkit.WebView, java.lang.String);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: aload_2\n       3: invokespecial #13                 // Method android/webkit/WebViewClient.onPageFinished:(Landroid/webkit/WebView;Ljava/lang/String;)V\n       6: aload_1\n       7: ldc           #17                 // String (function(){var login=document.getElementById(\\'login\\');if(login)login.classList.add(\\'hidden\\');var customer=document.getElementById(\\'app\\');if(customer)customer.classList.add(\\'hidden\\');var root=document.getElementById(\\'masterApp\\');if(root)root.classList.remove(\\'hidden\\');var exit=document.getElementById(\\'masterExitBtn\\');if(exit)exit.remove();if(typeof window.masterShow===\\'function\\')window.masterShow(\\'overview\\');})();\n       9: aconst_null\n      10: invokevirtual #19                 // Method android/webkit/WebView.evaluateJavascript:(Ljava/lang/String;Landroid/webkit/ValueCallback;)V\n      13: return\n}\n=== DEX TOOLS ===\n=== APK MASTER APP CLASS REFERENCES ===\n,Lru/romgold/renovationmaster/MainActivity$1;\n,Lru/romgold/renovationmaster/MainActivity$2;\n*Lru/romgold/renovationmaster/MainActivity;\n=== SOURCE AND APK HASH ===\n828d245872bacee5e13ccf7d911ed958dad3fc57fc11cccd44c26fb526f37c8a  android/build/renovation-master-debug.apk\n828d245872bacee5e13ccf7d911ed958dad3fc57fc11cccd44c26fb526f37c8a  /sdcard/Download/RenovationMaster-debug.apk\nDOWNLOAD_MATCH_OK\n",
+  "stderr": "",
   "error": null
 }
