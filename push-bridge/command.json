@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-smoke-test-fix-611",
   "sequence": 611,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\np=Path('tests/smoke.js'); s=p.read_text()\na=r'/^\\\\d{6}$/'\nb=r'/^\\d{6}$/'\nif a not in s: raise SystemExit('ACCESS_CODE_REGEX_ANCHOR_MISSING')\np.write_text(s.replace(a,b,1))\nprint('SMOKE_REGEX_FIXED')\nPY\nnode --check app.js\nnode --check sw.js\nnode tests/smoke.js"
+  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\np=Path('tests/smoke.js'); s=p.read_text()\na=r'/^\\\\d{6}$/'\nb=r'/^\\d{6}$/'\nif a not in s: raise SystemExit('ACCESS_CODE_REGEX_ANCHOR_MISSING')\np.write_text(s.replace(a,b,1))\nprint('SMOKE_REGEX_FIXED')\nPY\nnode --check app.js\nnode --check sw.js\nnode tests/smoke.js",
+  "completed_at": "2026-12-04T22:23:30.519248+00:00"
 }
