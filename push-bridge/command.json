@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-pushbridge-logs-576",
   "sequence": 576,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; echo '=== PUSHBRIDGE LOGS (LAST 60 LINES) ==='; pushbridge logs 2>&1 | tail -n 60"
+  "command": "echo '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; echo '=== PUSHBRIDGE LOGS (LAST 60 LINES) ==='; pushbridge logs 2>&1 | tail -n 60",
+  "completed_at": "2026-12-04T21:46:52.732554+00:00"
 }
