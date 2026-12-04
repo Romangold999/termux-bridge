@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-apk-toolchain-588",
   "sequence": 588,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo '=== JAVA ==='; java -version 2>&1 | head -3\necho '=== GRADLE ==='; gradle --version 2>&1 | head -8\necho '=== ANDROID ENV (PATHS ONLY) ==='; env | grep -E '^(ANDROID_HOME|ANDROID_SDK_ROOT|JAVA_HOME)=' || true\necho '=== SDK CANDIDATES ==='; for d in \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\" \"$HOME/Android/Sdk\" \"$PREFIX/share/android-sdk\" \"$PREFIX/opt/android-sdk\"; do [ -n \"$d\" ] && [ -d \"$d\" ] && { echo \"$d\"; ls \"$d\" | head -12; }; done\necho '=== AAPT ==='; aapt version 2>&1 | head -2\necho '=== ADB ==='; adb version 2>&1 | head -2\necho '=== GRADLE ANDROID PLUGIN CACHE ==='; find \"$HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle\" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | tail -5\necho '=== PROJECT DIR ==='; ls -la \"$HOME/customer-renovation-portal\" | head -20"
+  "command": "echo '=== JAVA ==='; java -version 2>&1 | head -3\necho '=== GRADLE ==='; gradle --version 2>&1 | head -8\necho '=== ANDROID ENV (PATHS ONLY) ==='; env | grep -E '^(ANDROID_HOME|ANDROID_SDK_ROOT|JAVA_HOME)=' || true\necho '=== SDK CANDIDATES ==='; for d in \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\" \"$HOME/Android/Sdk\" \"$PREFIX/share/android-sdk\" \"$PREFIX/opt/android-sdk\"; do [ -n \"$d\" ] && [ -d \"$d\" ] && { echo \"$d\"; ls \"$d\" | head -12; }; done\necho '=== AAPT ==='; aapt version 2>&1 | head -2\necho '=== ADB ==='; adb version 2>&1 | head -2\necho '=== GRADLE ANDROID PLUGIN CACHE ==='; find \"$HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle\" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | tail -5\necho '=== PROJECT DIR ==='; ls -la \"$HOME/customer-renovation-portal\" | head -20",
+  "completed_at": "2026-12-04T21:57:56.536788+00:00"
 }
