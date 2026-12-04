@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-apk-to-downloads-613",
-  "sequence": 613,
+  "id": "20261205-renovation-docs-newlines-fix-614",
+  "sequence": 614,
   "status": "completed",
-  "started_at": "2026-12-04T22:25:09.798316+00:00",
-  "finished_at": "2026-12-04T22:25:10.001974+00:00",
+  "started_at": "2026-12-04T22:25:52.986629+00:00",
+  "finished_at": "2026-12-04T22:25:53.130646+00:00",
   "exit_code": 0,
-  "stdout": "APK_COPIED_TO_DOWNLOADS\n-rw-rw----. 1 u0_a208 media_rw 33K Dec  5 01:25 /sdcard/Download/RenovationMaster-debug.apk\nSOURCE_SHA256=02040c4dd99c087cec49581b553e7b5f5de59ed6b9701b6ab0d23501f9269ba3\nDOWNLOAD_SHA256=02040c4dd99c087cec49581b553e7b5f5de59ed6b9701b6ab0d23501f9269ba3\nBYTE_FOR_BYTE_MATCH_OK\n",
+  "stdout": "GITIGNORE_LINES 9\nENV_LINES 4\nSQL_HASH_LOOKUP True\n=== GITIGNORE ===\nandroid/build/\n*.keystore\n.env\n.env.*\n!.env.example\nserver.log\ntunnel.log\n*.bak-*\n.DS_Store\n=== ENV TEMPLATE ===\nSUPABASE_URL=https://YOUR_PROJECT.supabase.co\nSUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY\nSUPABASE_SERVICE_ROLE_KEY=SERVER_ONLY_NEVER_IN_APP\nPORTAL_APP_URL=https://YOUR_PORTAL_DOMAIN\n",
   "stderr": "",
   "error": null
 }
