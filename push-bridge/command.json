@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261204-github-traffic-auth-check-553",
-  "sequence": 553,
-  "status": "acknowledged",
+  "id": "20261204-github-traffic-full-report-554",
+  "sequence": 554,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set +e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== GH CLI ==='\nif command -v gh >/dev/null 2>&1; then\n  gh --version | head -n 1\n  gh auth status 2>&1\n  printf '%s\\n' '=== TRAFFIC API VIA GH ==='\n  gh api repos/Romangold999/ChatGPT-Remote-Hands/traffic/views 2>&1\nelse\n  echo 'GH_CLI_NOT_INSTALLED'\nfi\nprintf '%s\\n' '=== CURL ==='\ncommand -v curl || true\nprintf '%s\\n' '=== PYTHON ==='\ncommand -v python || true",
-  "completed_at": "2026-12-04T00:08:10.619943+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\nREPO='repos/Romangold999/ChatGPT-Remote-Hands'\nfor endpoint in traffic/views traffic/clones traffic/popular/paths traffic/popular/referrers; do\n  printf '\\n===== %s =====\\n' \"$endpoint\"\n  gh api \"$REPO/$endpoint\" 2>&1\n  printf '\\n'\ndone"
 }
