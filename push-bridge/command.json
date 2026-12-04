@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-final-smoke-audit-615",
   "sequence": 615,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\nnode --check app.js\nnode --check sw.js\nnode --check tests/smoke.js\nnode tests/smoke.js\nAPK=\"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\"\nDL=\"/sdcard/Download/RenovationMaster-debug.apk\"\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$APK\"\ncmp -s \"$APK\" \"$DL\"\necho \"APK_SIGNATURE_AND_DOWNLOAD_MATCH_OK\"\necho \"APK_SHA256=$(sha256sum \"$APK\" | cut -d' ' -f1)\"\nfor f in app.js index.html styles.css; do\n A=$(unzip -p \"$APK\" \"assets/$f\" | sha256sum | cut -d' ' -f1)\n B=$(sha256sum \"$f\" | cut -d' ' -f1)\n [ \"$A\" = \"$B\" ] || { echo \"APK_ASSET_MISMATCH:$f\"; exit 4; }\n echo \"APK_ASSET_MATCH:$f\"\ndone\naapt dump badging \"$APK\" | grep -E \"package:|application-label|application-icon\"\nfor path in / /manifest.webmanifest /sw.js /assets/icon-192.png; do curl -sS -o /dev/null -w \"$path %{http_code}\\n\" \"http://127.0.0.1:8080$path\"; done\necho \"=== CLEAN PROJECT FILES ===\"\nfind . -maxdepth 3 -type f ! -path './android/build/*' ! -name '*.bak-*' -printf '%p\\n' | sort"
+  "command": "cd ~/customer-renovation-portal && set -e\nnode --check app.js\nnode --check sw.js\nnode --check tests/smoke.js\nnode tests/smoke.js\nAPK=\"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\"\nDL=\"/sdcard/Download/RenovationMaster-debug.apk\"\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$APK\"\ncmp -s \"$APK\" \"$DL\"\necho \"APK_SIGNATURE_AND_DOWNLOAD_MATCH_OK\"\necho \"APK_SHA256=$(sha256sum \"$APK\" | cut -d' ' -f1)\"\nfor f in app.js index.html styles.css; do\n A=$(unzip -p \"$APK\" \"assets/$f\" | sha256sum | cut -d' ' -f1)\n B=$(sha256sum \"$f\" | cut -d' ' -f1)\n [ \"$A\" = \"$B\" ] || { echo \"APK_ASSET_MISMATCH:$f\"; exit 4; }\n echo \"APK_ASSET_MATCH:$f\"\ndone\naapt dump badging \"$APK\" | grep -E \"package:|application-label|application-icon\"\nfor path in / /manifest.webmanifest /sw.js /assets/icon-192.png; do curl -sS -o /dev/null -w \"$path %{http_code}\\n\" \"http://127.0.0.1:8080$path\"; done\necho \"=== CLEAN PROJECT FILES ===\"\nfind . -maxdepth 3 -type f ! -path './android/build/*' ! -name '*.bak-*' -printf '%p\\n' | sort",
+  "completed_at": "2026-12-04T22:27:05.974192+00:00"
 }
