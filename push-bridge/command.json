@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-master-apk-preview-607",
   "sequence": 607,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set +e\nchromium-browser --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --run-all-compositor-stages-before-draw --virtual-time-budget=3000 --window-size=390,844 --screenshot=\"$HOME/renovation-master-preview.png\" 'http://127.0.0.1:8080/?mode=master' >\"$HOME/renovation-master-preview.log\" 2>&1\nRC=$?\necho \"CHROMIUM_EXIT=$RC\"\nls -lh \"$HOME/renovation-master-preview.png\" 2>&1\nif command -v tesseract >/dev/null 2>&1; then tesseract \"$HOME/renovation-master-preview.png\" stdout 2>/dev/null | head -40; else echo 'TESSERACT_NOT_INSTALLED'; fi\necho '=== APK CHECK ==='\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\" && echo APK_SIGNATURE_OK\naapt dump badging \"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\" | grep -E \"package:|application-label|launchable-activity\"\n"
+  "command": "cd ~/customer-renovation-portal && set +e\nchromium-browser --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --run-all-compositor-stages-before-draw --virtual-time-budget=3000 --window-size=390,844 --screenshot=\"$HOME/renovation-master-preview.png\" 'http://127.0.0.1:8080/?mode=master' >\"$HOME/renovation-master-preview.log\" 2>&1\nRC=$?\necho \"CHROMIUM_EXIT=$RC\"\nls -lh \"$HOME/renovation-master-preview.png\" 2>&1\nif command -v tesseract >/dev/null 2>&1; then tesseract \"$HOME/renovation-master-preview.png\" stdout 2>/dev/null | head -40; else echo 'TESSERACT_NOT_INSTALLED'; fi\necho '=== APK CHECK ==='\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\" && echo APK_SIGNATURE_OK\naapt dump badging \"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\" | grep -E \"package:|application-label|launchable-activity\"\n",
+  "completed_at": "2026-12-04T22:19:00.120710+00:00"
 }
