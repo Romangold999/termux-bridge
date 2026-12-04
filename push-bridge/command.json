@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-entry-617",
-  "sequence": 617,
-  "status": "acknowledged",
+  "id": "20261205-renovation-projects-tab-fix-618",
+  "sequence": 618,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== INDEX ===' && nl -ba index.html | sed -n '1,35p' && echo '=== APP START ===' && nl -ba app.js | sed -n '1,115p' && echo '=== CSS MOBILE ===' && nl -ba styles.css | sed -n '85,125p' && echo '=== BROWSER TOOLS ===' && (command -v chromium-browser || command -v chromium || true); (command -v tesseract || true)",
-  "completed_at": "2026-12-04T22:34:15.359849+00:00"
+  "command": "cd ~/customer-renovation-portal && echo '=== APP TAIL ===' && nl -ba app.js | tail -35 && echo '=== MASTER CSS ===' && nl -ba styles.css | sed -n '18,40p' && echo '=== CURRENT SCREEN ===' && chromium-browser --headless --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,844 --screenshot=/tmp/renovation-master.png 'file://'$PWD'/index.html?mode=master' >/tmp/chrome-out.txt 2>&1; tesseract /tmp/renovation-master.png stdout 2>/dev/null | head -80"
 }
