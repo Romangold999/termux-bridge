@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261204-renovation-verify-563",
-  "sequence": 563,
-  "status": "acknowledged",
+  "id": "20261204-renovation-server-check-564",
+  "sequence": 564,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 60,
-  "command": "set -e; APP=\"$HOME/customer-renovation-portal\"; cd \"$APP\"; node --check app.js; python -c \"from html.parser import HTMLParser; HTMLParser().feed(open('index.html').read()); print('HTML_OK')\"; (nohup python -m http.server 8080 --bind 127.0.0.1 >server.log 2>&1 & echo $! > server.pid); sleep 1; echo HTTP_INDEX=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/); echo HTTP_CSS=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/styles.css); echo HTTP_JS=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/app.js); ls -l index.html styles.css app.js"
+  "timeout_seconds": 30,
+  "command": "echo '=== PORTAL FILES ==='; ls -l \"$HOME/customer-renovation-portal\"/{index.html,styles.css,app.js,README.md}; echo '=== SERVER ==='; pgrep -af 'http.server 8080' || true; echo '=== TUNNEL TOOLS ==='; command -v ssh; command -v setsid; echo '=== PORT ==='; (curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/ || true)"
 }
