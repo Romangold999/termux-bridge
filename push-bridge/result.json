@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261204-renovation-server-check-564",
-  "sequence": 564,
+  "id": "20261204-renovation-server-start-565",
+  "sequence": 565,
   "status": "completed",
-  "started_at": "2026-12-04T21:08:59.492570+00:00",
-  "finished_at": "2026-12-04T21:08:59.604063+00:00",
+  "started_at": "2026-12-04T21:09:27.931785+00:00",
+  "finished_at": "2026-12-04T21:09:30.057310+00:00",
   "exit_code": 0,
-  "stdout": "=== PORTAL FILES ===\n-rw-------. 1 u0_a564 u0_a564 1216 Dec  5 00:07 /data/data/com.termux/files/home/customer-renovation-portal/README.md\n-rw-------. 1 u0_a564 u0_a564 9660 Dec  5 00:06 /data/data/com.termux/files/home/customer-renovation-portal/app.js\n-rw-------. 1 u0_a564 u0_a564 2767 Dec  5 00:04 /data/data/com.termux/files/home/customer-renovation-portal/index.html\n-rw-------. 1 u0_a564 u0_a564 9194 Dec  5 00:05 /data/data/com.termux/files/home/customer-renovation-portal/styles.css\n=== SERVER ===\n7364 bash -lc echo '=== PORTAL FILES ==='; ls -l \"$HOME/customer-renovation-portal\"/{index.html,styles.css,app.js,README.md}; echo '=== SERVER ==='; pgrep -af 'http.server 8080' || true; echo '=== TUNNEL TOOLS ==='; command -v ssh; command -v setsid; echo '=== PORT ==='; (curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/ || true)\n=== TUNNEL TOOLS ===\n/data/data/com.termux/files/usr/bin/ssh\n/data/data/com.termux/files/usr/bin/setsid\n=== PORT ===\n000\n",
+  "stdout": "SERVER=7454 bash -lc set -e; APP=\"$HOME/customer-renovation-portal\"; cd \"$APP\"; setsid -f python -m http.server 8080 --bind 127.0.0.1 </dev/null >server.log 2>&1; sleep 2; echo SERVER=$(pgrep -af 'python -m http.server 8080' | head -1); echo HTTP=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)\nHTTP=200\n",
   "stderr": "",
   "error": null
 }
