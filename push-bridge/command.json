@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-d8-compat-fix-648",
-  "sequence": 648,
-  "status": "acknowledged",
+  "id": "20261205-renovation-build-sign-649",
+  "sequence": 649,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd ~/customer-renovation-portal\nSDK=\"$HOME/android-sdk\"; W=\"$PWD/android/build/v014-clean\"; PLATFORM=\"$SDK/platforms/android-34\"\necho '=== D8 VERSIONS ==='\nfor V in 34.0.0 35.0.0 36.0.0; do echo \"--- $V\"; \"$SDK/build-tools/$V/d8\" --version 2>&1 || true; done\necho '=== RECOMPILE WITHOUT DEBUG METADATA ==='\nmkdir -p \"$W/classes-nodbg\" \"$W/dex36\"\njavac --release 8 -g:none -encoding UTF-8 -classpath \"$PLATFORM/android.jar\" -d \"$W/classes-nodbg\" android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== D8 36 CLEAN DEX ==='\n\"$SDK/build-tools/36.0.0/d8\" --min-api 23 --lib \"$PLATFORM/android.jar\" --output \"$W/dex36\" \"$W/classes-nodbg\"/ru/romgold/renovationmaster/*.class\ntest -s \"$W/dex36/classes.dex\"\necho 'D8_36_SUCCESS'\nls -l \"$W/dex36/classes.dex\"\necho '=== DEX CLASSES ==='\n\"$SDK/cmdline-tools/latest/bin/apkanalyzer\" dex packages --defined-only \"$W/base.apk\" 2>&1 || true\necho '=== SOURCE MANIFEST VERSION ==='\ngrep -n 'versionCode\\|versionName' android/AndroidManifest.xml\necho 'D8_COMPAT_OK'",
-  "completed_at": "2026-12-04T23:23:53.017068+00:00"
+  "command": "set -e\ncd ~/customer-renovation-portal\nSDK=\"$HOME/android-sdk\"; BT=\"$SDK/build-tools/34.0.0\"; PLATFORM=\"$SDK/platforms/android-34\"; W=\"$PWD/android/build/v014-clean\"\necho '=== PACKAGE APK FROM FRESH DEX ==='\n\"$BT/aapt\" package -f -M android/AndroidManifest.xml -S android/res -A android/assets -I \"$PLATFORM/android.jar\" -F \"$W/base.apk\"\n(cd \"$W/dex36\" && zip -q -j \"$W/base.apk\" classes.dex)\n\"$BT/zipalign\" -f -p 4 \"$W/base.apk\" \"$W/aligned.apk\"\ntest -s \"$HOME/.android/debug.keystore\"\n\"$BT/apksigner\" sign --ks \"$HOME/.android/debug.keystore\" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out \"$W/RenovationMaster-0.1.4.apk\" \"$W/aligned.apk\"\necho '=== SIGNATURE ==='\n\"$BT/apksigner\" verify --verbose --print-certs \"$W/RenovationMaster-0.1.4.apk\"\necho '=== PACKAGE ID / VERSION / ACTIVITY ==='\n\"$BT/aapt\" dump badging \"$W/RenovationMaster-0.1.4.apk\" | head -20\necho '=== DEX STRUCTURE ==='\nunzip -p \"$W/RenovationMaster-0.1.4.apk\" classes.dex | strings | grep -E 'MainActivity|masterShow|file:///android_asset' | head -30\necho '=== ARCHIVE TEST ==='\nunzip -t \"$W/RenovationMaster-0.1.4.apk\" | tail -2\necho '=== WEB APP REGRESSION ==='\nnode --check app.js\nnode tests/smoke.js\necho '=== COPY APK ==='\ncp \"$W/RenovationMaster-0.1.4.apk\" /sdcard/Download/RenovationMaster-0.1.4.apk\nls -l \"$W/RenovationMaster-0.1.4.apk\" /sdcard/Download/RenovationMaster-0.1.4.apk\nsha256sum \"$W/RenovationMaster-0.1.4.apk\" /sdcard/Download/RenovationMaster-0.1.4.apk\necho CLEAN_REBUILD_014_SUCCESS"
 }
