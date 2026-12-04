@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-projects-ui-rebuild-624",
-  "sequence": 624,
+  "id": "20261205-renovation-projects-apk-final-check-625",
+  "sequence": 625,
   "status": "completed",
-  "started_at": "2026-12-04T22:40:51.289940+00:00",
-  "finished_at": "2026-12-04T22:41:05.126553+00:00",
+  "started_at": "2026-12-04T22:41:52.803711+00:00",
+  "finished_at": "2026-12-04T22:41:54.493703+00:00",
   "exit_code": 0,
-  "stdout": "=== APK METADATA ===\npackage: name='ru.romgold.renovationmaster' versionCode='2' versionName='0.1.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\napplication-label:'Ремонт рядом — мастер'\n=== SHA256 ===\n92bb703a1245f9b5450259e02d772b2c9ac3e196674894ee6c2e47ac02645d0a  android/build/renovation-master-debug.apk\nPROJECTS_TAB_IN_APK_OK\nDOWNLOAD_COPY_OK\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n",
-  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\n12-05 01:41:00.169 11786 11786 W ResourceType: CREATING STRING CACHE OF 103016 bytes\n12-05 01:41:00.170 11786 11786 W ResourceType: CREATING STRING CACHE OF 24 bytes\n12-05 01:41:00.170 11786 11786 W ResourceType: CREATING STRING CACHE OF 16 bytes\n12-05 01:41:04.177 11869 11869 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
+  "stdout": "SMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\nAPK_SIGNATURE_OK\nDOWNLOAD_MATCH_OK\nPROJECTS_TAB_AND_MASTER_LABEL_OK\nAPK_SHA256=92bb703a1245f9b5450259e02d772b2c9ac3e196674894ee6c2e47ac02645d0a\nDOWNLOAD_SIZE=33794\n",
+  "stderr": "",
   "error": null
 }
