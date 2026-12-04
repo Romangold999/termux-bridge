@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-sync-test-587",
-  "sequence": 587,
+  "id": "20261205-renovation-apk-toolchain-588",
+  "sequence": 588,
   "status": "completed",
-  "started_at": "2026-12-04T21:56:40.904462+00:00",
-  "finished_at": "2026-12-04T21:56:41.865770+00:00",
+  "started_at": "2026-12-04T21:57:52.349792+00:00",
+  "finished_at": "2026-12-04T21:57:56.536788+00:00",
   "exit_code": 0,
-  "stdout": "MASTER_CUSTOMER_SYNC_TEST_OK\nSHARED_KEY true STAGES 4 EXPENSES 2\n=== HTTP CHECK ===\nindex 200\napp.js 200\n",
+  "stdout": "=== JAVA ===\nopenjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1)\nOpenJDK 64-Bit Server VM (build 21.0.13.1, mixed mode)\n=== GRADLE ===\n\n------------------------------------------------------------\nGradle 9.9.2\n------------------------------------------------------------\n\nBuild time:    2026-11-19 19:52:07 UTC\nRevision:      53873705aa44e5f145f335eefd2a254f2adff009\n\n=== ANDROID ENV (PATHS ONLY) ===\nJAVA_HOME=/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk/\nANDROID_HOME=/data/data/com.termux/files/home/android-sdk\n=== SDK CANDIDATES ===\n/data/data/com.termux/files/home/android-sdk\nbuild-tools\ncmdline-tools\nlicenses\nplatform-tools\nplatforms\n=== AAPT ===\nAndroid Asset Packaging Tool, v0.2-android-16.0.0_r4\n=== ADB ===\nAndroid Debug Bridge version 1.0.41\nVersion 37.0.0p1-android-tools\n=== GRADLE ANDROID PLUGIN CACHE ===\n/data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/8.10.1\n=== PROJECT DIR ===\ntotal 128\ndrwx------.  2 u0_a564 u0_a564  3452 Dec  5 00:16 .\ndrwx------. 49 u0_a564 u0_a564  8192 Dec  5 00:53 ..\n-rw-------.  1 u0_a564 u0_a564  1216 Dec  5 00:07 README.md\n-rw-------.  1 u0_a564 u0_a564 20256 Dec  5 00:55 app.js\n-rw-------.  1 u0_a564 u0_a564  9660 Dec  5 00:16 app.js.bak-570\n-rw-------.  1 u0_a564 u0_a564  4424 Dec  5 00:51 index.html\n-rw-------.  1 u0_a564 u0_a564  2767 Dec  5 00:16 index.html.bak-570\n-rw-------.  1 u0_a564 u0_a564  1718 Dec  5 00:56 server.log\n-rw-------.  1 u0_a564 u0_a564     5 Dec  5 00:07 server.pid\n-rw-------.  1 u0_a564 u0_a564 19344 Dec  5 00:50 styles.css\n-rw-------.  1 u0_a564 u0_a564  9194 Dec  5 00:16 styles.css.bak-570\n-rw-------.  1 u0_a564 u0_a564 27646 Dec  5 00:50 tunnel.log\n",
   "stderr": "",
   "error": null
 }
