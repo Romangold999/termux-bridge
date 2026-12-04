@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-aapt-diagnosis-622",
-  "sequence": 622,
-  "status": "acknowledged",
+  "id": "20261205-renovation-signing-tools-check-623",
+  "sequence": 623,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo \"TERMUX_AAPT=$(command -v aapt || true)\" && if command -v aapt >/dev/null 2>&1; then file \"$(command -v aapt)\"; aapt version 2>&1 | head -3; fi && echo \"SDK_AAPT:\" && file \"$ANDROID_HOME/build-tools/35.0.0/aapt\" && echo \"ZIP=$(command -v zip)\" && echo \"JAVAC=$(command -v javac)\" && echo \"D8=$(file \"$ANDROID_HOME/build-tools/35.0.0/d8\")\" && echo \"ZIPALIGN=$(file \"$ANDROID_HOME/build-tools/35.0.0/zipalign\")\" && echo \"APK_SIGNER=$(file \"$ANDROID_HOME/build-tools/35.0.0/apksigner\")\" && echo '=== MANIFEST ===' && cat android/AndroidManifest.xml",
-  "completed_at": "2026-12-04T22:39:15.714868+00:00"
+  "command": "echo \"ZIPALIGN=$(command -v zipalign || true)\" && if command -v zipalign >/dev/null 2>&1; then file \"$(command -v zipalign)\"; zipalign -h 2>&1 | head -3; fi && echo \"APKSIGNER=$(command -v apksigner || true)\" && if command -v apksigner >/dev/null 2>&1; then file \"$(command -v apksigner)\"; fi && java -version 2>&1 | head -3 && cd ~/customer-renovation-portal && \"$ANDROID_HOME/build-tools/35.0.0/apksigner\" version 2>&1 | head -3"
 }
