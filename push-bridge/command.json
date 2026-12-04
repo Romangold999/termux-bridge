@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-project-nav-diagnosis-616",
   "sequence": 616,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== PUSHBRIDGE ===' && pushbridge status 2>&1 | head -12 && echo '=== NAV MARKUP ===' && grep -nEi 'project|проект|bottom-nav|nav-item|tab' index.html | head -80 && echo '=== NAV LOGIC ===' && grep -nEi 'project|проект|bottom-nav|nav-item|tab' app.js | head -120 && echo '=== CSS NAV ===' && grep -nEi 'bottom-nav|nav-item|tab|project|проект' styles.css | head -80 && echo '=== APK MAIN ACTIVITY ===' && sed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java"
+  "command": "cd ~/customer-renovation-portal && echo '=== PUSHBRIDGE ===' && pushbridge status 2>&1 | head -12 && echo '=== NAV MARKUP ===' && grep -nEi 'project|проект|bottom-nav|nav-item|tab' index.html | head -80 && echo '=== NAV LOGIC ===' && grep -nEi 'project|проект|bottom-nav|nav-item|tab' app.js | head -120 && echo '=== CSS NAV ===' && grep -nEi 'bottom-nav|nav-item|tab|project|проект' styles.css | head -80 && echo '=== APK MAIN ACTIVITY ===' && sed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java",
+  "completed_at": "2026-12-04T22:33:27.507572+00:00"
 }
