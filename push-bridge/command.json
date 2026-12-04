@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-backend-config-audit-602",
-  "sequence": 602,
-  "status": "acknowledged",
+  "id": "20261205-renovation-supabase-config-fix-603",
+  "sequence": 603,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== SUPABASE CONFIG ==='; cat -A backend/supabase/config.toml; echo; echo '=== EDGE FUNCTION SOURCE CHECK ==='; sed -n '1,150p' backend/supabase/functions/create-project-invitation/index.ts; echo '=== NODE TYPESCRIPT PARSE ==='; node --check backend/supabase/functions/create-project-invitation/index.ts 2>&1 | head -8 || true; echo '=== HASH FUNCTION ==='; grep -nE 'token_hash=|digest\\(' backend/supabase/schema.sql",
-  "completed_at": "2026-12-04T22:13:36.887772+00:00"
+  "command": "cd ~/customer-renovation-portal && python - <<'PY'\nfrom pathlib import Path\np=Path('backend/supabase/config.toml')\np.write_text('[functions.create-project-invitation]\\nverify_jwt = true\\n')\nprint(repr(p.read_text()))\nPY\ncat -A backend/supabase/config.toml"
 }
