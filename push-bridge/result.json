@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-docs-newlines-fix-614",
-  "sequence": 614,
+  "id": "20261205-renovation-final-smoke-audit-615",
+  "sequence": 615,
   "status": "completed",
-  "started_at": "2026-12-04T22:25:52.986629+00:00",
-  "finished_at": "2026-12-04T22:25:53.130646+00:00",
+  "started_at": "2026-12-04T22:27:03.903292+00:00",
+  "finished_at": "2026-12-04T22:27:05.974192+00:00",
   "exit_code": 0,
-  "stdout": "GITIGNORE_LINES 9\nENV_LINES 4\nSQL_HASH_LOOKUP True\n=== GITIGNORE ===\nandroid/build/\n*.keystore\n.env\n.env.*\n!.env.example\nserver.log\ntunnel.log\n*.bak-*\n.DS_Store\n=== ENV TEMPLATE ===\nSUPABASE_URL=https://YOUR_PROJECT.supabase.co\nSUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY\nSUPABASE_SERVICE_ROLE_KEY=SERVER_ONLY_NEVER_IN_APP\nPORTAL_APP_URL=https://YOUR_PORTAL_DOMAIN\n",
-  "stderr": "",
+  "stdout": "SMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\nAPK_SIGNATURE_AND_DOWNLOAD_MATCH_OK\nAPK_SHA256=02040c4dd99c087cec49581b553e7b5f5de59ed6b9701b6ab0d23501f9269ba3\nAPK_ASSET_MATCH:app.js\nAPK_ASSET_MATCH:index.html\nAPK_ASSET_MATCH:styles.css\npackage: name='ru.romgold.renovationmaster' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\napplication-label:'Ремонт рядом — мастер'\napplication-icon-160:'res/drawable/app_icon.png'\n/ 200\n/manifest.webmanifest 200\n/sw.js 200\n/assets/icon-192.png 200\n=== CLEAN PROJECT FILES ===\n./.gitignore\n./README.md\n./android/AndroidManifest.xml\n./android/README.md\n./android/assets/app.js\n./android/assets/index.html\n./android/assets/manifest.webmanifest\n./android/assets/styles.css\n./android/assets/sw.js\n./app.js\n./assets/icon-192.png\n./assets/icon-512.png\n./assets/icon.svg\n./backend/.env.example\n./backend/README.md\n./backend/supabase/config.toml\n./backend/supabase/schema.sql\n./index.html\n./manifest.webmanifest\n./server.log\n./server.pid\n./styles.css\n./sw.js\n./tests/smoke.js\n./tunnel.log\n",
+  "stderr": "12-05 01:27:05.836  7009  7009 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
   "error": null
 }
