@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-estimate-anchors-594",
   "sequence": 594,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && sed -n '39,61p' app.js && sed -n '96,110p' app.js && grep -n \"Итого по демонстрационному\" app.js && grep -n 'master-tabs' index.html"
+  "command": "cd ~/customer-renovation-portal && sed -n '39,61p' app.js && sed -n '96,110p' app.js && grep -n \"Итого по демонстрационному\" app.js && grep -n 'master-tabs' index.html",
+  "completed_at": "2026-12-04T22:05:33.536261+00:00"
 }
