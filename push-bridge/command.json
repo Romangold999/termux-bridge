@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-dex-completeness-check-632",
   "sequence": 632,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\necho '=== ALL COMPILED JAVA CLASSES ==='\nfind android/build/classes -type f -name '*.class' -print\necho '=== CURRENT DEX CLASSES ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex | strings | grep -E 'MainActivity|masterShow|masterApp|browser-only|onPageFinished' | head -40 || true\necho '=== SOURCE NAV ==='\ngrep -nE 'masterDemoBtn|masterExitBtn|кабинет заказчика|Рабочее пространство мастера|Локальный режим' index.html app.js android/src/ru/romgold/renovationmaster/MainActivity.java"
+  "command": "cd ~/customer-renovation-portal && set -e\necho '=== ALL COMPILED JAVA CLASSES ==='\nfind android/build/classes -type f -name '*.class' -print\necho '=== CURRENT DEX CLASSES ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex | strings | grep -E 'MainActivity|masterShow|masterApp|browser-only|onPageFinished' | head -40 || true\necho '=== SOURCE NAV ==='\ngrep -nE 'masterDemoBtn|masterExitBtn|кабинет заказчика|Рабочее пространство мастера|Локальный режим' index.html app.js android/src/ru/romgold/renovationmaster/MainActivity.java",
+  "completed_at": "2026-12-04T22:55:59.928132+00:00"
 }
