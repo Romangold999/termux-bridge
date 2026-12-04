@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-estimate-new-project-fix-597",
   "sequence": 597,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\np=Path('app.js'); s=p.read_text()\na=\"accessCode,status:'Активен',stages:[],expenses:[],reports:[]});\"\nb=\"accessCode,status:'Активен',stages:[],expenses:[],reports:[],estimate:[]});\"\nif a not in s: raise SystemExit('NEW_PROJECT_ESTIMATE_ANCHOR_MISSING')\np.write_text(s.replace(a,b,1))\nprint('NEW_PROJECT_ESTIMATE_ARRAY_ADDED')\nPY\nnode --check app.js"
+  "command": "cd ~/customer-renovation-portal && set -e\npython - <<'PY'\nfrom pathlib import Path\np=Path('app.js'); s=p.read_text()\na=\"accessCode,status:'Активен',stages:[],expenses:[],reports:[]});\"\nb=\"accessCode,status:'Активен',stages:[],expenses:[],reports:[],estimate:[]});\"\nif a not in s: raise SystemExit('NEW_PROJECT_ESTIMATE_ANCHOR_MISSING')\np.write_text(s.replace(a,b,1))\nprint('NEW_PROJECT_ESTIMATE_ARRAY_ADDED')\nPY\nnode --check app.js",
+  "completed_at": "2026-12-04T22:07:49.511029+00:00"
 }
