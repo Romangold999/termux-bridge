@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-projects-ui-fix-620",
   "sequence": 620,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo \"ANDROID_HOME=$ANDROID_HOME\" && ls -la \"$ANDROID_HOME/build-tools\" && ls -la \"$ANDROID_HOME/platforms\" && ls -la \"$ANDROID_HOME/build-tools/35.0.0\" && ls -la \"$ANDROID_HOME/platforms/android-35\" | head -15 && echo '=== KEYSTORE ===' && ls -l \"$HOME/.android/debug.keystore\" && echo '=== APK BUILD CONTENTS ===' && ls -lh android/build/*.apk android/build/dex/classes.dex"
+  "command": "cd ~/customer-renovation-portal && echo \"ANDROID_HOME=$ANDROID_HOME\" && ls -la \"$ANDROID_HOME/build-tools\" && ls -la \"$ANDROID_HOME/platforms\" && ls -la \"$ANDROID_HOME/build-tools/35.0.0\" && ls -la \"$ANDROID_HOME/platforms/android-35\" | head -15 && echo '=== KEYSTORE ===' && ls -l \"$HOME/.android/debug.keystore\" && echo '=== APK BUILD CONTENTS ===' && ls -lh android/build/*.apk android/build/dex/classes.dex",
+  "completed_at": "2026-12-04T22:37:22.939109+00:00"
 }
