@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-clean-build-env-646",
   "sequence": 646,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== SDK BUILD TOOLS ==='\nfind \"$ANDROID_HOME\" -type f \\( -name d8 -o -name dx -o -name apksigner -o -name zipalign -o -name aapt -o -name aapt2 \\) -print 2>/dev/null | sort\necho '=== SDK PLATFORM JAR ==='\nls -l \"$ANDROID_HOME\"/platforms/android-34/android.jar \"$ANDROID_HOME\"/platforms/android-36/android.jar 2>&1\necho '=== ANDROID PROJECT FILES ==='\nfind android -maxdepth 4 -type f -not -path '*/build/*' -printf '%p %s bytes\\n' | sort\necho '=== MANIFEST SOURCE ==='\ncat android/AndroidManifest.xml 2>&1\necho '=== SDK PROPERTIES ==='\ncat \"$ANDROID_HOME\"/platforms/android-34/source.properties 2>&1\necho '=== AAPT2 VERSION ==='\naapt2 version 2>&1\necho '=== JAVA CLASS CHECK ==='\njavap -classpath \"$ANDROID_HOME/platforms/android-34/android.jar\" android.app.Activity >/dev/null 2>&1; echo \"android.jar compile check=$?\"\necho '=== APK SIGNING TOOLS ==='\ncommand -v apksigner; ls -l \"$ANDROID_HOME\"/build-tools/*/apksigner \"$ANDROID_HOME\"/build-tools/*/d8 2>&1\necho '=== END ==='"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== SDK BUILD TOOLS ==='\nfind \"$ANDROID_HOME\" -type f \\( -name d8 -o -name dx -o -name apksigner -o -name zipalign -o -name aapt -o -name aapt2 \\) -print 2>/dev/null | sort\necho '=== SDK PLATFORM JAR ==='\nls -l \"$ANDROID_HOME\"/platforms/android-34/android.jar \"$ANDROID_HOME\"/platforms/android-36/android.jar 2>&1\necho '=== ANDROID PROJECT FILES ==='\nfind android -maxdepth 4 -type f -not -path '*/build/*' -printf '%p %s bytes\\n' | sort\necho '=== MANIFEST SOURCE ==='\ncat android/AndroidManifest.xml 2>&1\necho '=== SDK PROPERTIES ==='\ncat \"$ANDROID_HOME\"/platforms/android-34/source.properties 2>&1\necho '=== AAPT2 VERSION ==='\naapt2 version 2>&1\necho '=== JAVA CLASS CHECK ==='\njavap -classpath \"$ANDROID_HOME/platforms/android-34/android.jar\" android.app.Activity >/dev/null 2>&1; echo \"android.jar compile check=$?\"\necho '=== APK SIGNING TOOLS ==='\ncommand -v apksigner; ls -l \"$ANDROID_HOME\"/build-tools/*/apksigner \"$ANDROID_HOME\"/build-tools/*/d8 2>&1\necho '=== END ==='",
+  "completed_at": "2026-12-04T23:21:03.469793+00:00"
 }
