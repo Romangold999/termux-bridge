@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-schema-audit-600",
   "sequence": 600,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo '=== SQL VALIDATION TOOLS ==='; for x in psql pg_format pgsanity supabase; do command -v \"$x\" 2>/dev/null || true; done\necho '=== SCHEMA STRUCTURE ==='; python - <<'PY'\nfrom pathlib import Path\np=Path.home()/'customer-renovation-portal/backend/supabase/schema.sql'\ns=p.read_text()\nfor label,needle in [('tables','create table if not exists public.'),('RLS enabled','enable row level security;'),('policies','create policy '),('functions','create or replace function public.')]: print(label,s.lower().count(needle))\nfor t in ['profiles','projects','project_members','project_invitations','stages','expenses','estimates','estimate_items','reports','report_files','activity_log']:\n print(t,'table=',f'create table if not exists public.{t}' in s,'rls=',f'alter table public.{t} enable row level security' in s)\nprint('service_role_literal_present', 'service_role' in s)\nprint('sql_ends_semicolon',s.rstrip().endswith(';'))\nPY\necho '=== BACKEND FILES ==='; find ~/customer-renovation-portal/backend -type f -printf '%p %s bytes\\n' | sort"
+  "command": "echo '=== SQL VALIDATION TOOLS ==='; for x in psql pg_format pgsanity supabase; do command -v \"$x\" 2>/dev/null || true; done\necho '=== SCHEMA STRUCTURE ==='; python - <<'PY'\nfrom pathlib import Path\np=Path.home()/'customer-renovation-portal/backend/supabase/schema.sql'\ns=p.read_text()\nfor label,needle in [('tables','create table if not exists public.'),('RLS enabled','enable row level security;'),('policies','create policy '),('functions','create or replace function public.')]: print(label,s.lower().count(needle))\nfor t in ['profiles','projects','project_members','project_invitations','stages','expenses','estimates','estimate_items','reports','report_files','activity_log']:\n print(t,'table=',f'create table if not exists public.{t}' in s,'rls=',f'alter table public.{t} enable row level security' in s)\nprint('service_role_literal_present', 'service_role' in s)\nprint('sql_ends_semicolon',s.rstrip().endswith(';'))\nPY\necho '=== BACKEND FILES ==='; find ~/customer-renovation-portal/backend -type f -printf '%p %s bytes\\n' | sort",
+  "completed_at": "2026-12-04T22:11:26.483855+00:00"
 }
