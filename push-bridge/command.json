@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-prototype-inspect-569",
   "sequence": 569,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 40,
-  "command": "set -e; cd ~/customer-renovation-portal; echo '===FILES==='; find . -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort; echo '===INDEX==='; sed -n '1,240p' index.html; echo '===APPJS==='; sed -n '1,280p' app.js; echo '===CSS_HEAD==='; sed -n '1,220p' styles.css; echo '===PROCESSES==='; ps -A -o pid,args | grep -E '[h]ttp.server|[s]sh -R' || true"
+  "command": "set -e; cd ~/customer-renovation-portal; echo '===FILES==='; find . -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort; echo '===INDEX==='; sed -n '1,240p' index.html; echo '===APPJS==='; sed -n '1,280p' app.js; echo '===CSS_HEAD==='; sed -n '1,220p' styles.css; echo '===PROCESSES==='; ps -A -o pid,args | grep -E '[h]ttp.server|[s]sh -R' || true",
+  "completed_at": "2026-12-04T21:15:03.561664+00:00"
 }
