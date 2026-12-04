@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-launch-crash-640",
-  "sequence": 640,
-  "status": "acknowledged",
+  "id": "20261205-renovation-system-launch-641",
+  "sequence": 641,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nexport PATH=\"$PATH:$PREFIX/bin\"\necho '=== PACKAGE DUMP ==='\npm dump ru.romgold.renovationmaster 2>&1 | grep -E -i -C 2 'versionName|versionCode|MainActivity|enabled=|exported=|targetSdk|processName|codePath' | head -160\necho '=== CLEAR LOG ==='\nlogcat -c 2>&1 || true\necho '=== FORCE STOP ==='\nam force-stop ru.romgold.renovationmaster 2>&1\necho '=== START WAIT ==='\nam start -W -n ru.romgold.renovationmaster/ru.romgold.renovationmaster.MainActivity 2>&1\nsleep 2\necho '=== PID CHECK ==='\npidof ru.romgold.renovationmaster 2>&1 || true\nps -A -o USER,PID,PPID,NAME,ARGS 2>&1 | grep -E -i 'renovation|webview|chromium' | grep -v grep || true\necho '=== CRASH LOG ==='\nlogcat -b crash -d -v threadtime -t 500 2>&1 | tail -300\necho '=== MAIN LOG ==='\nlogcat -b main -d -v threadtime -t 2500 2>&1 | grep -E -i -C 8 'renovationmaster|AndroidRuntime|FATAL|Fatal signal|chromium|WebView|ActivityTaskManager|ActivityManager|Exception|Error' | tail -500\necho '=== EVENTS ==='\nlogcat -b events -d -v threadtime -t 1200 2>&1 | grep -E -i 'am_|wm_|crash|anr|renovation' | tail -200\necho '=== END ==='",
-  "completed_at": "2026-12-04T23:10:05.495381+00:00"
+  "command": "set +e\necho '=== ANDROID BINARIES ==='\nls -l /system/bin/am /system/bin/cmd /system/bin/logcat /system/bin/dumpsys 2>&1\necho '=== PACKAGE PATH ==='\n/system/bin/cmd package path ru.romgold.renovationmaster 2>&1\necho '=== PACKAGE DUMP ==='\n/system/bin/dumpsys package ru.romgold.renovationmaster 2>&1 | grep -E -i -C 2 'versionName|versionCode|MainActivity|enabled=|exported=|targetSdk|codePath|userId|pkgFlags' | head -180\necho '=== WEBVIEW PROVIDERS ==='\n/system/bin/cmd package list packages -f 2>&1 | grep -E -i 'webview|chrome' | head -80\necho '=== CLEAR LOG ==='\n/system/bin/logcat -c 2>&1\necho '=== SYSTEM FORCE STOP ==='\n/system/bin/am force-stop ru.romgold.renovationmaster 2>&1\necho '=== SYSTEM START ==='\n/system/bin/am start -W -S -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 3\necho '=== PROCESS ==='\n/system/bin/pidof ru.romgold.renovationmaster 2>&1\nps -A -o USER,PID,PPID,NAME,ARGS 2>&1 | grep -E -i 'renovation|webview|chromium' | grep -v grep\necho '=== CRASH BUFFER ==='\n/system/bin/logcat -b crash -d -v threadtime -t 500 2>&1 | tail -250\necho '=== MAIN BUFFER ==='\n/system/bin/logcat -b main -d -v threadtime -t 3000 2>&1 | grep -E -i -C 7 'ru.romgold.renovationmaster|AndroidRuntime|FATAL EXCEPTION|Fatal signal|chromium|WebView|ActivityTaskManager|ActivityManager|Process .* has died|Exception|Error' | tail -500\necho '=== LOCAL JAVA SOURCE ==='\nsed -n '1,260p' ~/customer-renovation-portal/android/src/ru/romgold/renovationmaster/MainActivity.java 2>&1\necho '=== END ==='"
 }
