@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-build-sign-649",
-  "sequence": 649,
-  "status": "failed",
-  "started_at": "2026-12-04T23:24:34.651490+00:00",
-  "finished_at": "2026-12-04T23:24:34.688441+00:00",
-  "exit_code": 126,
-  "stdout": "=== PACKAGE APK FROM FRESH DEX ===\n",
-  "stderr": "bash: line 5: /data/data/com.termux/files/home/android-sdk/build-tools/34.0.0/aapt: cannot execute binary file: Exec format error\n",
+  "id": "20261205-renovation-package-arm-tools-650",
+  "sequence": 650,
+  "status": "completed",
+  "started_at": "2026-12-04T23:25:17.502587+00:00",
+  "finished_at": "2026-12-04T23:25:21.466331+00:00",
+  "exit_code": 0,
+  "stdout": "AAPT=/data/data/com.termux/files/usr/bin/aapt\nAndroid Asset Packaging Tool, v0.2-android-16.0.0_r4\nZIPALIGN=/data/data/com.termux/files/usr/bin/zipalign\nVerifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\nSigner #1 certificate SHA-256 digest: c01eebb241c2b2ec1e290b719ef8dc37bb5a9628451d9670105feb2e661b399d\nSigner #1 certificate SHA-1 digest: e0b5624c718de78988bc513592d8eb007a25fcd7\nSigner #1 certificate MD5 digest: 707a1b3622d475a45f9c965d84d01e54\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: cc258d1c84e09e6cc32bede9baf73580cd16d2d61475d63a4ef1fddec6ce59dd\nSigner #1 public key SHA-1 digest: 5f0563195b5c14fed1514d43a5cb2ca18e252b0d\nSigner #1 public key MD5 digest: 73aa796c7410655e589f3d2bd50da271\npackage: name='ru.romgold.renovationmaster' versionCode='5' versionName='0.1.4' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\nsdkVersion:'23'\ntargetSdkVersion:'34'\nuses-permission: name='android.permission.INTERNET'\napplication-label:'Ремонт рядом — мастер'\napplication-icon-160:'res/drawable/app_icon.png'\napplication: label='Ремонт рядом — мастер' icon='res/drawable/app_icon.png'\nlaunchable-activity: name='ru.romgold.renovationmaster.MainActivity'  label='' icon=''\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.portrait'\n  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\n    testing: META-INF/MANIFEST.MF     OK\nNo errors detected in compressed data of /data/data/com.termux/files/home/customer-renovation-portal/android/build/v014-clean/RenovationMaster-0.1.4.apk.\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n87d887914206a2b8c5c65729f0b494630b54fad8f704afc93d49ba16b11c6be2  /data/data/com.termux/files/home/customer-renovation-portal/android/build/v014-clean/RenovationMaster-0.1.4.apk\n87d887914206a2b8c5c65729f0b494630b54fad8f704afc93d49ba16b11c6be2  /sdcard/Download/RenovationMaster-0.1.4.apk\nCLEAN_REBUILD_014_SUCCESS\n",
+  "stderr": "12-05 02:25:17.652 10738 10738 W ResourceType: CREATING STRING CACHE OF 103016 bytes\n12-05 02:25:17.652 10738 10738 W ResourceType: CREATING STRING CACHE OF 24 bytes\n12-05 02:25:17.652 10738 10738 W ResourceType: CREATING STRING CACHE OF 16 bytes\n12-05 02:25:20.486 10810 10810 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
   "error": null
 }
