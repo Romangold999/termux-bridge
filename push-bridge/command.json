@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-master-autolaunch-fix-627",
   "sequence": 627,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
