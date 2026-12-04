@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-chromium-render-582",
   "sequence": 582,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set +e\nexport PLAYWRIGHT_NODEJS_PATH=\"$(command -v node)\"\nplaywright screenshot --browser chromium --viewport-size=\"390,844\" --full-page http://127.0.0.1:8080/ /tmp/renovation-portal-mobile.png 2>&1 | tail -12\nA=$?\nplaywright screenshot --browser chromium --viewport-size=\"1365,900\" --full-page http://127.0.0.1:8080/ /tmp/renovation-portal-desktop.png 2>&1 | tail -12\nB=$?\necho \"PLAYWRIGHT_MOBILE_EXIT=$A DESKTOP_EXIT=$B\"\npython - <<'PY'\nfrom pathlib import Path\nfor p in [Path('/tmp/renovation-portal-mobile.png'),Path('/tmp/renovation-portal-desktop.png')]:\n print(p.name,'exists=',p.exists(),'bytes=',p.stat().st_size if p.exists() else 0)\ntry:\n from PIL import Image\n for p in [Path('/tmp/renovation-portal-mobile.png'),Path('/tmp/renovation-portal-desktop.png')]:\n  if p.exists():\n   im=Image.open(p); print(p.name,'dimensions=',im.size,'top-left=',im.convert('RGB').getpixel((5,5)))\nexcept Exception as e: print('PIL_CHECK',str(e)[:160])\nPY\necho '=== CHROMIUM VERSION ==='\nchromium-browser --version 2>&1 | head -1"
+  "command": "cd ~/customer-renovation-portal && set +e\nexport PLAYWRIGHT_NODEJS_PATH=\"$(command -v node)\"\nplaywright screenshot --browser chromium --viewport-size=\"390,844\" --full-page http://127.0.0.1:8080/ /tmp/renovation-portal-mobile.png 2>&1 | tail -12\nA=$?\nplaywright screenshot --browser chromium --viewport-size=\"1365,900\" --full-page http://127.0.0.1:8080/ /tmp/renovation-portal-desktop.png 2>&1 | tail -12\nB=$?\necho \"PLAYWRIGHT_MOBILE_EXIT=$A DESKTOP_EXIT=$B\"\npython - <<'PY'\nfrom pathlib import Path\nfor p in [Path('/tmp/renovation-portal-mobile.png'),Path('/tmp/renovation-portal-desktop.png')]:\n print(p.name,'exists=',p.exists(),'bytes=',p.stat().st_size if p.exists() else 0)\ntry:\n from PIL import Image\n for p in [Path('/tmp/renovation-portal-mobile.png'),Path('/tmp/renovation-portal-desktop.png')]:\n  if p.exists():\n   im=Image.open(p); print(p.name,'dimensions=',im.size,'top-left=',im.convert('RGB').getpixel((5,5)))\nexcept Exception as e: print('PIL_CHECK',str(e)[:160])\nPY\necho '=== CHROMIUM VERSION ==='\nchromium-browser --version 2>&1 | head -1",
+  "completed_at": "2026-12-04T21:52:16.587251+00:00"
 }
