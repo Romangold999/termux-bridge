@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-estimate-e2e-test-598",
-  "sequence": 598,
+  "id": "20261205-renovation-supabase-schema-599",
+  "sequence": 599,
   "status": "completed",
-  "started_at": "2026-12-04T22:08:35.041247+00:00",
-  "finished_at": "2026-12-04T22:08:35.906852+00:00",
+  "started_at": "2026-12-04T22:10:27.534328+00:00",
+  "finished_at": "2026-12-04T22:10:27.712949+00:00",
   "exit_code": 0,
-  "stdout": "PROJECT_ESTIMATE_MASTER_CUSTOMER_TEST_OK\nPROJECTS 2 ITEMS_NEW 1 ITEMS_DEFAULT 4\nHTTP 200\n",
+  "stdout": "SCHEMA_BYTES 15315\nREADME_BYTES 1455\n/data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/schema.sql 15315 bytes\n/data/data/com.termux/files/home/customer-renovation-portal/backend/README.md 1455 bytes\n",
   "stderr": "",
   "error": null
 }
