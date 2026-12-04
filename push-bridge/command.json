@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-style-inspect-572",
-  "sequence": 572,
-  "status": "acknowledged",
+  "id": "20261205-renovation-source-map-573",
+  "sequence": 573,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set +e; echo '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; echo '=== PROJECT DIR ==='; cd ~/customer-renovation-portal 2>&1 && pwd && ls -la && echo '=== GIT STATUS ===' && (git status --short --branch 2>&1 || true) && echo '=== FILE SIZES ===' && wc -c index.html styles.css app.js README.md 2>&1 && echo '=== HTML HEAD ===' && sed -n '1,180p' index.html && echo '=== CSS START ===' && sed -n '1,220p' styles.css && echo '=== JS START ===' && sed -n '1,180p' app.js; echo '=== LOCAL WEB PROCESS ==='; ps -A -o pid,args | grep -E 'http.server|customer-renovation|localhost.run' | grep -v grep",
-  "completed_at": "2026-12-04T21:39:27.035129+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e; echo '=== HOME TOP LEVEL ==='; find ~ -maxdepth 2 -type d \\( -name .git -o -name node_modules -o -name .cache \\) -prune -o -maxdepth 2 -type d -print 2>/dev/null | head -160; echo '=== LIKELY MAX APP / Smeta PROJECTS ==='; find ~ -maxdepth 5 -type f \\( -name 'index.html' -o -name 'package.json' -o -name 'README.md' \\) -not -path '*/node_modules/*' -not -path '*/.cache/*' 2>/dev/null | grep -Ei 'max|mini|smeta|repair|master|app|index.html' | head -200; echo '=== CURRENT APP JS END ==='; cd ~/customer-renovation-portal && tail -n 100 app.js && echo '=== README ===' && cat README.md && echo '=== CURRENT SERVER / TUNNEL ===' && curl -sS -m 8 -o /dev/null -w 'LOCAL_HTTP=%{http_code}\\n' http://127.0.0.1:8080/ && curl -sS -m 10 -o /dev/null -w 'TUNNEL_HTTP=%{http_code}\\n' https://99fedf57b526ec.app.lhr.life/; echo '=== PROJECT DIR TREE ==='; find . -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort"
 }
