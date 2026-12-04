@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-code-access-plan-655",
   "sequence": 655,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\ncd ~/customer-renovation-portal || exit 2\necho '=== INVITATION EDGE FUNCTION FULL ==='\ncat backend/supabase/functions/create-project-invitation/index.ts\necho '=== APP START / DEMO DATA ==='\nsed -n '1,180p' app.js\necho '=== APP EVENT HANDLERS / PROJECT LOGIC ==='\ngrep -nE 'masterDemoBtn|masterExitBtn|projectForm|accessCode|function masterShow|function saveMaster|function syncCustomerData|localStorage|reportForm|stageForm|expenseForm|estimateForm' app.js\necho '=== TESTS ==='\ncat tests/smoke.js\necho '=== ANDROID MANIFEST ==='\ncat android/AndroidManifest.xml\necho '=== README ==='\ncat README.md\necho '=== GIT ROOT / REMOTE ==='\ngit rev-parse --show-toplevel 2>/dev/null; git remote -v 2>/dev/null; git branch --show-current 2>/dev/null\necho '=== PROJECT DIR PARENT ==='\nls -la .. | head -40\n"
+  "command": "set +e\ncd ~/customer-renovation-portal || exit 2\necho '=== INVITATION EDGE FUNCTION FULL ==='\ncat backend/supabase/functions/create-project-invitation/index.ts\necho '=== APP START / DEMO DATA ==='\nsed -n '1,180p' app.js\necho '=== APP EVENT HANDLERS / PROJECT LOGIC ==='\ngrep -nE 'masterDemoBtn|masterExitBtn|projectForm|accessCode|function masterShow|function saveMaster|function syncCustomerData|localStorage|reportForm|stageForm|expenseForm|estimateForm' app.js\necho '=== TESTS ==='\ncat tests/smoke.js\necho '=== ANDROID MANIFEST ==='\ncat android/AndroidManifest.xml\necho '=== README ==='\ncat README.md\necho '=== GIT ROOT / REMOTE ==='\ngit rev-parse --show-toplevel 2>/dev/null; git remote -v 2>/dev/null; git branch --show-current 2>/dev/null\necho '=== PROJECT DIR PARENT ==='\nls -la .. | head -40\n",
+  "completed_at": "2026-12-04T23:59:02.470721+00:00"
 }
