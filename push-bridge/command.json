@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-projects-tab-fix-618",
   "sequence": 618,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
