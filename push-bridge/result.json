@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-prototype-570",
-  "sequence": 570,
+  "id": "20261205-renovation-public-master-check-571",
+  "sequence": 571,
   "status": "completed",
-  "started_at": "2026-12-04T21:16:24.557240+00:00",
-  "finished_at": "2026-12-04T21:16:25.423372+00:00",
+  "started_at": "2026-12-04T21:17:17.853375+00:00",
+  "finished_at": "2026-12-04T21:17:23.611651+00:00",
   "exit_code": 0,
-  "stdout": "HTML_PARSE_OK\nMASTER_MARKUP True MASTER_JS True\nHTML=200\nCSS=200\nJS=200\n",
+  "stdout": "PUBLIC_HTML:\nmasterDemoBtn\nРабочий кабинет мастера\nРемонт рядом — кабинет заказчика\nHTML_HTTP=200\nCSS_HTTP=200\nJS_HTTP=200\n",
   "stderr": "",
   "error": null
 }
