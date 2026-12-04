@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-launch-bytecode-634",
-  "sequence": 634,
-  "status": "acknowledged",
+  "id": "20261205-renovation-master-launch-diagnostic-635",
+  "sequence": 635,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\necho '=== COMPILED MASTER WEBVIEW CLIENT CALLBACK ==='\njavap -classpath android/build/classes -c -p 'ru.romgold.renovationmaster.MainActivity$1' | grep -A45 -B3 -E 'onPageFinished|evaluateJavascript|masterShow|var login|var customer'\necho '=== DEX TOOLS ==='\ncommand -v dexdump || true\ncommand -v baksmali || true\necho '=== APK MASTER APP CLASS REFERENCES ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex | strings | grep 'Lru/romgold/renovationmaster/MainActivity' | head -10\necho '=== SOURCE AND APK HASH ==='\nsha256sum android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\ncmp -s android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk && echo DOWNLOAD_MATCH_OK",
-  "completed_at": "2026-12-04T22:57:46.174450+00:00"
+  "command": "set +e\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== PACKAGE INSTALLED ==='\npm path ru.romgold.renovationmaster\necho '=== PACKAGE DETAILS ==='\ndumpsys package ru.romgold.renovationmaster | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|primaryCpuAbi|enabled=' | head -20\necho '=== ACTIVITY RESOLUTION ==='\ncmd package resolve-activity --brief ru.romgold.renovationmaster\necho '=== RECENT APP EXIT INFO ==='\ndumpsys activity exit-info ru.romgold.renovationmaster 2>&1 | tail -60\necho '=== REPRODUCE LAUNCH ==='\nam start -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 4\necho '=== PROCESS AFTER LAUNCH ==='\npidof ru.romgold.renovationmaster || true\necho '=== RELEVANT LOGCAT ==='\nlogcat -d -t 5000 2>&1 | grep -E -i -C 3 'FATAL EXCEPTION|AndroidRuntime|ru.romgold.renovationmaster|chromium|WebView|crash|Fatal signal|UnsatisfiedLinkError|ClassNotFoundException|NoClassDefFoundError|SecurityException' | tail -180\necho '=== END DIAGNOSTIC ==='"
 }
