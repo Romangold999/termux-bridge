@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-final-doc-audit-612",
-  "sequence": 612,
-  "status": "acknowledged",
+  "id": "20261205-renovation-apk-to-downloads-613",
+  "sequence": 613,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== GITIGNORE ==='; cat -A .gitignore; echo '=== ENV EXAMPLE ==='; cat -A backend/.env.example; echo '=== README ==='; sed -n '1,100p' README.md; echo '=== ANDROID README ==='; cat android/README.md; echo '=== SQL HASH FUNCTION ==='; sed -n '180,198p' backend/supabase/schema.sql; echo '=== APK ==='; ls -lh android/build/renovation-master-debug.apk",
-  "completed_at": "2026-12-04T22:24:26.508045+00:00"
+  "command": "set -e\nSRC=\"$HOME/customer-renovation-portal/android/build/renovation-master-debug.apk\"\nDEST=\"/sdcard/Download/RenovationMaster-debug.apk\"\nif [ ! -f \"$SRC\" ]; then echo \"APK_SOURCE_MISSING: $SRC\"; exit 2; fi\nif [ ! -d \"/sdcard/Download\" ]; then echo \"DOWNLOADS_FOLDER_NOT_ACCESSIBLE\"; ls -ld /sdcard /sdcard/Download 2>&1 || true; exit 3; fi\ncp \"$SRC\" \"$DEST\"\nchmod 644 \"$DEST\"\necho \"APK_COPIED_TO_DOWNLOADS\"\nls -lh \"$DEST\"\necho \"SOURCE_SHA256=$(sha256sum \"$SRC\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SHA256=$(sha256sum \"$DEST\" | cut -d' ' -f1)\"\ncmp -s \"$SRC\" \"$DEST\" && echo \"BYTE_FOR_BYTE_MATCH_OK\"\n"
 }
