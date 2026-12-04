@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-build-sign-649",
   "sequence": 649,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
