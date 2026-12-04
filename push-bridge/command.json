@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-tab-root-cause-626",
   "sequence": 626,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\necho '=== SOURCE TAB MARKUP ==='\ngrep -nE 'master-tab|data-master-tab|Заказчики|Проекты|Этапы работ' index.html\necho '=== MASTER ENTRY SCRIPT ==='\ngrep -nE 'mode=master|master-panel|master-tab|data-master-tab|customers' app.js | head -100\necho '=== APK TAB MARKUP ==='\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -nE 'master-tab|data-master-tab|Заказчики|Проекты|Этапы работ'\necho '=== ACTIVITY ENTRY ==='\nsed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== LOCAL STORAGE KEY ==='\ngrep -nE 'renovationPortalDataV1|localStorage' app.js | head -25\necho '=== BUILD APK CONTENT LIST ==='\nunzip -l android/build/renovation-master-debug.apk | grep -E 'assets/index.html|classes.dex|AndroidManifest'"
+  "command": "cd ~/customer-renovation-portal && set -e\necho '=== SOURCE TAB MARKUP ==='\ngrep -nE 'master-tab|data-master-tab|Заказчики|Проекты|Этапы работ' index.html\necho '=== MASTER ENTRY SCRIPT ==='\ngrep -nE 'mode=master|master-panel|master-tab|data-master-tab|customers' app.js | head -100\necho '=== APK TAB MARKUP ==='\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -nE 'master-tab|data-master-tab|Заказчики|Проекты|Этапы работ'\necho '=== ACTIVITY ENTRY ==='\nsed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== LOCAL STORAGE KEY ==='\ngrep -nE 'renovationPortalDataV1|localStorage' app.js | head -25\necho '=== BUILD APK CONTENT LIST ==='\nunzip -l android/build/renovation-master-debug.apk | grep -E 'assets/index.html|classes.dex|AndroidManifest'",
+  "completed_at": "2026-12-04T22:47:29.334960+00:00"
 }
