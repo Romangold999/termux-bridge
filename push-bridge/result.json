@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-apk-polish-609",
-  "sequence": 609,
-  "status": "completed",
-  "started_at": "2026-12-04T22:20:28.770363+00:00",
-  "finished_at": "2026-12-04T22:20:35.375792+00:00",
-  "exit_code": 0,
-  "stdout": "APK_ICON_VERSION_AND_LATEST_ASSETS_READY\n 'classes.dex'...\nVerifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\npackage: name='ru.romgold.renovationmaster' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\nsdkVersion:'23'\ntargetSdkVersion:'34'\nuses-permission: name='android.permission.INTERNET'\napplication-label:'Ремонт рядом — мастер'\napplication-icon-160:'res/drawable/app_icon.png'\napplication: label='Ремонт рядом — мастер' icon='res/drawable/app_icon.png'\nlaunchable-activity: name='ru.romgold.renovationmaster.MainActivity'  label='' icon=''\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n-rw-------. 1 u0_a564 u0_a564 33K Dec  5 01:20 /data/data/com.termux/files/home/customer-renovation-portal/android/build/renovation-master-debug.apk\n",
-  "stderr": "warning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: /data/data/com.termux/files/home/customer-renovation-portal/android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n3 warnings\n12-05 01:20:33.147  3663  3663 W ResourceType: CREATING STRING CACHE OF 103016 bytes\n12-05 01:20:33.148  3663  3663 W ResourceType: CREATING STRING CACHE OF 24 bytes\n12-05 01:20:33.148  3663  3663 W ResourceType: CREATING STRING CACHE OF 16 bytes\n12-05 01:20:35.338  3806  3806 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
+  "id": "20261205-renovation-project-docs-tests-610",
+  "sequence": 610,
+  "status": "failed",
+  "started_at": "2026-12-04T22:22:50.375434+00:00",
+  "finished_at": "2026-12-04T22:22:51.420324+00:00",
+  "exit_code": 1,
+  "stdout": "DOCS_TESTS_AND_GITIGNORE_WRITTEN\n",
+  "stderr": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: access code invalid\n    at Object.<anonymous> (/data/data/com.termux/files/home/customer-renovation-portal/tests/smoke.js:17:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n",
   "error": null
 }
