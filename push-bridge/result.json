@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-estimate-new-project-fix-597",
-  "sequence": 597,
+  "id": "20261205-renovation-estimate-e2e-test-598",
+  "sequence": 598,
   "status": "completed",
-  "started_at": "2026-12-04T22:07:48.996836+00:00",
-  "finished_at": "2026-12-04T22:07:49.511029+00:00",
+  "started_at": "2026-12-04T22:08:35.041247+00:00",
+  "finished_at": "2026-12-04T22:08:35.906852+00:00",
   "exit_code": 0,
-  "stdout": "NEW_PROJECT_ESTIMATE_ARRAY_ADDED\n",
+  "stdout": "PROJECT_ESTIMATE_MASTER_CUSTOMER_TEST_OK\nPROJECTS 2 ITEMS_NEW 1 ITEMS_DEFAULT 4\nHTTP 200\n",
   "stderr": "",
   "error": null
 }
