@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-estimate-inspect-592",
   "sequence": 592,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== MASTER OVERVIEW AND ESTIMATE BLOCKS ===' && sed -n '68,92p' app.js && echo '=== CUSTOMER ESTIMATE RENDERER ===' && grep -n \"if(tab==='estimate')\" app.js && echo '=== MASTER NAV ===' && grep -n 'master-tabs' index.html"
+  "command": "cd ~/customer-renovation-portal && echo '=== MASTER OVERVIEW AND ESTIMATE BLOCKS ===' && sed -n '68,92p' app.js && echo '=== CUSTOMER ESTIMATE RENDERER ===' && grep -n \"if(tab==='estimate')\" app.js && echo '=== MASTER NAV ===' && grep -n 'master-tabs' index.html",
+  "completed_at": "2026-12-04T22:03:29.132421+00:00"
 }
