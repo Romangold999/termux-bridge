@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261204-renovation-public-content-568",
   "sequence": 568,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 25,
-  "command": "set -e; URL='https://99fedf57b526ec.app.lhr.life'; curl -fsS \"$URL/\" | grep -o '<title>[^<]*</title>' | head -1; echo CSS=$(curl -s -o /dev/null -w '%{http_code}' \"$URL/styles.css\"); echo JS=$(curl -s -o /dev/null -w '%{http_code}' \"$URL/app.js\")"
+  "command": "set -e; URL='https://99fedf57b526ec.app.lhr.life'; curl -fsS \"$URL/\" | grep -o '<title>[^<]*</title>' | head -1; echo CSS=$(curl -s -o /dev/null -w '%{http_code}' \"$URL/styles.css\"); echo JS=$(curl -s -o /dev/null -w '%{http_code}' \"$URL/app.js\")",
+  "completed_at": "2026-12-04T21:11:34.351153+00:00"
 }
