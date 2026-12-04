@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-apk-static-audit-643",
-  "sequence": 643,
-  "status": "acknowledged",
+  "id": "20261205-renovation-apk-build-audit-644",
+  "sequence": 644,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== APK FILES ==='\nls -l android/build/*.apk /sdcard/Download/*Renovation* 2>&1\necho '=== APK HASH ==='\nsha256sum android/build/*.apk /sdcard/Download/*Renovation* 2>&1\necho '=== BUILD TOOLS ==='\nfor x in aapt aapt2 apkanalyzer apktool d8 dx javac zipalign apksigner; do command -v \"$x\" 2>/dev/null; done\necho '=== APK CONTENTS ==='\nunzip -l android/build/renovation-master-debug.apk 2>&1 | head -120\necho '=== DEX CLASS LIST ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex 2>/dev/null | strings | grep -E 'MainActivity|WebView|renovationmaster|onCreate' | head -80\necho '=== RESOURCES AND STYLE ==='\nfind android/res -type f -maxdepth 4 -print\ncat android/res/values/styles.xml 2>&1\necho '=== ANDROID README ==='\ncat android/README.md 2>&1\necho '=== BUILD SCRIPTS ==='\nfind . -maxdepth 3 -type f | grep -E 'build|apk|gradle|manifest' | sort\necho '=== INDEX START ==='\nsed -n '1,180p' android/assets/index.html 2>&1\necho '=== END ==='",
-  "completed_at": "2026-12-04T23:16:48.239104+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== AAPT BADGING ==='\naapt dump badging android/build/renovation-master-debug.apk 2>&1\necho '=== AAPT XMLTREE ==='\naapt dump xmltree android/build/renovation-master-debug.apk AndroidManifest.xml 2>&1 | head -180\necho '=== APKANALYZER MANIFEST ==='\napkanalyzer manifest print android/build/renovation-master-debug.apk 2>&1\necho '=== APKANALYZER DEX ==='\napkanalyzer dex list android/build/renovation-master-debug.apk 2>&1\napkanalyzer dex packages --defined-only android/build/renovation-master-debug.apk 2>&1 | head -100\necho '=== BUILD DIRECTORY ==='\nfind android/build -maxdepth 4 -type f -printf '%p %s bytes\\n' | sort\necho '=== CLASS FILES ==='\nfind android/build/classes -type f -print\necho '=== DEX FILES ==='\nfind android/build/dex -type f -print\necho '=== SOURCE TREE ==='\nfind android/src -type f -maxdepth 6 -print -exec sed -n '1,240p' {} \\;\necho '=== SHELL HISTORY BUILD REFERENCES ==='\ngrep -RniE 'd8|dx |javac|aapt|zipalign|apksigner|android.jar|renovation-master-debug' ~/.bash_history ~/customer-renovation-portal 2>/dev/null | head -200\necho '=== WEBVIEW ASSET REFERENCES ==='\ngrep -nE '<script|<link|localStorage|masterShow|masterApp|masterContent' android/assets/index.html | head -100\necho '=== END ==='"
 }
