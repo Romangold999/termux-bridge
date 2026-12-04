@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-native-master-launch-build-628",
-  "sequence": 628,
-  "status": "completed",
-  "started_at": "2026-12-04T22:49:10.046816+00:00",
-  "finished_at": "2026-12-04T22:49:18.638228+00:00",
-  "exit_code": 0,
-  "stdout": "=== APK VERSION ===\npackage: name='ru.romgold.renovationmaster' versionCode='3' versionName='0.1.2' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\napplication-label:'Ремонт рядом — мастер'\n=== SHA256 ===\nfee335c1c5438e98e757bab4a477b3d5c2bf85fe41be6dd2cb5b8be558fef013  android/build/renovation-master-debug.apk\n=== NATIVE MASTER AUTO-OPEN CHECK ===\n=== WEB ASSETS ===\n    25270  1980-01-01 03:00   assets/app.js\n     4655  1980-01-01 03:00   assets/index.html\n    19344  1980-01-01 03:00   assets/styles.css\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n",
-  "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n4 warnings\n12-05 01:49:15.230 13883 13883 W ResourceType: CREATING STRING CACHE OF 103016 bytes\n12-05 01:49:15.231 13883 13883 W ResourceType: CREATING STRING CACHE OF 24 bytes\n12-05 01:49:15.231 13883 13883 W ResourceType: CREATING STRING CACHE OF 16 bytes\n12-05 01:49:17.879 13957 13957 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
+  "id": "20261205-renovation-master-launch-verify-629",
+  "sequence": 629,
+  "status": "failed",
+  "started_at": "2026-12-04T22:50:02.146739+00:00",
+  "finished_at": "2026-12-04T22:50:03.042884+00:00",
+  "exit_code": 1,
+  "stdout": "=== COMPILED NATIVE CALLBACK ===\n",
+  "stderr": "",
   "error": null
 }
