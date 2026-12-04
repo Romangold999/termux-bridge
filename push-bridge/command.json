@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-native-bytecode-check-645",
-  "sequence": 645,
-  "status": "acknowledged",
+  "id": "20261205-renovation-clean-build-env-646",
+  "sequence": 646,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== JAVA AND DEX TOOL VERSIONS ==='\njava -version 2>&1\njavac -version 2>&1\nd8 --version 2>&1\ndx --version 2>&1\necho '=== CLASS FILE VERSION ==='\njavap -verbose android/build/classes/ru/romgold/renovationmaster/MainActivity.class 2>&1 | grep -E 'major version|minor version|flags:|this_class|super_class'\necho '=== NATIVE BYTECODE ==='\njavap -classpath android/build/classes -c -p ru.romgold.renovationmaster.MainActivity 2>&1\necho '=== INNER CLASS BYTECODE ==='\njavap -classpath android/build/classes -c -p 'ru.romgold.renovationmaster.MainActivity$1' 2>&1\njavap -classpath android/build/classes -c -p 'ru.romgold.renovationmaster.MainActivity$2' 2>&1\necho '=== DEX TOOL HELP ==='\napkanalyzer dex code --help 2>&1 | head -100\necho '=== DEX CLASS CHECK ==='\napkanalyzer dex packages --defined-only android/build/renovation-master-debug.apk 2>&1\necho '=== RESOURCE TABLE ==='\naapt dump resources android/build/renovation-master-debug.apk 2>&1 | head -160\necho '=== BUILD SDK PATHS ==='\nprintf 'ANDROID_HOME=%s\\nANDROID_SDK_ROOT=%s\\n' \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\"\nls -l ~/android-sdk/platforms 2>&1\necho '=== END ==='",
-  "completed_at": "2026-12-04T23:20:08.902066+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== SDK BUILD TOOLS ==='\nfind \"$ANDROID_HOME\" -type f \\( -name d8 -o -name dx -o -name apksigner -o -name zipalign -o -name aapt -o -name aapt2 \\) -print 2>/dev/null | sort\necho '=== SDK PLATFORM JAR ==='\nls -l \"$ANDROID_HOME\"/platforms/android-34/android.jar \"$ANDROID_HOME\"/platforms/android-36/android.jar 2>&1\necho '=== ANDROID PROJECT FILES ==='\nfind android -maxdepth 4 -type f -not -path '*/build/*' -printf '%p %s bytes\\n' | sort\necho '=== MANIFEST SOURCE ==='\ncat android/AndroidManifest.xml 2>&1\necho '=== SDK PROPERTIES ==='\ncat \"$ANDROID_HOME\"/platforms/android-34/source.properties 2>&1\necho '=== AAPT2 VERSION ==='\naapt2 version 2>&1\necho '=== JAVA CLASS CHECK ==='\njavap -classpath \"$ANDROID_HOME/platforms/android-34/android.jar\" android.app.Activity >/dev/null 2>&1; echo \"android.jar compile check=$?\"\necho '=== APK SIGNING TOOLS ==='\ncommand -v apksigner; ls -l \"$ANDROID_HOME\"/build-tools/*/apksigner \"$ANDROID_HOME\"/build-tools/*/d8 2>&1\necho '=== END ==='"
 }
