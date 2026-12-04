@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-projects-apk-final-check-625",
-  "sequence": 625,
-  "status": "acknowledged",
+  "id": "20261205-renovation-tab-root-cause-626",
+  "sequence": 626,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\nAPK=android/build/renovation-master-debug.apk\nDL=/sdcard/Download/RenovationMaster-debug.apk\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify \"$APK\"\ncmp -s \"$APK\" \"$DL\"\nunzip -p \"$APK\" assets/index.html | grep -q 'data-master-tab=\"customers\">Проекты'\nunzip -p \"$APK\" assets/index.html | grep -q 'кабинет мастера'\nnode --check app.js && node tests/smoke.js\necho \"APK_SIGNATURE_OK\"\necho \"DOWNLOAD_MATCH_OK\"\necho \"PROJECTS_TAB_AND_MASTER_LABEL_OK\"\necho \"APK_SHA256=$(sha256sum \"$APK\" | cut -d' ' -f1)\"\necho \"DOWNLOAD_SIZE=$(stat -c %s \"$DL\")\"",
-  "completed_at": "2026-12-04T22:41:54.493703+00:00"
+  "command": "cd ~/customer-renovation-portal && set -e\necho '=== SOURCE TAB MARKUP ==='\ngrep -nE 'master-tab|data-master-tab|Заказчики|Проекты|Этапы работ' index.html\necho '=== MASTER ENTRY SCRIPT ==='\ngrep -nE 'mode=master|master-panel|master-tab|data-master-tab|customers' app.js | head -100\necho '=== APK TAB MARKUP ==='\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -nE 'master-tab|data-master-tab|Заказчики|Проекты|Этапы работ'\necho '=== ACTIVITY ENTRY ==='\nsed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== LOCAL STORAGE KEY ==='\ngrep -nE 'renovationPortalDataV1|localStorage' app.js | head -25\necho '=== BUILD APK CONTENT LIST ==='\nunzip -l android/build/renovation-master-debug.apk | grep -E 'assets/index.html|classes.dex|AndroidManifest'"
 }
