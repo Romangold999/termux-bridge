@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-integration-inspect-654",
-  "sequence": 654,
-  "status": "acknowledged",
+  "id": "20261205-renovation-code-access-plan-655",
+  "sequence": 655,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\ncd ~/customer-renovation-portal || exit 2\necho '=== PROJECT TREE ==='\nfind . -maxdepth 4 -type f -not -path './.git/*' -printf '%p %s bytes\\n' | sort | head -250\necho '=== SCHEMA SQL ==='\ncat backend/supabase/schema.sql\necho '=== EDGE FUNCTIONS ==='\nfind backend/supabase/functions -type f -maxdepth 4 -print -exec sh -c 'echo --- $1; sed -n \"1,260p\" \"$1\"' _ {} \\;\necho '=== APP JS SIZE / TOP ==='\nwc -l app.js styles.css android/assets/app.js 2>/dev/null\nsed -n '1,260p' app.js\necho '=== APP JS CONTINUED ==='\nsed -n '261,620p' app.js\necho '=== BACKEND README ==='\ncat backend/README.md 2>/dev/null\necho '=== ENV FILE PRESENCE (VALUES MASKED) ==='\nfind . -maxdepth 4 -type f \\( -name '.env' -o -name '*.env' \\) -print\nfor f in .env backend/.env; do if [ -f \"$f\" ]; then sed -E 's/(KEY|PASSWORD|SECRET)=.*/\\1=[REDACTED]/I' \"$f\"; fi; done\necho '=== GIT STATE ==='\ngit status --short 2>/dev/null || true\necho '=== ANDROID ASSET CHECK ==='\nls -l android/assets/index.html android/assets/app.js android/assets/styles.css 2>/dev/null\n",
-  "completed_at": "2026-12-04T23:58:18.678334+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal || exit 2\necho '=== INVITATION EDGE FUNCTION FULL ==='\ncat backend/supabase/functions/create-project-invitation/index.ts\necho '=== APP START / DEMO DATA ==='\nsed -n '1,180p' app.js\necho '=== APP EVENT HANDLERS / PROJECT LOGIC ==='\ngrep -nE 'masterDemoBtn|masterExitBtn|projectForm|accessCode|function masterShow|function saveMaster|function syncCustomerData|localStorage|reportForm|stageForm|expenseForm|estimateForm' app.js\necho '=== TESTS ==='\ncat tests/smoke.js\necho '=== ANDROID MANIFEST ==='\ncat android/AndroidManifest.xml\necho '=== README ==='\ncat README.md\necho '=== GIT ROOT / REMOTE ==='\ngit rev-parse --show-toplevel 2>/dev/null; git remote -v 2>/dev/null; git branch --show-current 2>/dev/null\necho '=== PROJECT DIR PARENT ==='\nls -la .. | head -40\n"
 }
