@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-pushbridge-logs-576",
-  "sequence": 576,
-  "status": "acknowledged",
+  "id": "20261205-renovation-inspect-577",
+  "sequence": 577,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; echo '=== PUSHBRIDGE LOGS (LAST 60 LINES) ==='; pushbridge logs 2>&1 | tail -n 60",
-  "completed_at": "2026-12-04T21:46:52.732554+00:00"
+  "command": "cd ~/customer-renovation-portal && echo '=== PORTAL FILES ===' && find . -maxdepth 2 -type f ! -name '*.bak-*' -printf '%p %s bytes\\n' | sort && echo '=== GIT ===' && (git status --short --branch 2>&1 || true) && echo '=== PORTAL HTML STRUCTURE ===' && grep -oE '<(title|header|nav|main|section|aside|footer)[^>]*>' index.html | head -35 && echo '=== PORTAL CSS HEAD ===' && sed -n '1,100p' styles.css && echo '=== PORTAL JS DATA/FEATURES ===' && grep -nE 'localStorage|function |const .*=' app.js | head -55 && echo '=== REFERENCE STYLE TOKENS ===' && python - <<'PY'\nfrom pathlib import Path\nfor p in [Path('~/smeta-pro-remont/remont-master-site/index.html').expanduser(),Path('~/remont-master-upload/repo/remont-master-site/index.html').expanduser()]:\n print('\\nFILE',p,'exists',p.exists())\n if p.exists():\n  s=p.read_text(errors='ignore')\n  import re\n  print('title:',re.findall(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)[:1])\n  print('css vars:',re.findall(r'--[\\w-]+\\s*:\\s*[^;}{]+',s)[:35])\n  print('font refs:',re.findall(r'font-family\\s*:[^;}{]+',s)[:8])\n  print('background refs:',re.findall(r'background(?:-color)?\\s*:[^;}{]+',s)[:12])\nPY"
 }
