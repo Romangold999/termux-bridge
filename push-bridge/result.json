@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-pwa-master-entry-604",
-  "sequence": 604,
-  "status": "failed",
-  "started_at": "2026-12-04T22:15:46.803778+00:00",
-  "finished_at": "2026-12-04T22:15:47.573752+00:00",
-  "exit_code": 1,
-  "stdout": "MANIFEST_OK Ремонт рядом\nPWA_ASSETS_OK [('icon.svg', 439), ('icon-192.png', 1596), ('icon-512.png', 4119)]\n",
-  "stderr": "/data/data/com.termux/files/home/customer-renovation-portal/app.js:114\n\\n\\n// PWA registration and Android master-app entry point\\nif(typeof window!=='undefined'){\\n if(new URLSearchParams(window.location.search).get('mode')==='master')$('#masterDemoBtn').click();\\n if('serviceWorker' in navigator && (location.protocol==='http:' || location.protocol==='https:'))navigator.serviceWorker.register('./sw.js').catch(()=>{});\\n}\\n\n^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1861:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v24.22.3\n",
+  "id": "20261205-renovation-pwa-entry-fix-605",
+  "sequence": 605,
+  "status": "completed",
+  "started_at": "2026-12-04T22:16:35.209278+00:00",
+  "finished_at": "2026-12-04T22:16:35.875551+00:00",
+  "exit_code": 0,
+  "stdout": "PWA_ENTRYPOINT_REPAIRED\nHTML_JS_MANIFEST_SW_OK\n/ 200 4663 bytes\n/manifest.webmanifest 200 626 bytes\n/sw.js 200 1227 bytes\n/assets/icon-192.png 200 1596 bytes\n/assets/icon-512.png 200 4119 bytes\n",
+  "stderr": "",
   "error": null
 }
