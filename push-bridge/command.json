@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-launch-systemlog-637",
-  "sequence": 637,
-  "status": "acknowledged",
+  "id": "20261205-renovation-master-monkey-webview-638",
+  "sequence": 638,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== INSTALLED PACKAGE VERSION ==='\npm list packages --show-versioncode | grep -F 'ru.romgold.renovationmaster' || true\necho '=== ACTIVITY SHELL COMMANDS ==='\ncmd activity help 2>&1 | head -100\necho '=== CURRENT TOP ACTIVITY ==='\ncmd activity get-top-activity 2>&1\necho '=== START ACTIVITY VIA CMD ==='\ncmd activity start-activity --user 0 -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 3\necho '=== TOP ACTIVITY AFTER START ==='\ncmd activity get-top-activity 2>&1\necho '=== UID STATE ==='\ncmd activity get-uid-state 10604 2>&1\necho '=== PROCESS ==='\nps -A | grep -E '10604|renovationmaster|webview' || true\necho '=== ALL BUFFERS SYSTEM LOG ==='\nlogcat -b all -d -v threadtime -t 15000 2>&1 | grep -E -i -C 5 'renovationmaster|AndroidRuntime|ActivityTaskManager|ActivityManager|chromium|WebView|Fatal signal|Force finishing|Unable to start|NoSuchMethod|ClassNotFound|Resources\\$NotFound|InflateException|FATAL EXCEPTION' | tail -320\necho '=== APK BADGING ==='\naapt dump badging android/build/renovation-master-debug.apk 2>&1 | head -35\necho '=== END ==='",
-  "completed_at": "2026-12-04T23:05:21.658512+00:00"
+  "command": "set +e\necho '=== WEBVIEW PROVIDER PACKAGES ==='\npm list packages | grep -Ei 'webview|chrome' || true\necho '=== WEBVIEW GLOBAL SETTING ==='\nsettings get global webview_provider 2>&1\necho '=== WEBVIEW PROVIDER SERVICE ==='\ncmd webviewupdate getCurrentWebViewPackage 2>&1\necho '=== LAUNCH VIA MONKEY ==='\nmonkey -p ru.romgold.renovationmaster -c android.intent.category.LAUNCHER 1 2>&1\nsleep 5\necho '=== APP PROCESS ==='\nps -A | grep -E 'renovationmaster|webview' || true\necho '=== PACKAGE ACTIVITY STATE ==='\ncmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER ru.romgold.renovationmaster 2>&1\necho '=== LOGCAT ALL ==='\nlogcat -b all -d -v threadtime -t 20000 2>&1 | grep -E -i -C 6 'renovationmaster|WebViewFactory|WebView|chromium|AndroidRuntime|FATAL|Fatal signal|ActivityTaskManager|ActivityManager|No WebView|provider' | tail -360\necho '=== END ==='"
 }
