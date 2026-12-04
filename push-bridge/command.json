@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-screenshot-inspect-585",
   "sequence": 585,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
