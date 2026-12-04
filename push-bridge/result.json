@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-apk-build-606",
-  "sequence": 606,
+  "id": "20261205-renovation-master-apk-preview-607",
+  "sequence": 607,
   "status": "completed",
-  "started_at": "2026-12-04T22:17:49.171055+00:00",
-  "finished_at": "2026-12-04T22:18:02.701460+00:00",
+  "started_at": "2026-12-04T22:18:53.458911+00:00",
+  "finished_at": "2026-12-04T22:19:00.120710+00:00",
   "exit_code": 0,
-  "stdout": "ANDROID_SOURCE_READY /data/data/com.termux/files/home/customer-renovation-portal/android\n 'classes.dex'...\nVerifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\npackage: name='ru.romgold.renovationmaster' versionCode='' versionName='' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\nsdkVersion:'23'\ntargetSdkVersion:'34'\nuses-permission: name='android.permission.INTERNET'\napplication-label:'Ремонт рядом — мастер'\napplication: label='Ремонт рядом — мастер' icon=''\nlaunchable-activity: name='ru.romgold.renovationmaster.MainActivity'  label='' icon=''\nfeature-group: label=''\n-rw-------. 1 u0_a564 u0_a564 33K Dec  5 01:18 /data/data/com.termux/files/home/customer-renovation-portal/android/build/renovation-master-debug.apk\n",
-  "stderr": "warning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: /data/data/com.termux/files/home/customer-renovation-portal/android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n3 warnings\n12-05 01:17:57.028  1301  1301 W ResourceType: CREATING STRING CACHE OF 103016 bytes\n12-05 01:17:57.028  1301  1301 W ResourceType: CREATING STRING CACHE OF 16 bytes\n12-05 01:17:57.028  1301  1301 W ResourceType: CREATING STRING CACHE OF 8 bytes\n",
+  "stdout": "CHROMIUM_EXIT=0\n-rw-------. 1 u0_a564 u0_a564 90K Dec  5 01:18 /data/data/com.termux/files/home/renovation-master-preview.png\nPeMOHT psfiom By\n\nYNPABNEHME PEMOHTAMM\n\nKeapTupa - N2001 crusen\n\nMoaroTosxa u aemonTax -\n18 Hos6pn\n\nUepHosan snexpuKa\n\nWwirykatypxa u\n\nCanrexnnka S —\n\n=== APK CHECK ===\nAPK_SIGNATURE_OK\npackage: name='ru.romgold.renovationmaster' versionCode='' versionName='' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'\napplication-label:'Ремонт рядом — мастер'\nlaunchable-activity: name='ru.romgold.renovationmaster.MainActivity'  label='' icon=''\n",
+  "stderr": "",
   "error": null
 }
