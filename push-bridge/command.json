@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-apk-runtime-audit-608",
   "sequence": 608,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && echo '=== MAIN ACTIVITY ===' && sed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java && echo '=== ANDROID MANIFEST ===' && cat android/AndroidManifest.xml 2>/dev/null || find android -name AndroidManifest.xml -exec cat {} \\; && echo '=== HTML ENTRY ===' && grep -nE 'manifest|theme-color|styles.css|app.js|serviceWorker' index.html && echo '=== CSS DESIGN TOKENS ===' && grep -nE '#[0-9a-fA-F]{3,8}|--[a-zA-Z-]+:' styles.css | head -40 && echo '=== ROOT CONTENT ===' && ls -lah"
+  "command": "cd ~/customer-renovation-portal && echo '=== MAIN ACTIVITY ===' && sed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java && echo '=== ANDROID MANIFEST ===' && cat android/AndroidManifest.xml 2>/dev/null || find android -name AndroidManifest.xml -exec cat {} \\; && echo '=== HTML ENTRY ===' && grep -nE 'manifest|theme-color|styles.css|app.js|serviceWorker' index.html && echo '=== CSS DESIGN TOKENS ===' && grep -nE '#[0-9a-fA-F]{3,8}|--[a-zA-Z-]+:' styles.css | head -40 && echo '=== ROOT CONTENT ===' && ls -lah",
+  "completed_at": "2026-12-04T22:19:37.089326+00:00"
 }
