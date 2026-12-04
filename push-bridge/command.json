@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261204-github-traffic-full-report-554",
   "sequence": 554,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
