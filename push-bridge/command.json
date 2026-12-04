@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-master-launch-diagnostic-635",
   "sequence": 635,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== PACKAGE INSTALLED ==='\npm path ru.romgold.renovationmaster\necho '=== PACKAGE DETAILS ==='\ndumpsys package ru.romgold.renovationmaster | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|primaryCpuAbi|enabled=' | head -20\necho '=== ACTIVITY RESOLUTION ==='\ncmd package resolve-activity --brief ru.romgold.renovationmaster\necho '=== RECENT APP EXIT INFO ==='\ndumpsys activity exit-info ru.romgold.renovationmaster 2>&1 | tail -60\necho '=== REPRODUCE LAUNCH ==='\nam start -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 4\necho '=== PROCESS AFTER LAUNCH ==='\npidof ru.romgold.renovationmaster || true\necho '=== RELEVANT LOGCAT ==='\nlogcat -d -t 5000 2>&1 | grep -E -i -C 3 'FATAL EXCEPTION|AndroidRuntime|ru.romgold.renovationmaster|chromium|WebView|crash|Fatal signal|UnsatisfiedLinkError|ClassNotFoundException|NoClassDefFoundError|SecurityException' | tail -180\necho '=== END DIAGNOSTIC ==='"
+  "command": "set +e\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== PACKAGE INSTALLED ==='\npm path ru.romgold.renovationmaster\necho '=== PACKAGE DETAILS ==='\ndumpsys package ru.romgold.renovationmaster | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|primaryCpuAbi|enabled=' | head -20\necho '=== ACTIVITY RESOLUTION ==='\ncmd package resolve-activity --brief ru.romgold.renovationmaster\necho '=== RECENT APP EXIT INFO ==='\ndumpsys activity exit-info ru.romgold.renovationmaster 2>&1 | tail -60\necho '=== REPRODUCE LAUNCH ==='\nam start -W -n ru.romgold.renovationmaster/.MainActivity 2>&1\nsleep 4\necho '=== PROCESS AFTER LAUNCH ==='\npidof ru.romgold.renovationmaster || true\necho '=== RELEVANT LOGCAT ==='\nlogcat -d -t 5000 2>&1 | grep -E -i -C 3 'FATAL EXCEPTION|AndroidRuntime|ru.romgold.renovationmaster|chromium|WebView|crash|Fatal signal|UnsatisfiedLinkError|ClassNotFoundException|NoClassDefFoundError|SecurityException' | tail -180\necho '=== END DIAGNOSTIC ==='",
+  "completed_at": "2026-12-04T23:03:42.996161+00:00"
 }
