@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-master-customer-separation-final-633",
-  "sequence": 633,
-  "status": "acknowledged",
+  "id": "20261205-renovation-master-launch-bytecode-634",
+  "sequence": 634,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd ~/customer-renovation-portal && set -e\necho '=== MASTER ENTRY IN DEX ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex | strings | grep -E \"var login=|var customer=|var root=|masterShow|masterExitBtn\" | head -20\necho '=== APK AND CUSTOMER PAGE STRUCTURE ==='\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -o 'data-master-tab=\"[^\"]*\"' | head -6 | tr '\\n' ' '; echo\nunzip -p android/build/renovation-master-debug.apk assets/index.html | grep -q 'id=\"masterDemoBtn\"' && echo UNEXPECTED_MASTER_LOGIN_BUTTON || echo NO_MASTER_LOGIN_BUTTON\ngrep -q 'id=\"masterDemoBtn\"' index.html && echo UNEXPECTED_MASTER_LOGIN_BUTTON_WEB || echo CUSTOMER_PAGE_HAS_NO_MASTER_LOGIN_BUTTON\necho '=== JS + SMOKE ==='\nnode --check app.js && node tests/smoke.js\necho '=== PACKAGE ==='\naapt dump badging android/build/renovation-master-debug.apk | grep \"package:\"\n\"$ANDROID_HOME/build-tools/35.0.0/apksigner\" verify android/build/renovation-master-debug.apk && echo APK_SIGNATURE_OK\ncmp -s android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk && echo DOWNLOAD_MATCH_OK\nsha256sum /sdcard/Download/RenovationMaster-debug.apk",
-  "completed_at": "2026-12-04T22:56:56.186963+00:00"
+  "command": "cd ~/customer-renovation-portal && set -e\necho '=== COMPILED MASTER WEBVIEW CLIENT CALLBACK ==='\njavap -classpath android/build/classes -c -p 'ru.romgold.renovationmaster.MainActivity$1' | grep -A45 -B3 -E 'onPageFinished|evaluateJavascript|masterShow|var login|var customer'\necho '=== DEX TOOLS ==='\ncommand -v dexdump || true\ncommand -v baksmali || true\necho '=== APK MASTER APP CLASS REFERENCES ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex | strings | grep 'Lru/romgold/renovationmaster/MainActivity' | head -10\necho '=== SOURCE AND APK HASH ==='\nsha256sum android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk\ncmp -s android/build/renovation-master-debug.apk /sdcard/Download/RenovationMaster-debug.apk && echo DOWNLOAD_MATCH_OK"
 }
