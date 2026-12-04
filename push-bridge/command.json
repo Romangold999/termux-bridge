@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-public-master-check-571",
-  "sequence": 571,
-  "status": "acknowledged",
+  "id": "20261205-renovation-style-inspect-572",
+  "sequence": 572,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 35,
-  "command": "URL='https://99fedf57b526ec.app.lhr.life'; echo 'PUBLIC_HTML:'; curl -fsS -m 12 \"$URL/\" | grep -o 'masterDemoBtn\\|Рабочий кабинет мастера\\|Ремонт рядом — кабинет заказчика' | sort -u || true; echo \"HTML_HTTP=$(curl -s -m 12 -o /dev/null -w '%{http_code}' \"$URL/\")\"; echo \"CSS_HTTP=$(curl -s -m 12 -o /dev/null -w '%{http_code}' \"$URL/styles.css\")\"; echo \"JS_HTTP=$(curl -s -m 12 -o /dev/null -w '%{http_code}' \"$URL/app.js\")\"",
-  "completed_at": "2026-12-04T21:17:23.611651+00:00"
+  "timeout_seconds": 90,
+  "command": "set +e; echo '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; echo '=== PROJECT DIR ==='; cd ~/customer-renovation-portal 2>&1 && pwd && ls -la && echo '=== GIT STATUS ===' && (git status --short --branch 2>&1 || true) && echo '=== FILE SIZES ===' && wc -c index.html styles.css app.js README.md 2>&1 && echo '=== HTML HEAD ===' && sed -n '1,180p' index.html && echo '=== CSS START ===' && sed -n '1,220p' styles.css && echo '=== JS START ===' && sed -n '1,180p' app.js; echo '=== LOCAL WEB PROCESS ==='; ps -A -o pid,args | grep -E 'http.server|customer-renovation|localhost.run' | grep -v grep"
 }
