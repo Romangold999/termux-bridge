@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-apk-static-audit-643",
   "sequence": 643,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== APK FILES ==='\nls -l android/build/*.apk /sdcard/Download/*Renovation* 2>&1\necho '=== APK HASH ==='\nsha256sum android/build/*.apk /sdcard/Download/*Renovation* 2>&1\necho '=== BUILD TOOLS ==='\nfor x in aapt aapt2 apkanalyzer apktool d8 dx javac zipalign apksigner; do command -v \"$x\" 2>/dev/null; done\necho '=== APK CONTENTS ==='\nunzip -l android/build/renovation-master-debug.apk 2>&1 | head -120\necho '=== DEX CLASS LIST ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex 2>/dev/null | strings | grep -E 'MainActivity|WebView|renovationmaster|onCreate' | head -80\necho '=== RESOURCES AND STYLE ==='\nfind android/res -type f -maxdepth 4 -print\ncat android/res/values/styles.xml 2>&1\necho '=== ANDROID README ==='\ncat android/README.md 2>&1\necho '=== BUILD SCRIPTS ==='\nfind . -maxdepth 3 -type f | grep -E 'build|apk|gradle|manifest' | sort\necho '=== INDEX START ==='\nsed -n '1,180p' android/assets/index.html 2>&1\necho '=== END ==='"
+  "command": "set +e\ncd ~/customer-renovation-portal\necho '=== APK FILES ==='\nls -l android/build/*.apk /sdcard/Download/*Renovation* 2>&1\necho '=== APK HASH ==='\nsha256sum android/build/*.apk /sdcard/Download/*Renovation* 2>&1\necho '=== BUILD TOOLS ==='\nfor x in aapt aapt2 apkanalyzer apktool d8 dx javac zipalign apksigner; do command -v \"$x\" 2>/dev/null; done\necho '=== APK CONTENTS ==='\nunzip -l android/build/renovation-master-debug.apk 2>&1 | head -120\necho '=== DEX CLASS LIST ==='\nunzip -p android/build/renovation-master-debug.apk classes.dex 2>/dev/null | strings | grep -E 'MainActivity|WebView|renovationmaster|onCreate' | head -80\necho '=== RESOURCES AND STYLE ==='\nfind android/res -type f -maxdepth 4 -print\ncat android/res/values/styles.xml 2>&1\necho '=== ANDROID README ==='\ncat android/README.md 2>&1\necho '=== BUILD SCRIPTS ==='\nfind . -maxdepth 3 -type f | grep -E 'build|apk|gradle|manifest' | sort\necho '=== INDEX START ==='\nsed -n '1,180p' android/assets/index.html 2>&1\necho '=== END ==='",
+  "completed_at": "2026-12-04T23:16:48.239104+00:00"
 }
