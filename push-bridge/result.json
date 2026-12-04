@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-d8-compat-fix-648",
-  "sequence": 648,
-  "status": "completed",
-  "started_at": "2026-12-04T23:23:42.216949+00:00",
-  "finished_at": "2026-12-04T23:23:53.017068+00:00",
-  "exit_code": 0,
-  "stdout": "=== D8 VERSIONS ===\n--- 34.0.0\nD8 8.2.2-dev (build facedf41bbd28b563d1e9e09c5f72d7c5ca598d5 from go/r8bot (luci-r8-custom-ci-focal-14-zjz7))\n--- 35.0.0\nD8 8.6.2-dev (build abaab469b5ebd4dd2bb91ba0ed6f45277faae4ca from go/r8bot (luci-r8-custom-ci-archive-0-77gl))\n--- 36.0.0\nD8 8.10.9-dev (build a7ad18a70460b799d0482e497c109a75bf7f91de from go/r8bot (luci-r8-custom-ci-archive-0-mt8s))\n=== RECOMPILE WITHOUT DEBUG METADATA ===\n=== D8 36 CLEAN DEX ===\nD8_36_SUCCESS\n-rw-------. 1 u0_a564 u0_a564 4780 Dec  5 02:23 /data/data/com.termux/files/home/customer-renovation-portal/android/build/v014-clean/dex36/classes.dex\n=== DEX CLASSES ===\n\nERROR: java.nio.file.NoSuchFileException: /data/data/com.termux/files/home/customer-renovation-portal/android/build/v014-clean/base.apk\n=== SOURCE MANIFEST VERSION ===\n3:    package=\"ru.romgold.renovationmaster\" android:versionCode=\"5\" android:versionName=\"0.1.4\">\nD8_COMPAT_OK\n",
-  "stderr": "warning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\nNote: android/src/ru/romgold/renovationmaster/MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n3 warnings\n",
+  "id": "20261205-renovation-build-sign-649",
+  "sequence": 649,
+  "status": "failed",
+  "started_at": "2026-12-04T23:24:34.651490+00:00",
+  "finished_at": "2026-12-04T23:24:34.688441+00:00",
+  "exit_code": 126,
+  "stdout": "=== PACKAGE APK FROM FRESH DEX ===\n",
+  "stderr": "bash: line 5: /data/data/com.termux/files/home/android-sdk/build-tools/34.0.0/aapt: cannot execute binary file: Exec format error\n",
   "error": null
 }
