@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-pushbridge-logs-576",
   "sequence": 576,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
