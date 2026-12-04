@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-renovation-dark-gold-theme-579",
-  "sequence": 579,
+  "id": "20261205-renovation-theme-verify-580",
+  "sequence": 580,
   "status": "completed",
-  "started_at": "2026-12-04T21:50:01.878437+00:00",
-  "finished_at": "2026-12-04T21:50:03.150690+00:00",
+  "started_at": "2026-12-04T21:50:48.208429+00:00",
+  "finished_at": "2026-12-04T21:50:48.668649+00:00",
   "exit_code": 0,
-  "stdout": "STYLE_OVERRIDE_APPENDED\nHTML_PARSE_OK\nCSS_BYTES 19344\nBACKUP /data/data/com.termux/files/home/customer-renovation-portal-pre-dark-gold-20261205\n\n=== LOCAL HTTP ===\nindex HTTP 200\ncss HTTP 200\n\n=== SERVER ===\n",
+  "stdout": "=== LIVE SERVER PROCESS ===\nu0_a564   7456     1  0  2022 ?        00:00:01 python -m http.server 8080 --bind 127.0.0.1\n=== HTTP HEADERS ===\nHTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.10\nDate: Fri, 04 Dec 2026 21:50:48 GMT\nContent-type: text/html\nContent-Length: 4424\nLast-Modified: Fri, 04 Dec 2026 21:16:24 GMT\n\nHTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.10\nDate: Fri, 04 Dec 2026 21:50:48 GMT\nContent-type: text/css\nContent-Length: 19344\nLast-Modified: Fri, 04 Dec 2026 21:50:02 GMT\n\n=== BROWSER TOOLS ===\n/data/data/com.termux/files/usr/bin/chromium-browser\n/data/data/com.termux/files/usr/bin/playwright\n=== HTML THEME META ===\nname=\"theme-color\" content=\"#101a2b\"\n=== LOCAL STORAGE DATA MODEL ===\n2:const data={progress:45,spent:385000,budget:860000,paid:420000,\n8:function show(tab='home'){\n24:const MASTER_KEY='renovationMasterDemoV1';\n25:const masterSeed={\n39:try{masterData=JSON.parse(localStorage.getItem(MASTER_KEY))||structuredClone(masterSeed)}catch(e){masterData=JSON.parse(JSON.stringify(masterSeed))}\n40:function saveMaster(){localStorage.setItem(MASTER_KEY,JSON.stringify(masterData))}\n42:function masterShow(tab='overview'){\n",
   "stderr": "",
   "error": null
 }
