@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-install-netlify-cli-766",
-  "sequence": 766,
+  "id": "20261205-netlify-login-767",
+  "sequence": 767,
   "status": "completed",
-  "started_at": "2026-12-05T16:00:04.303773+00:00",
-  "finished_at": "2026-12-05T16:01:48.000749+00:00",
+  "started_at": "2026-12-05T16:03:09.677739+00:00",
+  "finished_at": "2026-12-05T16:03:57.730694+00:00",
   "exit_code": 0,
-  "stdout": "=== INSTALL NETLIFY CLI ===\n\nadded 940 packages in 2m\n=== VERIFY ===\n/data/data/com.termux/files/usr/bin/netlify\nnetlify-cli/27.23.0 android-arm64 node-v24.22.3\n=== CHECK AUTH WITHOUT CHANGING ACCOUNT ===\nNot logged in. Please log in to see project status.\n\nRun `netlify login --request \"<message>\"` to request access from a team member.\n=== DONE ===\n",
-  "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package\nnpm warn install-scripts 3 packages had install scripts blocked because they are not covered by allowScripts:\nnpm warn install-scripts   netlify-cli@27.23.0 (postinstall: node ./scripts/postinstall.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   unix-dgram@2.0.7 (install: node-gyp rebuild)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=netlify-cli,esbuild,unix-dgram` to allow these scripts once, or `npm config set allow-scripts=netlify-cli,esbuild,unix-dgram --location=user` to allow them for all global installs.\n",
+  "stdout": "=== NETLIFY LOGIN ===\nLogging into your Netlify account...\nOpening https://app.netlify.com/authorize?response_type=ticket&ticket=d4b3c392f43c58b04e6423142e788588&utm_source=cli&utm_campaign=integrations\n\nTo request authorization from a human, run: netlify login --request \"<msg>\"\n\n⠋ Waiting for authorization...\nLOGIN_EXIT_CODE=124\n=== STATUS ===\nNot logged in. Please log in to see project status.\n\nRun `netlify login --request \"<message>\"` to request access from a team member.\n=== END ===\n",
+  "stderr": "",
   "error": null
 }
