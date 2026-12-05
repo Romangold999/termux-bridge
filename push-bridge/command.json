@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-auth-settings-and-private-storage-check-803",
   "sequence": 803,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 100,
