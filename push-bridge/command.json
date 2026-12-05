@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-netlify-site-access-866",
   "sequence": 866,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\nnetlify sites:list --json > \"$HOME/netlify-sites.json\"\npython3 - <<'PY'\nimport json\np=json.load(open(__import__('os').path.expanduser('~/netlify-sites.json')))\nitems=p if isinstance(p,list) else p.get('sites',p.get('items',[]))\nprint('accessible_sites',len(items))\nfor x in items:\n    print({k:x.get(k) for k in ('name','id','url','account_name','build_settings') if x.get(k) is not None})\nPY\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\nnetlify sites:list --json > \"$HOME/netlify-sites.json\"\npython3 - <<'PY'\nimport json\np=json.load(open(__import__('os').path.expanduser('~/netlify-sites.json')))\nitems=p if isinstance(p,list) else p.get('sites',p.get('items',[]))\nprint('accessible_sites',len(items))\nfor x in items:\n    print({k:x.get(k) for k in ('name','id','url','account_name','build_settings') if x.get(k) is not None})\nPY\n",
+  "completed_at": "2026-12-05T22:16:21.911315+00:00"
 }
