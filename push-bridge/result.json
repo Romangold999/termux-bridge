@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-netlify-manual-git-continuous-deploy-setup-790",
-  "sequence": 790,
+  "id": "20261205-netlify-manual-init-automated-prompts-791",
+  "sequence": 791,
   "status": "completed",
-  "started_at": "2026-12-05T16:34:30.679590+00:00",
-  "finished_at": "2026-12-05T16:36:19.276682+00:00",
+  "started_at": "2026-12-05T16:37:04.251367+00:00",
+  "finished_at": "2026-12-05T16:37:29.766957+00:00",
   "exit_code": 0,
-  "stdout": "=== MANUAL NETLIFY CONTINUOUS DEPLOY SETUP ===\n\n\n\n\n\nYour Netlify auth token is stored in plaintext at \u001b[96m/data/data/com.termux/files/home/.config/netlify/config.json\u001b[39m.\nThe CLI can move it to your operating system's keychain, which is more secure. You may be asked to allow access.\n\n\u001b[34m?\u001b[39m \u001b[1mMove the token to the keychain now?\u001b[22m \u001b[2m(Y/n)\u001b[22m\u001b[45G\u001b[2K\u001b[G\u001b[32m✔\u001b[39m \u001b[1mMove the token to the keychain now?\u001b[22m \u001b[36mYes\u001b[39m\u001b[42G\n\u001b[G\u001b[?25h \u001b[33m›\u001b[39m   Warning: Could not save your token to your keychain: Cannot find native binding. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.\nIt stays in plaintext and the CLI won't ask again. To retry, unlock your keychain and run \u001b[96mnetlify login --new\u001b[39m.\n\n\u001b[34m?\u001b[39m \u001b[1mYour build command (hugo build/yarn run build/etc):\u001b[22m \u001b[2m(bash scripts/build-netlif\u001b[22m\n\u001b[2my.sh)\u001b[22m\u001b[1A\u001b[87GNETLIFY_INIT_EXIT=124\n=== SITE GIT CONFIG READBACK ===\n  \"deploy_hook\": null,\n=== LOCAL STATE ===\n## main...origin/main\n M .gitignore\n=== END ===\n",
-  "stderr": "\nSession terminated, killing shell... ...killed.\n",
+  "stdout": "=== RUN MANUAL NETLIFY INIT WITH SAFE DEFAULTS ===\nNETLIFY_INIT_EXIT=1\n=== NETLIFY SITE GIT STATE ===\n  \"deploy_hook\": null,\n=== LOCAL CONFIG FILE STATUS ===\n## main...origin/main\n M .gitignore\n=== END ===\n",
+  "stderr": "bash: line 6: /tmp/netlify-init-manual.out: No such file or directory\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/netlify-init-manual.out'\n",
   "error": null
 }
