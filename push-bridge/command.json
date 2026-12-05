@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-install-supabase-cli-binary-662",
   "sequence": 662,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
