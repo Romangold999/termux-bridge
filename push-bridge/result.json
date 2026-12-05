@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-auth-settings-and-private-storage-check-803",
-  "sequence": 803,
+  "id": "20261205-verify-production-security-fix-deploy-804",
+  "sequence": 804,
   "status": "completed",
-  "started_at": "2026-12-05T16:59:18.931035+00:00",
-  "finished_at": "2026-12-05T16:59:21.659382+00:00",
+  "started_at": "2026-12-05T17:01:37.097457+00:00",
+  "finished_at": "2026-12-05T17:01:45.536153+00:00",
   "exit_code": 0,
-  "stdout": "=== AUTH AND RLS CONFIG ===\nAUTH_SETTINGS_HTTP 200\ndisable_signup false\nmailer_autoconfirm false\nanonymous_users_enabled True\nANON_PRIVATE_BUCKET_LIST_HTTP 200 DENIED_EXPECTED False\nSTORAGE_RESPONSE []\nANON_CLAIM_RPC_HTTP 401 DENIED_EXPECTED True\n=== END ===\n",
+  "stdout": "=== NETLIFY DEPLOY STATE ===\n  \"deploy_id\": \"6b14435391859633cc797a33\",\n  \"state\": \"current\",\n  \"updated_at\": \"2026-12-05T17:01:15.385Z\",\n    \"updated_at\": \"2026-12-05T17:01:07.394Z\",\n    \"repo_branch\": \"main\",\n    \"repo_path\": \"Romangold999/customer-renovation-portal\",\n    \"state\": \"ready\",\n    \"updated_at\": \"2026-12-05T17:01:17.895Z\",\n    \"published_at\": \"2026-12-05T17:01:15.349Z\",\n  \"account_type\": \"Free\",\n=== LIVE SECURITY FIX ===\nHTTP 200 BYTES 13980\nTITLE_ESCAPING_PRESENT True\nUNESCAPED_TITLE_PRESENT False\n=== LIVE MAIN CI ===\n[{\"conclusion\":\"success\",\"createdAt\":\"2026-12-05T17:01:08Z\",\"databaseId\":47545342995,\"headSha\":\"b818533af6cfc57d9bfa89b07c50591b29121a6d\",\"status\":\"completed\"},{\"conclusion\":\"success\",\"createdAt\":\"2026-12-05T16:47:16Z\",\"databaseId\":47544026699,\"headSha\":\"f658cb740bb94b3d28857a0cfe46f2bdd37ec7fe\",\"status\":\"completed\"},{\"conclusion\":\"success\",\"createdAt\":\"2026-12-05T16:47:13Z\",\"databaseId\":47544022847,\"headSha\":\"2bb378295c9b4f437ccd31a3e293b2bf49449ee3\",\"status\":\"completed\"}]\n=== END ===\n",
   "stderr": "",
   "error": null
 }
