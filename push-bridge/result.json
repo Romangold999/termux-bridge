@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-check-ubuntu-proot-token-715",
-  "sequence": 715,
+  "id": "20261205-portal-infra-audit-716",
+  "sequence": 716,
   "status": "completed",
-  "started_at": "2026-12-05T11:35:54.347541+00:00",
-  "finished_at": "2026-12-05T11:35:57.372049+00:00",
+  "started_at": "2026-12-05T12:01:36.887038+00:00",
+  "finished_at": "2026-12-05T12:01:38.220696+00:00",
   "exit_code": 0,
-  "stdout": "UBUNTU_TOKEN_FILE_PRESENT\nMIGRATION_FILE_PRESENT\n3.5.0\n",
+  "stdout": "=== PUSHBRIDGE ===\n2026-12-05T15:01:36+03:00\n/data/data/com.termux/files/home\n=== REPO ===\n## main...origin/main\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (fetch)\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (push)\n./.git/COMMIT_EDITMSG\n./.git/FETCH_HEAD\n./.git/HEAD\n./.git/ORIG_HEAD\n./.git/config\n./.git/description\n./.git/hooks/applypatch-msg.sample\n./.git/hooks/commit-msg.sample\n./.git/hooks/fsmonitor-watchman.sample\n./.git/hooks/post-update.sample\n./.git/hooks/pre-applypatch.sample\n./.git/hooks/pre-commit.sample\n./.git/hooks/pre-merge-commit.sample\n./.git/hooks/pre-push.sample\n./.git/hooks/pre-rebase.sample\n./.git/hooks/pre-receive.sample\n./.git/hooks/prepare-commit-msg.sample\n./.git/hooks/push-to-checkout.sample\n./.git/hooks/sendemail-validate.sample\n./.git/hooks/update.sample\n./.git/index\n./.git/info/exclude\n./.git/logs/HEAD\n./.gitignore\n./README.md\n./android/AndroidManifest.xml\n./android/README.md\n./android/assets/app.js\n./android/assets/cloud-auth-ui.js\n./android/assets/index.html\n./android/assets/manifest.webmanifest\n./android/assets/portal-cloud.js\n./android/assets/styles.css\n./android/assets/supabase-config.js\n./android/assets/sw.js\n./android/build/aligned.apk\n./android/build/base.apk\n./android/build/index.html.before-projects-fix\n./android/build/renovation-master-debug.apk\n./android/build/renovation-master-debug.apk.idsig\n./app.js\n./app.js.bak-570\n./assets/icon-192.png\n./assets/icon-512.png\n./assets/icon.svg\n./backend/.env.example\n./backend/README.md\n./backend/ROLLOUT_NOTES.md\n./backend/supabase/002_access_codes.sql\n./backend/supabase/config.toml\n./backend/supabase/schema.sql\n./cloud-auth-ui.js\n./index.html\n./index.html.bak-570\n./manifest.webmanifest\n./node_modules/eciesjs/LICENSE\n./node_modules/supabase/LICENSE\n./node_modules/supabase/README.md\n./node_modules/supabase/package.json\n./portal-cloud.js\n./server.log\n./server.pid\n./styles.css\n./styles.css.bak-570\n./supabase-config.js\n./supabase/.temp/cli-latest\n./supabase/.temp/linked-project.json\n./sw.js\n./tests/smoke.js\n./tunnel.log\n=== TOOLING ===\n/data/data/com.termux/files/usr/bin/node\nv24.22.3\n/data/data/com.termux/files/usr/bin/npm\n12.2.3\n/data/data/com.termux/files/usr/bin/gradle\n=== SUPABASE CLI AUTH (NO SECRETS) ===\n=== LOCAL CONFIG FILE PRESENCE ===\nABSENT /data/data/com.termux/files/home/.supabase/access-token\nABSENT /data/data/com.termux/files/home/.config/supabase/access-token\nABSENT /data/data/com.termux/files/home/customer-renovation-portal/.env\nABSENT /data/data/com.termux/files/home/customer-renovation-portal/.env.local\n",
   "stderr": "",
   "error": null
 }
