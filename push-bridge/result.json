@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-token-foreground-clipboard-670",
-  "sequence": 670,
-  "status": "failed",
-  "started_at": "2026-12-05T00:51:48.572528+00:00",
-  "finished_at": "2026-12-05T00:51:53.620699+00:00",
-  "exit_code": 32,
-  "stdout": "CLIPBOARD_EMPTY_AFTER_FOREGROUND\n",
+  "id": "20261205-android-clipboard-diagnostic-671",
+  "sequence": 671,
+  "status": "completed",
+  "started_at": "2026-12-05T00:52:33.947016+00:00",
+  "finished_at": "2026-12-05T00:52:35.363700+00:00",
+  "exit_code": 0,
+  "stdout": "TERMUX_PACKAGES:\npackage:com.termux\npackage:com.termux.api\nFOREGROUND_ACTIVITY:\nTERMUX_CLIPBOARD_BYTES:\n0\nCLIPBOARD_API_COMMAND:\n/data/data/com.termux/files/usr/bin/termux-clipboard-get\nTERMUX_API_APP_VERSION:\nAPP_OPS:\nPUSHBRIDGE_STATUS:\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
