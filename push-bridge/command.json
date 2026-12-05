@@ -2,9 +2,5 @@
   "version": 1,
   "id": "20261205-apply-anon-grants-hardening-699",
   "sequence": 699,
-  "status": "failed",
-  "operation": "shell",
-  "timeout_seconds": 300,
-  "command": "set -eu\ncd \"$HOME/customer-renovation-portal\"\necho \"=== SYNC APPROVED MIGRATION ===\"\ngit pull --ff-only origin main\ntest -s backend/supabase/migrations/004_revoke_anon_table_grants.sql\necho \"=== PRE-APPLY MIGRATION STATE ===\"\n\"$HOME/.local/bin/supabase\" migration list --linked\necho \"=== APPLY APPROVED MIGRATION ===\"\n\"$HOME/.local/bin/supabase\" db push --yes --linked\necho \"=== VERIFY MIGRATION STATE ===\"\n\"$HOME/.local/bin/supabase\" migration list --linked\necho \"=== VERIFY ANON TABLE PRIVILEGES ===\"\n\"$HOME/.local/bin/supabase\" db query --linked --output json \"select c.relname, has_table_privilege('anon', c.oid, 'select') as anon_select, has_table_privilege('anon', c.oid, 'insert') as anon_insert, has_table_privilege('anon', c.oid, 'update') as anon_update, has_table_privilege('anon', c.oid, 'delete') as anon_delete from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','p') order by c.relname;\"\necho \"=== VERIFY AUTHENTICATED ACCESS UNCHANGED ===\"\n\"$HOME/.local/bin/supabase\" db query --linked --output json \"select c.relname, has_table_privilege('authenticated', c.oid, 'select') as auth_select, has_table_privilege('authenticated', c.oid, 'insert') as auth_insert, has_table_privilege('authenticated', c.oid, 'update') as auth_update, has_table_privilege('authenticated', c.oid, 'delete') as auth_delete, c.relrowsecurity as rls_enabled from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','p') order by c.relname;\"\necho \"ANON_GRANTS_HARDENING_APPLY_AND_VERIFY_OK\"\n",
-  "completed_at": "2026-12-05T11:21:47.969808+00:00"
+  "status": "acknowledged"
 }
