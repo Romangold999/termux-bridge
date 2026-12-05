@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-check-local-source-734",
   "sequence": 734,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\ncd \"$HOME/customer-renovation-portal\" || exit 2\necho \"=== LOCAL REPOSITORY STATE ===\"\ngit status --short\ngit branch --show-current\ngit rev-parse HEAD\necho \"=== LOCAL FILE HISTORY ===\"\ngit log -1 --format=\"%H %cs %s\" -- index.html\ngit log -1 --format=\"%H %cs %s\" -- manifest.webmanifest\necho \"=== LOCAL FILE SIZES AND HASHES ===\"\nwc -c index.html manifest.webmanifest\nsha256sum index.html manifest.webmanifest\necho \"=== REMOTE CONFIG ===\"\ngit remote get-url origin\n"
+  "command": "set +x\ncd \"$HOME/customer-renovation-portal\" || exit 2\necho \"=== LOCAL REPOSITORY STATE ===\"\ngit status --short\ngit branch --show-current\ngit rev-parse HEAD\necho \"=== LOCAL FILE HISTORY ===\"\ngit log -1 --format=\"%H %cs %s\" -- index.html\ngit log -1 --format=\"%H %cs %s\" -- manifest.webmanifest\necho \"=== LOCAL FILE SIZES AND HASHES ===\"\nwc -c index.html manifest.webmanifest\nsha256sum index.html manifest.webmanifest\necho \"=== REMOTE CONFIG ===\"\ngit remote get-url origin\n",
+  "completed_at": "2026-12-05T12:21:19.379450+00:00"
 }
