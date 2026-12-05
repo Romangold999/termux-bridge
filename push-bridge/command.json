@@ -2,10 +2,5 @@
   "version": 1,
   "id": "20261205-supabase-migration-preflight-704",
   "sequence": 704,
-  "status": "failed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase\necho \"=== MIGRATION LIST REMOTE ===\"\n/root/.local/bin/supabase migration list --remote=stfeuknazjvanhbhbopp\necho \"=== DB PUSH HELP ===\"\n/root/.local/bin/supabase db push --help | sed -n \"1,160p\"\necho \"=== DB QUERY HELP ===\"\n/root/.local/bin/supabase db query --help | sed -n \"1,140p\"\n'\n",
-  "completed_at": "2026-12-05T11:25:07.915798+00:00"
+  "status": "acknowledged"
 }
