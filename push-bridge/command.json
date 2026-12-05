@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-install-supabase-cli-retry-661",
-  "sequence": 661,
-  "status": "acknowledged",
+  "id": "20261205-install-supabase-cli-binary-662",
+  "sequence": 662,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -e\nTERMUX_HOME=\"$HOME\"\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set -e; cd /mnt/termux-home/customer-renovation-portal; export npm_config_cache=/tmp/supabase-npm-cache; mkdir -p \"$npm_config_cache\"; npm cache clean --force >/dev/null 2>&1 || true; echo \"NODE=$(node --version) NPM=$(npm --version) CACHE=$npm_config_cache\"; npm install --save-dev supabase@latest --prefer-online --no-audit --no-fund; npx supabase --version; echo CLI_INSTALL_OK'\ncd \"$TERMUX_HOME/customer-renovation-portal\"\necho '=== CLI verification in Termux ==='\nif [ -x node_modules/.bin/supabase ]; then echo LOCAL_CLI_PRESENT; else echo LOCAL_CLI_MISSING; fi\n",
-  "completed_at": "2026-12-05T00:18:02.386435+00:00"
+  "command": "set -euo pipefail\necho \"=== Host architecture ===\"\nuname -m\necho \"=== Ubuntu architecture ===\"\nproot-distro login ubuntu -- bash -lc 'set -euo pipefail\necho \"ARCH=$(dpkg --print-architecture) MACHINE=$(uname -m)\"\ntest \"$(dpkg --print-architecture)\" = arm64\nBIN=\"$HOME/.local/bin\"\nmkdir -p \"$BIN\"\nTMP=\"$(mktemp -d)\"\ntrap '''rm -rf \"$TMP\"''' EXIT\nURL=\"https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_arm64.tar.gz\"\nSHA=\"d2f9dff3c7f26f90f886df4ea5d9c3db49a9695a4df9a43c3582542c8c5187b8\"\ncurl -fL --retry 3 --connect-timeout 20 \"$URL\" -o \"$TMP/supabase.tar.gz\"\necho \"$SHA  $TMP/supabase.tar.gz\" | sha256sum -c -\nmkdir \"$TMP/unpack\"\ntar -xzf \"$TMP/supabase.tar.gz\" -C \"$TMP/unpack\"\ntest -f \"$TMP/unpack/supabase\"\nif [ -e \"$BIN/supabase\" ]; then cp -a \"$BIN/supabase\" \"$BIN/supabase.backup.$(date +%Y%m%d%H%M%S)\"; fi\ninstall -m 0755 \"$TMP/unpack/supabase\" \"$BIN/supabase\"\necho \"=== Installed binary ===\"\nfile \"$BIN/supabase\"\n\"$BIN/supabase\" --version\necho \"SUPABASE_CLI_BINARY_INSTALL_OK\"\n'"
 }
