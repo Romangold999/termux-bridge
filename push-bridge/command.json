@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-supabase-review-658",
-  "sequence": 658,
-  "status": "acknowledged",
+  "id": "20261205-install-supabase-cli-659",
+  "sequence": 659,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal || exit 20\necho '=== SUPABASE ENDPOINT CHECK ==='\nURL=$(sed -n \"s/.*url: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nKEY=$(sed -n \"s/.*publishableKey: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nif [ -n \"$URL\" ] && [ -n \"$KEY\" ]; then echo \"PROJECT_URL=$URL\"; curl -sS --max-time 15 -o /dev/null -w 'AUTH_SETTINGS_HTTP=%{http_code}\\n' -H \"apikey: $KEY\" \"$URL/auth/v1/settings\"; else echo 'CONFIG_PARSE_FAILED'; fi\nunset KEY\n echo '=== SCHEMA REVIEW INPUT ==='\nsed -n '1,260p' backend/supabase/schema.sql 2>&1\n echo '=== ACCESS CODE MIGRATION ==='\nsed -n '1,240p' backend/supabase/002_access_codes.sql 2>&1\n echo '=== SUPABASE CONFIG ==='\nsed -n '1,160p' backend/supabase/config.toml 2>&1\n",
-  "completed_at": "2026-12-05T00:14:41.995988+00:00"
+  "timeout_seconds": 900,
+  "command": "set -e\ncd ~/customer-renovation-portal\nprintf '%s\\n' '=== Ubuntu availability ==='\nif ! command -v proot-distro >/dev/null 2>&1; then echo 'PROOT_DISTRO_NOT_FOUND'; exit 21; fi\nproot-distro list | head -30\nprintf '%s\\n' '=== Ubuntu npm + Supabase CLI install ==='\nproot-distro login ubuntu -- bash -lc 'set -e; cd /root/customer-renovation-portal 2>/dev/null || cd \"$HOME/customer-renovation-portal\"; echo \"UBUNTU=$(lsb_release -ds 2>/dev/null || uname -a)\"; node --version; npm --version; npm install --save-dev supabase@latest; npx supabase --version'\nprintf '%s\\n' '=== Installed package metadata ==='\nls -l package.json package-lock.json node_modules/.bin/supabase 2>/dev/null || true\n"
 }
