@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-supabase-token-transport-key-666",
-  "sequence": 666,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -euo pipefail\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -euo pipefail\nD=\"$HOME/.config/supabase-management\"\nmkdir -p \"$D\"\nchmod 700 \"$D\"\nif [ -e \"$D/transport-private.pem\" ]; then\n  echo \"EXISTING_PRIVATE_KEY_PRESERVED\"\nelse\n  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out \"$D/transport-private.pem\" 2>/dev/null\n  chmod 600 \"$D/transport-private.pem\"\n  echo \"PRIVATE_KEY_CREATED\"\nfi\nopenssl pkey -in \"$D/transport-private.pem\" -pubout -out \"$D/transport-public.pem\"\nchmod 644 \"$D/transport-public.pem\"\necho \"PUBLIC_KEY_B64_BEGIN\"\nbase64 -w0 \"$D/transport-public.pem\"\necho\necho \"PUBLIC_KEY_B64_END\"\necho \"PRIVATE_KEY_MODE=$(stat -c %a \"$D/transport-private.pem\")\"\necho \"KEY_FINGERPRINT=$(openssl pkey -pubin -in \"$D/transport-public.pem\" -outform DER | sha256sum | cut -d\" \" -f1)\"\n'",
-  "completed_at": "2026-12-05T00:32:50.855958+00:00"
-}
+{"version":1,"id":"20261205-supabase-token-transport-key-666","sequence":666,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -euo pipefail\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -euo pipefail\nD=\"$HOME/.config/supabase-management\"\nmkdir -p \"$D\"\nchmod 700 \"$D\"\nif [ -e \"$D/transport-private.pem\" ]; then echo \"EXISTING_PRIVATE_KEY_PRESERVED\"; else openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out \"$D/transport-private.pem\" 2>/dev/null; chmod 600 \"$D/transport-private.pem\"; echo \"PRIVATE_KEY_CREATED\"; fi\nopenssl pkey -in \"$D/transport-private.pem\" -pubout -out \"$D/transport-public.pem\"\nchmod 644 \"$D/transport-public.pem\"\necho \"PUBLIC_KEY_B64_BEGIN\"\nbase64 -w0 \"$D/transport-public.pem\"\necho\necho \"PUBLIC_KEY_B64_END\"\necho \"PRIVATE_KEY_MODE=$(stat -c %a \"$D/transport-private.pem\")\"\necho \"KEY_FINGERPRINT=$(openssl pkey -pubin -in \"$D/transport-public.pem\" -outform DER | sha256sum | cut -d\" \" -f1)\"\n'"}
