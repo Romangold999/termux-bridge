@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-netlify-hooks-and-sites-865",
-  "sequence": 865,
-  "status": "failed",
-  "started_at": "2026-12-05T22:15:31.287973+00:00",
-  "finished_at": "2026-12-05T22:15:37.158671+00:00",
-  "exit_code": 1,
-  "stdout": "=== Netlify deploy hooks (URLs redacted) ===\n─────────────────┐\nProject Hook Status │\n─────────────────┘\n\u001b[32mproject: \u001b[39mcustomer-renovation-portal\n\u001b[32mhooks: \u001b[39m\n=== Accessible Netlify sites ===\n",
-  "stderr": "bash: line 6: /tmp/netlify-sites.json: No such file or directory\n",
+  "id": "20261206-netlify-site-access-866",
+  "sequence": 866,
+  "status": "completed",
+  "started_at": "2026-12-05T22:16:16.099534+00:00",
+  "finished_at": "2026-12-05T22:16:21.911315+00:00",
+  "exit_code": 0,
+  "stdout": "accessible_sites 1\n{'name': 'customer-renovation-portal', 'id': '3b844cf4-91a2-4fb2-90ff-1f77724a3c27', 'url': 'http://customer-renovation-portal.netlify.app', 'account_name': 'Rom Arutyunov’s team', 'build_settings': {'cmd': 'bash scripts/build-netlify.sh', 'dir': 'dist', 'build_filter': None, 'created_at': '2026-12-05T16:42:22.933Z', 'updated_at': '2026-12-05T22:12:48.162Z', 'private_logs': None, 'allowed_branches': ['main'], 'functions_dir': 'netlify/functions', 'installation_id': None, 'installation_coding_id': None, 'skip_prs': None, 'untrusted_flow': 'review', 'base_rel_dir': True, 'stop_builds': False, 'public_repo': True, 'skip_automatic_builds': None, 'configuration_file_path': None, 'package_path': None, 'webhook_secret_set': False, 'webhook_secret_settable': True, 'provider': 'github', 'repo_type': 'git', 'repo_url': 'https://github.com/Romangold999/customer-renovation-portal', 'repo_branch': 'main', 'repo_path': 'Romangold999/customer-renovation-portal', 'repo_owner_type': 'User', 'repo_visual_editor_template': None, 'repo_template_required_extensions': None, 'repo_template_usage_url': None, 'repo_template_created_from_git_host': None, 'repo_template_created_from_slug': None, 'base': None, 'deploy_key_id': '6b143eee07a28491db8b2a04'}}\n",
+  "stderr": "",
   "error": null
 }
