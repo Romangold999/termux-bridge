@@ -2,10 +2,9 @@
   "version": 1,
   "id": "20261205-supabase-live-services-678",
   "sequence": 678,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -u\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo TOKEN_FILE_MISSING; exit 2; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nCLI=/root/.local/bin/supabase\nprintf \"=== DEPLOYED EDGE FUNCTIONS (READ ONLY) ===\\n\"\n$CLI functions list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -120\nprintf \"\\n=== REMOTE STORAGE BUCKET LIST (READ ONLY) ===\\n\"\n$CLI storage ls --help 2>&1 | head -100\n$CLI storage ls --project-ref stfeuknazjvanhbhbopp 2>&1 | head -120\nprintf \"\\n=== DB QUERY HELP (NO SQL EXECUTED) ===\\n\"\n$CLI db query --help 2>&1 | head -140\nunset SUPABASE_ACCESS_TOKEN\n'",
-  "completed_at": "2026-12-05T01:04:56.293887+00:00"
+  "command": "set -eu\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -u\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo TOKEN_FILE_MISSING; exit 2; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nCLI=/root/.local/bin/supabase\nprintf \"=== DEPLOYED EDGE FUNCTIONS (READ ONLY) ===\\\\n\"\n$CLI functions list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -120\nprintf \"\\\\n=== REMOTE STORAGE BUCKET LIST (READ ONLY) ===\\\\n\"\n$CLI storage ls --help 2>&1 | head -100\n$CLI storage ls --project-ref stfeuknazjvanhbhbopp 2>&1 | head -120\nprintf \"\\\\n=== DB QUERY HELP (NO SQL EXECUTED) ===\\\\n\"\n$CLI db query --help 2>&1 | head -140\nunset SUPABASE_ACCESS_TOKEN\n'"
 }
