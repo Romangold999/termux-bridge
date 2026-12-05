@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-portal-storage-upload-options-741",
   "sequence": 741,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE CP HELP ===\"\n\"$CLI\" storage cp --help | sed -n \"1,220p\"\necho \"=== STORAGE COMMANDS ===\"\n\"$CLI\" storage --help | sed -n \"1,180p\"\necho \"=== CURRENT HTML RESPONSE VARIANTS ===\"\nBASE=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\nfor suffix in \"?download=1\" \"?download=0\" \"?cb=$(date +%s%N)\" \"?cache-control=no-cache\"; do\n  echo \"--- $suffix\"\n  curl -sS -I \"$BASE$suffix\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:)\"\ndone\n'"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE CP HELP ===\"\n\"$CLI\" storage cp --help | sed -n \"1,220p\"\necho \"=== STORAGE COMMANDS ===\"\n\"$CLI\" storage --help | sed -n \"1,180p\"\necho \"=== CURRENT HTML RESPONSE VARIANTS ===\"\nBASE=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\nfor suffix in \"?download=1\" \"?download=0\" \"?cb=$(date +%s%N)\" \"?cache-control=no-cache\"; do\n  echo \"--- $suffix\"\n  curl -sS -I \"$BASE$suffix\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:)\"\ndone\n'",
+  "completed_at": "2026-12-05T14:03:50.458267+00:00"
 }
