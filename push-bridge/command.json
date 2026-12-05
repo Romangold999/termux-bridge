@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-fix-confirmation-redirect-819",
   "sequence": 819,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
