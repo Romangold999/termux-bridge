@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-fix-confirmation-redirect-819",
-  "sequence": 819,
-  "status": "failed",
-  "started_at": "2026-12-05T18:05:54.185292+00:00",
-  "finished_at": "2026-12-05T18:05:55.487417+00:00",
-  "exit_code": 1,
-  "stdout": "=== MASTER TEXT ===\n",
+  "id": "20261205-verify-customer-redirect-820",
+  "sequence": 820,
+  "status": "completed",
+  "started_at": "2026-12-05T18:06:30.435255+00:00",
+  "finished_at": "2026-12-05T18:06:30.615474+00:00",
+  "exit_code": 0,
+  "stdout": "\\n=== index.html ===\nFOUND: КАБИНЕТ МАСТЕРА\nFOUND: Управляйте\nlength: 4197\n\\n=== cloud-auth-ui.js ===\nFOUND: КАБИНЕТ МАСТЕРА\nFOUND: pendingJoin\nFOUND: customer.html?join\nlength: 14670\n\\n=== customer.js ===\nFOUND: PortalCloud.signUp\nlength: 5462\n=== DIFF CHECK ===\n## main...origin/main\n M cloud-auth-ui.js\n M index.html\n M portal-cloud.js\n M sw.js\n?? android/.gradle/\n?? customer.html\n?? customer.js\n",
   "stderr": "",
   "error": null
 }
