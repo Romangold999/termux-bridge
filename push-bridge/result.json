@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-netlify-auth-770",
-  "sequence": 770,
+  "id": "20261205-netlify-account-inspection-771",
+  "sequence": 771,
   "status": "completed",
-  "started_at": "2026-12-05T16:13:55.445770+00:00",
-  "finished_at": "2026-12-05T16:14:03.940327+00:00",
+  "started_at": "2026-12-05T16:14:39.612037+00:00",
+  "finished_at": "2026-12-05T16:14:47.366044+00:00",
   "exit_code": 0,
-  "stdout": "=== LOGIN PROCESS ===\nLOGIN_PROCESS=NOT_RUNNING pid=20140\n=== NETLIFY LOGIN LOG ===\nLogging into your Netlify account...\nOpening https://app.netlify.com/authorize?response_type=ticket&ticket=ae82e3e36ddb95e659ac33768909d35e&utm_source=cli&utm_campaign=integrations\n\nTo request authorization from a human, run: netlify login --request \"<msg>\"\n\n⠋ Waiting for authorization...\n\u001b[1G\nYou are now logged into your Netlify account!\n\nRun netlify status for account details\n\nTo see all available commands run: netlify help\n\n=== NETLIFY STATUS ===\n──────────────────────┐\n Current Netlify User │\n──────────────────────┘\n\u001b[32mName: \u001b[39m              Rom Arutyunov\n\u001b[32mEmail: \u001b[39m             romarutyunov@gmail.com\n\u001b[32mTeams: \u001b[39m\n  \u001b[32m- \u001b[39mRom Arutyunov’s team\n\u001b[32mAuth token storage: \u001b[39mplaintext config file (/data/data/com.termux/files/home/.config/netlify/config.json)\n ›   Warning: Did you run `netlify link` yet?\n ›   Error: You don't appear to be in a folder that is linked to a project\nSTATUS_EXIT_CODE=1\n=== NETLIFY SITES ===\n⠋ Loading your projects\n✔ Loading your projects\nSITES_EXIT_CODE=0\n=== END ===\n",
+  "stdout": "=== NETLIFY TEAMS ===\n[\n  {\n    \"id\": \"6b142e37571c16c6db9db37f\",\n    \"name\": \"Rom Arutyunov’s team\",\n    \"slug\": \"rom-arutyunov\",\n    \"default\": true,\n    \"type_name\": \"Free\",\n    \"type_slug\": \"credit-free\",\n    \"members_count\": 1\n  }\n]TEAMS_EXIT_CODE=0\n=== NETLIFY SITES JSON ===\nSITES_EXIT_CODE=0\n=== PROJECT DIRECTORY ===\n/data/data/com.termux/files/home/customer-renovation-portal\n=== END ===\n",
   "stderr": "",
   "error": null
 }
