@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-customer-build-inspect-851",
   "sequence": 851,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify build script ==='\nsed -n '1,240p' scripts/build-netlify.sh\necho '=== Current package references ==='\ngrep -R \"cdn.jsdelivr.net/npm/@supabase/supabase-js\" -n --exclude-dir=.git .\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify build script ==='\nsed -n '1,240p' scripts/build-netlify.sh\necho '=== Current package references ==='\ngrep -R \"cdn.jsdelivr.net/npm/@supabase/supabase-js\" -n --exclude-dir=.git .\n",
+  "completed_at": "2026-12-05T18:59:08.242367+00:00"
 }
