@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-inspect-storage-replace-732",
-  "sequence": 732,
-  "status": "acknowledged",
+  "id": "20261205-inspect-storage-move-733",
+  "sequence": 733,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE REMOVE HELP ===\"\n\"$CLI\" storage rm --help | head -100\necho \"=== CHECK STORAGE OBJECT COMMANDS ===\"\n\"$CLI\" storage --help | head -120\n'",
-  "completed_at": "2026-12-05T12:19:37.998223+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE MOVE HELP ===\"\n\"$CLI\" storage mv --help | head -100\n'"
 }
