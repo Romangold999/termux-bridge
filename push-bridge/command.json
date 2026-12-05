@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-check-all-default-anon-acls-710",
-  "sequence": 710,
-  "status": "acknowledged"
+  "id": "20261205-check-object-owners-and-current-role-711",
+  "sequence": 711,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\necho c2VsZWN0IGN1cnJlbnRfdXNlciBhcyBjdXJyZW50X3VzZXIsIHNlc3Npb25fdXNlciBhcyBzZXNzaW9uX3VzZXIsIGN1cnJlbnRfc2V0dGluZygncm9sZScpIGFzIHJvbGVfc2V0dGluZzs= | base64 -d > /tmp/portal-current-role.sql\necho c2VsZWN0IG4ubnNwbmFtZSBhcyBzY2hlbWFfbmFtZSwgYy5yZWxuYW1lLCBjLnJlbGtpbmQsIGMucmVsb3duZXI6OnJlZ3JvbGU6OnRleHQgYXMgb3duZXJfcm9sZSwgYy5yZWxyb3dzZWN1cml0eSBhcyBybHNfZW5hYmxlZCBmcm9tIHBnX2NsYXNzIGMgam9pbiBwZ19uYW1lc3BhY2UgbiBvbiBuLm9pZD1jLnJlbG5hbWVzcGFjZSB3aGVyZSBuLm5zcG5hbWUgaW4gKCdwdWJsaWMnLCdzdG9yYWdlJykgYW5kIGMucmVsa2luZCBpbiAoJ3InLCdwJywnUycsJ3YnLCdtJywnZicpIG9yZGVyIGJ5IG4ubnNwbmFtZSxjLnJlbG5hbWU7 | base64 -d > /tmp/portal-object-owners.sql\necho \"=== MANAGEMENT QUERY EXECUTION ROLE ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json --file /tmp/portal-current-role.sql\necho \"=== PUBLIC/STORAGE OBJECT OWNERS ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json --file /tmp/portal-object-owners.sql\nunset SUPABASE_ACCESS_TOKEN\nrm -f /tmp/portal-current-role.sql /tmp/portal-object-owners.sql\necho \"OBJECT_OWNER_AUDIT_OK\"\n'\n"
 }
