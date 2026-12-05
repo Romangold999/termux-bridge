@@ -1,1 +1,11 @@
-{"version":1,"id":"20261205-portal-supabase-live-683","sequence":683,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set -eu\nP=\"$HOME/customer-renovation-portal\"\ncd \"$P\"\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo SUPABASE_TOKEN_FILE_MISSING; exit 2; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nCLI=/root/.local/bin/supabase\necho '=== REMOTE MIGRATIONS ==='\n$CLI migration list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho '\\n=== DEPLOYED EDGE FUNCTIONS ==='\n$CLI functions list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho '\\n=== STORAGE BUCKETS ==='\n$CLI storage ls --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho '\\n=== AUTH USERS COMMAND HELP (NO ACTION) ==='\n$CLI auth --help 2>&1 | head -80 || true\necho '\\n=== DATABASE QUERY HELP (NO SQL EXECUTED) ==='\n$CLI db query --help 2>&1 | head -120 || true\nunset SUPABASE_ACCESS_TOKEN\necho '\\nAUDIT_FINISHED_READ_ONLY'\n"}
+{
+  "version": 1,
+  "id": "20261205-portal-supabase-live-683",
+  "sequence": 683,
+  "status": "failed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set -eu\nP=\"$HOME/customer-renovation-portal\"\ncd \"$P\"\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo SUPABASE_TOKEN_FILE_MISSING; exit 2; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nCLI=/root/.local/bin/supabase\necho '=== REMOTE MIGRATIONS ==='\n$CLI migration list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho '\\n=== DEPLOYED EDGE FUNCTIONS ==='\n$CLI functions list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho '\\n=== STORAGE BUCKETS ==='\n$CLI storage ls --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho '\\n=== AUTH USERS COMMAND HELP (NO ACTION) ==='\n$CLI auth --help 2>&1 | head -80 || true\necho '\\n=== DATABASE QUERY HELP (NO SQL EXECUTED) ==='\n$CLI db query --help 2>&1 | head -120 || true\nunset SUPABASE_ACCESS_TOKEN\necho '\\nAUDIT_FINISHED_READ_ONLY'\n",
+  "completed_at": "2026-12-05T01:20:32.073076+00:00"
+}
