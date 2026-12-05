@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-create-portal-web-bucket-724",
-  "sequence": 724,
-  "status": "failed",
-  "started_at": "2026-12-05T12:09:28.739660+00:00",
-  "finished_at": "2026-12-05T12:09:29.522359+00:00",
-  "exit_code": 2,
-  "stdout": "=== CREATE PUBLIC STATIC-ASSET BUCKET ===\n",
-  "stderr": "bash: -c: line 8: syntax error near unexpected token `('\nbash: -c: line 8: `NAME=\\$(chr 112)'\n",
+  "id": "20261205-publish-static-portal-725",
+  "sequence": 725,
+  "status": "completed",
+  "started_at": "2026-12-05T12:10:26.912549+00:00",
+  "finished_at": "2026-12-05T12:10:54.957460+00:00",
+  "exit_code": 0,
+  "stdout": "=== CREATE PUBLIC BUCKET ===\n[\n  {\n    \"id\": \"portal-web\",\n    \"name\": \"portal-web\",\n    \"public\": true\n  }\n]\nCREATE_EXIT=0\n=== VERIFY BUCKET ===\n[\n  {\n    \"id\": \"portal-web\",\n    \"name\": \"portal-web\",\n    \"public\": true\n  }\n]\n=== PREPARE STATIC FILES ===\n/tmp/portal-web-deploy-725/app.js\n/tmp/portal-web-deploy-725/assets/icon-192.png\n/tmp/portal-web-deploy-725/assets/icon-512.png\n/tmp/portal-web-deploy-725/assets/icon.svg\n/tmp/portal-web-deploy-725/cloud-auth-ui.js\n/tmp/portal-web-deploy-725/index.html\n/tmp/portal-web-deploy-725/manifest.webmanifest\n/tmp/portal-web-deploy-725/portal-cloud.js\n/tmp/portal-web-deploy-725/styles.css\n/tmp/portal-web-deploy-725/supabase-config.js\n/tmp/portal-web-deploy-725/sw.js\n=== UPLOAD STATIC FILES ===\nUPLOAD_EXIT=1\n=== VERIFY PUBLIC OBJECT LIST ===\n",
+  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Run a SQL statement on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmation required: Upload /tmp/portal-web-deploy-725/ to ss:///portal-web/ (target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production). This run can't ask because stdout is not a terminal. Nothing was changed.\nRe-run with --yes to confirm.\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n",
   "error": null
 }
