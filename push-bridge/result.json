@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-pending-hardening-sync-698",
-  "sequence": 698,
-  "status": "completed",
-  "started_at": "2026-12-05T11:19:48.068295+00:00",
-  "finished_at": "2026-12-05T11:19:52.903664+00:00",
-  "exit_code": 0,
-  "stdout": "=== SYNC ===\nUpdating a7f2e10..27a5fcd\nFast-forward\n backend/ROLLOUT_NOTES.md                                     |  3 ++-\n backend/supabase/migrations/004_revoke_anon_table_grants.sql | 11 +++++++++++\n 2 files changed, 13 insertions(+), 1 deletion(-)\n create mode 100644 backend/supabase/migrations/004_revoke_anon_table_grants.sql\n=== VERIFY PENDING MIGRATION ===\nMIGRATION_SOURCE_PRESENT_NOT_APPLIED\n=== JS CHECKS ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n27a5fcd\nPORTAL_FINAL_SOURCE_CHECK_OK\n",
-  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n   a7f2e10..27a5fcd  main       -> origin/main\n",
+  "id": "20261205-apply-anon-grants-hardening-699",
+  "sequence": 699,
+  "status": "failed",
+  "started_at": "2026-12-05T11:21:46.176692+00:00",
+  "finished_at": "2026-12-05T11:21:47.969808+00:00",
+  "exit_code": 127,
+  "stdout": "=== SYNC APPROVED MIGRATION ===\nAlready up to date.\n=== PRE-APPLY MIGRATION STATE ===\n",
+  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\nbash: line 7: /data/data/com.termux/files/home/.local/bin/supabase: No such file or directory\n",
   "error": null
 }
