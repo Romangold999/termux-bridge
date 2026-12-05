@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-token-transport-key-666",
-  "sequence": 666,
-  "status": "completed",
-  "started_at": "2026-12-05T00:32:49.273268+00:00",
-  "finished_at": "2026-12-05T00:32:50.855958+00:00",
-  "exit_code": 0,
-  "stdout": "PRIVATE_KEY_CREATED\nPUBLIC_KEY_B64_BEGIN\nLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQm9qQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FZOEFNSUlCaWdLQ0FZRUFwcDFmMHIxajQrTUFId1locXg4Nwo5dEdFdnV4VTk0NHZuTWNQcjNwZXB2QW9RK3BjaVdIcGIwWHpRdkJjU2I2aXlGSFlqL2xkVzBFN25ERGw5Mzd1Ck9sR3VDZFJGMWVndnpnYUVsQU50bGU0a2VCU1B3VDlWd3BNWGdhUzJGRHZMZjBjSVA0Y1V1TndTV3o0Tk8yNmEKcGE1Sk5XdXk5NVViQ0VNSXIxUXR1U09wYzhWMlZ1aFdFa2U0eit6NUQ0TE9kRU9lc0ZHdTkrTisrakhSeDMzZwpEOTVaUk5MWHZGQVlQT0ZGd0x4czFwN1ViSVBYbWNTMHJBcDc0aVJwemlUbEtvUjdHZ1cwZ2dNU2ttTUxPdlowCmhrNFI1bW9mZGFrUkM2S1dpZ2xrVlJucWs2MnpDcHUvL3N3VmRXOFhJTEV5UzZjb0VjT0YyeG15aXJBd0xidmgKc0F5d2pJWmxicmZuM0NRT1A5ZnRrWUtDUzVGV29GVW9OdUFCOXhZKzBrdS9Ob2wrM2p2NVN1QmhrNlkzTE1Ycwp0TUNmK3ZCdVAxZmxwekkrUTFnak5PVXI3eElZWjFPaWlGTjQvMmVxK25rRy9FbUl2eVlNMWIyL0RvYnU1UlhxCnlpMkVlM2NGK0pkZHlqdGVaYXJQejNJOERDUDc4NG5oK1RDNys3d3VQekEvQWdNQkFBRT0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==\nPUBLIC_KEY_B64_END\nPRIVATE_KEY_MODE=600\nKEY_FINGERPRINT=631ca0c6420a2b6aea21cbad2ba007e0f7d707a8d69398d956b7c619dc28da15\n",
-  "stderr": "",
+  "id": "20261205-supabase-token-verify-save-668",
+  "sequence": 668,
+  "status": "failed",
+  "started_at": "2026-12-05T00:48:55.396259+00:00",
+  "finished_at": "2026-12-05T00:48:56.386388+00:00",
+  "exit_code": 32,
+  "stdout": "CLIPBOARD_EMPTY_OR_INVALID\n",
+  "stderr": "cat: /data/data/com.termux/files/home/.config/supabase-management/access-token: No such file or directory\n",
   "error": null
 }
