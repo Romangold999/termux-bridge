@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-create-portal-web-bucket-724",
   "sequence": 724,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
