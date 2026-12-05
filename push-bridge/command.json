@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-build-renovation-apk-on-tank2-806",
   "sequence": 806,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
