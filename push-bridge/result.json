@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-create-netlify-free-site-776",
-  "sequence": 776,
+  "id": "20261205-build-netlify-production-777",
+  "sequence": 777,
   "status": "completed",
-  "started_at": "2026-12-05T16:18:33.084450+00:00",
-  "finished_at": "2026-12-05T16:18:41.912507+00:00",
+  "started_at": "2026-12-05T16:19:19.567635+00:00",
+  "finished_at": "2026-12-05T16:19:20.009729+00:00",
   "exit_code": 0,
-  "stdout": "=== PRE-CREATE SITE LIST ===\nPRE_LIST_EXIT_CODE=0\n=== CREATE FREE TEAM SITE ===\n{\n  \"id\": \"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\",\n  \"state\": \"current\",\n  \"plan\": \"nf_team_dev\",\n  \"name\": \"customer-renovation-portal\",\n  \"custom_domain\": null,\n  \"domain_aliases\": [],\n  \"url\": \"http://customer-renovation-portal.netlify.app\",\n  \"ssl_url\": \"https://customer-renovation-portal.netlify.app\",\n  \"admin_url\": \"https://app.netlify.com/projects/customer-renovation-portal\",\n  \"screenshot_url\": null,\n  \"created_at\": \"2026-12-05T16:18:42.677Z\",\n  \"updated_at\": \"2026-12-05T16:18:42.677Z\",\n  \"user_id\": \"6b142e37571c16c6db9db37c\",\n  \"ssl\": false,\n  \"force_ssl\": null,\n  \"managed_dns\": true,\n  \"deploy_url\": \"http://6b143962dffd07ec57b9ab86--customer-renovation-portal.netlify.app\",\n  \"account_name\": \"Rom Arutyunov’s team\",\n  \"account_slug\": \"rom-arutyunov\",\n  \"deploy_hook\": null,\n  \"capabilities\": {\n    \"cdn_tier\": \"reg\",\n    \"deploy_diagnostics\": false,\n    \"ai_usage_enabled\": true,\n    \"ai_gateway_disabled\": false,\n    \"dev_server_enabled\": true\n  },\n  \"id_domain\": \"3b844cf4-91a2-4fb2-90ff-1f77724a3c27.netlify.app\"\n}CREATE_EXIT_CODE=0\n=== LINK STATE ===\n{\n\t\"siteId\": \"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"\n}=== GIT STATUS ===\n## netlify-deploy-prep-20261205...origin/netlify-deploy-prep-20261205\n M .gitignore\n=== END ===\n",
+  "stdout": "=== IGNORE CHANGE ===\ndiff --git a/.gitignore b/.gitignore\nindex dbad4f2..4903734 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -18,3 +18,6 @@ server.pid\n \n # Netlify generated static output\n /dist/\n+\n+# Local Netlify folder\n+.netlify\n=== BUILD NETLIFY DIST ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\nBUILD_EXIT_CODE=0\n=== DIST CONTENTS ===\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== PRIVATE CONTENT CHECK ===\nDIST_PRIVATE_CONTENT_CHECK_OK\n=== REQUIRED FILE CHECK ===\nDIST_REQUIRED_FILES_OK\n=== END ===\n",
   "stderr": "",
   "error": null
 }
