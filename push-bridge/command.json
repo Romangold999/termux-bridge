@@ -1,6 +1,9 @@
 {
   "version": 1,
-  "id": "20261205-portal-cloud-customer-files-696",
-  "sequence": 696,
-  "status": "acknowledged"
+  "id": "20261205-portal-cloud-rollback-check-697",
+  "sequence": 697,
+  "status": "ready",
+  "operation": "shell",
+  "timeout_seconds": 180,
+  "command": "set -eu\ncd \"$HOME/customer-renovation-portal\"\necho \"=== SYNC ===\"\ngit pull --ff-only origin main\necho \"=== SYNTAX ===\"\nnode --check portal-cloud.js\nnode --check cloud-auth-ui.js\nnode --check app.js\nnode --check sw.js\nnode --check android/assets/portal-cloud.js\nnode --check android/assets/cloud-auth-ui.js\nnode --check android/assets/app.js\nnode --check android/assets/sw.js\necho \"=== PARITY ===\"\ncmp -s portal-cloud.js android/assets/portal-cloud.js\ncmp -s cloud-auth-ui.js android/assets/cloud-auth-ui.js\necho \"ANDROID_ASSETS_MATCH\"\necho \"=== SMOKE ===\"\nnode tests/smoke.js\necho \"=== LOCAL REPO ===\"\ngit status --short\ngit rev-parse --short HEAD\necho \"PORTAL_CHECK_697_OK\"\n"
 }
