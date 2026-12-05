@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-token-verify-save-668",
-  "sequence": 668,
+  "id": "20261205-supabase-token-clipboard-transfer-669",
+  "sequence": 669,
   "status": "failed",
-  "started_at": "2026-12-05T00:48:55.396259+00:00",
-  "finished_at": "2026-12-05T00:48:56.386388+00:00",
+  "started_at": "2026-12-05T00:50:24.050037+00:00",
+  "finished_at": "2026-12-05T00:50:25.099345+00:00",
   "exit_code": 32,
   "stdout": "CLIPBOARD_EMPTY_OR_INVALID\n",
-  "stderr": "cat: /data/data/com.termux/files/home/.config/supabase-management/access-token: No such file or directory\n",
+  "stderr": "",
   "error": null
 }
