@@ -1,1 +1,10 @@
-{"version":1,"id":"20261205-supabase-project-path-auth-check-665","sequence":665,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set -euo pipefail\nTERMUX_HOME=\"$HOME\"\ntest -d \"$TERMUX_HOME/customer-renovation-portal\" || { echo \"TERMUX_PROJECT_NOT_FOUND\"; exit 2; }\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set +e\nCLI=\"$HOME/.local/bin/supabase\"\necho \"CLI_PRESENT=$([ -x \"$CLI\" ] && echo yes || echo no)\"\n\"$CLI\" --version\necho \"MOUNTED_PROJECT=$([ -d /mnt/termux-home/customer-renovation-portal ] && echo yes || echo no)\"\ncd /mnt/termux-home/customer-renovation-portal || exit 3\necho \"PROJECT_PATH=$PWD\"\necho \"BACKEND_FILES:\"\nfind backend/supabase -maxdepth 2 -type f -printf \"%P\\\\n\" 2>/dev/null | sort | head -50\necho \"CONFIG_PRESENT=$([ -f backend/supabase/config.toml ] && echo yes || echo no)\"\nif [ -n \"${SUPABASE_ACCESS_TOKEN:-}\" ]; then echo \"ACCESS_TOKEN_ENV=present\"; else echo \"ACCESS_TOKEN_ENV=absent\"; fi\nOUT=\"$(mktemp)\"\n\"$CLI\" projects list --output json >\"$OUT\" 2>&1\nRC=$?\necho \"PROJECTS_LIST_EXIT=$RC\"\ncat \"$OUT\" | head -100\nrm -f \"$OUT\"\nexit 0\n'"}
+{
+  "version": 1,
+  "id": "20261205-supabase-token-transport-key-666",
+  "sequence": 666,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -euo pipefail\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -euo pipefail\nD=\"$HOME/.config/supabase-management\"\nmkdir -p \"$D\"\nchmod 700 \"$D\"\nif [ -e \"$D/transport-private.pem\" ]; then\n  echo \"EXISTING_PRIVATE_KEY_PRESERVED\"\nelse\n  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out \"$D/transport-private.pem\" 2>/dev/null\n  chmod 600 \"$D/transport-private.pem\"\n  echo \"PRIVATE_KEY_CREATED\"\nfi\nopenssl pkey -in \"$D/transport-private.pem\" -pubout -out \"$D/transport-public.pem\"\nchmod 644 \"$D/transport-public.pem\"\necho \"PUBLIC_KEY_B64_BEGIN\"\nbase64 -w0 \"$D/transport-public.pem\"\necho\necho \"PUBLIC_KEY_B64_END\"\necho \"PRIVATE_KEY_MODE=$(stat -c %a \"$D/transport-private.pem\")\"\necho \"KEY_FINGERPRINT=$(openssl pkey -pubin -in \"$D/transport-public.pem\" -outform DER | sha256sum | cut -d\" \" -f1)\"\n'"
+}
