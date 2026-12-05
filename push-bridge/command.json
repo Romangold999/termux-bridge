@@ -1,1 +1,11 @@
-{"version":1,"id":"20261205-portal-supabase-live-684","sequence":684,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set -eu\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -eu\nP=/mnt/termux-home/customer-renovation-portal\ncd \"$P\"\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo SUPABASE_TOKEN_FILE_MISSING_IN_UBUNTU; exit 2; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nCLI=/root/.local/bin/supabase\necho \"=== REMOTE MIGRATIONS ===\"\n$CLI migration list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho \"\\\\n=== DEPLOYED EDGE FUNCTIONS ===\"\n$CLI functions list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho \"\\\\n=== STORAGE BUCKETS ===\"\n$CLI storage ls --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho \"\\\\n=== DB QUERY HELP (NO SQL EXECUTED) ===\"\n$CLI db query --help 2>&1 | head -120 || true\nunset SUPABASE_ACCESS_TOKEN\necho \"\\\\nAUDIT_FINISHED_READ_ONLY\"\n'\n"}
+{
+  "version": 1,
+  "id": "20261205-portal-supabase-live-684",
+  "sequence": 684,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set -eu\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -eu\nP=/mnt/termux-home/customer-renovation-portal\ncd \"$P\"\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo SUPABASE_TOKEN_FILE_MISSING_IN_UBUNTU; exit 2; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nCLI=/root/.local/bin/supabase\necho \"=== REMOTE MIGRATIONS ===\"\n$CLI migration list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho \"\\\\n=== DEPLOYED EDGE FUNCTIONS ===\"\n$CLI functions list --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho \"\\\\n=== STORAGE BUCKETS ===\"\n$CLI storage ls --project-ref stfeuknazjvanhbhbopp 2>&1 | head -180 || true\necho \"\\\\n=== DB QUERY HELP (NO SQL EXECUTED) ===\"\n$CLI db query --help 2>&1 | head -120 || true\nunset SUPABASE_ACCESS_TOKEN\necho \"\\\\nAUDIT_FINISHED_READ_ONLY\"\n'\n",
+  "completed_at": "2026-12-05T01:21:40.389785+00:00"
+}
