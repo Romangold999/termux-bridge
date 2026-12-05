@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-install-netlify-cli-766",
   "sequence": 766,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set +x\nset -e\necho '=== INSTALL NETLIFY CLI ==='\nnpm install --global netlify-cli\necho '=== VERIFY ==='\ncommand -v netlify\nnetlify --version\necho '=== CHECK AUTH WITHOUT CHANGING ACCOUNT ==='\nnetlify status 2>&1 || true\necho '=== DONE ==='"
+  "command": "set +x\nset -e\necho '=== INSTALL NETLIFY CLI ==='\nnpm install --global netlify-cli\necho '=== VERIFY ==='\ncommand -v netlify\nnetlify --version\necho '=== CHECK AUTH WITHOUT CHANGING ACCOUNT ==='\nnetlify status 2>&1 || true\necho '=== DONE ==='",
+  "completed_at": "2026-12-05T16:01:48.000749+00:00"
 }
