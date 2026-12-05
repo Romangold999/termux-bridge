@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-portal-assets-728",
-  "sequence": 728,
-  "status": "failed",
-  "started_at": "2026-12-05T12:16:18.971534+00:00",
-  "finished_at": "2026-12-05T12:16:18.998376+00:00",
-  "exit_code": 2,
-  "stdout": "",
-  "stderr": "bash: -c: line 20: unexpected EOF while looking for matching `\"'\n",
+  "id": "20261205-verify-portal-assets-729",
+  "sequence": 729,
+  "status": "completed",
+  "started_at": "2026-12-05T12:16:55.729154+00:00",
+  "finished_at": "2026-12-05T12:17:05.822170+00:00",
+  "exit_code": 0,
+  "stdout": "=== LOCAL MANIFEST ===\n{\n  \"name\": \"Ремонт рядом — кабинет заказчика\",\n  \"short_name\": \"Ремонт рядом\",\n  \"description\": \"Этапы ремонта, смета, расходы и фотоотчёты по объекту\",\n  \"start_url\": \"./\",\n  \"scope\": \"./\",\n  \"display\": \"standalone\",\n  \"orientation\": \"portrait\",\n  \"background_color\": \"#111315\",\n  \"theme_color\": \"#111315\",\n  \"icons\": [\n    { \"src\": \"./assets/icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\", \"purpose\": \"any maskable\" },\n    { \"src\": \"./assets/icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"any maskable\" }\n  ]\n}\n=== PUBLIC ASSET CHECK ===\nindex.html HTTP 200 TYPE text/plain BYTES 4814\napp.js HTTP 200 TYPE text/javascript; charset=utf-8 BYTES 25417\nportal-cloud.js HTTP 200 TYPE text/javascript; charset=utf-8 BYTES 10222\ncloud-auth-ui.js HTTP 200 TYPE text/javascript; charset=utf-8 BYTES 14915\nsupabase-config.js HTTP 200 TYPE text/javascript; charset=utf-8 BYTES 148\nstyles.css HTTP 200 TYPE text/css; charset=utf-8 BYTES 19344\nsw.js HTTP 200 TYPE text/javascript; charset=utf-8 BYTES 1300\nmanifest.webmanifest HTTP 200 TYPE text/plain; charset=utf-8 BYTES 626\nassets/icon-192.png HTTP 200 TYPE image/png BYTES 1596\nassets/icon-512.png HTTP 200 TYPE image/png BYTES 4119\nassets/icon.svg HTTP 200 TYPE image/svg+xml BYTES 439\n",
+  "stderr": "",
   "error": null
 }
