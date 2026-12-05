@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-portal-infra-audit-716",
   "sequence": 716,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\necho '=== PUSHBRIDGE ==='\ndate -Is\npwd\necho '=== REPO ==='\ncd \"$HOME/customer-renovation-portal\" 2>/dev/null && { git status --short --branch; git remote -v | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1***@#g'; find . -maxdepth 3 -type f | sort | head -160; } || echo 'PROJECT_DIR_NOT_FOUND'\necho '=== TOOLING ==='\ncommand -v supabase || true\nsupabase --version 2>/dev/null || true\ncommand -v node || true\nnode --version 2>/dev/null || true\ncommand -v npm || true\nnpm --version 2>/dev/null || true\ncommand -v gradle || true\necho '=== SUPABASE CLI AUTH (NO SECRETS) ==='\nif command -v supabase >/dev/null 2>&1; then supabase projects list 2>&1 | sed -E 's/(sbp_[A-Za-z0-9_-]{10,})/***REDACTED***/g' | head -60; fi\necho '=== LOCAL CONFIG FILE PRESENCE ==='\nfor f in \"$HOME/.supabase/access-token\" \"$HOME/.config/supabase/access-token\" \"$HOME/customer-renovation-portal/.env\" \"$HOME/customer-renovation-portal/.env.local\"; do [ -f \"$f\" ] && echo \"PRESENT $f\" || echo \"ABSENT $f\"; done\n"
+  "command": "set +x\necho '=== PUSHBRIDGE ==='\ndate -Is\npwd\necho '=== REPO ==='\ncd \"$HOME/customer-renovation-portal\" 2>/dev/null && { git status --short --branch; git remote -v | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1***@#g'; find . -maxdepth 3 -type f | sort | head -160; } || echo 'PROJECT_DIR_NOT_FOUND'\necho '=== TOOLING ==='\ncommand -v supabase || true\nsupabase --version 2>/dev/null || true\ncommand -v node || true\nnode --version 2>/dev/null || true\ncommand -v npm || true\nnpm --version 2>/dev/null || true\ncommand -v gradle || true\necho '=== SUPABASE CLI AUTH (NO SECRETS) ==='\nif command -v supabase >/dev/null 2>&1; then supabase projects list 2>&1 | sed -E 's/(sbp_[A-Za-z0-9_-]{10,})/***REDACTED***/g' | head -60; fi\necho '=== LOCAL CONFIG FILE PRESENCE ==='\nfor f in \"$HOME/.supabase/access-token\" \"$HOME/.config/supabase/access-token\" \"$HOME/customer-renovation-portal/.env\" \"$HOME/customer-renovation-portal/.env.local\"; do [ -f \"$f\" ] && echo \"PRESENT $f\" || echo \"ABSENT $f\"; done\n",
+  "completed_at": "2026-12-05T12:01:38.220696+00:00"
 }
