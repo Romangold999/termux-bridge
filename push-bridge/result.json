@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-proot-audit-717",
-  "sequence": 717,
-  "status": "failed",
-  "started_at": "2026-12-05T12:02:12.195119+00:00",
-  "finished_at": "2026-12-05T12:02:13.810078+00:00",
-  "exit_code": 1,
-  "stdout": "=== TERMUX PROJECT ROOT ===\n=== UBUNTU PROOT ===\nHOME=/root\n/usr/bin/node\nv22.22.1\nABSENT /root/.supabase/access-token\nABSENT /root/.config/supabase/access-token\nABSENT /root/.supabase/profile\nABSENT /root/.config/supabase/profile\nPROJECT_DIR_ABSENT\n=== TERMUX LOCAL REPO ROOT CONTENT ===\n/data/data/com.termux/files/home/.gradle/android\n/data/data/com.termux/files/home/dealbot/.git\n/data/data/com.termux/files/home/smeta-pro/.git\n/data/data/com.termux/files/home/smeta-pro-remont/.git\n/data/data/com.termux/files/home/customer-renovation-portal/android\n/data/data/com.termux/files/home/customer-renovation-portal/.git\n=== WEB SOURCE SYNC ===\nMISSING app.js\nMISSING portal-cloud.js\nMISSING cloud-auth-ui.js\nMISSING index.html\nMISSING supabase-config.js\nMISSING styles.css\nMISSING sw.js\nMISSING manifest.webmanifest\n=== ANDROID BUILD CONFIG ===\n",
-  "stderr": "find: ‘android’: No such file or directory\n",
+  "id": "20261205-portal-bound-paths-718",
+  "sequence": 718,
+  "status": "completed",
+  "started_at": "2026-12-05T12:02:53.794111+00:00",
+  "finished_at": "2026-12-05T12:03:02.510791+00:00",
+  "exit_code": 0,
+  "stdout": "=== TERMUX PROJECT ===\n/data/data/com.termux/files/home/customer-renovation-portal\n## main...origin/main\n=== ROOT VS ANDROID ASSET CHECKSUMS ===\nSYNC app.js\nSYNC portal-cloud.js\nSYNC cloud-auth-ui.js\nDIFF index.html\nSYNC supabase-config.js\nSYNC styles.css\nSYNC sw.js\nSYNC manifest.webmanifest\n=== ANDROID BUILD FILES ===\nandroid/AndroidManifest.xml\nandroid/README.md\nandroid/assets/app.js\nandroid/assets/assets/icon-192.png\nandroid/assets/assets/icon-512.png\nandroid/assets/assets/icon.svg\nandroid/assets/cloud-auth-ui.js\nandroid/assets/index.html\nandroid/assets/manifest.webmanifest\nandroid/assets/portal-cloud.js\nandroid/assets/styles.css\nandroid/assets/supabase-config.js\nandroid/assets/sw.js\nandroid/build/aligned.apk\nandroid/build/base.apk\nandroid/build/dex/classes.dex\nandroid/build/index.html.before-projects-fix\nandroid/build/renovation-master-debug.apk\nandroid/build/renovation-master-debug.apk.idsig\nandroid/build/v014-clean/RenovationMaster-0.1.4.apk\nandroid/build/v014-clean/RenovationMaster-0.1.4.apk.idsig\nandroid/build/v014-clean/aligned.apk\nandroid/build/v014-clean/base.apk\nandroid/build/v014-clean/dex36/classes.dex\nandroid/res/drawable/app_icon.png\nandroid/res/values/styles.xml\nandroid/src/ru/romgold/renovationmaster/MainActivity.java\nandroid/src/ru/romgold/renovationmaster/MainActivity.java.bak-before-master-launch\n=== GRADLE INSTALLED ===\n\n------------------------------------------------------------\nGradle 9.9.2\n------------------------------------------------------------\n\nBuild time:    2026-11-19 19:52:07 UTC\nRevision:      53873705aa44e5f145f335eefd2a254f2adff009\n\n=== PROOT PATH ACCESS ===\ndrwx------+ 9 root root 3452 Dec  5 12:18 /workspace\n/root/.config/cloudflare/token\n/root/.config/supabase-management/access-token\n/root/.local/bin/supabase\n/tmp/migration005.json\n/workspace/android/assets/supabase-config.js\n/workspace/supabase-config.js\n/workspace/node_modules/@supabase/cli-linux-arm64/bin/supabase\n/workspace/node_modules/@supabase/cli-linux-arm64-musl/bin/supabase\n/workspace/node_modules/supabase/dist/supabase.js\n=== AUTH ENV NAMES ONLY ===\n=== SUPABASE COMMAND ===\n",
+  "stderr": "",
   "error": null
 }
