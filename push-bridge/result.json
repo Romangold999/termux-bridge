@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-copy-verify-renovation-apk-027-877",
-  "sequence": 877,
-  "status": "failed",
-  "started_at": "2026-12-05T22:40:36.193025+00:00",
-  "finished_at": "2026-12-05T22:40:36.350907+00:00",
-  "exit_code": 1,
-  "stdout": "=== BUILT APK ===\n-rw-------. 1 u0_a564 u0_a564 122K Dec  6 01:38 /data/data/com.termux/files/home/renovation-apk-build-20261205/android/build/outputs/apk/debug/RenovationMaster-debug.apk\n420fc4cd8111a557e6b2be879919715a7fe9421dfbed3dcc17a0d06beffc4268  /data/data/com.termux/files/home/renovation-apk-build-20261205/android/build/outputs/apk/debug/RenovationMaster-debug.apk\n",
-  "stderr": "bash: line 11: /data/data/com.termux/files/home/android-sdk/build-tools/36.0.0/aapt: cannot execute binary file: Exec format error\n",
+  "id": "20261206-copy-verify-renovation-apk-027-878",
+  "sequence": 878,
+  "status": "completed",
+  "started_at": "2026-12-05T22:41:15.861950+00:00",
+  "finished_at": "2026-12-05T22:41:16.145690+00:00",
+  "exit_code": 0,
+  "stdout": "=== APK2 TOOL ===\n/data/data/com.termux/files/usr/bin/aapt2\n/data/data/com.termux/files/usr/bin/aapt2: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 24, built by NDK r30 (16248370), stripped\npackage: name='ru.romgold.renovationmaster' versionCode='13' versionName='0.2.7' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\napplication-label:'Ремонт рядом — мастер'\n=== COPY TO DOWNLOADS ===\nCOPIED_OK: /data/data/com.termux/files/home/storage/downloads/Ремонт-рядом-мастер-0.2.7.apk\n-rw-rw----. 1 u0_a208 media_rw 122K Dec  6 01:41 /data/data/com.termux/files/home/storage/downloads/Ремонт-рядом-мастер-0.2.7.apk\n420fc4cd8111a557e6b2be879919715a7fe9421dfbed3dcc17a0d06beffc4268  /data/data/com.termux/files/home/storage/downloads/Ремонт-рядом-мастер-0.2.7.apk\npackage: name='ru.romgold.renovationmaster' versionCode='13' versionName='0.2.7' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\napplication-label:'Ремонт рядом — мастер'\nAPK_READY_ON_TANK2: /data/data/com.termux/files/home/storage/downloads/Ремонт-рядом-мастер-0.2.7.apk\n",
+  "stderr": "",
   "error": null
 }
