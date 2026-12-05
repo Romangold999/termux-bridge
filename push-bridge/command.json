@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-main-branch-readiness-and-public-repo-audit-785",
-  "sequence": 785,
-  "status": "acknowledged",
+  "id": "20261205-main-branch-build-validation-786",
+  "sequence": 786,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== MAIN VS PREP BRANCH DIFF ==='\ngit diff --stat origin/main..HEAD\ngit diff --name-status origin/main..HEAD\necho '=== MAIN RECENT COMMITS ==='\ngit log --oneline -8 origin/main\necho '=== NETLIFY FILES ON MAIN ==='\nfor p in netlify.toml scripts/build-netlify.sh; do\n  if git cat-file -e \"origin/main:$p\" 2>/dev/null; then\n    echo \"FOUND $p\"\n    git show \"origin/main:$p\" | sed -n '1,160p'\n  else\n    echo \"MISSING $p\"\n  fi\ndone\necho '=== PREP BRANCH NETLIFY FILES ==='\nfor p in netlify.toml scripts/build-netlify.sh; do\n  if git cat-file -e \"HEAD:$p\" 2>/dev/null; then echo \"FOUND $p\"; else echo \"MISSING $p\"; fi\ndone\necho '=== TRACKED SECRET-LIKE FILES / CONTENT INDICATORS (NAMES ONLY) ==='\ngit ls-tree -r --name-only origin/main | grep -Ei '(^|/)(\\.env($|\\.)|.*service.*role.*|.*secret.*|.*credential.*|.*private.*key.*)' | head -80\necho '=== SECRET TOKEN PATTERN FILE NAMES ONLY ==='\ngit grep -IlE 'SUPABASE_SERVICE_ROLE_KEY|sb_secret_[A-Za-z0-9_-]{20,}|service_role[[:space:]]*[:=]' origin/main -- ':!*.md' 2>/dev/null | head -80\necho '=== WORKTREE STATE ==='\ngit status --short --branch\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:27:35.031613+00:00"
+  "timeout_seconds": 180,
+  "command": "set +x\nset +e\ncd \"$HOME\" || exit 2\nCHECK=\"$HOME/customer-renovation-portal-main-check\"\nif [ -e \"$CHECK\" ]; then\n  echo \"CHECK_DIR_ALREADY_EXISTS=$CHECK\"\n  exit 3\nfi\ngit clone --quiet --depth 1 --branch main https://github.com/Romangold999/customer-renovation-portal.git \"$CHECK\" || exit 4\ncd \"$CHECK\" || exit 5\necho '=== MAIN SOURCE ==='\ngit rev-parse HEAD\ngit status --short --branch\necho '=== BUILD MAIN BRANCH ==='\nbash scripts/build-netlify.sh\nbuild_rc=$?\necho \"BUILD_EXIT_CODE=$build_rc\"\nif [ \"$build_rc\" -ne 0 ]; then exit \"$build_rc\"; fi\necho '=== JS SYNTAX CHECK ==='\nfor f in app.js cloud-auth-ui.js portal-cloud.js supabase-config.js sw.js; do\n  node --check \"$f\" >/dev/null 2>&1\n  echo \"$f NODE_CHECK=$?\"\ndone\necho '=== DIST CONTENT CHECK ==='\nfind dist -type f -printf '%P\\n' | sort\nif find dist -type f | grep -E '(^|/)(backend|android|tests|\\.git)(/|$)|\\.env($|\\.)'; then\n echo 'DIST_PRIVATE_CONTENT_FOUND'\n exit 6\nelse\n echo 'DIST_PRIVATE_CONTENT_CHECK_OK'\nfi\necho '=== DIST SIZE ==='\ndu -sh dist\necho '=== END ==='\nexit 0"
 }
