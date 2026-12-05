@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-portal-termux-gh-auth-check-752",
   "sequence": 752,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
