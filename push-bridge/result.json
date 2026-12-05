@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-migration-preflight-701",
-  "sequence": 701,
+  "id": "20261205-supabase-migration-preflight-702",
+  "sequence": 702,
   "status": "failed",
-  "started_at": "2026-12-05T11:23:16.258118+00:00",
-  "finished_at": "2026-12-05T11:23:16.940609+00:00",
-  "exit_code": 2,
+  "started_at": "2026-12-05T11:23:44.096720+00:00",
+  "finished_at": "2026-12-05T11:23:44.837911+00:00",
+  "exit_code": 1,
   "stdout": "=== PROJECT CONFIG ===\n",
-  "stderr": "grep: supabase/config.toml: No such file or directory\n",
+  "stderr": "",
   "error": null
 }
