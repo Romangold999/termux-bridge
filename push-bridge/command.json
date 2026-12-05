@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-portal-architecture-review-758",
   "sequence": 758,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +x\nP=\"$HOME/customer-renovation-portal\"\ncd \"$P\" || exit 10\necho '=== BRIDGE / LOCAL REPO STATUS ==='\nprintf 'branch='; git branch --show-current\nprintf 'local_head='; git rev-parse HEAD\nprintf 'origin_main='; git rev-parse origin/main\ngit status --short --branch\necho '=== TOP LEVEL FILES IN origin/main ==='\ngit ls-tree --name-only origin/main\necho '=== README ==='\ngit show origin/main:README.md | sed -n '1,240p'\necho '=== BACKEND ROLLOUT NOTES ==='\ngit show origin/main:backend/ROLLOUT_NOTES.md | sed -n '1,260p'\necho '=== ANDROID README ==='\ngit show origin/main:android/README.md | sed -n '1,180p'\necho '=== DEPLOY / HOSTING / ARCHITECTURE REFERENCES ==='\ngit grep -niE 'hosting|hosted|deploy|deployment|static|github pages|webview|android|mini.?app|architecture|архитектур|публикац|размещен' origin/main -- ':!*.png' ':!*.jpg' ':!*.webp' | head -180\necho '=== WORKFLOW FILES ==='\ngit ls-tree -r --name-only origin/main .github\n"
+  "command": "set +x\nP=\"$HOME/customer-renovation-portal\"\ncd \"$P\" || exit 10\necho '=== BRIDGE / LOCAL REPO STATUS ==='\nprintf 'branch='; git branch --show-current\nprintf 'local_head='; git rev-parse HEAD\nprintf 'origin_main='; git rev-parse origin/main\ngit status --short --branch\necho '=== TOP LEVEL FILES IN origin/main ==='\ngit ls-tree --name-only origin/main\necho '=== README ==='\ngit show origin/main:README.md | sed -n '1,240p'\necho '=== BACKEND ROLLOUT NOTES ==='\ngit show origin/main:backend/ROLLOUT_NOTES.md | sed -n '1,260p'\necho '=== ANDROID README ==='\ngit show origin/main:android/README.md | sed -n '1,180p'\necho '=== DEPLOY / HOSTING / ARCHITECTURE REFERENCES ==='\ngit grep -niE 'hosting|hosted|deploy|deployment|static|github pages|webview|android|mini.?app|architecture|архитектур|публикац|размещен' origin/main -- ':!*.png' ':!*.jpg' ':!*.webp' | head -180\necho '=== WORKFLOW FILES ==='\ngit ls-tree -r --name-only origin/main .github\n",
+  "completed_at": "2026-12-05T14:50:41.693736+00:00"
 }
