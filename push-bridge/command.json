@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-publish-customer-link-detail-fix-main-840",
   "sequence": 840,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\nBRANCH=\"$(git branch --show-current)\"\necho \"branch=$BRANCH\"\n[ \"$BRANCH\" = \"main\" ] || { echo \"Refusing to publish from unexpected branch\"; exit 2; }\ngit status --short\ngit add cloud-auth-ui.js sw.js android/build.gradle android/src/ru/romgold/renovationmaster/MainActivity.java android/assets/app.js android/assets/cloud-auth-ui.js android/assets/index.html android/assets/manifest.webmanifest android/assets/portal-cloud.js android/assets/sw.js android/assets/customer.html android/assets/customer.js\ngit diff --cached --check\ngit commit -m \"Add customer share link inside master project details\"\ngit push origin main\necho '=== published commit ==='\ngit rev-parse HEAD\ngit status --short\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\nBRANCH=\"$(git branch --show-current)\"\necho \"branch=$BRANCH\"\n[ \"$BRANCH\" = \"main\" ] || { echo \"Refusing to publish from unexpected branch\"; exit 2; }\ngit status --short\ngit add cloud-auth-ui.js sw.js android/build.gradle android/src/ru/romgold/renovationmaster/MainActivity.java android/assets/app.js android/assets/cloud-auth-ui.js android/assets/index.html android/assets/manifest.webmanifest android/assets/portal-cloud.js android/assets/sw.js android/assets/customer.html android/assets/customer.js\ngit diff --cached --check\ngit commit -m \"Add customer share link inside master project details\"\ngit push origin main\necho '=== published commit ==='\ngit rev-parse HEAD\ngit status --short\n",
+  "completed_at": "2026-12-05T18:25:32.355342+00:00"
 }
