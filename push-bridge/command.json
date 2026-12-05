@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-portal-storage-read-722",
   "sequence": 722,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
