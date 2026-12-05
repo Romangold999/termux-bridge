@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-supabase-sdk-inspect-850",
-  "sequence": 850,
-  "status": "acknowledged",
+  "id": "20261205-customer-build-inspect-851",
+  "sequence": 851,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set -euo pipefail\necho '=== CDN package entrypoint preview ==='\nfor url in \\\n 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2' \\\n 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js' \\\n 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'; do\n echo \"-- $url\"\n curl -fLsS --max-time 20 \"$url\" | head -c 700 || true\n echo\ndone\necho '=== Check npm cache ==='\nnpm cache ls '@supabase/supabase-js' | head -20 || true\n",
-  "completed_at": "2026-12-05T18:58:18.308032+00:00"
+  "timeout_seconds": 60,
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify build script ==='\nsed -n '1,240p' scripts/build-netlify.sh\necho '=== Current package references ==='\ngrep -R \"cdn.jsdelivr.net/npm/@supabase/supabase-js\" -n --exclude-dir=.git .\n"
 }
