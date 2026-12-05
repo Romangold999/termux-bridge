@@ -2,10 +2,5 @@
   "version": 1,
   "id": "20261205-read-supabase-migration-history-api-705",
   "sequence": 705,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\nTOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\necho \"=== MANAGEMENT API MIGRATION HISTORY ===\"\ncurl -sS --fail-with-body -w \"\\nHTTP_STATUS=%{http_code}\\n\" \"https://api.supabase.com/v1/projects/stfeuknazjvanhbhbopp/database/migrations\" -H \"Authorization: Bearer $TOKEN\" -H \"Accept: application/json\"\nunset TOKEN\n'\n",
-  "completed_at": "2026-12-05T11:26:09.734678+00:00"
+  "status": "acknowledged"
 }
