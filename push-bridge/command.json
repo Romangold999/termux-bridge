@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-publish-customer-portal-changes-824",
   "sequence": 824,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\ngit diff --check\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\nnode --check sw.js\nbash scripts/build-netlify.sh >$HOME/netlify-build-check.log\ngrep -q NETLIFY_DIST_OK $HOME/netlify-build-check.log\ngit add index.html cloud-auth-ui.js portal-cloud.js customer.html customer.js sw.js scripts/build-netlify.sh\ngit commit -m \"Separate customer portal and add personal project links\"\ngit push origin main\necho '=== FINAL GIT STATUS ==='\ngit status --short --branch\necho '=== COMMIT ==='\ngit log -1 --oneline\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\ngit diff --check\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\nnode --check sw.js\nbash scripts/build-netlify.sh >$HOME/netlify-build-check.log\ngrep -q NETLIFY_DIST_OK $HOME/netlify-build-check.log\ngit add index.html cloud-auth-ui.js portal-cloud.js customer.html customer.js sw.js scripts/build-netlify.sh\ngit commit -m \"Separate customer portal and add personal project links\"\ngit push origin main\necho '=== FINAL GIT STATUS ==='\ngit status --short --branch\necho '=== COMMIT ==='\ngit log -1 --oneline\n",
+  "completed_at": "2026-12-05T18:08:49.101292+00:00"
 }
