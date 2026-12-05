@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-public-run-test-880",
-  "sequence": 880,
-  "status": "acknowledged",
+  "id": "20261206-public-run-test-881",
+  "sequence": 881,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\necho 'TEST 2: device and storage diagnostics'\nuname -a\nprintf 'Android='; getprop ro.build.version.release\nprintf 'Architecture='; getprop ro.product.cpu.abi\ndf -h \"$HOME\" | tail -n 1\nfree -h 2>/dev/null || true\necho 'TEST2_OK'",
-  "completed_at": "2026-12-05T23:09:53.221540+00:00"
+  "command": "set -euo pipefail\necho 'TEST 3: bridge process and network reachability'\npgrep -af 'termux-push-bridge|bridge.py' | sed -E 's#https://[^[:space:]]+#https://[REDACTED]#g' || true\npushbridge status 2>&1 | sed -E 's#https://[^[:space:]]+#https://[REDACTED]#g'\nprintf 'DNS='; getent hosts github.com | head -n 1 || true\necho 'TEST3_OK'"
 }
