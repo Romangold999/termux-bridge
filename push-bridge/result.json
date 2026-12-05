@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-public-run-test-879",
-  "sequence": 879,
+  "id": "20261206-public-run-test-880",
+  "sequence": 880,
   "status": "completed",
-  "started_at": "2026-12-05T23:09:16.416725+00:00",
-  "finished_at": "2026-12-05T23:09:16.837253+00:00",
+  "started_at": "2026-12-05T23:09:53.054537+00:00",
+  "finished_at": "2026-12-05T23:09:53.221540+00:00",
   "exit_code": 0,
-  "stdout": "TEST 1: pushbridge status\nSat Dec  5 23:09:16 UTC 2026\nuid=10564(u0_a564) gid=10564(u0_a564) groups=10564(u0_a564),3003(inet),9997(everybody),20564(u0_a564_cache),50564(all_a564) context=u:r:untrusted_app_27:s0:c52,c258,c512,c768\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://[REDACTED]\nTEST1_OK\n",
+  "stdout": "TEST 2: device and storage diagnostics\nLinux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\nAndroid=14\nArchitecture=arm64-v8a\n/dev/block/dm-54 466G 370G   96G  80% /storage/emulated/0/Android/Obb\n               total        used        free      shared  buff/cache   available\nMem:            11Gi       6.8Gi       145Mi        51Mi       4.9Gi       4.7Gi\nSwap:          6.3Gi       3.6Gi       2.7Gi\nTEST2_OK\n",
   "stderr": "",
   "error": null
 }
