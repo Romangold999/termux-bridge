@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-netlify-permissions-diagnosis-864",
   "sequence": 864,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy options ==='\nnetlify deploy --help\necho '=== Netlify deploy hooks options ==='\nnetlify status:hooks --help\necho '=== Netlify sites list options ==='\nnetlify sites:list --help\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy options ==='\nnetlify deploy --help\necho '=== Netlify deploy hooks options ==='\nnetlify status:hooks --help\necho '=== Netlify sites list options ==='\nnetlify sites:list --help\n",
+  "completed_at": "2026-12-05T22:15:00.380372+00:00"
 }
