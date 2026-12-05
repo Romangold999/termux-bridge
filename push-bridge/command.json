@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-install-supabase-cli-binary-retry-663",
-  "sequence": 663,
-  "status": "acknowledged",
+  "id": "20261205-supabase-auth-project-check-664",
+  "sequence": 664,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 900,
-  "command": "set -euo pipefail\necho \"HOST_ARCH=$(uname -m)\"\nproot-distro login ubuntu -- bash -lc 'set -euo pipefail\nARCH=\"$(dpkg --print-architecture)\"\necho \"UBUNTU_ARCH=$ARCH MACHINE=$(uname -m)\"\ntest \"$ARCH\" = arm64\nBIN=\"$HOME/.local/bin\"\nmkdir -p \"$BIN\"\nTMP_DIR=\"$(mktemp -d /tmp/supabase-cli-663.XXXXXX)\"\nURL=\"https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_arm64.tar.gz\"\nSHA=\"d2f9dff3c7f26f90f886df4ea5d9c3db49a9695a4df9a43c3582542c8c5187b8\"\ncurl -fL --retry 3 --connect-timeout 20 \"$URL\" -o \"$TMP_DIR/supabase.tar.gz\"\necho \"$SHA  $TMP_DIR/supabase.tar.gz\" | sha256sum -c -\nmkdir \"$TMP_DIR/unpack\"\ntar -xzf \"$TMP_DIR/supabase.tar.gz\" -C \"$TMP_DIR/unpack\"\ntest -f \"$TMP_DIR/unpack/supabase\"\nif [ -e \"$BIN/supabase\" ]; then cp -a \"$BIN/supabase\" \"$BIN/supabase.backup.$(date +%Y%m%d%H%M%S)\"; fi\ninstall -m 0755 \"$TMP_DIR/unpack/supabase\" \"$BIN/supabase\"\necho \"=== Binary verification ===\"\nfile \"$BIN/supabase\"\n\"$BIN/supabase\" --version\nrm -rf \"$TMP_DIR\"\necho SUPABASE_CLI_BINARY_INSTALL_OK\n'",
-  "completed_at": "2026-12-05T00:21:09.797382+00:00"
+  "timeout_seconds": 180,
+  "command": "set -euo pipefail\nproot-distro login ubuntu -- bash -lc 'set +e\nCLI=\"$HOME/.local/bin/supabase\"\necho \"CLI_PRESENT=$([ -x \"$CLI\" ] && echo yes || echo no)\"\n\"$CLI\" --version 2>&1\necho \"TERMUX_HOME_MOUNT=$([ -d /mnt/termux-home ] && echo yes || echo no)\"\nfor d in /mnt/termux-home/customer-renovation-portal /root/customer-renovation-portal; do\n  if [ -d \"$d\" ]; then echo \"PROJECT_DIR=$d\"; find \"$d/backend/supabase\" -maxdepth 2 -type f -printf \"%P\\\\n\" 2>/dev/null | sort | head -40; fi\ndone\nif [ -n \"${SUPABASE_ACCESS_TOKEN:-}\" ]; then echo \"ACCESS_TOKEN_ENV=present\"; else echo \"ACCESS_TOKEN_ENV=absent\"; fi\nif [ -d /mnt/termux-home/customer-renovation-portal ]; then cd /mnt/termux-home/customer-renovation-portal; elif [ -d /root/customer-renovation-portal ]; then cd /root/customer-renovation-portal; else echo \"PROJECT_NOT_FOUND\"; exit 0; fi\necho \"=== PROJECT CONFIG ===\"\nif [ -f backend/supabase/config.toml ]; then echo CONFIG_PRESENT; else echo CONFIG_MISSING; fi\necho \"=== AUTH CHECK ===\"\nOUT=\"$(mktemp)\"\n\"$CLI\" projects list --output json >\"$OUT\" 2>&1\nRC=$?\necho \"PROJECTS_LIST_EXIT=$RC\"\nsed -E \"s/(access[_-]?token|password|secret)([=: ]+)[^ ,\\\"]+/\\\\1\\\\2[REDACTED]/Ig\" \"$OUT\" | head -100\nrm -f \"$OUT\"\nexit 0\n'"
 }
