@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-live-finance-deploy-check-859",
   "sequence": 859,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\nURL=\"https://customer-renovation-portal.netlify.app\"\necho '=== Production headers ==='\ncurl -sSIL --max-time 30 \"$URL/\" | head -20\necho '=== Live index version ==='\ncurl -fsSL --max-time 30 \"$URL/\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Live customer page version ==='\ncurl -fsSL --max-time 30 \"$URL/customer.html\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Fetch current live JS and syntax check ==='\nmkdir -p \"$HOME/finance-live-check\"\nfor file in cloud-auth-ui.js portal-cloud.js customer.js; do\n  curl -fsSL --max-time 30 \"$URL/$file?v=20261206-2\" -o \"$HOME/finance-live-check/$file\"\n  node --check \"$HOME/finance-live-check/$file\"\ndone\ngrep -q 'Баланс за работы' \"$HOME/finance-live-check/cloud-auth-ui.js\"\ngrep -q 'Баланс материалов' \"$HOME/finance-live-check/customer.js\"\necho 'LIVE_FINANCE_CODE_OK'\n"
+  "command": "set -euo pipefail\nURL=\"https://customer-renovation-portal.netlify.app\"\necho '=== Production headers ==='\ncurl -sSIL --max-time 30 \"$URL/\" | head -20\necho '=== Live index version ==='\ncurl -fsSL --max-time 30 \"$URL/\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Live customer page version ==='\ncurl -fsSL --max-time 30 \"$URL/customer.html\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Fetch current live JS and syntax check ==='\nmkdir -p \"$HOME/finance-live-check\"\nfor file in cloud-auth-ui.js portal-cloud.js customer.js; do\n  curl -fsSL --max-time 30 \"$URL/$file?v=20261206-2\" -o \"$HOME/finance-live-check/$file\"\n  node --check \"$HOME/finance-live-check/$file\"\ndone\ngrep -q 'Баланс за работы' \"$HOME/finance-live-check/cloud-auth-ui.js\"\ngrep -q 'Баланс материалов' \"$HOME/finance-live-check/customer.js\"\necho 'LIVE_FINANCE_CODE_OK'\n",
+  "completed_at": "2026-12-05T22:11:08.458305+00:00"
 }
