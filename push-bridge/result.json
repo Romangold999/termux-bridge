@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-apply-anon-grants-via-management-api-706",
-  "sequence": 706,
-  "status": "completed",
-  "started_at": "2026-12-05T11:26:38.385375+00:00",
-  "finished_at": "2026-12-05T11:26:42.824807+00:00",
-  "exit_code": 0,
-  "stdout": "=== APPLY APPROVED MIGRATION VIA MANAGEMENT API ===\n[]\nHTTP_STATUS=200\n=== VERIFY MIGRATION HISTORY ===\n{'version': '001', 'name': 'initial_schema'}\n{'version': '002', 'name': 'access_codes'}\n{'version': '003', 'name': 'function_privileges'}\n{'version': '20261205112642', 'name': 'revoke_anon_table_grants'}\nMIGRATION_004_APPLY_AND_HISTORY_CHECK_OK\n",
-  "stderr": "",
+  "id": "20261205-verify-anon-privileges-after-migration-707",
+  "sequence": 707,
+  "status": "failed",
+  "started_at": "2026-12-05T11:27:26.562033+00:00",
+  "finished_at": "2026-12-05T11:27:26.600064+00:00",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "bash: -c: line 21: syntax error near unexpected token `)'\n",
   "error": null
 }
