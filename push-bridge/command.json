@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-github-cli-user-scope-check-889",
-  "sequence": 889,
-  "status": "acknowledged",
+  "id": "20261206-github-cli-user-scope-verify-890",
+  "sequence": 890,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nBASE=\"$HOME/.cache/gh-auth-refresh-user\"\necho '--- AUTH OUTPUT ---'\ncat \"$BASE/output.log\" 2>/dev/null || true\necho '--- EXIT CODE ---'\ncat \"$BASE/exit.code\" 2>/dev/null || echo STILL_RUNNING\nPID=$(cat \"$BASE/pid\" 2>/dev/null)\necho \"PID=$PID\"\nkill -0 \"$PID\" 2>/dev/null && echo PROCESS_RUNNING || echo PROCESS_NOT_RUNNING\n",
-  "completed_at": "2026-12-05T23:46:33.555156+00:00"
+  "command": "set +e\nBASE=\"$HOME/.cache/gh-auth-refresh-user\"\necho '--- REFRESH PROCESS ---'\nPID=$(cat \"$BASE/pid\" 2>/dev/null)\nif [ -n \"$PID\" ] && kill -0 \"$PID\" 2>/dev/null; then echo RUNNING; else echo NOT_RUNNING; fi\n[ -f \"$BASE/exit.code\" ] && { printf 'REFRESH_EXIT='; cat \"$BASE/exit.code\"; } || echo REFRESH_EXIT=WAITING\nprintf '%s\\n' '--- GH AUTH STATUS ---'\ngh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- AUTHENTICATED USER ---'\nLOGIN=$(gh api user --jq .login 2>/dev/null)\necho \"LOGIN=$LOGIN\"\nif [ -n \"$LOGIN\" ]; then\n  printf '%s\\n' '--- BILLING USAGE API TEST ---'\n  gh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" --include 2>&1 | sed -E 's/(authorization: bearer ).*/\\1[REDACTED]/I'\n  echo \"BILLING_API_EXIT=${PIPESTATUS[0]}\"\nfi\n"
 }
