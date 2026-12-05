@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-public-actions-test-893",
   "sequence": 893,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
