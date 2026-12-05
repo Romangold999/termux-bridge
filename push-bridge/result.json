@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-install-supabase-cli-retry-661",
-  "sequence": 661,
+  "id": "20261205-install-supabase-cli-binary-662",
+  "sequence": 662,
   "status": "failed",
-  "started_at": "2026-12-05T00:17:24.306348+00:00",
-  "finished_at": "2026-12-05T00:18:02.386435+00:00",
-  "exit_code": 254,
-  "stdout": "NODE=v22.22.1 NPM=9.2.0 CACHE=/tmp/supabase-npm-cache\n",
-  "stderr": "npm ERR! code ENOENT\nnpm ERR! syscall rename\nnpm ERR! path /tmp/supabase-npm-cache/_cacache/tmp/21de989f\nnpm ERR! dest /tmp/supabase-npm-cache/_cacache/content-v2/sha512/36/74/e12b374ae1d253510381a0c0746c5dd79b0e04b5b153a38c7378b6a807072e39d0550d070a077ffce835135a354c5e464e75aa99568d8e53a0e59614bef5\nnpm ERR! errno -2\nnpm ERR! enoent ENOENT: no such file or directory, rename '/tmp/supabase-npm-cache/_cacache/tmp/21de989f' -> '/tmp/supabase-npm-cache/_cacache/content-v2/sha512/36/74/e12b374ae1d253510381a0c0746c5dd79b0e04b5b153a38c7378b6a807072e39d0550d070a077ffce835135a354c5e464e75aa99568d8e53a0e59614bef5'\nnpm ERR! enoent This is related to npm not being able to find a file.\nnpm ERR! enoent \n\nnpm ERR! A complete log of this run can be found in:\nnpm ERR!     /tmp/supabase-npm-cache/_logs/2026-12-05T00_17_51_209Z-debug-0.log\n",
+  "started_at": "2026-12-05T00:20:07.273057+00:00",
+  "finished_at": "2026-12-05T00:20:07.351380+00:00",
+  "exit_code": 1,
+  "stdout": "=== Host architecture ===\naarch64\n=== Ubuntu architecture ===\n",
+  "stderr": "bash: line 5: TMP: unbound variable\n",
   "error": null
 }
