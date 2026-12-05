@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-verify-portal-assets-729",
-  "sequence": 729,
-  "status": "acknowledged",
+  "id": "20261205-fix-pwa-manifest-730",
+  "sequence": 730,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\ncd \"$HOME/customer-renovation-portal\" || exit 2\necho \"=== LOCAL MANIFEST ===\"\ncat manifest.webmanifest\necho\necho \"=== PUBLIC ASSET CHECK ===\"\npython - <<'PY'\nimport urllib.request\nbase=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/\"\npaths=[\"index.html\",\"app.js\",\"portal-cloud.js\",\"cloud-auth-ui.js\",\"supabase-config.js\",\"styles.css\",\"sw.js\",\"manifest.webmanifest\",\"assets/icon-192.png\",\"assets/icon-512.png\",\"assets/icon.svg\"]\nfor p in paths:\n try:\n  r=urllib.request.urlopen(urllib.request.Request(base+p,method=\"GET\"),timeout=20)\n  data=r.read()\n  print(p, \"HTTP\",r.status,\"TYPE\",r.headers.get(\"Content-Type\"),\"BYTES\",len(data))\n except Exception as e: print(p,\"ERROR\",str(e))\nPY",
-  "completed_at": "2026-12-05T12:17:05.822170+00:00"
+  "command": "set +x\ncd \"$HOME/customer-renovation-portal\" || exit 2\ncat > manifest.webmanifest <<'MANIFEST'\n{\n  \"name\": \"Ремонт рядом — кабинет заказчика\",\n  \"short_name\": \"Ремонт рядом\",\n  \"description\": \"Этапы ремонта, смета, расходы и фотоотчёты по объекту\",\n  \"start_url\": \"./index.html\",\n  \"scope\": \"./\",\n  \"display\": \"standalone\",\n  \"orientation\": \"portrait\",\n  \"background_color\": \"#111315\",\n  \"theme_color\": \"#111315\",\n  \"icons\": [\n    {\n      \"src\": \"./assets/icon-192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\",\n      \"purpose\": \"any maskable\"\n    },\n    {\n      \"src\": \"./assets/icon-512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\",\n      \"purpose\": \"any maskable\"\n    }\n  ]\n}\nMANIFEST\necho \"=== LOCAL MANIFEST UPDATED ===\"\ncat manifest.webmanifest\necho \"=== SUPABASE STORAGE CP HELP ===\"\nproot-distro login ubuntu --bind \"$HOME/customer-renovation-portal:/workspace\" -- bash -lc 'export SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"; /root/.local/bin/supabase storage cp --help | head -100'\n"
 }
