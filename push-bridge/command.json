@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-check-github-pages-auth-870",
   "sequence": 870,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\nprintf '%s\\n' '=== GitHub CLI availability ==='\nif command -v gh >/dev/null 2>&1; then gh --version | head -n 1; gh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[redacted]/I'; else echo 'GH_CLI_NOT_INSTALLED'; fi\nprintf '%s\\n' '=== GitHub CLI authenticated account scopes ==='\nif command -v gh >/dev/null 2>&1 && gh auth status --hostname github.com >/dev/null 2>&1; then gh api -i /user 2>&1 | sed -n '1,18p'; else echo 'GH_AUTH_NOT_AVAILABLE'; fi\n"
+  "command": "set -euo pipefail\nprintf '%s\\n' '=== GitHub CLI availability ==='\nif command -v gh >/dev/null 2>&1; then gh --version | head -n 1; gh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[redacted]/I'; else echo 'GH_CLI_NOT_INSTALLED'; fi\nprintf '%s\\n' '=== GitHub CLI authenticated account scopes ==='\nif command -v gh >/dev/null 2>&1 && gh auth status --hostname github.com >/dev/null 2>&1; then gh api -i /user 2>&1 | sed -n '1,18p'; else echo 'GH_AUTH_NOT_AVAILABLE'; fi\n",
+  "completed_at": "2026-12-05T22:26:43.607194+00:00"
 }
