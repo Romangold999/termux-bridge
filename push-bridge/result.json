@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-check-ubuntu-supabase-cli-700",
-  "sequence": 700,
-  "status": "completed",
-  "started_at": "2026-12-05T11:22:29.768481+00:00",
-  "finished_at": "2026-12-05T11:22:36.528421+00:00",
-  "exit_code": 0,
-  "stdout": "=== TERMUX PROOT COMMAND ===\n/data/data/com.termux/files/usr/bin/proot-distro\n=== UBUNTU CLI ===\n/root\n-rw-------+ 1 root root        44 Dec  5 01:55 /root/.config/supabase-management/access-token\n-rwxr-xr-x+ 1 root root 141806584 Dec  5 01:20 /root/.local/bin/supabase\n3.5.0\n===HOME===\ndrwx------+ 9 root root 3452 Dec  5 12:18 /data/data/com.termux/files/home/customer-renovation-portal\n",
-  "stderr": "",
+  "id": "20261205-supabase-migration-preflight-701",
+  "sequence": 701,
+  "status": "failed",
+  "started_at": "2026-12-05T11:23:16.258118+00:00",
+  "finished_at": "2026-12-05T11:23:16.940609+00:00",
+  "exit_code": 2,
+  "stdout": "=== PROJECT CONFIG ===\n",
+  "stderr": "grep: supabase/config.toml: No such file or directory\n",
   "error": null
 }
