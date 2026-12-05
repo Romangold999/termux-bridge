@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-anon-privileges-after-migration-707",
-  "sequence": 707,
+  "id": "20261205-verify-anon-privileges-after-migration-708",
+  "sequence": 708,
   "status": "failed",
-  "started_at": "2026-12-05T11:27:26.562033+00:00",
-  "finished_at": "2026-12-05T11:27:26.600064+00:00",
-  "exit_code": 2,
-  "stdout": "",
-  "stderr": "bash: -c: line 21: syntax error near unexpected token `)'\n",
+  "started_at": "2026-12-05T11:27:59.277263+00:00",
+  "finished_at": "2026-12-05T11:28:07.095480+00:00",
+  "exit_code": 1,
+  "stdout": "=== SYNC SOURCE ===\nUpdating 27a5fcd..57ccc97\nFast-forward\n backend/ROLLOUT_NOTES.md                                          | 8 ++++----\n ...ble_grants.sql => 20261205112642_revoke_anon_table_grants.sql} | 0\n 2 files changed, 4 insertions(+), 4 deletions(-)\n rename backend/supabase/migrations/{004_revoke_anon_table_grants.sql => 20261205112642_revoke_anon_table_grants.sql} (100%)\n=== EFFECTIVE TABLE PRIVILEGES (READ ONLY) ===\n",
+  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n   27a5fcd..57ccc97  main       -> origin/main\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nAccess token not provided. Supply an access token by running `supabase login` or setting the SUPABASE_ACCESS_TOKEN environment variable.\nRun supabase login first.\n",
   "error": null
 }
