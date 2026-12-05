@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-verify-live-netlify-customer-portal-827",
   "sequence": 827,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
