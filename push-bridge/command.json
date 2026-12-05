@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-supabase-token-verify-672",
   "sequence": 672,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo TOKEN_FILE_MISSING; exit 31; fi\nMODE=$(stat -c %a \"$F\")\nSIZE=$(wc -c < \"$F\" | tr -d \" \")\necho TOKEN_FILE_PRESENT\necho TOKEN_FILE_MODE=$MODE\necho TOKEN_FILE_BYTES=$SIZE\nif [ \"$MODE\" != 600 ]; then chmod 600 \"$F\"; echo TOKEN_FILE_MODE_FIXED; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nOUT=$(mktemp)\nERR=$(mktemp)\nif /root/.local/bin/supabase projects list --output json >\"$OUT\" 2>\"$ERR\"; then\n  if grep -q \"stfeuknazjvanhbhbopp\" \"$OUT\"; then echo SUPABASE_AUTH_OK_PROJECT_VISIBLE; else echo SUPABASE_AUTH_OK_PROJECT_NOT_IN_LIST; fi\nelse\n  echo SUPABASE_CLI_FAILED\n  sed -E \"s/(sbp_[A-Za-z0-9_-]{8})[A-Za-z0-9_-]+/\\\\1[REDACTED]/g\" \"$ERR\" | head -20\n  rm -f \"$OUT\" \"$ERR\"\n  exit 32\nfi\nrm -f \"$OUT\" \"$ERR\"\nunset SUPABASE_ACCESS_TOKEN\n'"
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\nF=/root/.config/supabase-management/access-token\nif [ ! -s \"$F\" ]; then echo TOKEN_FILE_MISSING; exit 31; fi\nMODE=$(stat -c %a \"$F\")\nSIZE=$(wc -c < \"$F\" | tr -d \" \")\necho TOKEN_FILE_PRESENT\necho TOKEN_FILE_MODE=$MODE\necho TOKEN_FILE_BYTES=$SIZE\nif [ \"$MODE\" != 600 ]; then chmod 600 \"$F\"; echo TOKEN_FILE_MODE_FIXED; fi\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\nOUT=$(mktemp)\nERR=$(mktemp)\nif /root/.local/bin/supabase projects list --output json >\"$OUT\" 2>\"$ERR\"; then\n  if grep -q \"stfeuknazjvanhbhbopp\" \"$OUT\"; then echo SUPABASE_AUTH_OK_PROJECT_VISIBLE; else echo SUPABASE_AUTH_OK_PROJECT_NOT_IN_LIST; fi\nelse\n  echo SUPABASE_CLI_FAILED\n  sed -E \"s/(sbp_[A-Za-z0-9_-]{8})[A-Za-z0-9_-]+/\\\\1[REDACTED]/g\" \"$ERR\" | head -20\n  rm -f \"$OUT\" \"$ERR\"\n  exit 32\nfi\nrm -f \"$OUT\" \"$ERR\"\nunset SUPABASE_ACCESS_TOKEN\n'",
+  "completed_at": "2026-12-05T00:56:14.165678+00:00"
 }
