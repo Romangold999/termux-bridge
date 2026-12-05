@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-build-apk-using-termux-arm64-aapt2-811",
   "sequence": 811,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
-  "command": "set -e\nBUILD=\"$HOME/renovation-apk-build-20261205\"\ncd \"$BUILD/android\"\nexport ANDROID_HOME=\"$HOME/android-sdk\" ANDROID_SDK_ROOT=\"$HOME/android-sdk\"\nexport PATH=\"$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH\"\nAAPT2=\"$PREFIX/bin/aapt2\"\necho '=== ARM64 AAPT2 TEST ==='\nfile \"$AAPT2\"\n\"$AAPT2\" version\necho '=== BUILD WITH TERMUX AAPT2 ==='\ngradle --no-daemon -Pandroid.aapt2FromMavenOverride=\"$AAPT2\" assembleDebug\nAPK=\"$(find \"$BUILD/android\" -path '*/build/outputs/apk/debug/*.apk' -type f | head -1)\"\ntest -n \"$APK\" && test -f \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\nsync\necho '=== VERIFY APK ==='\nls -lh /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\nsha256sum \"$APK\" /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\n\"$AAPT2\" dump badging /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk | head -12\necho '=== DONE ==='\n"
+  "command": "set -e\nBUILD=\"$HOME/renovation-apk-build-20261205\"\ncd \"$BUILD/android\"\nexport ANDROID_HOME=\"$HOME/android-sdk\" ANDROID_SDK_ROOT=\"$HOME/android-sdk\"\nexport PATH=\"$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH\"\nAAPT2=\"$PREFIX/bin/aapt2\"\necho '=== ARM64 AAPT2 TEST ==='\nfile \"$AAPT2\"\n\"$AAPT2\" version\necho '=== BUILD WITH TERMUX AAPT2 ==='\ngradle --no-daemon -Pandroid.aapt2FromMavenOverride=\"$AAPT2\" assembleDebug\nAPK=\"$(find \"$BUILD/android\" -path '*/build/outputs/apk/debug/*.apk' -type f | head -1)\"\ntest -n \"$APK\" && test -f \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\nsync\necho '=== VERIFY APK ==='\nls -lh /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\nsha256sum \"$APK\" /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\n\"$AAPT2\" dump badging /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk | head -12\necho '=== DONE ==='\n",
+  "completed_at": "2026-12-05T17:40:47.774495+00:00"
 }
