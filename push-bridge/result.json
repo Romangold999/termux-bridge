@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-customer-bootstrap-fix-852",
-  "sequence": 852,
-  "status": "failed",
-  "started_at": "2026-12-05T19:00:18.095524+00:00",
-  "finished_at": "2026-12-05T19:00:21.133812+00:00",
-  "exit_code": 1,
-  "stdout": "=== Download local Supabase SDK ===\nSDK_BYTES=222811\n=== Patch build validation ===\n=== Version bump ===\n",
-  "stderr": "Could not update Android version fields\n",
+  "id": "20261205-customer-version-inspect-853",
+  "sequence": 853,
+  "status": "completed",
+  "started_at": "2026-12-05T19:00:52.671106+00:00",
+  "finished_at": "2026-12-05T19:00:52.782385+00:00",
+  "exit_code": 0,
+  "stdout": "=== Gradle version declarations ===\nandroid/build.gradle:13:        versionCode 8\nandroid/build.gradle:14:        versionName '0.2.2'\n=== Git status and local SDK asset ===\n M android/assets/customer.html\n M android/assets/customer.js\n M android/assets/index.html\n M android/assets/sw.js\n M customer.html\n M customer.js\n M index.html\n M scripts/build-netlify.sh\n M sw.js\n?? .backup-20261205-before-link-delete/\n?? android/.gradle/\n?? android/assets/supabase.js\n?? assets/supabase.js\n-rw-------. 1 u0_a564 u0_a564 218K Dec  5 22:00 android/assets/supabase.js\n-rw-------. 1 u0_a564 u0_a564 218K Dec  5 22:00 assets/supabase.js\n",
+  "stderr": "",
   "error": null
 }
