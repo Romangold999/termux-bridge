@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-apply-function-default-hardening-714",
-  "sequence": 714,
-  "status": "failed",
-  "started_at": "2026-12-05T11:34:52.195858+00:00",
-  "finished_at": "2026-12-05T11:34:52.264295+00:00",
-  "exit_code": 1,
-  "stdout": "=== MIGRATION SQL ===\n-- Do not automatically expose newly created application RPCs to client roles.\n-- Existing functions keep their explicitly reviewed grants.\nALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public\n  REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;\n",
-  "stderr": "cat: /root/.config/supabase-management/access-token: No such file or directory\n",
+  "id": "20261205-check-ubuntu-proot-token-715",
+  "sequence": 715,
+  "status": "completed",
+  "started_at": "2026-12-05T11:35:54.347541+00:00",
+  "finished_at": "2026-12-05T11:35:57.372049+00:00",
+  "exit_code": 0,
+  "stdout": "UBUNTU_TOKEN_FILE_PRESENT\nMIGRATION_FILE_PRESENT\n3.5.0\n",
+  "stderr": "",
   "error": null
 }
