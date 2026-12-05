@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-sync-pending-function-hardening-713",
-  "sequence": 713,
-  "status": "completed",
-  "started_at": "2026-12-05T11:32:23.738096+00:00",
-  "finished_at": "2026-12-05T11:32:29.627291+00:00",
-  "exit_code": 0,
-  "stdout": "=== SYNC SOURCE ===\nUpdating 57ccc97..69922ee\nFast-forward\n backend/ROLLOUT_NOTES.md                                            | 6 +++---\n .../migrations/005_revoke_anon_default_function_execute.sql         | 4 ++++\n 2 files changed, 7 insertions(+), 3 deletions(-)\n create mode 100644 backend/supabase/migrations/005_revoke_anon_default_function_execute.sql\n=== MIGRATION SOURCE ===\nMIGRATIONS_004_APPLIED_005_PENDING\n=== JS SYNTAX ===\n=== ANDROID PARITY ===\nANDROID_ASSETS_MATCH\n=== SMOKE TEST ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== REPO STATE ===\n69922ee\nPORTAL_ACL_SOURCE_SYNC_OK\n",
-  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n   57ccc97..69922ee  main       -> origin/main\n",
+  "id": "20261205-apply-function-default-hardening-714",
+  "sequence": 714,
+  "status": "failed",
+  "started_at": "2026-12-05T11:34:52.195858+00:00",
+  "finished_at": "2026-12-05T11:34:52.264295+00:00",
+  "exit_code": 1,
+  "stdout": "=== MIGRATION SQL ===\n-- Do not automatically expose newly created application RPCs to client roles.\n-- Existing functions keep their explicitly reviewed grants.\nALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public\n  REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;\n",
+  "stderr": "cat: /root/.config/supabase-management/access-token: No such file or directory\n",
   "error": null
 }
