@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-verify-anon-privileges-after-migration-709",
-  "sequence": 709,
-  "status": "acknowledged"
+  "id": "20261205-check-all-default-anon-acls-710",
+  "sequence": 710,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\necho c2VsZWN0IGNvYWxlc2NlKG4ubnNwbmFtZSwnPGdsb2JhbD4nKSBhcyBzY2hlbWFfbmFtZSwgZC5kZWZhY2xyb2xlOjpyZWdyb2xlOjp0ZXh0IGFzIG93bmVyX3JvbGUsIGQuZGVmYWNsb2JqdHlwZSBhcyBvYmplY3RfdHlwZSwgeC5ncmFudGVlOjpyZWdyb2xlOjp0ZXh0IGFzIGdyYW50ZWUsIHgucHJpdmlsZWdlX3R5cGUgZnJvbSBwZ19kZWZhdWx0X2FjbCBkIGxlZnQgam9pbiBwZ19uYW1lc3BhY2UgbiBvbiBuLm9pZD1kLmRlZmFjbG5hbWVzcGFjZSBjcm9zcyBqb2luIGxhdGVyYWwgYWNsZXhwbG9kZShkLmRlZmFjbGFjbCkgeCB3aGVyZSB4LmdyYW50ZWU9J2Fub24nOjpyZWdyb2xlIG9yZGVyIGJ5IDEsMiwzLDU7 | base64 -d > /tmp/portal-default-acl-all.sql\necho c2VsZWN0IHJvbG5hbWUsIHJvbHN1cGVyLCBwZ19oYXNfcm9sZSgncG9zdGdyZXMnLCBvaWQsICdNRU1CRVInKSBhcyBwb3N0Z3Jlc19pc19tZW1iZXIgZnJvbSBwZ19yb2xlcyB3aGVyZSByb2xuYW1lIGluICgncG9zdGdyZXMnLCdzdXBhYmFzZV9hZG1pbicsJ2Fub24nKSBvcmRlciBieSByb2xuYW1lOw== | base64 -d > /tmp/portal-role-membership.sql\necho \"=== ALL DEFAULT ANON PRIVILEGES (READ ONLY) ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json --file /tmp/portal-default-acl-all.sql\necho \"=== ROLE MEMBERSHIP (READ ONLY) ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json --file /tmp/portal-role-membership.sql\nunset SUPABASE_ACCESS_TOKEN\nrm -f /tmp/portal-default-acl-all.sql /tmp/portal-role-membership.sql\necho \"DEFAULT_ACL_SCOPE_CHECK_OK\"\n'\n"
 }
