@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-cloud-runtime-check-800",
-  "sequence": 800,
+  "id": "20261205-clean-clone-supabase-check-801",
+  "sequence": 801,
   "status": "failed",
-  "started_at": "2026-12-05T16:56:36.195146+00:00",
-  "finished_at": "2026-12-05T16:56:38.542469+00:00",
+  "started_at": "2026-12-05T16:57:18.755837+00:00",
+  "finished_at": "2026-12-05T16:57:23.159934+00:00",
   "exit_code": 1,
-  "stdout": "",
-  "stderr": "error: Your local changes to the following files would be overwritten by merge:\n\t.gitignore\nPlease commit your changes or stash them before you merge.\nAborting\n",
+  "stdout": "=== SOURCE REVISION ===\nf658cb7\n=== LOCAL SMOKE TEST ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== JS SYNTAX ===\nOK app.js\nOK cloud-auth-ui.js\nOK portal-cloud.js\nOK supabase-config.js\nOK sw.js\n=== BUILD ===\n",
+  "stderr": "bash: line 14: /tmp/crp-build-check-801.log: No such file or directory\n",
   "error": null
 }
