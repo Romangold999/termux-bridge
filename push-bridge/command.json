@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "20261205-portal-supabase-preflight-687",
+  "sequence": 687,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set -eu\nROOT=\"$HOME/customer-renovation-portal\"\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== LOCAL REPO STATUS ==='\ngit -C \"$ROOT\" status --short --branch || true\necho '=== LOCAL SUPABASE FILES ==='\nfind \"$ROOT/backend/supabase\" -maxdepth 3 -type f -print 2>/dev/null | sort || true\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -eu\nCLI=/root/.local/bin/supabase\nF=/root/.config/supabase-management/access-token\ntest -s \"$F\"\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\necho \"=== SUPABASE CLI ===\"\n$CLI --version\necho \"=== DB PUSH HELP ===\"\n$CLI db push --help | sed -n \"1,180p\"\necho \"=== PROJECT MIGRATION STATUS ===\"\n$CLI migration list --project-ref stfeuknazjvanhbhbopp 2>&1 || true\nunset SUPABASE_ACCESS_TOKEN\n'\n"
+}
