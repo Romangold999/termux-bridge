@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-project-path-auth-check-665",
-  "sequence": 665,
+  "id": "20261205-supabase-token-transport-key-666",
+  "sequence": 666,
   "status": "completed",
-  "started_at": "2026-12-05T00:23:08.276808+00:00",
-  "finished_at": "2026-12-05T00:23:21.732917+00:00",
+  "started_at": "2026-12-05T00:32:49.273268+00:00",
+  "finished_at": "2026-12-05T00:32:50.855958+00:00",
   "exit_code": 0,
-  "stdout": "CLI_PRESENT=yes\n3.5.0\nMOUNTED_PROJECT=yes\nPROJECT_PATH=/mnt/termux-home/customer-renovation-portal\nBACKEND_FILES:\n002_access_codes.sql\nconfig.toml\nmigrations/002_access_codes.sql\nschema.sql\nCONFIG_PRESENT=yes\nACCESS_TOKEN_ENV=absent\nPROJECTS_LIST_EXIT=1\nAccess token not provided. Supply an access token by running `supabase login` or setting the SUPABASE_ACCESS_TOKEN environment variable.\nTry rerunning the command with --debug to troubleshoot the error.\n",
+  "stdout": "PRIVATE_KEY_CREATED\nPUBLIC_KEY_B64_BEGIN\nLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQm9qQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FZOEFNSUlCaWdLQ0FZRUFwcDFmMHIxajQrTUFId1locXg4Nwo5dEdFdnV4VTk0NHZuTWNQcjNwZXB2QW9RK3BjaVdIcGIwWHpRdkJjU2I2aXlGSFlqL2xkVzBFN25ERGw5Mzd1Ck9sR3VDZFJGMWVndnpnYUVsQU50bGU0a2VCU1B3VDlWd3BNWGdhUzJGRHZMZjBjSVA0Y1V1TndTV3o0Tk8yNmEKcGE1Sk5XdXk5NVViQ0VNSXIxUXR1U09wYzhWMlZ1aFdFa2U0eit6NUQ0TE9kRU9lc0ZHdTkrTisrakhSeDMzZwpEOTVaUk5MWHZGQVlQT0ZGd0x4czFwN1ViSVBYbWNTMHJBcDc0aVJwemlUbEtvUjdHZ1cwZ2dNU2ttTUxPdlowCmhrNFI1bW9mZGFrUkM2S1dpZ2xrVlJucWs2MnpDcHUvL3N3VmRXOFhJTEV5UzZjb0VjT0YyeG15aXJBd0xidmgKc0F5d2pJWmxicmZuM0NRT1A5ZnRrWUtDUzVGV29GVW9OdUFCOXhZKzBrdS9Ob2wrM2p2NVN1QmhrNlkzTE1Ycwp0TUNmK3ZCdVAxZmxwekkrUTFnak5PVXI3eElZWjFPaWlGTjQvMmVxK25rRy9FbUl2eVlNMWIyL0RvYnU1UlhxCnlpMkVlM2NGK0pkZHlqdGVaYXJQejNJOERDUDc4NG5oK1RDNys3d3VQekEvQWdNQkFBRT0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==\nPUBLIC_KEY_B64_END\nPRIVATE_KEY_MODE=600\nKEY_FINGERPRINT=631ca0c6420a2b6aea21cbad2ba007e0f7d707a8d69398d956b7c619dc28da15\n",
   "stderr": "",
   "error": null
 }
