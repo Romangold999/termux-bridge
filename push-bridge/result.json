@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-netlify-finance-deploy-861",
-  "sequence": 861,
-  "status": "failed",
-  "started_at": "2026-12-05T22:12:25.685108+00:00",
-  "finished_at": "2026-12-05T22:12:54.665870+00:00",
-  "exit_code": 1,
-  "stdout": "branch 'finance-verify' set up to track 'origin/main'.\nYour branch is up to date with 'origin/main'.\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\nassets/supabase.js\ncloud-auth-ui.js\ncustomer.html\ncustomer.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== Netlify account status ===\n{\n  \"loggedIn\": true,\n  \"linked\": false,\n  \"account\": {\n    \"Name\": \"Rom Arutyunov\",\n    \"Email\": \"romarutyunov@gmail.com\",\n    \"Teams\": [\n      \"Rom Arutyunov’s team\"\n    ]\n  },\n  \"siteData\": null,\n  \"error\": {\n    \"code\": \"NOT_LINKED\",\n    \"fix\": \"netlify link\"\n  }\n}=== Production deploy ===\n",
-  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\nReset branch 'finance-verify'\n ›   Error: You don't appear to be in a folder that is linked to a project\n ›   JSONHTTPError: Forbidden\n",
+  "id": "20261206-netlify-link-help-862",
+  "sequence": 862,
+  "status": "completed",
+  "started_at": "2026-12-05T22:13:24.625717+00:00",
+  "finished_at": "2026-12-05T22:13:30.024245+00:00",
+  "exit_code": 0,
+  "stdout": "branch 'finance-verify' set up to track 'origin/main'.\nYour branch is up to date with 'origin/main'.\n=== Netlify link help ===\nLink a local repo or project folder to an existing project on Netlify\n\nUSAGE\n  $ netlify link [options]\n\nOPTIONS\n  --filter <app>               For monorepos, specify the name of the\n                               application to run the command in\n  --git-remote-name <name>     Name of Git remote to use. e.g. \"origin\"\n  --git-remote-url <name>      URL of the repository (or Github `owner/repo`)\n                               to link to\n  -h, --help                   display help for command\n  --id <id>                    ID of project to link to\n  --name <name>                Name of project to link to\n  --debug                      Print debugging information\n  --auth <token>               Netlify auth token - can be used to run this\n                               command without logging in\n\nEXAMPLES\n  $ netlify link\n  $ netlify link --id 123-123-123-123\n  $ netlify link --name my-project-name\n  $ netlify link --git-remote-url https://github.com/vibecoder/my-unicorn.git\n\n\nFor more information about linking projects, see https://docs.netlify.com/cli/get-started/#link-and-unlink-sites\n\n",
+  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n   fd83232..ef70816  main       -> origin/main\nReset branch 'finance-verify'\n",
   "error": null
 }
