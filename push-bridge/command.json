@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-apply-anon-grants-via-management-api-706",
-  "sequence": 706,
-  "status": "acknowledged"
+  "id": "20261205-verify-anon-privileges-after-migration-707",
+  "sequence": 707,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase\necho \"=== EFFECTIVE TABLE PRIVILEGES (READ ONLY) ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json \"select c.relname,\n       has_table_privilege('anon', c.oid, 'select') as anon_select,\n       has_table_privilege('anon', c.oid, 'insert') as anon_insert,\n       has_table_privilege('anon', c.oid, 'update') as anon_update,\n       has_table_privilege('anon', c.oid, 'delete') as anon_delete,\n       has_table_privilege('authenticated', c.oid, 'select') as auth_select,\n       has_table_privilege('authenticated', c.oid, 'insert') as auth_insert,\n       has_table_privilege('authenticated', c.oid, 'update') as auth_update,\n       has_table_privilege('authenticated', c.oid, 'delete') as auth_delete,\n       c.relrowsecurity as rls_enabled\nfrom pg_class c\njoin pg_namespace n on n.oid=c.relnamespace\nwhere n.nspname='public' and c.relkind in ('r','p')\norder by c.relname;\"\necho \"=== EFFECTIVE SEQUENCE PRIVILEGES (READ ONLY) ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json \"select c.relname, has_sequence_privilege(\\'anon\\', c.oid, \\'usage\\') as anon_usage, has_sequence_privilege(\\'anon\\', c.oid, \\'select\\') as anon_select, has_sequence_privilege(\\'anon\\', c.oid, \\'update\\') as anon_update from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname=\\'public\\' and c.relkind=\\'S\\' order by c.relname;\"\necho \"=== DEFAULT PRIVILEGES FOR ANON (READ ONLY) ===\"\n/root/.local/bin/supabase db query --remote=stfeuknazjvanhbhbopp --read-only --output json \"select d.defaclobjtype, d.defaclrole::regrole::text as owner_role, x.privilege_type from pg_default_acl d cross join lateral aclexplode(d.defaclacl) x where d.defaclnamespace=\\'public\\'::regnamespace and x.grantee=\\'anon\\'::regrole order by 1,2,3;\"\necho \"=== MIGRATION HISTORY ===\"\nTOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\ncurl -sS --fail-with-body \"https://api.supabase.com/v1/projects/stfeuknazjvanhbhbopp/database/migrations\" -H \"Authorization: Bearer $TOKEN\" -H \"Accept: application/json\" | python3 -c \"import json,sys; [print(x) for x in json.load(sys.stdin)]\"\nunset TOKEN\necho \"ANON_GRANTS_POST_MIGRATION_VERIFY_OK\"\n'\n"
 }
