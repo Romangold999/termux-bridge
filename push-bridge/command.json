@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-portal-api-key-shape-audit-745",
   "sequence": 745,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
