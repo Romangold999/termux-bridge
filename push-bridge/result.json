@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-netlify-push-remote-fix-762",
-  "sequence": 762,
+  "id": "20261205-netlify-traffic-estimate-763",
+  "sequence": 763,
   "status": "completed",
-  "started_at": "2026-12-05T15:16:04.705941+00:00",
-  "finished_at": "2026-12-05T15:16:11.755325+00:00",
+  "started_at": "2026-12-05T15:22:44.461753+00:00",
+  "finished_at": "2026-12-05T15:22:45.977583+00:00",
   "exit_code": 0,
-  "stdout": "=== VERIFY PREP BRANCH ===\nbranch=netlify-deploy-prep-20261205\ncommit=f745b8c908927972f3fe8a824f1a7645d4fb08d7\n## netlify-deploy-prep-20261205...origin/netlify-deploy-prep-20261205\n=== REMOTE BEFORE CORRECTION ===\norigin\t/data/data/com.termux/files/home/customer-renovation-portal (fetch)\norigin\t/data/data/com.termux/files/home/customer-renovation-portal (push)\n=== AUTH CHECK (NO TOKEN OUTPUT) ===\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n=== SET THE ACTUAL GITHUB REMOTE ===\n=== VERIFY REMOTE MAIN AND PUSH FEATURE BRANCH ===\nb4a736736b1406cc42b7a4c27bedd96e4101e5af\trefs/heads/main\nbranch 'netlify-deploy-prep-20261205' set up to track 'origin/netlify-deploy-prep-20261205'.\n=== VERIFY BRANCH ON GITHUB ===\nf745b8c908927972f3fe8a824f1a7645d4fb08d7\trefs/heads/netlify-deploy-prep-20261205\n=== FINAL ===\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (fetch)\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (push)\nMAIN_BRANCH_NOT_PUSHED\nNO_DEPLOYMENT_NO_SUPABASE_CHANGES\n",
-  "stderr": "remote: \nremote: Create a pull request for 'netlify-deploy-prep-20261205' on GitHub by visiting:        \nremote:      https://github.com/Romangold999/customer-renovation-portal/pull/new/netlify-deploy-prep-20261205        \nremote: \nTo https://github.com/Romangold999/customer-renovation-portal.git\n * [new branch]      netlify-deploy-prep-20261205 -> netlify-deploy-prep-20261205\n",
+  "stdout": "=== NETLIFY BUILD SIZE / CREDIT ESTIMATE ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n83174\tdist\n123K\tdist\n25417 app.js\n19344 styles.css\n14915 cloud-auth-ui.js\n10222 portal-cloud.js\n4814 index.html\n4119 assets/icon-512.png\n1596 assets/icon-192.png\n1300 sw.js\n626 manifest.webmanifest\n439 assets/icon.svg\n234 _headers\n148 supabase-config.js\nTOTAL_BYTES 83174\nTOTAL_MB_DECIMAL 0.083\nTOTAL_MIB 0.079\nPAGE_LOADS_1000: estimated_bandwidth_GB=0.083 estimated_credits=18.66\nPAGE_LOADS_10000: estimated_bandwidth_GB=0.832 estimated_credits=51.63\nPAGE_LOADS_50000: estimated_bandwidth_GB=4.159 estimated_credits=198.17\nPAGE_LOADS_100000: estimated_bandwidth_GB=8.317 estimated_credits=381.35\n=== PR BRANCH / MAIN STATE ===\nf745b8c908927972f3fe8a824f1a7645d4fb08d7\nb4a736736b1406cc42b7a4c27bedd96e4101e5af\trefs/heads/main\nf745b8c908927972f3fe8a824f1a7645d4fb08d7\trefs/heads/netlify-deploy-prep-20261205\n=== NO SOURCE CHANGES ===\n## netlify-deploy-prep-20261205...origin/netlify-deploy-prep-20261205\n",
+  "stderr": "",
   "error": null
 }
