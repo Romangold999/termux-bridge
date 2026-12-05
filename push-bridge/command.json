@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-renovation-test-845",
   "sequence": 845,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
