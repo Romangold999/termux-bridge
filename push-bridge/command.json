@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-check-supabase-admin-cli-and-bucket-805",
   "sequence": 805,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 80,
