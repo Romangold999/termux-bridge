@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-portal-pages-static-test-757",
   "sequence": 757,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
