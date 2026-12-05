@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-supabase-migration-preflight-701",
   "sequence": 701,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal\necho \"=== PROJECT CONFIG ===\"\ngrep -E \"^project_id\" supabase/config.toml\necho \"=== APPROVED MIGRATION ===\"\ncat backend/supabase/migrations/004_revoke_anon_table_grants.sql\necho \"=== MIGRATION LIST ===\"\n/root/.local/bin/supabase migration list --linked\necho \"=== DB PUSH HELP ===\"\n/root/.local/bin/supabase db push --help | sed -n \"1,140p\"\necho \"=== DB QUERY HELP ===\"\n/root/.local/bin/supabase db query --help | sed -n \"1,120p\"\n'\n"
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal\necho \"=== PROJECT CONFIG ===\"\ngrep -E \"^project_id\" supabase/config.toml\necho \"=== APPROVED MIGRATION ===\"\ncat backend/supabase/migrations/004_revoke_anon_table_grants.sql\necho \"=== MIGRATION LIST ===\"\n/root/.local/bin/supabase migration list --linked\necho \"=== DB PUSH HELP ===\"\n/root/.local/bin/supabase db push --help | sed -n \"1,140p\"\necho \"=== DB QUERY HELP ===\"\n/root/.local/bin/supabase db query --help | sed -n \"1,120p\"\n'\n",
+  "completed_at": "2026-12-05T11:23:16.940609+00:00"
 }
