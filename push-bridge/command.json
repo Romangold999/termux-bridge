@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-portal-storage-read-722",
   "sequence": 722,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== STORAGE LIST WITH EXPERIMENTAL ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" 2>&1 | head -80\necho \"=== API KEY METADATA ONLY ===\"\n\"$CLI\" projects api-keys --remote=\"$REF\" --output json 2>&1 | grep -E \"\"(name|type|id|prefix)\"\" | head -40\necho \"=== AUTH CONFIG COMMANDS ===\"\n\"$CLI\" --help 2>&1 | grep -iE \"auth|config|settings|api\" | head -80\n'"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== STORAGE LIST WITH EXPERIMENTAL ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" 2>&1 | head -80\necho \"=== API KEY METADATA ONLY ===\"\n\"$CLI\" projects api-keys --remote=\"$REF\" --output json 2>&1 | grep -E \"\"(name|type|id|prefix)\"\" | head -40\necho \"=== AUTH CONFIG COMMANDS ===\"\n\"$CLI\" --help 2>&1 | grep -iE \"auth|config|settings|api\" | head -80\n'",
+  "completed_at": "2026-12-05T12:07:25.776960+00:00"
 }
