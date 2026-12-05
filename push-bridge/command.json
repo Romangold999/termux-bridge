@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-customer-bootstrap-release-854",
   "sequence": 854,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
