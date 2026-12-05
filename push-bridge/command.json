@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-locate-android-build-sources-and-sdk-807",
   "sequence": 807,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\necho '=== HOME ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nls -la \"$HOME\" | head -80\necho '=== GIT CHECKOUTS ==='\nfind \"$HOME\" -maxdepth 3 -type d -name .git -print 2>/dev/null | head -40\necho '=== ANDROID SDK CANDIDATES ==='\nfor d in \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\" \"$HOME/Android/Sdk\" \"$HOME/android-sdk\" \"$PREFIX/share/android-sdk\" \"$PREFIX/opt/android-sdk\"; do\n [ -n \"$d\" ] && [ -d \"$d\" ] && { echo \"SDK=$d\"; ls \"$d\" | head -30; }\ndone\necho '=== BUILD TOOLS ==='\ncommand -v sdkmanager || true\ncommand -v aapt || true\ncommand -v aapt2 || true\ncommand -v apksigner || true\necho '=== GIT / GRADLE ==='\ngit --version\ngradle --version 2>&1 | head -15\n"
+  "command": "set +e\necho '=== HOME ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nls -la \"$HOME\" | head -80\necho '=== GIT CHECKOUTS ==='\nfind \"$HOME\" -maxdepth 3 -type d -name .git -print 2>/dev/null | head -40\necho '=== ANDROID SDK CANDIDATES ==='\nfor d in \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\" \"$HOME/Android/Sdk\" \"$HOME/android-sdk\" \"$PREFIX/share/android-sdk\" \"$PREFIX/opt/android-sdk\"; do\n [ -n \"$d\" ] && [ -d \"$d\" ] && { echo \"SDK=$d\"; ls \"$d\" | head -30; }\ndone\necho '=== BUILD TOOLS ==='\ncommand -v sdkmanager || true\ncommand -v aapt || true\ncommand -v aapt2 || true\ncommand -v apksigner || true\necho '=== GIT / GRADLE ==='\ngit --version\ngradle --version 2>&1 | head -15\n",
+  "completed_at": "2026-12-05T17:33:14.145985+00:00"
 }
