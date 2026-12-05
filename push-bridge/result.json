@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-github-cli-user-scope-verify-886",
-  "sequence": 886,
-  "status": "completed",
-  "started_at": "2026-12-05T23:41:23.049946+00:00",
-  "finished_at": "2026-12-05T23:41:26.223770+00:00",
-  "exit_code": 0,
-  "stdout": "--- GitHub CLI auth status ---\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: [REDACTED]\n  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n--- authenticated account ---\nLOGIN_EXIT=0\nLOGIN=Romangold999\n--- billing usage API test ---\nHTTP/2.0 404 Not Found\nAccess-Control-Allow-Origin: *\nAccess-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\nContent-Security-Policy: default-src 'none'\nContent-Type: application/json; charset=utf-8\nDate: Sat, 05 Dec 2026 23:41:27 GMT\nReferrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin\nServer: github.com\nStrict-Transport-Security: max-age=31536000; includeSubdomains; preload\nVary: Accept-Encoding, Accept, X-Requested-With\nX-Accepted-Oauth-Scopes: user\nX-Content-Type-Options: nosniff\nX-Frame-Options: deny\nX-Github-Api-Version-Selected: 2022-11-28\nX-Github-Edge-Region: fra\nX-Github-Media-Type: github.v3; format=json\nX-Github-Request-Id: FB74:3CE970:12046A6C:19D46621:6B14A127\nX-Oauth-Client-Id: 178c6fc778ccc68e1d6a\nX-Oauth-Scopes: gist, read:org, repo, workflow\nX-Ratelimit-Limit: 5000\nX-Ratelimit-Remaining: 4608\nX-Ratelimit-Reset: 1796514597\nX-Ratelimit-Resource: core\nX-Ratelimit-Used: 392\nX-Xss-Protection: 0\n\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/billing/usage#get-billing-usage-report-for-a-user\",\"status\":\"404\"}gh: Not Found (HTTP 404)\ngh: This API operation needs the \"user\" scope. To request it, run:  gh auth refresh -h github.com -s user\n\n",
-  "stderr": "",
-  "error": null
+  "id": "20261206-github-cli-user-scope-887",
+  "sequence": 887,
+  "status": "timeout",
+  "started_at": "2026-12-05T23:42:01.981918+00:00",
+  "finished_at": "2026-12-05T23:44:02.066710+00:00",
+  "exit_code": 124,
+  "stdout": "Starting GitHub CLI device authorization refresh for approved user scope.\n",
+  "stderr": "\n! One-time code (00F5-BAA7) copied to clipboard\nOpen this URL to continue in your web browser: https://github.com/login/device\n",
+  "error": "Timeout after 120 seconds; process group terminated"
 }
