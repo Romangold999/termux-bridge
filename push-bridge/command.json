@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-supabase-review-658",
   "sequence": 658,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal || exit 20\necho '=== SUPABASE ENDPOINT CHECK ==='\nURL=$(sed -n \"s/.*url: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nKEY=$(sed -n \"s/.*publishableKey: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nif [ -n \"$URL\" ] && [ -n \"$KEY\" ]; then echo \"PROJECT_URL=$URL\"; curl -sS --max-time 15 -o /dev/null -w 'AUTH_SETTINGS_HTTP=%{http_code}\\n' -H \"apikey: $KEY\" \"$URL/auth/v1/settings\"; else echo 'CONFIG_PARSE_FAILED'; fi\nunset KEY\n echo '=== SCHEMA REVIEW INPUT ==='\nsed -n '1,260p' backend/supabase/schema.sql 2>&1\n echo '=== ACCESS CODE MIGRATION ==='\nsed -n '1,240p' backend/supabase/002_access_codes.sql 2>&1\n echo '=== SUPABASE CONFIG ==='\nsed -n '1,160p' backend/supabase/config.toml 2>&1\n"
+  "command": "set +e\ncd ~/customer-renovation-portal || exit 20\necho '=== SUPABASE ENDPOINT CHECK ==='\nURL=$(sed -n \"s/.*url: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nKEY=$(sed -n \"s/.*publishableKey: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nif [ -n \"$URL\" ] && [ -n \"$KEY\" ]; then echo \"PROJECT_URL=$URL\"; curl -sS --max-time 15 -o /dev/null -w 'AUTH_SETTINGS_HTTP=%{http_code}\\n' -H \"apikey: $KEY\" \"$URL/auth/v1/settings\"; else echo 'CONFIG_PARSE_FAILED'; fi\nunset KEY\n echo '=== SCHEMA REVIEW INPUT ==='\nsed -n '1,260p' backend/supabase/schema.sql 2>&1\n echo '=== ACCESS CODE MIGRATION ==='\nsed -n '1,240p' backend/supabase/002_access_codes.sql 2>&1\n echo '=== SUPABASE CONFIG ==='\nsed -n '1,160p' backend/supabase/config.toml 2>&1\n",
+  "completed_at": "2026-12-05T00:14:41.995988+00:00"
 }
