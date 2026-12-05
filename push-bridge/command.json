@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-github-cli-user-scope-888",
-  "sequence": 888,
-  "status": "acknowledged",
+  "id": "20261206-github-cli-user-scope-check-889",
+  "sequence": 889,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nBASE=\"$HOME/.cache/gh-auth-refresh-user\"\nmkdir -p \"$BASE\"\nrm -f \"$BASE/output.log\" \"$BASE/exit.code\" \"$BASE/pid\"\nif command -v setsid >/dev/null 2>&1; then\n  setsid sh -c 'gh auth refresh --hostname github.com --scopes user > \"$HOME/.cache/gh-auth-refresh-user/output.log\" 2>&1; echo $? > \"$HOME/.cache/gh-auth-refresh-user/exit.code\"' </dev/null >/dev/null 2>&1 &\nelse\n  nohup sh -c 'gh auth refresh --hostname github.com --scopes user > \"$HOME/.cache/gh-auth-refresh-user/output.log\" 2>&1; echo $? > \"$HOME/.cache/gh-auth-refresh-user/exit.code\"' </dev/null >/dev/null 2>&1 &\nfi\nPID=$!\necho \"$PID\" > \"$BASE/pid\"\nsleep 3\necho \"BACKGROUND_PID=$PID\"\necho \"--- AUTH OUTPUT ---\"\ncat \"$BASE/output.log\" 2>/dev/null || true\necho \"--- PROCESS ---\"\nkill -0 \"$PID\" 2>/dev/null && echo RUNNING || echo NOT_RUNNING\n",
-  "completed_at": "2026-12-05T23:45:36.579533+00:00"
+  "command": "set +e\nBASE=\"$HOME/.cache/gh-auth-refresh-user\"\necho '--- AUTH OUTPUT ---'\ncat \"$BASE/output.log\" 2>/dev/null || true\necho '--- EXIT CODE ---'\ncat \"$BASE/exit.code\" 2>/dev/null || echo STILL_RUNNING\nPID=$(cat \"$BASE/pid\" 2>/dev/null)\necho \"PID=$PID\"\nkill -0 \"$PID\" 2>/dev/null && echo PROCESS_RUNNING || echo PROCESS_NOT_RUNNING\n"
 }
