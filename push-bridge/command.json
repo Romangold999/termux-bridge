@@ -1,1 +1,11 @@
-{"version":1,"id":"20261205-netlify-init-git-775","sequence":775,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":90,"command":"set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== NETLIFY INIT START ==='\ntimeout 60s netlify init --skip-agent-setup 2>&1\nrc=$?\necho \"NETLIFY_INIT_EXIT_CODE=$rc\"\necho '=== SITE LIST AFTER INIT ==='\ntimeout 25s netlify sites:list --json 2>&1\nlist_rc=$?\necho \"SITES_LIST_EXIT_CODE=$list_rc\"\necho '=== NETLIFY LINK FILES ==='\nls -la .netlify 2>/dev/null || true\ncat .netlify/state.json 2>/dev/null || true\necho '=== END ==='\nexit 0"}
+{
+  "version": 1,
+  "id": "20261205-netlify-init-git-775",
+  "sequence": 775,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 90,
+  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== NETLIFY INIT START ==='\ntimeout 60s netlify init --skip-agent-setup 2>&1\nrc=$?\necho \"NETLIFY_INIT_EXIT_CODE=$rc\"\necho '=== SITE LIST AFTER INIT ==='\ntimeout 25s netlify sites:list --json 2>&1\nlist_rc=$?\necho \"SITES_LIST_EXIT_CODE=$list_rc\"\necho '=== NETLIFY LINK FILES ==='\nls -la .netlify 2>/dev/null || true\ncat .netlify/state.json 2>/dev/null || true\necho '=== END ==='\nexit 0",
+  "completed_at": "2026-12-05T16:17:43.831436+00:00"
+}
