@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-verify-live-netlify-site-779",
-  "sequence": 779,
-  "status": "failed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +x\nset +e\nSITE='https://customer-renovation-portal.netlify.app'\necho '=== SITE HEADERS ==='\ncurl -sSIL --max-time 25 \"$SITE\" 2>&1 | head -40\nhead_rc=${PIPESTATUS[0]}\necho \"HEAD_REQUEST_EXIT_CODE=$head_rc\"\necho '=== PAGE TITLE AND APP REFERENCES ==='\ncurl -fsSL --max-time 25 \"$SITE\" -o \"$HOME/.cache/netlify-live-index.html\"\npage_rc=$?\necho \"PAGE_FETCH_EXIT_CODE=$page_rc\"\nif [ \"$page_rc\" -eq 0 ]; then grep -Eio '<title>[^<]*</title>|(src|href)=[\"'\"'][^\"'\"']+\\.(js|css|webmanifest)[^\"'\"']*[\"'\"']' \"$HOME/.cache/netlify-live-index.html\" | head -30; fi\necho '=== STATIC ASSET HEADERS ==='\nfor p in app.js portal-cloud.js cloud-auth-ui.js styles.css manifest.webmanifest _headers; do printf '%s ' \"$p\"; curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' --max-time 20 \"$SITE/$p\"; done\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:20:58.364988+00:00"
-}
+{"version":1,"id":"20261205-verify-live-netlify-site-779","sequence":779,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +x\nset +e\nSITE='https://customer-renovation-portal.netlify.app'\necho '=== SITE HEADERS ==='\ncurl -sSIL --max-time 25 \"$SITE\" 2>&1 | head -40\nhead_rc=${PIPESTATUS[0]}\necho \"HEAD_REQUEST_EXIT_CODE=$head_rc\"\necho '=== PAGE TITLE AND APP REFERENCES ==='\ncurl -fsSL --max-time 25 \"$SITE\" -o \"$HOME/.cache/netlify-live-index.html\"\npage_rc=$?\necho \"PAGE_FETCH_EXIT_CODE=$page_rc\"\nif [ \"$page_rc\" -eq 0 ]; then grep -Eio '<title>[^<]*</title>|(src|href)=[\"'\"'][^\"'\"']+\\.(js|css|webmanifest)[^\"'\"']*[\"'\"']' \"$HOME/.cache/netlify-live-index.html\" | head -30; fi\necho '=== STATIC ASSET HEADERS ==='\nfor p in app.js portal-cloud.js cloud-auth-ui.js styles.css manifest.webmanifest _headers; do printf '%s ' \"$p\"; curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' --max-time 20 \"$SITE/$p\"; done\necho '=== END ==='\nexit 0"}
