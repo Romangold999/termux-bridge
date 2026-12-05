@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-install-supabase-cli-binary-662",
   "sequence": 662,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -euo pipefail\necho \"=== Host architecture ===\"\nuname -m\necho \"=== Ubuntu architecture ===\"\nproot-distro login ubuntu -- bash -lc 'set -euo pipefail\necho \"ARCH=$(dpkg --print-architecture) MACHINE=$(uname -m)\"\ntest \"$(dpkg --print-architecture)\" = arm64\nBIN=\"$HOME/.local/bin\"\nmkdir -p \"$BIN\"\nTMP=\"$(mktemp -d)\"\ntrap '''rm -rf \"$TMP\"''' EXIT\nURL=\"https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_arm64.tar.gz\"\nSHA=\"d2f9dff3c7f26f90f886df4ea5d9c3db49a9695a4df9a43c3582542c8c5187b8\"\ncurl -fL --retry 3 --connect-timeout 20 \"$URL\" -o \"$TMP/supabase.tar.gz\"\necho \"$SHA  $TMP/supabase.tar.gz\" | sha256sum -c -\nmkdir \"$TMP/unpack\"\ntar -xzf \"$TMP/supabase.tar.gz\" -C \"$TMP/unpack\"\ntest -f \"$TMP/unpack/supabase\"\nif [ -e \"$BIN/supabase\" ]; then cp -a \"$BIN/supabase\" \"$BIN/supabase.backup.$(date +%Y%m%d%H%M%S)\"; fi\ninstall -m 0755 \"$TMP/unpack/supabase\" \"$BIN/supabase\"\necho \"=== Installed binary ===\"\nfile \"$BIN/supabase\"\n\"$BIN/supabase\" --version\necho \"SUPABASE_CLI_BINARY_INSTALL_OK\"\n'"
+  "command": "set -euo pipefail\necho \"=== Host architecture ===\"\nuname -m\necho \"=== Ubuntu architecture ===\"\nproot-distro login ubuntu -- bash -lc 'set -euo pipefail\necho \"ARCH=$(dpkg --print-architecture) MACHINE=$(uname -m)\"\ntest \"$(dpkg --print-architecture)\" = arm64\nBIN=\"$HOME/.local/bin\"\nmkdir -p \"$BIN\"\nTMP=\"$(mktemp -d)\"\ntrap '''rm -rf \"$TMP\"''' EXIT\nURL=\"https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_arm64.tar.gz\"\nSHA=\"d2f9dff3c7f26f90f886df4ea5d9c3db49a9695a4df9a43c3582542c8c5187b8\"\ncurl -fL --retry 3 --connect-timeout 20 \"$URL\" -o \"$TMP/supabase.tar.gz\"\necho \"$SHA  $TMP/supabase.tar.gz\" | sha256sum -c -\nmkdir \"$TMP/unpack\"\ntar -xzf \"$TMP/supabase.tar.gz\" -C \"$TMP/unpack\"\ntest -f \"$TMP/unpack/supabase\"\nif [ -e \"$BIN/supabase\" ]; then cp -a \"$BIN/supabase\" \"$BIN/supabase.backup.$(date +%Y%m%d%H%M%S)\"; fi\ninstall -m 0755 \"$TMP/unpack/supabase\" \"$BIN/supabase\"\necho \"=== Installed binary ===\"\nfile \"$BIN/supabase\"\n\"$BIN/supabase\" --version\necho \"SUPABASE_CLI_BINARY_INSTALL_OK\"\n'",
+  "completed_at": "2026-12-05T00:20:07.351380+00:00"
 }
