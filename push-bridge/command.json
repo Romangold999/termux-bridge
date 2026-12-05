@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-file-chooser-inspect-856",
   "sequence": 856,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Native chooser source ==='\nsed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== Worktree ==='\ngit status --short\necho '=== APK package currently in Download ==='\nls -lh /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Native chooser source ==='\nsed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== Worktree ==='\ngit status --short\necho '=== APK package currently in Download ==='\nls -lh /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n",
+  "completed_at": "2026-12-05T21:45:02.898365+00:00"
 }
