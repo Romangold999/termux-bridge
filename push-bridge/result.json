@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-apply-anon-grants-hardening-699",
-  "sequence": 699,
-  "status": "failed",
-  "started_at": "2026-12-05T11:21:46.176692+00:00",
-  "finished_at": "2026-12-05T11:21:47.969808+00:00",
-  "exit_code": 127,
-  "stdout": "=== SYNC APPROVED MIGRATION ===\nAlready up to date.\n=== PRE-APPLY MIGRATION STATE ===\n",
-  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\nbash: line 7: /data/data/com.termux/files/home/.local/bin/supabase: No such file or directory\n",
+  "id": "20261205-check-ubuntu-supabase-cli-700",
+  "sequence": 700,
+  "status": "completed",
+  "started_at": "2026-12-05T11:22:29.768481+00:00",
+  "finished_at": "2026-12-05T11:22:36.528421+00:00",
+  "exit_code": 0,
+  "stdout": "=== TERMUX PROOT COMMAND ===\n/data/data/com.termux/files/usr/bin/proot-distro\n=== UBUNTU CLI ===\n/root\n-rw-------+ 1 root root        44 Dec  5 01:55 /root/.config/supabase-management/access-token\n-rwxr-xr-x+ 1 root root 141806584 Dec  5 01:20 /root/.local/bin/supabase\n3.5.0\n===HOME===\ndrwx------+ 9 root root 3452 Dec  5 12:18 /data/data/com.termux/files/home/customer-renovation-portal\n",
+  "stderr": "",
   "error": null
 }
