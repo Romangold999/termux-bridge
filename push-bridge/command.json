@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-api-key-shape-audit-744",
-  "sequence": 744,
-  "status": "acknowledged",
+  "id": "20261205-portal-api-key-shape-audit-745",
+  "sequence": 745,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== API KEY METADATA ONLY; VALUES REDACTED ===\"\nKEYS_JSON=\"$(\"$CLI\" projects api-keys --remote=\"$REF\" --reveal --output json 2>/dev/null)\" || { echo \"API_KEY_LIST_FAILED\"; exit 1; }\nprintf \"%s\" \"$KEYS_JSON\" | python3 -c \"\nimport json,sys\nd=json.load(sys.stdin)\ndef clean(x):\n if isinstance(x,dict):\n  out={}\n  for k,v in x.items():\n   if any(t in k.lower() for t in (\"key\",\"secret\",\"token\",\"value\")):\n    out[k]=\"[REDACTED]\" if v is not None else None\n   else: out[k]=clean(v)\n  return out\n if isinstance(x,list): return [clean(v) for v in x]\n return x\nprint(json.dumps(clean(d),ensure_ascii=False,indent=2))\n\"\n'",
-  "completed_at": "2026-12-05T14:06:49.137078+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\nKEYS_JSON=\"$(\"$CLI\" projects api-keys --remote=\"$REF\" --reveal --output json 2>/dev/null)\" || { echo \"API_KEY_LIST_FAILED\"; exit 1; }\nexport KEYS_JSON\necho \"=== API KEY STRUCTURE WITH ALL SECRET VALUES MASKED ===\"\npython3 - <<PY\nimport json,os\nd=json.loads(os.environ[\"KEYS_JSON\"])\ndef clean(x):\n    if isinstance(x,dict):\n        out={}\n        for k,v in x.items():\n            if any(t in k.lower() for t in (\"key\",\"secret\",\"token\",\"value\")):\n                out[k] = \"[REDACTED length=%d]\" % len(str(v)) if v is not None else None\n            else:\n                out[k] = clean(v)\n        return out\n    if isinstance(x,list):\n        return [clean(v) for v in x]\n    return x\nprint(json.dumps(clean(d),ensure_ascii=False,indent=2))\nPY\n'"
 }
