@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-create-netlify-free-site-776",
-  "sequence": 776,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== PRE-CREATE SITE LIST ==='\ntimeout 25s netlify sites:list --json 2>&1\nlist_rc=$?\necho \"PRE_LIST_EXIT_CODE=$list_rc\"\necho '=== CREATE FREE TEAM SITE ==='\ntimeout 60s netlify sites:create --name customer-renovation-portal --account-slug rom-arutyunov --json 2>&1\ncreate_rc=$?\necho \"CREATE_EXIT_CODE=$create_rc\"\necho '=== LINK STATE ==='\ncat .netlify/state.json 2>/dev/null || true\necho '=== GIT STATUS ==='\ngit status --short --branch\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:18:41.912507+00:00"
-}
+{"version":1,"id":"20261205-create-netlify-free-site-776","sequence":776,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== PRE-CREATE SITE LIST ==='\ntimeout 25s netlify sites:list --json 2>&1\nlist_rc=$?\necho \"PRE_LIST_EXIT_CODE=$list_rc\"\necho '=== CREATE FREE TEAM SITE ==='\ntimeout 60s netlify sites:create --name customer-renovation-portal --account-slug rom-arutyunov --json 2>&1\ncreate_rc=$?\necho \"CREATE_EXIT_CODE=$create_rc\"\necho '=== LINK STATE ==='\ncat .netlify/state.json 2>/dev/null || true\necho '=== GIT STATUS ==='\ngit status --short --branch\necho '=== END ==='\nexit 0"}
