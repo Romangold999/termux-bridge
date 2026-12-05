@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-backup-preflight-747",
-  "sequence": 747,
+  "id": "20261205-portal-storage-object-inventory-748",
+  "sequence": 748,
   "status": "completed",
-  "started_at": "2026-12-05T14:09:23.598824+00:00",
-  "finished_at": "2026-12-05T14:09:39.288085+00:00",
+  "started_at": "2026-12-05T14:10:18.353622+00:00",
+  "finished_at": "2026-12-05T14:10:24.033375+00:00",
   "exit_code": 0,
-  "stdout": "=== EXISTING BACKUP OBJECTS ===\n_backup-20261205/\n=== CURRENT ROOT OBJECTS ===\nportal-web/\n=== LOCAL INDEX CHECK ===\n4988 index.html\ncf1b1a85e60811abeca18b16aaa85011aca4231fd2ec7c3e5e18ebba9a206e88  index.html\n",
-  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n",
+  "stdout": "=== COMPLETE PORTAL-WEB OBJECT LIST (READ ONLY) ===\n┌────────────────────────────────────────────┬──────────┬───────────────┐\n│ name                                       │ mimetype │ cache_control │\n├────────────────────────────────────────────┼──────────┼───────────────┤\n│ _backup-20261205/index-textplain.html      │ NULL     │ NULL          │\n│ _backup-20261205/index.html                │ NULL     │ NULL          │\n│ _backup-20261205/manifest.webmanifest      │ NULL     │ NULL          │\n│ app.js                                     │ NULL     │ NULL          │\n│ assets/icon-192.png                        │ NULL     │ NULL          │\n│ assets/icon-512.png                        │ NULL     │ NULL          │\n│ assets/icon.svg                            │ NULL     │ NULL          │\n│ cloud-auth-ui.js                           │ NULL     │ NULL          │\n│ index.html                                 │ NULL     │ NULL          │\n│ manifest.webmanifest                       │ NULL     │ NULL          │\n│ portal-cloud.js                            │ NULL     │ NULL          │\n│ portal-web-deploy-725/app.js               │ NULL     │ NULL          │\n│ portal-web-deploy-725/assets/icon-192.png  │ NULL     │ NULL          │\n│ portal-web-deploy-725/assets/icon-512.png  │ NULL     │ NULL          │\n│ portal-web-deploy-725/assets/icon.svg      │ NULL     │ NULL          │\n│ portal-web-deploy-725/cloud-auth-ui.js     │ NULL     │ NULL          │\n│ portal-web-deploy-725/index.html           │ NULL     │ NULL          │\n│ portal-web-deploy-725/manifest.webmanifest │ NULL     │ NULL          │\n│ portal-web-deploy-725/portal-cloud.js      │ NULL     │ NULL          │\n│ portal-web-deploy-725/styles.css           │ NULL     │ NULL          │\n│ portal-web-deploy-725/supabase-config.js   │ NULL     │ NULL          │\n│ portal-web-deploy-725/sw.js                │ NULL     │ NULL          │\n│ styles.css                                 │ NULL     │ NULL          │\n│ supabase-config.js                         │ NULL     │ NULL          │\n│ sw.js                                      │ NULL     │ NULL          │\n└────────────────────────────────────────────┴──────────┴───────────────┘\n",
+  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n",
   "error": null
 }
