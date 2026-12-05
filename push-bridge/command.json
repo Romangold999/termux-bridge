@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-storage-move-help-746",
-  "sequence": 746,
-  "status": "acknowledged",
+  "id": "20261205-portal-backup-preflight-747",
+  "sequence": 747,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE MV HELP ===\"\n\"$CLI\" storage mv --help | sed -n \"1,180p\"\necho \"=== STORAGE LS HELP ===\"\n\"$CLI\" storage ls --help | sed -n \"1,160p\"\n'",
-  "completed_at": "2026-12-05T14:08:47.431277+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== EXISTING BACKUP OBJECTS ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" ss:///portal-web/_backup-20261205\necho \"=== CURRENT ROOT OBJECTS ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" ss:///portal-web\necho \"=== LOCAL INDEX CHECK ===\"\ncd /workspace\nwc -c index.html\nsha256sum index.html\n'"
 }
