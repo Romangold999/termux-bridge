@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-verify-netlify-auth-770",
-  "sequence": 770,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +x\nset +e\necho '=== LOGIN PROCESS ==='\npid=$(cat \"$HOME/.cache/netlify-login-769.pid\" 2>/dev/null || true)\nif [ -n \"$pid\" ] && kill -0 \"$pid\" 2>/dev/null; then echo \"LOGIN_PROCESS=RUNNING pid=$pid\"; else echo \"LOGIN_PROCESS=NOT_RUNNING pid=$pid\"; fi\necho '=== NETLIFY LOGIN LOG ==='\ntail -n 25 \"$HOME/.cache/netlify-login-769.log\" 2>/dev/null || true\necho '=== NETLIFY STATUS ==='\ntimeout 35s netlify status 2>&1\nstatus_rc=$?\necho \"STATUS_EXIT_CODE=$status_rc\"\necho '=== NETLIFY SITES ==='\ntimeout 35s netlify sites:list 2>&1\nsites_rc=$?\necho \"SITES_EXIT_CODE=$sites_rc\"\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:14:03.940327+00:00"
-}
+{"version":1,"id":"20261205-verify-netlify-auth-770","sequence":770,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +x\nset +e\necho '=== LOGIN PROCESS ==='\npid=$(cat \"$HOME/.cache/netlify-login-769.pid\" 2>/dev/null || true)\nif [ -n \"$pid\" ] && kill -0 \"$pid\" 2>/dev/null; then echo \"LOGIN_PROCESS=RUNNING pid=$pid\"; else echo \"LOGIN_PROCESS=NOT_RUNNING pid=$pid\"; fi\necho '=== NETLIFY LOGIN LOG ==='\ntail -n 25 \"$HOME/.cache/netlify-login-769.log\" 2>/dev/null || true\necho '=== NETLIFY STATUS ==='\ntimeout 35s netlify status 2>&1\nstatus_rc=$?\necho \"STATUS_EXIT_CODE=$status_rc\"\necho '=== NETLIFY SITES ==='\ntimeout 35s netlify sites:list 2>&1\nsites_rc=$?\necho \"SITES_EXIT_CODE=$sites_rc\"\necho '=== END ==='\nexit 0"}
