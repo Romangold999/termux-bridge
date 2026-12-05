@@ -1,1 +1,11 @@
-{"version":1,"id":"20261205-android-clipboard-diagnostic-671","sequence":671,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -u\necho \"TERMUX_PACKAGES:\"\npm list packages | grep -E 'com\\.termux($|\\.api)' || true\necho \"FOREGROUND_ACTIVITY:\"\ndumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | tail -3 || true\necho \"TERMUX_CLIPBOARD_BYTES:\"\ntermux-clipboard-get 2>/dev/null | wc -c\necho \"CLIPBOARD_API_COMMAND:\"\ncommand -v termux-clipboard-get || true\necho \"TERMUX_API_APP_VERSION:\"\ndumpsys package com.termux.api 2>/dev/null | grep -m1 -E 'versionName|versionCode' || true\necho \"APP_OPS:\"\ncmd appops get com.termux 2>/dev/null | grep -i clipboard || true\necho \"PUSHBRIDGE_STATUS:\"\npushbridge status 2>&1 | head -8 || true"}
+{
+  "version": 1,
+  "id": "20261205-android-clipboard-diagnostic-671",
+  "sequence": 671,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -u\necho \"TERMUX_PACKAGES:\"\npm list packages | grep -E 'com\\.termux($|\\.api)' || true\necho \"FOREGROUND_ACTIVITY:\"\ndumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | tail -3 || true\necho \"TERMUX_CLIPBOARD_BYTES:\"\ntermux-clipboard-get 2>/dev/null | wc -c\necho \"CLIPBOARD_API_COMMAND:\"\ncommand -v termux-clipboard-get || true\necho \"TERMUX_API_APP_VERSION:\"\ndumpsys package com.termux.api 2>/dev/null | grep -m1 -E 'versionName|versionCode' || true\necho \"APP_OPS:\"\ncmd appops get com.termux 2>/dev/null | grep -i clipboard || true\necho \"PUSHBRIDGE_STATUS:\"\npushbridge status 2>&1 | head -8 || true",
+  "completed_at": "2026-12-05T00:52:35.363700+00:00"
+}
