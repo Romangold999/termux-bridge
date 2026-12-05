@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-check-local-source-734",
-  "sequence": 734,
+  "id": "20261205-sync-current-main-html-735",
+  "sequence": 735,
   "status": "completed",
-  "started_at": "2026-12-05T12:21:18.975980+00:00",
-  "finished_at": "2026-12-05T12:21:19.379450+00:00",
+  "started_at": "2026-12-05T12:22:13.844229+00:00",
+  "finished_at": "2026-12-05T12:23:03.604527+00:00",
   "exit_code": 0,
-  "stdout": "=== LOCAL REPOSITORY STATE ===\n M manifest.webmanifest\nmain\n69922ee9a97413bcaf3a14e4dad840bde7403c06\n=== LOCAL FILE HISTORY ===\nd2062a8196efd3e7a83304e72147316e9b96df09 2026-12-04 Restore demo master entry and exit controls\n6a23b7c79f59e61514c6e0b472ffa743bf2c13be 2026-12-05 Initial portal source import\n=== LOCAL FILE SIZES AND HASHES ===\n4814 index.html\n 693 manifest.webmanifest\n5507 total\n236c96b556a80af5ef70dc4c8896afd1854b1823f9c3224798e8eb41beb7b36e  index.html\n3d82185e6733b915213b397b1984df6e9813f3eba869c02739471542274173d9  manifest.webmanifest\n=== REMOTE CONFIG ===\nhttps://github.com/Romangold999/customer-renovation-portal.git\n",
-  "stderr": "",
+  "stdout": "UPDATED_INDEX_BYTES 4988\n=== PRESERVE CURRENT PUBLIC FILES ===\n=== UPLOAD CURRENT MAIN SOURCE WITH MIME TYPES ===\n=== VERIFY PUBLIC OBJECTS ===\nindex.html HTTP 200 TYPE text/plain BYTES 4988\nHIDES_LEGACY_DEMO True\nmanifest.webmanifest HTTP 200 TYPE application/manifest+json BYTES 693\nSTART_URL ./index.html\n",
+  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Move /portal-web/index.html to /portal-web/_backup-20261205/index.html on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nMoving object: /portal-web/index.html => /portal-web/_backup-20261205/index.html\nSuccessfully moved\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Move /portal-web/manifest.webmanifest to /portal-web/_backup-20261205/manifest.webmanifest on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nMoving object: /portal-web/manifest.webmanifest => /portal-web/_backup-20261205/manifest.webmanifest\nSuccessfully moved\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Upload index.html to ss:///portal-web/index.html on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Upload manifest.webmanifest to ss:///portal-web/manifest.webmanifest on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n",
   "error": null
 }
