@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-storage-metadata-738",
-  "sequence": 738,
-  "status": "acknowledged",
+  "id": "20261205-portal-storage-metadata-739",
+  "sequence": 739,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== STORAGE OBJECT METADATA (READ ONLY) ===\"\n\"$CLI\" db query --remote=\"$REF\" --read-only \"select bucket_id,name,metadata,created_at,updated_at from storage.objects where bucket_id=$$portal-web$$ and name in ($$index.html$$,$$manifest.webmanifest$$) order by name;\"\necho \"=== PUBLIC HTML RESPONSE HEADERS ===\"\npython3 - <<PY\nimport urllib.request\nu=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html?metadata_audit=738\"\nr=urllib.request.urlopen(urllib.request.Request(u,method=\"GET\",headers={\"Cache-Control\":\"no-cache\"}),timeout=25)\nprint(\"HTTP\",r.status)\nfor k in [\"Content-Type\",\"X-Content-Type-Options\",\"Content-Disposition\",\"Cache-Control\",\"ETag\",\"Last-Modified\"]: print(k, r.headers.get(k))\nprint(\"BODY_PREFIX\",r.read(100))\nPY\n'",
-  "completed_at": "2026-12-05T12:52:27.165021+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== DB QUERY HELP ===\"\n\"$CLI\" db query --help | sed -n \"1,140p\"\necho \"=== STORAGE OBJECT METADATA READ ONLY ===\"\nSQL=\"select bucket_id,name,metadata,created_at,updated_at from storage.objects where bucket_id=chr(112)||chr(111)||chr(114)||chr(116)||chr(97)||chr(108)||chr(45)||chr(119)||chr(101)||chr(98) and name in (chr(105)||chr(110)||chr(100)||chr(101)||chr(120)||chr(46)||chr(104)||chr(116)||chr(109)||chr(108),chr(109)||chr(97)||chr(110)||chr(105)||chr(102)||chr(101)||chr(115)||chr(116)||chr(46)||chr(119)||chr(101)||chr(98)||chr(109)||chr(97)||chr(110)||chr(105)||chr(102)||chr(101)||chr(115)||chr(116)) order by name\"\n\"$CLI\" db query --remote=\"$REF\" --read-only \"$SQL\"\n'"
 }
