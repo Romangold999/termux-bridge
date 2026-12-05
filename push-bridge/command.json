@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-make-customer-portal-public-753",
   "sequence": 753,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
