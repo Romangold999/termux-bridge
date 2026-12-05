@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-copy-verify-renovation-apk-027-878",
-  "sequence": 878,
-  "status": "acknowledged",
+  "id": "20261206-public-run-test-879",
+  "sequence": 879,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\nAPK=\"$SRC/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\nNAME=\"Ремонт-рядом-мастер-0.2.7.apk\"\necho \"=== APK2 TOOL ===\"\ncommand -v aapt2\nfile \"$PREFIX/bin/aapt2\"\n\"$PREFIX/bin/aapt2\" dump badging \"$APK\" | grep -E \"^(package:|application-label:)\"\necho \"=== COPY TO DOWNLOADS ===\"\nCOPIED=\"\"\nfor p in \"$HOME/storage/downloads\" \"/storage/emulated/0/Download\" \"/sdcard/Download\"; do\n  if [ -d \"$p\" ] && [ -w \"$p\" ]; then\n    cp -f \"$APK\" \"$p/$NAME\"\n    test -s \"$p/$NAME\"\n    cmp -s \"$APK\" \"$p/$NAME\"\n    COPIED=\"$p/$NAME\"\n    break\n  fi\ndone\nif [ -z \"$COPIED\" ]; then\n  echo \"NO_WRITABLE_DOWNLOAD_DIRECTORY\"\n  ls -ld \"$HOME/storage\" \"$HOME/storage/downloads\" /storage/emulated/0/Download /sdcard/Download 2>&1 || true\n  exit 3\nfi\necho \"COPIED_OK: $COPIED\"\nls -lh \"$COPIED\"\nsha256sum \"$COPIED\"\n\"$PREFIX/bin/aapt2\" dump badging \"$COPIED\" | grep -E \"^(package:|application-label:)\"\necho \"APK_READY_ON_TANK2: $COPIED\"\n",
-  "completed_at": "2026-12-05T22:41:16.145690+00:00"
+  "timeout_seconds": 120,
+  "command": "set -euo pipefail\necho 'TEST 1: pushbridge status'\ndate -u\nid\npushbridge status 2>&1 | sed -E 's#https://[^[:space:]]+#https://[REDACTED]#g'\necho 'TEST1_OK'"
 }
