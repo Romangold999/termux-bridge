@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-verify-netlify-build-and-smoke-821",
-  "sequence": 821,
-  "status": "acknowledged",
+  "id": "20261205-include-customer-page-in-netlify-822",
+  "sequence": 822,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== NETLIFY BUILD SCRIPT ==='\ncat scripts/build-netlify.sh\necho '=== SMOKE TEST ==='\nnode tests/smoke.js\necho '=== ROOT FILES REFERENCED ==='\ngrep -R \"serviceWorker.register\" -n *.js\necho '=== CONFIG ==='\ncat netlify.toml\n",
-  "completed_at": "2026-12-05T18:07:00.725773+00:00"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('scripts/build-netlify.sh'); s=p.read_text()\nold='for file in index.html app.js cloud-auth-ui.js portal-cloud.js supabase-config.js styles.css sw.js manifest.webmanifest; do'\nnew='for file in index.html customer.html customer.js app.js cloud-auth-ui.js portal-cloud.js supabase-config.js styles.css sw.js manifest.webmanifest; do'\nif old not in s: raise SystemExit('Netlify file copy list not found')\ns=s.replace(old,new,1)\nneedle='test -s \"$DIST/cloud-auth-ui.js\"'\nif needle not in s: raise SystemExit('Netlify validation marker not found')\ns=s.replace(needle,needle+'\\ntest -s \"$DIST/customer.html\"\\ntest -s \"$DIST/customer.js\"',1)\np.write_text(s)\nPY\nbash scripts/build-netlify.sh\ntest -s dist/customer.html\ntest -s dist/customer.js\necho '=== DIST CUSTOMER FILES ==='\nls -lh dist/customer.html dist/customer.js\n"
 }
