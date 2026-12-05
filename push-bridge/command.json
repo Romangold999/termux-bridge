@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-deploy-netlify-production-778",
-  "sequence": 778,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== DEPLOY PRODUCTION ==='\ntimeout 140s netlify deploy --prod --dir=dist --json 2>&1\ndeploy_rc=$?\necho \"DEPLOY_EXIT_CODE=$deploy_rc\"\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:20:18.635522+00:00"
-}
+{"version":1,"id":"20261205-deploy-netlify-production-778","sequence":778,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== DEPLOY PRODUCTION ==='\ntimeout 140s netlify deploy --prod --dir=dist --json 2>&1\ndeploy_rc=$?\necho \"DEPLOY_EXIT_CODE=$deploy_rc\"\necho '=== END ==='\nexit 0"}
