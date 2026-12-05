@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-supabase-auth-project-check-664",
-  "sequence": 664,
-  "status": "acknowledged",
+  "id": "20261205-supabase-project-path-auth-check-665",
+  "sequence": 665,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\nproot-distro login ubuntu -- bash -lc 'set +e\nCLI=\"$HOME/.local/bin/supabase\"\necho \"CLI_PRESENT=$([ -x \"$CLI\" ] && echo yes || echo no)\"\n\"$CLI\" --version 2>&1\necho \"TERMUX_HOME_MOUNT=$([ -d /mnt/termux-home ] && echo yes || echo no)\"\nfor d in /mnt/termux-home/customer-renovation-portal /root/customer-renovation-portal; do\n  if [ -d \"$d\" ]; then echo \"PROJECT_DIR=$d\"; find \"$d/backend/supabase\" -maxdepth 2 -type f -printf \"%P\\\\n\" 2>/dev/null | sort | head -40; fi\ndone\nif [ -n \"${SUPABASE_ACCESS_TOKEN:-}\" ]; then echo \"ACCESS_TOKEN_ENV=present\"; else echo \"ACCESS_TOKEN_ENV=absent\"; fi\nif [ -d /mnt/termux-home/customer-renovation-portal ]; then cd /mnt/termux-home/customer-renovation-portal; elif [ -d /root/customer-renovation-portal ]; then cd /root/customer-renovation-portal; else echo \"PROJECT_NOT_FOUND\"; exit 0; fi\necho \"=== PROJECT CONFIG ===\"\nif [ -f backend/supabase/config.toml ]; then echo CONFIG_PRESENT; else echo CONFIG_MISSING; fi\necho \"=== AUTH CHECK ===\"\nOUT=\"$(mktemp)\"\n\"$CLI\" projects list --output json >\"$OUT\" 2>&1\nRC=$?\necho \"PROJECTS_LIST_EXIT=$RC\"\nsed -E \"s/(access[_-]?token|password|secret)([=: ]+)[^ ,\\\"]+/\\\\1\\\\2[REDACTED]/Ig\" \"$OUT\" | head -100\nrm -f \"$OUT\"\nexit 0\n'",
-  "completed_at": "2026-12-05T00:22:40.204980+00:00"
+  "command": "set -euo pipefail\nTERMUX_HOME=\"$HOME\"\ntest -d \"$TERMUX_HOME/customer-renovation-portal\" || { echo \"TERMUX_PROJECT_NOT_FOUND\"; exit 2; }\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set +e\nCLI=\"$HOME/.local/bin/supabase\"\necho \"CLI_PRESENT=$([ -x \"$CLI\" ] && echo yes || echo no)\"\n\"$CLI\" --version\necho \"MOUNTED_PROJECT=$([ -d /mnt/termux-home/customer-renovation-portal ] && echo yes || echo no)\"\ncd /mnt/termux-home/customer-renovation-portal || exit 3\necho \"PROJECT_PATH=$PWD\"\necho \"BACKEND_FILES:\"\nfind backend/supabase -maxdepth 2 -type f -printf \"%P\\\\n\" 2>/dev/null | sort | head -50\necho \"CONFIG_PRESENT=$([ -f backend/supabase/config.toml ] && echo yes || echo no)\"\nif [ -n \"${SUPABASE_ACCESS_TOKEN:-}\" ]; then echo \"ACCESS_TOKEN_ENV=present\"; else echo \"ACCESS_TOKEN_ENV=absent\"; fi\nOUT=\"$(mktemp)\"\n\"$CLI\" projects list --output json >\"$OUT\" 2>&1\nRC=$?\necho \"PROJECTS_LIST_EXIT=$RC\"\ncat \"$OUT\" | head -100\nrm -f \"$OUT\"\nexit 0\n'"
 }
