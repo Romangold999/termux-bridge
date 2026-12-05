@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-install-supabase-cli-retry-661",
   "sequence": 661,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -e\nTERMUX_HOME=\"$HOME\"\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set -e; cd /mnt/termux-home/customer-renovation-portal; export npm_config_cache=/tmp/supabase-npm-cache; mkdir -p \"$npm_config_cache\"; npm cache clean --force >/dev/null 2>&1 || true; echo \"NODE=$(node --version) NPM=$(npm --version) CACHE=$npm_config_cache\"; npm install --save-dev supabase@latest --prefer-online --no-audit --no-fund; npx supabase --version; echo CLI_INSTALL_OK'\ncd \"$TERMUX_HOME/customer-renovation-portal\"\necho '=== CLI verification in Termux ==='\nif [ -x node_modules/.bin/supabase ]; then echo LOCAL_CLI_PRESENT; else echo LOCAL_CLI_MISSING; fi\n"
+  "command": "set -e\nTERMUX_HOME=\"$HOME\"\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set -e; cd /mnt/termux-home/customer-renovation-portal; export npm_config_cache=/tmp/supabase-npm-cache; mkdir -p \"$npm_config_cache\"; npm cache clean --force >/dev/null 2>&1 || true; echo \"NODE=$(node --version) NPM=$(npm --version) CACHE=$npm_config_cache\"; npm install --save-dev supabase@latest --prefer-online --no-audit --no-fund; npx supabase --version; echo CLI_INSTALL_OK'\ncd \"$TERMUX_HOME/customer-renovation-portal\"\necho '=== CLI verification in Termux ==='\nif [ -x node_modules/.bin/supabase ]; then echo LOCAL_CLI_PRESENT; else echo LOCAL_CLI_MISSING; fi\n",
+  "completed_at": "2026-12-05T00:18:02.386435+00:00"
 }
