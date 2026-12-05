@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-publish-customer-link-detail-fix-main-840",
-  "sequence": 840,
+  "id": "20261205-verify-live-master-link-and-apk-841",
+  "sequence": 841,
   "status": "completed",
-  "started_at": "2026-12-05T18:25:29.421111+00:00",
-  "finished_at": "2026-12-05T18:25:32.355342+00:00",
+  "started_at": "2026-12-05T18:26:08.794913+00:00",
+  "finished_at": "2026-12-05T18:26:12.670601+00:00",
   "exit_code": 0,
-  "stdout": "branch=main\n M android/assets/app.js\n M android/assets/cloud-auth-ui.js\n M android/assets/index.html\n M android/assets/manifest.webmanifest\n M android/assets/portal-cloud.js\n M android/assets/sw.js\n M android/build.gradle\n M android/src/ru/romgold/renovationmaster/MainActivity.java\n M cloud-auth-ui.js\n M sw.js\n?? android/.gradle/\n?? android/assets/customer.html\n?? android/assets/customer.js\n[main 662e063] Add customer share link inside master project details\n 12 files changed, 131 insertions(+), 107 deletions(-)\n create mode 100644 android/assets/customer.html\n create mode 100644 android/assets/customer.js\n=== published commit ===\n662e0635df973c4c6dfeb6f9e25fbc42b638f6e7\n?? android/.gradle/\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   da118ef..662e063  main -> main\n",
+  "stdout": "=== GitHub main ===\n662e0635df973c4c6dfeb6f9e25fbc42b638f6e7\n662e063 Add customer share link inside master project details\n=== Production link UI ===\nДоступ заказчика\nСоздать ссылку заказчику\nСкопировать ссылку\n=== Production cache version ===\nconst CACHE_NAME = \"renovation-portal-static-v4\";\n=== Customer page ===\nHTTP/2 200 \naccept-ranges: bytes\nage: 2\ncache-control: public,max-age=0,must-revalidate\ncache-status: \"Netlify Edge\"; fwd=miss; fwd-status=200; stored\n=== APK on device ===\npackage: name='ru.romgold.renovationmaster' versionCode='7' versionName='0.2.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'23'\n679a118320868daedda2104cc40123ac15e044902cecab38654b650772b3c39c  /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\n=== APK contents ===\n    16314  1981-01-01 01:01   assets/cloud-auth-ui.js\n     3171  1981-01-01 01:01   assets/customer.html\n     6083  1981-01-01 01:01   assets/customer.js\n     1340  1981-01-01 01:01   assets/sw.js\n",
+  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n12-05 21:26:12.615  9462  9462 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
   "error": null
 }
