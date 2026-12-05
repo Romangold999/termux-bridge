@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-html-get-header-audit-750",
-  "sequence": 750,
-  "status": "acknowledged",
+  "id": "20261205-portal-pushbridge-auth-check-751",
+  "sequence": 751,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nPUBLIC=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\nCB=\"$(date +%s%N)\"\necho \"=== FRESH GET RESPONSE HEADERS ===\"\ncurl -sS -D - -o /dev/null -H \"Cache-Control: no-cache, no-store\" \"$PUBLIC?fresh=$CB\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|content-security-policy:|x-content-type-options:|sb-request-id:)\"\necho \"=== FRESH GET WITH DOWNLOAD PARAMETER ===\"\ncurl -sS -D - -o /dev/null \"$PUBLIC?download=1&fresh=$CB-dl\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|content-security-policy:|x-content-type-options:)\"\necho \"=== FRESH HEAD FOR COMPARISON ===\"\ncurl -sS -I \"$PUBLIC?fresh=$CB-head\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|content-security-policy:|x-content-type-options:)\"\n'",
-  "completed_at": "2026-12-05T14:12:38.081318+00:00"
+  "command": "set +x\n echo '=== PUSHBRIDGE STATUS ==='\n pushbridge status 2>&1 | sed -E 's/(token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' || true\n echo '=== TERMUX GH CLIENT ==='\n command -v gh || true\n echo '=== UBUNTU GH AUTH AND REPO ACCESS ==='\n PROJECT=\"$HOME/customer-renovation-portal\"\n proot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\n set +x\n if command -v gh >/dev/null 2>&1; then\n   echo \"gh=installed\"\n   gh auth status 2>&1 | sed -E \"s/(Token: ).*/\\1[REDACTED]/; s/(token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig\" || true\n   echo \"github_user:\"\n   gh api user --jq .login 2>&1 || true\n   echo \"target_repo_access:\"\n   gh api repos/Romangold999/customer-renovation-portal --jq \"{full_name,visibility,permissions}\" 2>&1 || true\n else\n   echo \"gh=not-installed\"\n fi\n echo \"credential_helper_configured:\"\n git config --global --get credential.helper >/dev/null 2>&1 && echo yes || echo no\n '"
 }
