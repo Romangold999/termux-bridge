@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-install-supabase-cli-binary-662",
-  "sequence": 662,
-  "status": "failed",
-  "started_at": "2026-12-05T00:20:07.273057+00:00",
-  "finished_at": "2026-12-05T00:20:07.351380+00:00",
-  "exit_code": 1,
-  "stdout": "=== Host architecture ===\naarch64\n=== Ubuntu architecture ===\n",
-  "stderr": "bash: line 5: TMP: unbound variable\n",
+  "id": "20261205-install-supabase-cli-binary-retry-663",
+  "sequence": 663,
+  "status": "completed",
+  "started_at": "2026-12-05T00:20:38.529445+00:00",
+  "finished_at": "2026-12-05T00:21:09.797382+00:00",
+  "exit_code": 0,
+  "stdout": "HOST_ARCH=aarch64\nUBUNTU_ARCH=arm64 MACHINE=aarch64\n/tmp/supabase-cli-663.bzALaf/supabase.tar.gz: OK\n=== Binary verification ===\n/root/.local/bin/supabase: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, BuildID[sha1]=575f3e2cbf93171450778aa621b817e388d140aa, not stripped\n3.5.0\nSUPABASE_CLI_BINARY_INSTALL_OK\n",
+  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:02              0\n  3 61.37M   3  2.07M   0      0 600.5k      0   01:44   00:03   01:41  0.98M\n 16 61.37M  16 10.15M   0      0  2.21M      0   00:27   00:04   00:23  3.23M\n 27 61.37M  27 16.85M   0      0  3.01M      0   00:20   00:05   00:15  4.06M\n 36 61.37M  36 22.10M   0      0  3.35M      0   00:18   00:06   00:12  4.28M\n 54 61.37M  54 33.32M   0      0  4.35M      0   00:14   00:07   00:07  6.50M\n 66 61.37M  66 41.01M   0      0  4.73M      0   00:12   00:08   00:04  7.60M\n 77 61.37M  77 47.65M   0      0  4.93M      0   00:12   00:09   00:03  7.36M\n 99 61.37M  99 61.02M   0      0  5.71M      0   00:10   00:10          8.67M\n100 61.37M 100 61.37M   0      0  5.73M      0   00:10   00:10          8.67M\n100 61.37M 100 61.37M   0      0  5.73M      0   00:10   00:10          8.67M\n100 61.37M 100 61.37M   0      0  5.73M      0   00:10   00:10          8.67M\n",
   "error": null
 }
