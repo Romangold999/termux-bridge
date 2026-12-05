@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-check-ubuntu-proot-token-715",
   "sequence": 715,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "proot-distro login ubuntu -- bash -lc 'test -s /root/.config/supabase-management/access-token && echo UBUNTU_TOKEN_FILE_PRESENT; test -f /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/migrations/005_revoke_anon_default_function_execute.sql && echo MIGRATION_FILE_PRESENT; /root/.local/bin/supabase --version'"
+  "command": "proot-distro login ubuntu -- bash -lc 'test -s /root/.config/supabase-management/access-token && echo UBUNTU_TOKEN_FILE_PRESENT; test -f /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/migrations/005_revoke_anon_default_function_execute.sql && echo MIGRATION_FILE_PRESENT; /root/.local/bin/supabase --version'",
+  "completed_at": "2026-12-05T11:35:57.372049+00:00"
 }
