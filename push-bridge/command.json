@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-separate-customer-link-flow-813",
   "sequence": 813,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
