@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-diagnose-patch-anchor-835",
   "sequence": 835,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
