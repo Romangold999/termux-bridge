@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-first-push-682",
-  "sequence": 682,
-  "status": "completed",
-  "started_at": "2026-12-05T01:17:47.996433+00:00",
-  "finished_at": "2026-12-05T01:17:52.936917+00:00",
-  "exit_code": 0,
-  "stdout": "=== SAFETY IGNORE RULES ===\n=== INITIALIZE SOURCE REPOSITORY ===\nInitialized empty Git repository in /data/data/com.termux/files/home/customer-renovation-portal/.git/\n=== STAGE SOURCE FILES ===\nTRACKED_FILES=33\nSTAGED_SIZE= 33 files changed, 1374 insertions(+)\n=== COMMIT ===\n[main (root-commit) 6a23b7c] Initial portal source import\n 33 files changed, 1374 insertions(+)\n create mode 100644 .gitignore\n create mode 100644 README.md\n create mode 100644 android/AndroidManifest.xml\n create mode 100644 android/README.md\n create mode 100644 android/assets/app.js\n create mode 100644 android/assets/assets/icon-192.png\n create mode 100644 android/assets/assets/icon-512.png\n create mode 100644 android/assets/assets/icon.svg\n create mode 100644 android/assets/index.html\n create mode 100644 android/assets/manifest.webmanifest\n create mode 100644 android/assets/styles.css\n create mode 100644 android/assets/supabase-config.js\n create mode 100644 android/assets/sw.js\n create mode 100644 android/res/drawable/app_icon.png\n create mode 100644 android/res/values/styles.xml\n create mode 100644 android/src/ru/romgold/renovationmaster/MainActivity.java\n create mode 100644 app.js\n create mode 100644 assets/icon-192.png\n create mode 100644 assets/icon-512.png\n create mode 100644 assets/icon.svg\n create mode 100644 backend/.env.example\n create mode 100644 backend/README.md\n create mode 100644 backend/supabase/002_access_codes.sql\n create mode 100644 backend/supabase/config.toml\n create mode 100644 backend/supabase/functions/create-project-invitation/index.ts\n create mode 100644 backend/supabase/migrations/002_access_codes.sql\n create mode 100644 backend/supabase/schema.sql\n create mode 100644 index.html\n create mode 100644 manifest.webmanifest\n create mode 100644 styles.css\n create mode 100644 supabase-config.js\n create mode 100644 sw.js\n create mode 100644 tests/smoke.js\n=== PUSH TO PRIVATE REPOSITORY ===\nbranch 'main' set up to track 'origin/main'.\n=== VERIFY REMOTE MAIN ===\n6a23b7c79f59e61514c6e0b472ffa743bf2c13be\trefs/heads/main\nLOCAL_HEAD=6a23b7c\nWORKTREE=## main...origin/main\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n * [new branch]      main -> main\n",
+  "id": "20261205-portal-supabase-live-683",
+  "sequence": 683,
+  "status": "failed",
+  "started_at": "2026-12-05T01:20:32.034471+00:00",
+  "finished_at": "2026-12-05T01:20:32.073076+00:00",
+  "exit_code": 2,
+  "stdout": "SUPABASE_TOKEN_FILE_MISSING\n",
+  "stderr": "",
   "error": null
 }
