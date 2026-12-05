@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-locate-netlify-deploy-source-773",
-  "sequence": 773,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 150,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\necho '=== ALL LOCAL REPO BRANCHES ==='\ngit branch -avv\necho '=== FETCH REMOTE MAIN (NO WORKTREE CHANGES) ==='\ngit fetch origin main 2>&1\nfetch_rc=$?\necho \"FETCH_EXIT_CODE=$fetch_rc\"\necho '=== REMOTE MAIN CONFIG ==='\ngit show origin/main:netlify.toml 2>&1\necho '=== REMOTE MAIN BUILD SCRIPT ==='\ngit show origin/main:scripts/build-netlify.sh 2>&1 | head -100\necho '=== REMOTE MAIN TOP LEVEL ==='\ngit ls-tree --name-only origin/main | head -80\necho '=== NETLIFY FILES IN HOME ==='\nfind \"$HOME\" -maxdepth 6 \\( -name netlify.toml -o -name build-netlify.sh \\) -print 2>/dev/null | head -50\necho '=== LOCAL MODIFIED FILE DIFF SUMMARY ==='\ngit diff --stat\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:16:14.866814+00:00"
-}
+{"version":1,"id":"20261205-locate-netlify-deploy-source-773","sequence":773,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":150,"command":"set +x\nset +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\necho '=== ALL LOCAL REPO BRANCHES ==='\ngit branch -avv\necho '=== FETCH REMOTE MAIN (NO WORKTREE CHANGES) ==='\ngit fetch origin main 2>&1\nfetch_rc=$?\necho \"FETCH_EXIT_CODE=$fetch_rc\"\necho '=== REMOTE MAIN CONFIG ==='\ngit show origin/main:netlify.toml 2>&1\necho '=== REMOTE MAIN BUILD SCRIPT ==='\ngit show origin/main:scripts/build-netlify.sh 2>&1 | head -100\necho '=== REMOTE MAIN TOP LEVEL ==='\ngit ls-tree --name-only origin/main | head -80\necho '=== NETLIFY FILES IN HOME ==='\nfind \"$HOME\" -maxdepth 6 \\( -name netlify.toml -o -name build-netlify.sh \\) -print 2>/dev/null | head -50\necho '=== LOCAL MODIFIED FILE DIFF SUMMARY ==='\ngit diff --stat\necho '=== END ==='\nexit 0"}
