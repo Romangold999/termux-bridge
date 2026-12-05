@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-build-and-verify-master-apk-021-839",
   "sequence": 839,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
