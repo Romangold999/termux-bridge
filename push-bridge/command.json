@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-copilot-auth-diagnostics-891",
-  "sequence": 891,
-  "status": "acknowledged",
+  "id": "20261206-github-billing-report-892",
+  "sequence": 892,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '%s\\n' '--- ENVIRONMENT ---'\necho \"HOME=$HOME\"\necho \"PREFIX=${PREFIX:-unset}\"\nfor n in COPILOT_HOME COPILOT_GITHUB_TOKEN GH_TOKEN GITHUB_TOKEN; do if printenv \"$n\" >/dev/null 2>&1 && [ -n \"$(printenv \"$n\")\" ]; then echo \"$n=SET (value hidden)\"; else echo \"$n=UNSET\"; fi; done\nprintf '%s\\n' '--- COPILOT COMMANDS ---'\nfor x in copilot gh; do if command -v \"$x\" >/dev/null 2>&1; then echo \"$x=$(command -v \"$x\")\"; \"$x\" --version 2>&1 | head -3; else echo \"$x=NOT_INSTALLED\"; fi; done\nprintf '%s\\n' '--- GH COPILOT EXTENSION ---'\ngh extension list 2>&1 | grep -i copilot || echo 'No gh copilot extension listed'\nprintf '%s\\n' '--- COPILOT CONFIG PATHS ---'\nfor d in \"$HOME/.copilot\" \"${COPILOT_HOME:-$HOME/.copilot}\"; do echo \"DIR=$d\"; if [ -d \"$d\" ]; then ls -ld \"$d\"; for f in \"$d/config.json\" \"$d/settings.json\"; do if [ -f \"$f\" ]; then stat -c '%n | size=%s | mtime=%y | mode=%a' \"$f\" 2>/dev/null; if [ \"$(basename \"$f\")\" = config.json ]; then echo 'config.json top-level keys:'; python -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); print(\", \".join(sorted(d.keys())) if isinstance(d,dict) else type(d).__name__); print(\"auth-related keys:\", \", \".join(k for k in d if any(s in k.lower() for s in (\"auth\",\"token\",\"account\",\"oauth\"))) if isinstance(d,dict) else \"n/a\")' \"$f\" 2>/dev/null; fi; else echo \"MISSING: $f\"; fi; done; else echo MISSING; fi; done\nprintf '%s\\n' '--- HOME WRITABILITY / STORAGE ---'\ntest -w \"$HOME\" && echo HOME_WRITABLE=yes || echo HOME_WRITABLE=no\ndf -h \"$HOME\" 2>/dev/null | tail -1\nprintf '%s\\n' '--- GH AUTH STATUS ---'\ngh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- PACKAGE SOURCE ---'\nif command -v npm >/dev/null 2>&1; then npm list -g --depth=0 2>/dev/null | grep -i copilot || true; fi\n",
-  "completed_at": "2026-12-05T23:49:29.882932+00:00"
+  "command": "set +e\nLOGIN=\"$(gh api user --jq .login 2>/dev/null)\"\necho \"ACCOUNT=$LOGIN\"\necho '--- DECEMBER USAGE SUMMARY ---'\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\" 2>&1\necho\necho '--- DECEMBER DETAILED USAGE ---'\ngh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" 2>&1\necho\necho '--- USER BUDGETS ENDPOINT CHECK ---'\ngh api \"/users/$LOGIN/settings/billing/budgets\" 2>&1\necho\necho '--- CURRENT AUTH STATUS ---'\ngh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\n"
 }
