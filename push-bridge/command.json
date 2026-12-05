@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-termux-gh-auth-check-752",
-  "sequence": 752,
-  "status": "acknowledged",
+  "id": "20261205-make-customer-portal-public-753",
+  "sequence": 753,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\necho '=== TERMUX GITHUB CLI AUTH ==='\nif command -v gh >/dev/null 2>&1; then gh auth status 2>&1 | sed -E 's/(Token: ).*/\\1[REDACTED]/; s/(token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' || true; echo 'TERMUX_GH_USER:'; gh api user --jq .login 2>&1 || true; else echo 'gh=not-installed'; fi\necho '=== AUTH MATERIAL PRESENCE ONLY ==='\nfor f in \"$HOME/.config/gh/hosts.yml\" \"$HOME/.git-credentials\" \"$HOME/.config/git/credentials\"; do if [ -s \"$f\" ]; then echo \"present: $f\"; else echo \"absent-or-empty: $f\"; fi; done\nprintf 'GH-related environment variable names: '\nenv | cut -d= -f1 | grep -E '^(GH_TOKEN|GITHUB_TOKEN|GH_ENTERPRISE_TOKEN)$' | tr '\\n' ' '; echo\n",
-  "completed_at": "2026-12-05T14:40:00.421923+00:00"
+  "command": "set +x\necho '=== CHANGE REPOSITORY VISIBILITY VIA TERMUX GH AUTH ==='\nif ! gh auth status >/dev/null 2>&1; then echo 'ERROR: GitHub CLI is not authenticated in Termux'; exit 20; fi\nBEFORE=$(gh api repos/Romangold999/customer-renovation-portal --jq .visibility 2>&1) || { echo \"$BEFORE\"; exit 21; }\necho \"visibility_before=$BEFORE\"\nif [ \"$BEFORE\" = \"public\" ]; then echo 'Already public; no change needed.'; else\n  RESPONSE=$(gh api -X PATCH repos/Romangold999/customer-renovation-portal -f visibility=public --jq '{full_name,visibility}' 2>&1) || { echo \"$RESPONSE\"; exit 22; }\n  echo \"PATCH_RESPONSE=$RESPONSE\"\nfi\necho '=== VERIFY FROM GITHUB API ==='\ngh api repos/Romangold999/customer-renovation-portal --jq '{full_name,visibility,default_branch,archived}' || exit 23\n"
 }
