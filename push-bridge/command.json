@@ -2,9 +2,5 @@
   "version": 1,
   "id": "20261205-portal-supabase-effective-grants-695",
   "sequence": 695,
-  "status": "completed",
-  "operation": "shell",
-  "timeout_seconds": 180,
-  "command": "set -eu\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -eu\nCLI=/root/.local/bin/supabase\nF=/root/.config/supabase-management/access-token\nROOT=/mnt/termux-home/customer-renovation-portal/backend\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$F\")\"\necho \"=== EFFECTIVE TABLE PRIVILEGES ===\"\n$CLI db query --remote=stfeuknazjvanhbhbopp --read-only --workdir=\"$ROOT\" \"select c.relname as table_name, has_table_privilege('\\''anon'\\'', c.oid, '\\''select'\\'') as anon_select, has_table_privilege('\\''authenticated'\\'', c.oid, '\\''select'\\'') as auth_select, has_table_privilege('\\''authenticated'\\'', c.oid, '\\''insert'\\'') as auth_insert, has_table_privilege('\\''authenticated'\\'', c.oid, '\\''update'\\'') as auth_update, has_table_privilege('\\''authenticated'\\'', c.oid, '\\''delete'\\'') as auth_delete, c.relacl from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='\\''public'\\'' and c.relkind='\\''r'\\'' order by c.relname;\"\necho \"=== SCHEMA USAGE ===\"\n$CLI db query --remote=stfeuknazjvanhbhbopp --read-only --workdir=\"$ROOT\" \"select has_schema_privilege('\\''anon'\\'', '\\''public'\\'', '\\''usage'\\'') as anon_usage, has_schema_privilege('\\''authenticated'\\'', '\\''public'\\'', '\\''usage'\\'') as auth_usage;\"\nunset SUPABASE_ACCESS_TOKEN\n'\n",
-  "completed_at": "2026-12-05T11:14:36.233894+00:00"
+  "status": "acknowledged"
 }
