@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-renovation-supabase-cli-check-657",
-  "sequence": 657,
-  "status": "acknowledged",
+  "id": "20261205-renovation-supabase-review-658",
+  "sequence": 658,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd ~/customer-renovation-portal || exit 20\necho '=== PROJECT ==='; pwd; git status --short 2>/dev/null | head -40\necho '=== SUPABASE CLI ==='; command -v supabase || true; supabase --version 2>/dev/null || true\necho '=== AUTH STATE (NO SECRETS) ==='; if [ -s \"$HOME/.supabase/access-token\" ]; then echo 'CLI_ACCESS_TOKEN_FILE=present'; else echo 'CLI_ACCESS_TOKEN_FILE=absent'; fi\nif command -v supabase >/dev/null 2>&1; then supabase projects list 2>&1 | sed -E 's/(sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]{30,})/[REDACTED]/g' | head -80; fi\necho '=== LOCAL CONFIG FILES ==='; for f in supabase/config.toml backend/supabase/config.toml supabase-config.js android/assets/supabase-config.js .env .env.local backend/.env; do if [ -f \"$f\" ]; then echo \"PRESENT $f\"; else echo \"ABSENT $f\"; fi; done\necho '=== ENV VARIABLE NAMES ONLY ==='; env | cut -d= -f1 | grep -Ei 'SUPABASE|DATABASE|POSTGRES|VITE' | sort -u || true\necho '=== PROJECT FILES ==='; find backend/supabase -maxdepth 2 -type f -printf '%p\\n' 2>/dev/null | sort | head -80\n",
-  "completed_at": "2026-12-05T00:14:06.384555+00:00"
+  "command": "set +e\ncd ~/customer-renovation-portal || exit 20\necho '=== SUPABASE ENDPOINT CHECK ==='\nURL=$(sed -n \"s/.*url: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nKEY=$(sed -n \"s/.*publishableKey: *'\\\\([^']*\\\\)'.*/\\\\1/p\" supabase-config.js | head -1)\nif [ -n \"$URL\" ] && [ -n \"$KEY\" ]; then echo \"PROJECT_URL=$URL\"; curl -sS --max-time 15 -o /dev/null -w 'AUTH_SETTINGS_HTTP=%{http_code}\\n' -H \"apikey: $KEY\" \"$URL/auth/v1/settings\"; else echo 'CONFIG_PARSE_FAILED'; fi\nunset KEY\n echo '=== SCHEMA REVIEW INPUT ==='\nsed -n '1,260p' backend/supabase/schema.sql 2>&1\n echo '=== ACCESS CODE MIGRATION ==='\nsed -n '1,240p' backend/supabase/002_access_codes.sql 2>&1\n echo '=== SUPABASE CONFIG ==='\nsed -n '1,160p' backend/supabase/config.toml 2>&1\n"
 }
