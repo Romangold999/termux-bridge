@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-install-supabase-cli-660",
   "sequence": 660,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -e\nTERMUX_HOME=\"$HOME\"\necho \"TERMUX_HOME=$TERMUX_HOME\"\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set -e; cd /mnt/termux-home/customer-renovation-portal; echo \"PROJECT=$(pwd)\"; echo \"NODE=$(node --version) NPM=$(npm --version)\"; npm install --save-dev supabase@latest; npx supabase --version; echo \"CLI_INSTALL_OK\"'\ncd \"$TERMUX_HOME/customer-renovation-portal\"\necho '=== package artifacts ==='\nls -l package.json package-lock.json node_modules/.bin/supabase 2>/dev/null || true\n"
+  "command": "set -e\nTERMUX_HOME=\"$HOME\"\necho \"TERMUX_HOME=$TERMUX_HOME\"\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set -e; cd /mnt/termux-home/customer-renovation-portal; echo \"PROJECT=$(pwd)\"; echo \"NODE=$(node --version) NPM=$(npm --version)\"; npm install --save-dev supabase@latest; npx supabase --version; echo \"CLI_INSTALL_OK\"'\ncd \"$TERMUX_HOME/customer-renovation-portal\"\necho '=== package artifacts ==='\nls -l package.json package-lock.json node_modules/.bin/supabase 2>/dev/null || true\n",
+  "completed_at": "2026-12-05T00:16:40.901171+00:00"
 }
