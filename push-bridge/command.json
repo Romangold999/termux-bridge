@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-check-apk-webview-source-and-production-830",
   "sequence": 830,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== android sources ==='\nfind android -maxdepth 7 -type f | grep -v '/.gradle/' | sort\necho '=== WebView URL/source configuration ==='\ngrep -RniE 'loadUrl|WebView|customer-renovation|assets/index|file:///android_asset|https://' android --exclude-dir=.gradle --exclude='*.class' | head -180 || true\necho '=== bundled master UI markers ==='\npython - <<'PY'\nfrom pathlib import Path\nfor p in [Path('cloud-auth-ui.js'),Path('android/assets/cloud-auth-ui.js'),Path('android/assets/index.html'),Path('android/assets/sw.js')]:\n s=p.read_text(errors='replace')\n print('\\n',p,'bytes',len(s))\n for n in ['Создать ссылку заказчику','Скопировать ссылку','customer.html?join','renovation-portal-static-v3','customer.html','customer.js']:\n  print(n, n in s)\nPY\necho '=== apk manifest/build config ==='\ncat android/build.gradle\necho '=== current apk metadata ==='\n$PREFIX/bin/aapt dump badging /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk | head -8\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== android sources ==='\nfind android -maxdepth 7 -type f | grep -v '/.gradle/' | sort\necho '=== WebView URL/source configuration ==='\ngrep -RniE 'loadUrl|WebView|customer-renovation|assets/index|file:///android_asset|https://' android --exclude-dir=.gradle --exclude='*.class' | head -180 || true\necho '=== bundled master UI markers ==='\npython - <<'PY'\nfrom pathlib import Path\nfor p in [Path('cloud-auth-ui.js'),Path('android/assets/cloud-auth-ui.js'),Path('android/assets/index.html'),Path('android/assets/sw.js')]:\n s=p.read_text(errors='replace')\n print('\\n',p,'bytes',len(s))\n for n in ['Создать ссылку заказчику','Скопировать ссылку','customer.html?join','renovation-portal-static-v3','customer.html','customer.js']:\n  print(n, n in s)\nPY\necho '=== apk manifest/build config ==='\ncat android/build.gradle\necho '=== current apk metadata ==='\n$PREFIX/bin/aapt dump badging /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk | head -8\n",
+  "completed_at": "2026-12-05T18:15:47.890740+00:00"
 }
