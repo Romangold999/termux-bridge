@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-netlify-site-before-unlink-872",
   "sequence": 872,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\nSITE='3b844cf4-91a2-4fb2-90ff-1f77724a3c27'\necho '=== Netlify site link status ==='\nnetlify api getSite --data \"{\\\"site_id\\\":\\\"$SITE\\\"}\" | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d);process.stdin.on(\"end\",()=>{const d=JSON.parse(s);console.log(JSON.stringify({id:d.id,name:d.name,url:d.url,state:d.state,repo:d.repo,build_settings:{repo_url:d.build_settings?.repo_url,repo_branch:d.build_settings?.repo_branch,cmd:d.build_settings?.cmd,publish:d.build_settings?.dir}},null,2))})'\n"
+  "command": "set -euo pipefail\nSITE='3b844cf4-91a2-4fb2-90ff-1f77724a3c27'\necho '=== Netlify site link status ==='\nnetlify api getSite --data \"{\\\"site_id\\\":\\\"$SITE\\\"}\" | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d);process.stdin.on(\"end\",()=>{const d=JSON.parse(s);console.log(JSON.stringify({id:d.id,name:d.name,url:d.url,state:d.state,repo:d.repo,build_settings:{repo_url:d.build_settings?.repo_url,repo_branch:d.build_settings?.repo_branch,cmd:d.build_settings?.cmd,publish:d.build_settings?.dir}},null,2))})'\n",
+  "completed_at": "2026-12-05T22:29:20.990560+00:00"
 }
