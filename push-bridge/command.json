@@ -1,1 +1,11 @@
-{"version":1,"id":"20261206-github-cli-user-scope-884","sequence":884,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +e\nprintf '%s\\n' 'Refreshing existing GitHub CLI authorization with the approved user scope.'\ngh auth refresh --hostname github.com --scopes user\nRC=$?\necho \"GH_AUTH_REFRESH_EXIT=$RC\"\nprintf '%s\\n' '--- resulting auth status (token redacted) ---'\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nexit $RC"}
+{
+  "version": 1,
+  "id": "20261206-github-cli-user-scope-884",
+  "sequence": 884,
+  "status": "timeout",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set +e\nprintf '%s\\n' 'Refreshing existing GitHub CLI authorization with the approved user scope.'\ngh auth refresh --hostname github.com --scopes user\nRC=$?\necho \"GH_AUTH_REFRESH_EXIT=$RC\"\nprintf '%s\\n' '--- resulting auth status (token redacted) ---'\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nexit $RC",
+  "completed_at": "2026-12-05T23:36:18.704847+00:00"
+}
