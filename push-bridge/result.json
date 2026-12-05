@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-customer-version-inspect-853",
-  "sequence": 853,
-  "status": "completed",
-  "started_at": "2026-12-05T19:00:52.671106+00:00",
-  "finished_at": "2026-12-05T19:00:52.782385+00:00",
-  "exit_code": 0,
-  "stdout": "=== Gradle version declarations ===\nandroid/build.gradle:13:        versionCode 8\nandroid/build.gradle:14:        versionName '0.2.2'\n=== Git status and local SDK asset ===\n M android/assets/customer.html\n M android/assets/customer.js\n M android/assets/index.html\n M android/assets/sw.js\n M customer.html\n M customer.js\n M index.html\n M scripts/build-netlify.sh\n M sw.js\n?? .backup-20261205-before-link-delete/\n?? android/.gradle/\n?? android/assets/supabase.js\n?? assets/supabase.js\n-rw-------. 1 u0_a564 u0_a564 218K Dec  5 22:00 android/assets/supabase.js\n-rw-------. 1 u0_a564 u0_a564 218K Dec  5 22:00 assets/supabase.js\n",
-  "stderr": "",
+  "id": "20261205-customer-bootstrap-release-854",
+  "sequence": 854,
+  "status": "failed",
+  "started_at": "2026-12-05T19:01:30.346076+00:00",
+  "finished_at": "2026-12-05T19:01:51.366166+00:00",
+  "exit_code": 128,
+  "stdout": "=== Validate customer startup fix ===\ncustomer.html:27:window.__customerBootTimer=setTimeout(function(){\ncustomer.html:39:<script defer src=\"assets/supabase.js?v=20261205-1\"></script>\nindex.html:10:<script defer src=\"supabase-config.js?v=20261205-1\"></script><script defer src=\"assets/supabase.js?v=20261205-1\"></script><script defer src=\"portal-cloud.js?v=20261205-1\"></script><script defer src=\"cloud-auth-ui.js?v=20261205-1\"></script><script defer src=\"app.js?v=20261205-1\"></script></body></html>\nsw.js:1:const CACHE_NAME = \"renovation-portal-static-v6\";\nsw.js:13:  \"./assets/supabase.js\",\n=== Build production dist ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\nassets/supabase.js\ncloud-auth-ui.js\ncustomer.html\ncustomer.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== Commit and push source ===\n[main 38f86ea] Fix customer portal bootstrap and bundle Supabase SDK locally\n 12 files changed, 79 insertions(+), 12 deletions(-)\n create mode 100644 android/assets/supabase.js\n create mode 100644 assets/supabase.js\n",
+  "stderr": "fatal: unable to access 'https://github.com/Romangold999/customer-renovation-portal.git/': TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
   "error": null
 }
