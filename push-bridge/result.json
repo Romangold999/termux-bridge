@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-github-billing-cli-check-883",
-  "sequence": 883,
-  "status": "completed",
-  "started_at": "2026-12-05T23:32:42.522838+00:00",
-  "finished_at": "2026-12-05T23:32:46.189034+00:00",
-  "exit_code": 0,
-  "stdout": "--- gh availability ---\n/data/data/com.termux/files/usr/bin/gh\n--- authenticated account and scopes (token values are not printed) ---\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: [REDACTED]\n  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n--- authenticated login ---\nLOGIN=Romangold999\n--- billing usage API access test ---\nBILLING_HTTP=404 GH_EXIT=0\ngh: Not Found (HTTP 404)\ngh: This API operation needs the \"user\" scope. To request it, run:  gh auth refresh -h github.com -s user\nBILLING_ACCESS_CHECK_DONE\n",
-  "stderr": "",
-  "error": null
+  "id": "20261206-github-cli-user-scope-884",
+  "sequence": 884,
+  "status": "timeout",
+  "started_at": "2026-12-05T23:34:18.660708+00:00",
+  "finished_at": "2026-12-05T23:36:18.704847+00:00",
+  "exit_code": 124,
+  "stdout": "Refreshing existing GitHub CLI authorization with the approved user scope.\n",
+  "stderr": "\n! One-time code (99C4-B8B2) copied to clipboard\nOpen this URL to continue in your web browser: https://github.com/login/device\n",
+  "error": "Timeout after 120 seconds; process group terminated"
 }
