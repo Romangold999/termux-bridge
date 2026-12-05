@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-github-cli-user-scope-verify-886",
-  "sequence": 886,
-  "status": "acknowledged",
+  "id": "20261206-github-cli-user-scope-887",
+  "sequence": 887,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 45,
-  "command": "set +e\nprintf '%s\\n' '--- GitHub CLI auth status ---'\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- authenticated account ---'\nLOGIN=$(gh api user --jq .login 2>/dev/null); RC=$?; echo \"LOGIN_EXIT=$RC\"; echo \"LOGIN=${LOGIN:-UNAVAILABLE}\"\nif [ \"$RC\" -eq 0 ] && [ -n \"$LOGIN\" ]; then\n  printf '%s\\n' '--- billing usage API test ---'\n  gh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" --include 2>&1 | sed -E 's/(Authorization: ).*/\\1[REDACTED]/I' | head -c 12000\n  echo\nfi",
-  "completed_at": "2026-12-05T23:41:26.223770+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\nprintf '%s\\n' 'Starting GitHub CLI device authorization refresh for approved user scope.'\ngh auth refresh --hostname github.com --scopes user\nRC=$?\necho \"GH_AUTH_REFRESH_EXIT=$RC\"\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nexit $RC"
 }
