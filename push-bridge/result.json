@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-webhook-delivery-and-pwa-assets-798",
-  "sequence": 798,
+  "id": "20261205-verify-pwa-icons-correctly-799",
+  "sequence": 799,
   "status": "completed",
-  "started_at": "2026-12-05T16:48:40.137337+00:00",
-  "finished_at": "2026-12-05T16:48:51.515954+00:00",
+  "started_at": "2026-12-05T16:49:33.597748+00:00",
+  "finished_at": "2026-12-05T16:49:43.240535+00:00",
   "exit_code": 0,
-  "stdout": "=== LATEST GITHUB WEBHOOK DELIVERY DETAIL ===\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/webhooks#get-a-delivery-for-a-repository-webhook\",\"status\":\"404\"}gh: Not Found (HTTP 404)\ngh: This API operation needs the \"admin:repo_hook\" scope. To request it, run:  gh auth refresh -h github.com -s admin:repo_hook\n=== PWA MANIFEST CONTENT CHECK ===\nMANIFEST_HTTP 200 NAME Ремонт рядом — кабинет заказчика SHORT_NAME Ремонт рядом DISPLAY standalone\nICON_ERROR ./assets/icon-192.png HTTP Error 404: Not Found\nICON_ERROR ./assets/icon-512.png HTTP Error 404: Not Found\nSW_HTTP 200 CACHE_SCRIPT_REFERENCES 3\n=== FINAL NETLIFY DEPLOY ID ===\n  \"deploy_id\": \"6b144013425e96510466cfb4\",\n  \"state\": \"current\",\n  \"updated_at\": \"2026-12-05T16:47:28.691Z\",\n    \"updated_at\": \"2026-12-05T16:47:15.488Z\",\n    \"repo_branch\": \"main\",\n    \"repo_path\": \"Romangold999/customer-renovation-portal\",\n    \"state\": \"ready\",\n    \"updated_at\": \"2026-12-05T16:47:31.268Z\",\n  \"account_type\": \"Free\",\n=== END ===\n",
+  "stdout": "MANIFEST_HTTP 200 NAME Ремонт рядом — кабинет заказчика DISPLAY standalone\nICON 192x192 200 image/png 1596 https://customer-renovation-portal.netlify.app/assets/icon-192.png\nICON 512x512 200 image/png 4119 https://customer-renovation-portal.netlify.app/assets/icon-512.png\nRESOURCE / 200 text/html; charset=UTF-8 4988\nRESOURCE styles.css 200 text/css; charset=UTF-8 19344\nRESOURCE app.js 200 application/javascript; charset=UTF-8 25422\nRESOURCE cloud-auth-ui.js 200 application/javascript; charset=UTF-8 15166\nRESOURCE portal-cloud.js 200 application/javascript; charset=UTF-8 10659\nRESOURCE supabase-config.js 200 application/javascript; charset=UTF-8 148\nRESOURCE sw.js 200 application/javascript; charset=UTF-8 1300\n=== END ===\n",
   "stderr": "",
   "error": null
 }
