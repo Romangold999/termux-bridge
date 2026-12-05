@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-netlify-deploy-status-tools-868",
   "sequence": 868,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
