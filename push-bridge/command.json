@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-set-html-content-type-736",
   "sequence": 736,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== PRESERVE CURRENT HTML OBJECT ===\"\n\"$CLI\" storage mv --experimental --remote=\"$REF\" --yes ss:///portal-web/index.html ss:///portal-web/_backup-20261205/index-textplain.html || exit 1\necho \"=== REUPLOAD AS TEXT/HTML ===\"\n\"$CLI\" storage cp --experimental --remote=\"$REF\" --yes --content-type text/html index.html ss:///portal-web/index.html || exit 1\necho \"=== VERIFY RESPONSE ===\"\npython3 - <<PY\nimport urllib.request\nu=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\nr=urllib.request.urlopen(u,timeout=20); b=r.read()\nprint(\"HTTP\",r.status)\nprint(\"CONTENT_TYPE\",r.headers.get(\"Content-Type\"))\nprint(\"BYTES\",len(b))\nprint(\"HTML_DOCTYPE\",b[:30])\nprint(\"LEGACY_HIDDEN\",b\"legacy-demo-only\" in b)\nPY\n'"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== PRESERVE CURRENT HTML OBJECT ===\"\n\"$CLI\" storage mv --experimental --remote=\"$REF\" --yes ss:///portal-web/index.html ss:///portal-web/_backup-20261205/index-textplain.html || exit 1\necho \"=== REUPLOAD AS TEXT/HTML ===\"\n\"$CLI\" storage cp --experimental --remote=\"$REF\" --yes --content-type text/html index.html ss:///portal-web/index.html || exit 1\necho \"=== VERIFY RESPONSE ===\"\npython3 - <<PY\nimport urllib.request\nu=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\nr=urllib.request.urlopen(u,timeout=20); b=r.read()\nprint(\"HTTP\",r.status)\nprint(\"CONTENT_TYPE\",r.headers.get(\"Content-Type\"))\nprint(\"BYTES\",len(b))\nprint(\"HTML_DOCTYPE\",b[:30])\nprint(\"LEGACY_HIDDEN\",b\"legacy-demo-only\" in b)\nPY\n'",
+  "completed_at": "2026-12-05T12:24:25.361642+00:00"
 }
