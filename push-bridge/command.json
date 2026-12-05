@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-netlify-link-help-862",
   "sequence": 862,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\ngit fetch origin main\ngit checkout -B finance-verify origin/main\necho '=== Netlify link help ==='\nnetlify link --help\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\ngit fetch origin main\ngit checkout -B finance-verify origin/main\necho '=== Netlify link help ==='\nnetlify link --help\n",
+  "completed_at": "2026-12-05T22:13:30.024245+00:00"
 }
