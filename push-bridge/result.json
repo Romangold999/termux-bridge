@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-netlify-trigger-main-867",
-  "sequence": 867,
+  "id": "20261206-netlify-deploy-status-tools-868",
+  "sequence": 868,
   "status": "completed",
-  "started_at": "2026-12-05T22:16:49.949481+00:00",
-  "finished_at": "2026-12-05T22:17:02.654417+00:00",
+  "started_at": "2026-12-05T22:17:30.888649+00:00",
+  "finished_at": "2026-12-05T22:17:38.773975+00:00",
   "exit_code": 0,
-  "stdout": "=== Trigger Netlify build from connected GitHub main ===\n{\n  \"site_id\": \"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\",\n  \"site_name\": \"customer-renovation-portal\",\n  \"deploy_id\": \"6b148d5eb39ffeabac897799\",\n  \"logs\": \"https://app.netlify.com/projects/customer-renovation-portal/deploys/6b148d5eb39ffeabac897799\"\n}=== Check live asset versions ===\n20261206-1\n20261206-1\n",
+  "stdout": "=== Netlify deploy-related commands ===\n  $ api          Run any Netlify API method\n  $ claim        Claim an anonymously deployed site and link it to your account\n  $ deploy       Deploy your project to Netlify\n  $ init         Configure continuous deployment for a new or existing project.\n                 To create a new project without continuous deployment, use\n  $ watch        Watch for project deploy to finish\n=== Netlify API help ===\nRun any Netlify API method\n\nUSAGE\n  $ netlify api [options] [apiMethod]\n\nARGUMENTS\n  apiMethod             Open API method to run\n\nOPTIONS\n  -d, --data <data>     Data to use\n  -h, --help            display help for command\n  --list                List out available API methods (default: false)\n  --debug               Print debugging information\n  --auth <token>        Netlify auth token - can be used to run this command\n                        without logging in\n\nDESCRIPTION\n  For more information on available methods check out https://open-api.netlify.com/ or run 'netlify api --list'\n\nEXAMPLES\n  $ netlify api --list\n  $ netlify api getSite --data '{ \"site_id\": \"123456\" }'\n\n=== Live versions now ===\n20261206-1\n20261206-1\n",
   "stderr": "",
   "error": null
 }
