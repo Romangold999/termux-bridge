@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-finance-portal-verify-858",
-  "sequence": 858,
-  "status": "acknowledged",
+  "id": "20261206-live-finance-deploy-check-859",
+  "sequence": 859,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 900,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\ngit status --short\ngit branch backup/pre-finance-sync-20261206 HEAD 2>/dev/null || true\ngit fetch origin main\ngit checkout -B finance-verify origin/main\necho '=== JavaScript syntax ==='\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\necho 'JS_SYNTAX_OK'\necho '=== Netlify production build ==='\nbash scripts/build-netlify.sh\ntest -s dist/index.html && test -s dist/customer.html && test -s dist/customer.js && test -s dist/cloud-auth-ui.js && test -s dist/portal-cloud.js\necho 'NETLIFY_DIST_OK'\necho '=== Android wrapper source version ==='\ngrep -nE 'versionCode|versionName' android/build.gradle\ngrep -n 'build=0.2' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== Android APK build ==='\ncd android\ngradle assembleDebug --no-daemon -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\"\nAPK=$(find build/outputs/apk -type f -name '*.apk' | head -1)\ntest -s \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-финансы.apk\"\n\"$PREFIX/bin/aapt\" dump badging \"/storage/emulated/0/Download/Ремонт-рядом-мастер-финансы.apk\" | head -2\nsha256sum \"/storage/emulated/0/Download/Ремонт-рядом-мастер-финансы.apk\"\nls -lh \"/storage/emulated/0/Download/Ремонт-рядом-мастер-финансы.apk\"\n",
-  "completed_at": "2026-12-05T22:10:26.157374+00:00"
+  "timeout_seconds": 180,
+  "command": "set -euo pipefail\nURL=\"https://customer-renovation-portal.netlify.app\"\necho '=== Production headers ==='\ncurl -sSIL --max-time 30 \"$URL/\" | head -20\necho '=== Live index version ==='\ncurl -fsSL --max-time 30 \"$URL/\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Live customer page version ==='\ncurl -fsSL --max-time 30 \"$URL/customer.html\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Fetch current live JS and syntax check ==='\nmkdir -p \"$HOME/finance-live-check\"\nfor file in cloud-auth-ui.js portal-cloud.js customer.js; do\n  curl -fsSL --max-time 30 \"$URL/$file?v=20261206-2\" -o \"$HOME/finance-live-check/$file\"\n  node --check \"$HOME/finance-live-check/$file\"\ndone\ngrep -q 'Баланс за работы' \"$HOME/finance-live-check/cloud-auth-ui.js\"\ngrep -q 'Баланс материалов' \"$HOME/finance-live-check/customer.js\"\necho 'LIVE_FINANCE_CODE_OK'\n"
 }
