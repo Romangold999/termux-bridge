@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-make-customer-portal-public-753",
-  "sequence": 753,
-  "status": "acknowledged",
+  "id": "20261205-portal-pages-preflight-754",
+  "sequence": 754,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +x\necho '=== CHANGE REPOSITORY VISIBILITY VIA TERMUX GH AUTH ==='\nif ! gh auth status >/dev/null 2>&1; then echo 'ERROR: GitHub CLI is not authenticated in Termux'; exit 20; fi\nBEFORE=$(gh api repos/Romangold999/customer-renovation-portal --jq .visibility 2>&1) || { echo \"$BEFORE\"; exit 21; }\necho \"visibility_before=$BEFORE\"\nif [ \"$BEFORE\" = \"public\" ]; then echo 'Already public; no change needed.'; else\n  RESPONSE=$(gh api -X PATCH repos/Romangold999/customer-renovation-portal -f visibility=public --jq '{full_name,visibility}' 2>&1) || { echo \"$RESPONSE\"; exit 22; }\n  echo \"PATCH_RESPONSE=$RESPONSE\"\nfi\necho '=== VERIFY FROM GITHUB API ==='\ngh api repos/Romangold999/customer-renovation-portal --jq '{full_name,visibility,default_branch,archived}' || exit 23\n",
-  "completed_at": "2026-12-05T14:40:46.876436+00:00"
+  "timeout_seconds": 180,
+  "command": "set +x\nREPO=Romangold999/customer-renovation-portal\nPROJECT=\"$HOME/customer-renovation-portal\"\necho '=== REPO AND LOCAL CHECKOUT ==='\ngh api \"repos/$REPO\" --jq '{visibility,default_branch,has_pages,homepage}' || exit 10\nif [ -d \"$PROJECT/.git\" ]; then cd \"$PROJECT\"; echo \"local_branch=$(git branch --show-current)\"; echo \"local_head=$(git rev-parse --short HEAD)\"; echo \"local_status:\"; git status --short; else echo 'local_checkout=missing'; fi\necho '=== REMOTE FILE TREE (SAFE SUMMARY) ==='\ngh api \"repos/$REPO/git/trees/main?recursive=1\" > \"$TMPDIR/portal-tree.json\" || exit 11\npython - <<'PY'\nimport json,os\np=os.environ.get('TMPDIR','/tmp')+'/portal-tree.json'\nj=json.load(open(p));\nfor x in j.get('tree',[]):\n if x['type']=='blob': print(x['path'])\nprint('TREE_TRUNCATED='+str(j.get('truncated',False)))\nPY\necho '=== EXISTING PAGES CONFIG ==='\ngh api \"repos/$REPO/pages\" --jq '{url,status,build_type,source,https_enforced}' 2>&1 || true\necho '=== WORKFLOWS ==='\ngh api \"repos/$REPO/actions/workflows\" --jq '.workflows[] | {name,path,state}' 2>&1 || true\necho '=== POSSIBLE SECRET LOCATIONS (PATHS ONLY) ==='\ngit -C \"$PROJECT\" ls-files 2>/dev/null | grep -Ei '(^|/)(\\.env|.*secret.*|.*credential.*|.*service.?role.*|.*token.*|.*key.*)$' | head -80 || true\n"
 }
