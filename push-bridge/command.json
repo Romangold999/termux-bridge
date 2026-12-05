@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-public-actions-test-893",
-  "sequence": 893,
-  "status": "acknowledged",
+  "id": "20261206-public-actions-test-894",
+  "sequence": 894,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nLOGIN=\"$(gh api user --jq .login 2>/dev/null)\"\necho '=== BEFORE TEST 1: BILLING SUMMARY ==='\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\"\necho '=== PUSHBRIDGE REQUEST 1 ==='\necho \"PUSHBRIDGE_TEST_1_OK\"\ndate -u '+UTC=%Y-%m-%dT%H:%M:%SZ'\necho '=== AFTER TEST 1: BILLING SUMMARY ==='\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\"\n",
-  "completed_at": "2026-12-05T23:55:37.014830+00:00"
+  "command": "set +e\nLOGIN=\"$(gh api user --jq .login 2>/dev/null)\"\necho '=== BEFORE TEST 2: BILLING SUMMARY ==='\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\"\necho '=== PUSHBRIDGE REQUEST 2 ==='\necho \"PUSHBRIDGE_TEST_2_OK\"\ndate -u '+UTC=%Y-%m-%dT%H:%M:%SZ'\necho '=== AFTER TEST 2: BILLING SUMMARY ==='\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\"\n"
 }
