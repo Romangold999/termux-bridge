@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-build-apk-using-termux-arm64-aapt2-811",
   "sequence": 811,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
