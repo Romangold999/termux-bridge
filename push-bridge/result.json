@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-include-customer-page-in-netlify-822",
-  "sequence": 822,
-  "status": "completed",
-  "started_at": "2026-12-05T18:07:29.538553+00:00",
-  "finished_at": "2026-12-05T18:07:30.080183+00:00",
-  "exit_code": 0,
-  "stdout": "NETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\ncustomer.html\ncustomer.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== DIST CUSTOMER FILES ===\n-rw-------. 1 u0_a564 u0_a564 3.1K Dec  5 21:07 dist/customer.html\n-rw-------. 1 u0_a564 u0_a564 6.0K Dec  5 21:07 dist/customer.js\n",
-  "stderr": "",
+  "id": "20261205-publish-customer-portal-changes-823",
+  "sequence": 823,
+  "status": "failed",
+  "started_at": "2026-12-05T18:08:10.789537+00:00",
+  "finished_at": "2026-12-05T18:08:12.243468+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "bash: line 8: /tmp-netlify-build-check.log: Read-only file system\n",
   "error": null
 }
