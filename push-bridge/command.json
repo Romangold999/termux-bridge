@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-netlify-finance-publish-860",
-  "sequence": 860,
-  "status": "acknowledged",
+  "id": "20261206-netlify-finance-deploy-861",
+  "sequence": 861,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\ngit fetch origin main\ngit checkout -B finance-verify origin/main\necho '=== Latest source commits ==='\ngit log -3 --oneline\necho '=== JavaScript syntax ==='\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\necho 'JS_SYNTAX_OK'\necho '=== Build production dist ==='\nbash scripts/build-netlify.sh\ntest -s dist/index.html && test -s dist/customer.html && test -s dist/customer.js && test -s dist/cloud-auth-ui.js\necho 'DIST_OK'\necho '=== Netlify CLI availability ==='\nif command -v netlify >/dev/null 2>&1; then\n  netlify status --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27\n  echo '=== Deploy production ==='\n  netlify deploy --prod --dir dist --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27\nelse\n  echo 'NETLIFY_CLI_NOT_INSTALLED'\n  exit 20\nfi\necho '=== Verify live version ==='\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/ | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/customer.html | grep -o '20261206-[0-9]*' | sort -u\n",
-  "completed_at": "2026-12-05T22:11:54.398804+00:00"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\ngit fetch origin main\ngit checkout -B finance-verify origin/main\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\nbash scripts/build-netlify.sh\necho '=== Netlify account status ==='\nnetlify status --json || true\necho '=== Production deploy ==='\nnetlify deploy --prod --dir dist --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27\necho '=== Live deployment verification ==='\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/ | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/customer.html | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 'https://customer-renovation-portal.netlify.app/cloud-auth-ui.js?v=20261206-2' | grep -q 'Баланс за работы'\ncurl -fsSL --max-time 30 'https://customer-renovation-portal.netlify.app/customer.js?v=20261206-2' | grep -q 'Баланс материалов'\necho 'LIVE_FINANCE_DEPLOY_OK'\n"
 }
