@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-retry-add-link-button-to-project-detail-834",
   "sequence": 834,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
