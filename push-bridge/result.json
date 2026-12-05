@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-netlify-finance-publish-860",
-  "sequence": 860,
+  "id": "20261206-netlify-finance-deploy-861",
+  "sequence": 861,
   "status": "failed",
-  "started_at": "2026-12-05T22:11:45.295784+00:00",
-  "finished_at": "2026-12-05T22:11:54.398804+00:00",
-  "exit_code": 2,
-  "stdout": "branch 'finance-verify' set up to track 'origin/main'.\nYour branch is up to date with 'origin/main'.\n=== Latest source commits ===\nfd83232 Refresh finance portal asset cache version\n9f9498a Refresh finance portal asset cache version\n797e44a Refresh finance portal asset cache version\n=== JavaScript syntax ===\nJS_SYNTAX_OK\n=== Build production dist ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\nassets/supabase.js\ncloud-auth-ui.js\ncustomer.html\ncustomer.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\nDIST_OK\n=== Netlify CLI availability ===\n\n\n",
-  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n   c510b75..fd83232  main       -> origin/main\nReset branch 'finance-verify'\n ›   Error: unknown option '--site'\n ›   See more help with --help\nPrint status information\n\nUSAGE\n  $ netlify status [options]\n\nOPTIONS\n  -h, --help         display help for command\n  --json             Output status information as JSON\n  --verbose          Output system info\n  --debug            Print debugging information\n  --auth <token>     Netlify auth token - can be used to run this command\n                     without logging in\n\nCOMMANDS\n  $ status:hooks     Print hook information of the linked project\n\n",
+  "started_at": "2026-12-05T22:12:25.685108+00:00",
+  "finished_at": "2026-12-05T22:12:54.665870+00:00",
+  "exit_code": 1,
+  "stdout": "branch 'finance-verify' set up to track 'origin/main'.\nYour branch is up to date with 'origin/main'.\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\nassets/supabase.js\ncloud-auth-ui.js\ncustomer.html\ncustomer.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== Netlify account status ===\n{\n  \"loggedIn\": true,\n  \"linked\": false,\n  \"account\": {\n    \"Name\": \"Rom Arutyunov\",\n    \"Email\": \"romarutyunov@gmail.com\",\n    \"Teams\": [\n      \"Rom Arutyunov’s team\"\n    ]\n  },\n  \"siteData\": null,\n  \"error\": {\n    \"code\": \"NOT_LINKED\",\n    \"fix\": \"netlify link\"\n  }\n}=== Production deploy ===\n",
+  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\nReset branch 'finance-verify'\n ›   Error: You don't appear to be in a folder that is linked to a project\n ›   JSONHTTPError: Forbidden\n",
   "error": null
 }
