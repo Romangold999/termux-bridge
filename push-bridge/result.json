@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-pwa-icons-correctly-799",
-  "sequence": 799,
-  "status": "completed",
-  "started_at": "2026-12-05T16:49:33.597748+00:00",
-  "finished_at": "2026-12-05T16:49:43.240535+00:00",
-  "exit_code": 0,
-  "stdout": "MANIFEST_HTTP 200 NAME Ремонт рядом — кабинет заказчика DISPLAY standalone\nICON 192x192 200 image/png 1596 https://customer-renovation-portal.netlify.app/assets/icon-192.png\nICON 512x512 200 image/png 4119 https://customer-renovation-portal.netlify.app/assets/icon-512.png\nRESOURCE / 200 text/html; charset=UTF-8 4988\nRESOURCE styles.css 200 text/css; charset=UTF-8 19344\nRESOURCE app.js 200 application/javascript; charset=UTF-8 25422\nRESOURCE cloud-auth-ui.js 200 application/javascript; charset=UTF-8 15166\nRESOURCE portal-cloud.js 200 application/javascript; charset=UTF-8 10659\nRESOURCE supabase-config.js 200 application/javascript; charset=UTF-8 148\nRESOURCE sw.js 200 application/javascript; charset=UTF-8 1300\n=== END ===\n",
-  "stderr": "",
+  "id": "20261205-portal-cloud-runtime-check-800",
+  "sequence": 800,
+  "status": "failed",
+  "started_at": "2026-12-05T16:56:36.195146+00:00",
+  "finished_at": "2026-12-05T16:56:38.542469+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "error: Your local changes to the following files would be overwritten by merge:\n\t.gitignore\nPlease commit your changes or stash them before you merge.\nAborting\n",
   "error": null
 }
