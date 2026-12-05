@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-sync-current-main-html-735",
   "sequence": 735,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
