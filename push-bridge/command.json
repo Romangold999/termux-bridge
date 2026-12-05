@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-copy-verify-renovation-apk-027-878",
   "sequence": 878,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
