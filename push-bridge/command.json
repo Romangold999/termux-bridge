@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-html-mime-reupload-742",
-  "sequence": 742,
-  "status": "acknowledged",
+  "id": "20261205-portal-supabase-overwrite-method-743",
+  "sequence": 743,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== LOCAL FILE CHECK ===\"\nwc -c index.html\nhead -c 32 index.html\necho\necho \"=== REUPLOAD ROOT INDEX WITH EXPLICIT MIME AND NO CACHE ===\"\n\"$CLI\" storage cp --experimental --remote=\"$REF\" --yes --content-type \"text/html\" --cache-control \"max-age=0\" index.html ss:///portal-web/index.html\nCP_RC=$?\necho \"UPLOAD_EXIT_CODE=$CP_RC\"\necho \"=== VERIFY OBJECT METADATA (READ ONLY) ===\"\nSQL=\"select bucket_id,name,metadata,created_at,updated_at from storage.objects where bucket_id=chr(112)||chr(111)||chr(114)||chr(116)||chr(97)||chr(108)||chr(45)||chr(119)||chr(101)||chr(98) and name=chr(105)||chr(110)||chr(100)||chr(101)||chr(120)||chr(46)||chr(104)||chr(116)||chr(109)||chr(108)\"\n\"$CLI\" db query --remote=\"$REF\" --read-only \"$SQL\"\necho \"=== VERIFY PUBLIC HEAD ===\"\ncurl -sS -I \"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html?verify=$(date +%s%N)\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|x-content-type-options:)\"\nexit \"$CP_RC\"\n'",
-  "completed_at": "2026-12-05T14:05:01.863357+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== PROJECTS HELP ===\"\n\"$CLI\" projects --help | sed -n \"1,160p\"\necho \"=== API KEYS HELP ===\"\n\"$CLI\" projects api-keys --help 2>&1 | sed -n \"1,200p\"\necho \"=== STORAGE HELP ===\"\n\"$CLI\" storage --help | sed -n \"1,120p\"\n'"
 }
