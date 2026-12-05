@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-netlify-deploy-status-tools-868",
-  "sequence": 868,
-  "status": "acknowledged",
+  "id": "20261206-netlify-deploy-api-status-869",
+  "sequence": 869,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy-related commands ==='\nnetlify --help | grep -i -E 'deploy|api'\necho '=== Netlify API help ==='\nnetlify api --help\necho '=== Live versions now ==='\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/ | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/customer.html | grep -o '20261206-[0-9]*' | sort -u\n",
-  "completed_at": "2026-12-05T22:17:38.773975+00:00"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy API methods ==='\nnetlify api --list | grep -i -E 'deploy|site'\necho '=== Triggered deploy details ==='\nnetlify api getDeploy --data '{\"deploy_id\":\"6b148d5eb39ffeabac897799\"}'\n"
 }
