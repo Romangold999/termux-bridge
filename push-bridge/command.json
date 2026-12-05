@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-verify-native-netlify-autodeploy-796",
   "sequence": 796,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\necho '=== NEW MAIN COMMIT ==='\ngit fetch --quiet origin main\ngit rev-parse origin/main\necho '=== GITHUB ACTIONS VALIDATION RUNS ==='\ngh run list -R Romangold999/customer-renovation-portal --branch main --limit 5 --json databaseId,name,status,conclusion,headSha,createdAt\necho '=== GITHUB WEBHOOK DELIVERIES ==='\ngh api repos/Romangold999/customer-renovation-portal/hooks/721093052/deliveries --jq '.[:5] | .[] | {id,event,delivered_at,redelivery}' 2>&1 | head -80\necho '=== NETLIFY RECENT DEPLOYS ==='\nnetlify deploy:list --json 2>&1 | head -120\necho '=== NETLIFY SITE CURRENT DEPLOY ==='\nnetlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(deploy_id|state|published_at|updated_at|git_provider|repo_path|repo_branch|deploy_hook|context|deploy_source|account_type)\"' | head -70\necho '=== LIVE SITE HTTP ==='\ncurl -sS -o /dev/null -w 'HTTP=%{http_code} SIZE=%{size_download}\\n' --max-time 25 https://customer-renovation-portal.netlify.app/\necho '=== END ==='\nexit 0"
+  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\necho '=== NEW MAIN COMMIT ==='\ngit fetch --quiet origin main\ngit rev-parse origin/main\necho '=== GITHUB ACTIONS VALIDATION RUNS ==='\ngh run list -R Romangold999/customer-renovation-portal --branch main --limit 5 --json databaseId,name,status,conclusion,headSha,createdAt\necho '=== GITHUB WEBHOOK DELIVERIES ==='\ngh api repos/Romangold999/customer-renovation-portal/hooks/721093052/deliveries --jq '.[:5] | .[] | {id,event,delivered_at,redelivery}' 2>&1 | head -80\necho '=== NETLIFY RECENT DEPLOYS ==='\nnetlify deploy:list --json 2>&1 | head -120\necho '=== NETLIFY SITE CURRENT DEPLOY ==='\nnetlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(deploy_id|state|published_at|updated_at|git_provider|repo_path|repo_branch|deploy_hook|context|deploy_source|account_type)\"' | head -70\necho '=== LIVE SITE HTTP ==='\ncurl -sS -o /dev/null -w 'HTTP=%{http_code} SIZE=%{size_download}\\n' --max-time 25 https://customer-renovation-portal.netlify.app/\necho '=== END ==='\nexit 0",
+  "completed_at": "2026-12-05T16:46:17.614237+00:00"
 }
