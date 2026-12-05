@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-verify-live-cache-and-android-webview-831",
   "sequence": 831,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== MainActivity ==='\nsed -n '1,125p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== source service worker ==='\ncat sw.js\necho '=== live HTTP headers ==='\nfor p in / /cloud-auth-ui.js /sw.js /customer.html /customer.js; do echo \"--- $p\"; curl -sSI \"https://customer-renovation-portal.netlify.app$p\" | grep -iE 'HTTP/|cache-control|etag|last-modified|age|x-nf-request-id|content-type' || true; done\necho '=== live SW and root HTML ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/sw.js?cb=$(date +%s)\" | head -80\necho '=== live root script tags and cache markers ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/?cb=$(date +%s)\" | grep -Eo '<script[^>]+>|manifest[^>]+|serviceWorker[^<]+' | head -60 || true\necho '=== live JS version and link location ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/cloud-auth-ui.js?cb=$(date +%s)\" | grep -n -E 'Создать ссылку заказчику|data-code-project|function openMaster|function openMasterProject|serviceWorker' | head -20\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== MainActivity ==='\nsed -n '1,125p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== source service worker ==='\ncat sw.js\necho '=== live HTTP headers ==='\nfor p in / /cloud-auth-ui.js /sw.js /customer.html /customer.js; do echo \"--- $p\"; curl -sSI \"https://customer-renovation-portal.netlify.app$p\" | grep -iE 'HTTP/|cache-control|etag|last-modified|age|x-nf-request-id|content-type' || true; done\necho '=== live SW and root HTML ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/sw.js?cb=$(date +%s)\" | head -80\necho '=== live root script tags and cache markers ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/?cb=$(date +%s)\" | grep -Eo '<script[^>]+>|manifest[^>]+|serviceWorker[^<]+' | head -60 || true\necho '=== live JS version and link location ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/cloud-auth-ui.js?cb=$(date +%s)\" | grep -n -E 'Создать ссылку заказчику|data-code-project|function openMaster|function openMasterProject|serviceWorker' | head -20\n",
+  "completed_at": "2026-12-05T18:16:33.508261+00:00"
 }
