@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-locate-built-apk-027-876",
   "sequence": 876,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\ncd \"$SRC\"\necho \"=== WORKTREE ===\"\npwd\ngit rev-parse HEAD\ngit status --short\necho \"=== ANDROID ROOT ===\"\nls -la android | head -n 80\necho \"=== APK FILES ===\"\nfind android -type f \\( -name '*.apk' -o -name 'output-metadata.json' \\) -print 2>/dev/null | head -n 100\necho \"=== BUILD OUTPUT DIRECTORIES ===\"\nfind android -maxdepth 5 -type d -path '*/build/outputs*' -print 2>/dev/null | head -n 100\necho \"=== GRADLE MODULE CONFIG ===\"\ngrep -R -nE 'com.android.application|include\\(|project\\(' android/settings.gradle android/build.gradle android/*/build.gradle 2>/dev/null | head -n 100 || true\n"
+  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\ncd \"$SRC\"\necho \"=== WORKTREE ===\"\npwd\ngit rev-parse HEAD\ngit status --short\necho \"=== ANDROID ROOT ===\"\nls -la android | head -n 80\necho \"=== APK FILES ===\"\nfind android -type f \\( -name '*.apk' -o -name 'output-metadata.json' \\) -print 2>/dev/null | head -n 100\necho \"=== BUILD OUTPUT DIRECTORIES ===\"\nfind android -maxdepth 5 -type d -path '*/build/outputs*' -print 2>/dev/null | head -n 100\necho \"=== GRADLE MODULE CONFIG ===\"\ngrep -R -nE 'com.android.application|include\\(|project\\(' android/settings.gradle android/build.gradle android/*/build.gradle 2>/dev/null | head -n 100 || true\n",
+  "completed_at": "2026-12-05T22:40:05.064803+00:00"
 }
