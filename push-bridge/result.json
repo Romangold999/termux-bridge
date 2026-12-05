@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-fix-confirmation-redirect-818",
-  "sequence": 818,
+  "id": "20261205-fix-confirmation-redirect-819",
+  "sequence": 819,
   "status": "failed",
-  "started_at": "2026-12-05T18:05:12.675920+00:00",
-  "finished_at": "2026-12-05T18:05:12.791868+00:00",
+  "started_at": "2026-12-05T18:05:54.185292+00:00",
+  "finished_at": "2026-12-05T18:05:55.487417+00:00",
   "exit_code": 1,
-  "stdout": "",
-  "stderr": "master login heading not found\n",
+  "stdout": "=== MASTER TEXT ===\n",
+  "stderr": "",
   "error": null
 }
