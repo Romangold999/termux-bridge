@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-build-and-verify-master-apk-021-839",
   "sequence": 839,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== syntax ==='\nnode --check cloud-auth-ui.js\nnode --check customer.js\nnode --check portal-cloud.js\ngit diff --check\necho '=== Netlify build ==='\nbash scripts/build-netlify.sh\necho '=== Android build ==='\ntest -x \"$PREFIX/bin/aapt2\"\ncd android\ngradle assembleDebug --no-daemon -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\"\nAPK=\"$HOME/renovation-apk-build-20261205/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== APK metadata ==='\n\"$PREFIX/bin/aapt\" dump badging \"$APK\" | head -8\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\necho '=== file verification ==='\nls -l \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\nsha256sum \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\necho '=== source state ==='\ncd \"$HOME/renovation-apk-build-20261205\"\ngit status --short\ngit diff --stat\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== syntax ==='\nnode --check cloud-auth-ui.js\nnode --check customer.js\nnode --check portal-cloud.js\ngit diff --check\necho '=== Netlify build ==='\nbash scripts/build-netlify.sh\necho '=== Android build ==='\ntest -x \"$PREFIX/bin/aapt2\"\ncd android\ngradle assembleDebug --no-daemon -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\"\nAPK=\"$HOME/renovation-apk-build-20261205/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== APK metadata ==='\n\"$PREFIX/bin/aapt\" dump badging \"$APK\" | head -8\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\necho '=== file verification ==='\nls -l \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\nsha256sum \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\necho '=== source state ==='\ncd \"$HOME/renovation-apk-build-20261205\"\ngit status --short\ngit diff --stat\n",
+  "completed_at": "2026-12-05T18:24:34.550934+00:00"
 }
