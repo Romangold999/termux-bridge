@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-pushbridge-auth-check-751",
-  "sequence": 751,
-  "status": "acknowledged",
+  "id": "20261205-portal-termux-gh-auth-check-752",
+  "sequence": 752,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\n echo '=== PUSHBRIDGE STATUS ==='\n pushbridge status 2>&1 | sed -E 's/(token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' || true\n echo '=== TERMUX GH CLIENT ==='\n command -v gh || true\n echo '=== UBUNTU GH AUTH AND REPO ACCESS ==='\n PROJECT=\"$HOME/customer-renovation-portal\"\n proot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\n set +x\n if command -v gh >/dev/null 2>&1; then\n   echo \"gh=installed\"\n   gh auth status 2>&1 | sed -E \"s/(Token: ).*/\\1[REDACTED]/; s/(token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig\" || true\n   echo \"github_user:\"\n   gh api user --jq .login 2>&1 || true\n   echo \"target_repo_access:\"\n   gh api repos/Romangold999/customer-renovation-portal --jq \"{full_name,visibility,permissions}\" 2>&1 || true\n else\n   echo \"gh=not-installed\"\n fi\n echo \"credential_helper_configured:\"\n git config --global --get credential.helper >/dev/null 2>&1 && echo yes || echo no\n '",
-  "completed_at": "2026-12-05T14:39:15.738413+00:00"
+  "command": "set +x\necho '=== TERMUX GITHUB CLI AUTH ==='\nif command -v gh >/dev/null 2>&1; then gh auth status 2>&1 | sed -E 's/(Token: ).*/\\1[REDACTED]/; s/(token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' || true; echo 'TERMUX_GH_USER:'; gh api user --jq .login 2>&1 || true; else echo 'gh=not-installed'; fi\necho '=== AUTH MATERIAL PRESENCE ONLY ==='\nfor f in \"$HOME/.config/gh/hosts.yml\" \"$HOME/.git-credentials\" \"$HOME/.config/git/credentials\"; do if [ -s \"$f\" ]; then echo \"present: $f\"; else echo \"absent-or-empty: $f\"; fi; done\nprintf 'GH-related environment variable names: '\nenv | cut -d= -f1 | grep -E '^(GH_TOKEN|GITHUB_TOKEN|GH_ENTERPRISE_TOKEN)$' | tr '\\n' ' '; echo\n"
 }
