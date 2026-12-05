@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-add-link-button-to-project-detail-833",
-  "sequence": 833,
+  "id": "20261205-retry-add-link-button-to-project-detail-834",
+  "sequence": 834,
   "status": "failed",
-  "started_at": "2026-12-05T18:18:53.134494+00:00",
-  "finished_at": "2026-12-05T18:18:53.340676+00:00",
+  "started_at": "2026-12-05T18:19:39.259305+00:00",
+  "finished_at": "2026-12-05T18:19:39.424103+00:00",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "  File \"<stdin>\", line 12\n    needle='<p>\\\\'+esc(project.address||\\\\'\\\\')+\\\\'</p><section class=\"panel\" style=\"padding:18px;margin:16px 0\"><h2>Этапы работ'\n                                       ^\nSyntaxError: invalid syntax\n",
+  "stderr": "Project detail body declaration not found\n",
   "error": null
 }
