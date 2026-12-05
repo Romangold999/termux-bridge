@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-read-git-commit-identity-825",
   "sequence": 825,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\necho '=== EXISTING CHECKOUT GIT IDENTITY ==='\ngit -C \"$HOME/customer-renovation-portal\" config user.name || true\ngit -C \"$HOME/customer-renovation-portal\" config user.email || true\necho '=== BUILD CHECKOUT IDENTITY ==='\ngit -C \"$HOME/renovation-apk-build-20261205\" config user.name || true\ngit -C \"$HOME/renovation-apk-build-20261205\" config user.email || true\necho '=== STAGED FILES ==='\ngit -C \"$HOME/renovation-apk-build-20261205\" status --short\n"
+  "command": "set -e\necho '=== EXISTING CHECKOUT GIT IDENTITY ==='\ngit -C \"$HOME/customer-renovation-portal\" config user.name || true\ngit -C \"$HOME/customer-renovation-portal\" config user.email || true\necho '=== BUILD CHECKOUT IDENTITY ==='\ngit -C \"$HOME/renovation-apk-build-20261205\" config user.name || true\ngit -C \"$HOME/renovation-apk-build-20261205\" config user.email || true\necho '=== STAGED FILES ==='\ngit -C \"$HOME/renovation-apk-build-20261205\" status --short\n",
+  "completed_at": "2026-12-05T18:09:28.582461+00:00"
 }
