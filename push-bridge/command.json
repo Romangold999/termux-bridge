@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-repair-handler-placement-js-838",
   "sequence": 838,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
