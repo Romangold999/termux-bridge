@@ -1,1 +1,11 @@
-{"version":1,"id":"20261205-locate-portal-674","sequence":674,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":90,"command":"set -eu\nprintf '=== TERMUX CONTEXT ===\\n'\nprintf 'TERMUX_HOME=%s\\n' \"$HOME\"\npwd\nprintf '\\n=== TERMUX HOME MATCHES ===\\n'\nfind \"$HOME\" -maxdepth 5 -type d -name customer-renovation-portal -print 2>/dev/null | head -30\nprintf '\\n=== TERMUX TOP LEVEL ===\\n'\nls -la \"$HOME\" | head -80\nprintf '\\n=== UBUNTU MOUNTS AND CANDIDATE PATHS ===\\n'\nproot-distro login ubuntu -- bash -lc 'echo HOME=$HOME; ls -ld /mnt /mnt/termux-home /root 2>&1; find /mnt /root -maxdepth 6 -type d -name customer-renovation-portal -print 2>/dev/null | head -40; printf \"\\n=== ROOT CANDIDATE DIRS ===\\n\"; ls -la /mnt 2>&1 | head -80; ls -la /root 2>&1 | head -80'"}
+{
+  "version": 1,
+  "id": "20261205-locate-portal-674",
+  "sequence": 674,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 90,
+  "command": "set -eu\nprintf '=== TERMUX CONTEXT ===\\n'\nprintf 'TERMUX_HOME=%s\\n' \"$HOME\"\npwd\nprintf '\\n=== TERMUX HOME MATCHES ===\\n'\nfind \"$HOME\" -maxdepth 5 -type d -name customer-renovation-portal -print 2>/dev/null | head -30\nprintf '\\n=== TERMUX TOP LEVEL ===\\n'\nls -la \"$HOME\" | head -80\nprintf '\\n=== UBUNTU MOUNTS AND CANDIDATE PATHS ===\\n'\nproot-distro login ubuntu -- bash -lc 'echo HOME=$HOME; ls -ld /mnt /mnt/termux-home /root 2>&1; find /mnt /root -maxdepth 6 -type d -name customer-renovation-portal -print 2>/dev/null | head -40; printf \"\\n=== ROOT CANDIDATE DIRS ===\\n\"; ls -la /mnt 2>&1 | head -80; ls -la /root 2>&1 | head -80'",
+  "completed_at": "2026-12-05T00:59:31.124561+00:00"
+}
