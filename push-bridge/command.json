@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-publish-validated-main-to-production-787",
   "sequence": 787,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +x\nset -e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\ntest -s dist/index.html\ntest -s dist/app.js\ntest -s dist/portal-cloud.js\necho '=== PUBLISH VALIDATED MAIN TO NETLIFY PRODUCTION ==='\ntimeout 120s netlify deploy --prod --dir dist --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27 --message \"Publish validated main branch 6466ed5\"\necho '=== READ PUBLISHED SITE ==='\ntimeout 35s netlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(id|name|deploy_id|state|ssl_url|context|deploy_source|account_type)\"' | head -35\necho '=== LIVE HTTP CHECK ==='\ncurl -sS -o /dev/null -w 'HTTP=%{http_code} SIZE=%{size_download} URL=%{url_effective}\\n' --max-time 25 https://customer-renovation-portal.netlify.app/\necho '=== END ==='"
+  "command": "set +x\nset -e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\ntest -s dist/index.html\ntest -s dist/app.js\ntest -s dist/portal-cloud.js\necho '=== PUBLISH VALIDATED MAIN TO NETLIFY PRODUCTION ==='\ntimeout 120s netlify deploy --prod --dir dist --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27 --message \"Publish validated main branch 6466ed5\"\necho '=== READ PUBLISHED SITE ==='\ntimeout 35s netlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(id|name|deploy_id|state|ssl_url|context|deploy_source|account_type)\"' | head -35\necho '=== LIVE HTTP CHECK ==='\ncurl -sS -o /dev/null -w 'HTTP=%{http_code} SIZE=%{size_download} URL=%{url_effective}\\n' --max-time 25 https://customer-renovation-portal.netlify.app/\necho '=== END ==='",
+  "completed_at": "2026-12-05T16:29:47.060384+00:00"
 }
