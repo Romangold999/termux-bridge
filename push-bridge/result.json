@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-github-cli-user-scope-884",
-  "sequence": 884,
+  "id": "20261206-github-cli-user-scope-885",
+  "sequence": 885,
   "status": "timeout",
-  "started_at": "2026-12-05T23:34:18.660708+00:00",
-  "finished_at": "2026-12-05T23:36:18.704847+00:00",
+  "started_at": "2026-12-05T23:38:14.221332+00:00",
+  "finished_at": "2026-12-05T23:40:14.358696+00:00",
   "exit_code": 124,
-  "stdout": "Refreshing existing GitHub CLI authorization with the approved user scope.\n",
-  "stderr": "\n! One-time code (99C4-B8B2) copied to clipboard\nOpen this URL to continue in your web browser: https://github.com/login/device\n",
+  "stdout": "Retrying approved GitHub CLI scope refresh after device authorization.\n",
+  "stderr": "\n! One-time code (F7FF-BE2B) copied to clipboard\nOpen this URL to continue in your web browser: https://github.com/login/device\n",
   "error": "Timeout after 120 seconds; process group terminated"
 }
