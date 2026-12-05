@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-netlify-permissions-diagnosis-864",
-  "sequence": 864,
-  "status": "acknowledged",
+  "id": "20261206-netlify-hooks-and-sites-865",
+  "sequence": 865,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy options ==='\nnetlify deploy --help\necho '=== Netlify deploy hooks options ==='\nnetlify status:hooks --help\necho '=== Netlify sites list options ==='\nnetlify sites:list --help\n",
-  "completed_at": "2026-12-05T22:15:00.380372+00:00"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy hooks (URLs redacted) ==='\nnetlify status:hooks 2>&1 | sed -E 's#https?://[^[:space:]]+#<URL_REDACTED>#g'\necho '=== Accessible Netlify sites ==='\nnetlify sites:list --json > /tmp/netlify-sites.json\npython3 - <<'PY'\nimport json\np=json.load(open('/tmp/netlify-sites.json'))\nitems=p if isinstance(p,list) else p.get('sites',p.get('items',[]))\nfor x in items:\n    print({k:x.get(k) for k in ('name','id','url','account_name') if x.get(k) is not None})\nPY\n"
 }
