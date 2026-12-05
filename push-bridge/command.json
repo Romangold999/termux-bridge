@@ -1,1 +1,11 @@
-{"version":1,"id":"20261206-github-billing-cli-check-883","sequence":883,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +e\nprintf '%s\\n' '--- gh availability ---'\ncommand -v gh || true\nif ! command -v gh >/dev/null 2>&1; then echo 'GH_NOT_INSTALLED'; exit 0; fi\nprintf '%s\\n' '--- authenticated account and scopes (token values are not printed) ---'\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- authenticated login ---'\nLOGIN=$(gh api user --jq .login 2>/dev/null)\nRC=$?\nif [ $RC -ne 0 ] || [ -z \"$LOGIN\" ]; then echo 'GH_API_USER_FAILED'; exit 0; fi\necho \"LOGIN=$LOGIN\"\nprintf '%s\\n' '--- billing usage API access test ---'\nTMP=$(mktemp)\nHTTP=$(gh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" --include 2>\"$TMP\" | sed -n '1s/.* \\([0-9][0-9][0-9]\\).*/\\1/p')\nRC=$?\necho \"BILLING_HTTP=${HTTP:-unknown} GH_EXIT=$RC\"\nif [ -s \"$TMP\" ]; then sed -E 's/(token|authorization|password|secret)[^[:space:]]*/[REDACTED]/Ig' \"$TMP\" | head -n 8; fi\nrm -f \"$TMP\"\nprintf '%s\\n' 'BILLING_ACCESS_CHECK_DONE'"}
+{
+  "version": 1,
+  "id": "20261206-github-billing-cli-check-883",
+  "sequence": 883,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set +e\nprintf '%s\\n' '--- gh availability ---'\ncommand -v gh || true\nif ! command -v gh >/dev/null 2>&1; then echo 'GH_NOT_INSTALLED'; exit 0; fi\nprintf '%s\\n' '--- authenticated account and scopes (token values are not printed) ---'\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- authenticated login ---'\nLOGIN=$(gh api user --jq .login 2>/dev/null)\nRC=$?\nif [ $RC -ne 0 ] || [ -z \"$LOGIN\" ]; then echo 'GH_API_USER_FAILED'; exit 0; fi\necho \"LOGIN=$LOGIN\"\nprintf '%s\\n' '--- billing usage API access test ---'\nTMP=$(mktemp)\nHTTP=$(gh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" --include 2>\"$TMP\" | sed -n '1s/.* \\([0-9][0-9][0-9]\\).*/\\1/p')\nRC=$?\necho \"BILLING_HTTP=${HTTP:-unknown} GH_EXIT=$RC\"\nif [ -s \"$TMP\" ]; then sed -E 's/(token|authorization|password|secret)[^[:space:]]*/[REDACTED]/Ig' \"$TMP\" | head -n 8; fi\nrm -f \"$TMP\"\nprintf '%s\\n' 'BILLING_ACCESS_CHECK_DONE'",
+  "completed_at": "2026-12-05T23:32:46.189034+00:00"
+}
