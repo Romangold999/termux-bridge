@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-find-supabase-cli-config-703",
   "sequence": 703,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\necho \"=== REPO BACKEND FILES ===\"\nfind /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase -maxdepth 3 -type f -printf \"%P\\n\" | sort | head -100\necho \"=== PROJECT CONFIG CANDIDATES ===\"\nfind /data/data/com.termux/files/home/customer-renovation-portal /root -maxdepth 5 -type f \\( -name config.toml -o -name .temp -o -name project-ref \\) -print 2>/dev/null | head -100\necho \"=== SUPABASE CLI LINK HELP ===\"\n/root/.local/bin/supabase migration list --help | sed -n \"1,140p\"\n'\n"
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\necho \"=== REPO BACKEND FILES ===\"\nfind /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase -maxdepth 3 -type f -printf \"%P\\n\" | sort | head -100\necho \"=== PROJECT CONFIG CANDIDATES ===\"\nfind /data/data/com.termux/files/home/customer-renovation-portal /root -maxdepth 5 -type f \\( -name config.toml -o -name .temp -o -name project-ref \\) -print 2>/dev/null | head -100\necho \"=== SUPABASE CLI LINK HELP ===\"\n/root/.local/bin/supabase migration list --help | sed -n \"1,140p\"\n'\n",
+  "completed_at": "2026-12-05T11:24:24.065051+00:00"
 }
