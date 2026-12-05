@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-diagnose-arm64-aapt2-for-local-build-810",
-  "sequence": 810,
-  "status": "acknowledged",
+  "id": "20261205-build-apk-using-termux-arm64-aapt2-811",
+  "sequence": 811,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -e\n echo '=== DEVICE ABI ==='\nuname -a\ngetprop ro.product.cpu.abi || true\n echo '=== SDK AAPT2 BINARIES ==='\nfor f in \"$HOME\"/android-sdk/build-tools/*/aapt2; do [ -e \"$f\" ] && file \"$f\" || true; done\n echo '=== SYSTEM AAPT2 ==='\ncommand -v aapt2 || true\nif command -v aapt2 >/dev/null 2>&1; then file \"$(command -v aapt2)\"; aapt2 version || true; fi\n echo '=== GRADLE CACHED AAPT2 ==='\nfind \"$HOME/.gradle/caches\" -type f -name aapt2 -print 2>/dev/null | head -20 | while read f; do file \"$f\"; done\n echo '=== BUILD CONFIG ==='\nsed -n '1,240p' \"$HOME/renovation-apk-build-20261205/android/build.gradle\"\n echo '=== ARTIFACTS CHECK ==='\n",
-  "completed_at": "2026-12-05T17:38:47.761338+00:00"
+  "timeout_seconds": 240,
+  "command": "set -e\nBUILD=\"$HOME/renovation-apk-build-20261205\"\ncd \"$BUILD/android\"\nexport ANDROID_HOME=\"$HOME/android-sdk\" ANDROID_SDK_ROOT=\"$HOME/android-sdk\"\nexport PATH=\"$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH\"\nAAPT2=\"$PREFIX/bin/aapt2\"\necho '=== ARM64 AAPT2 TEST ==='\nfile \"$AAPT2\"\n\"$AAPT2\" version\necho '=== BUILD WITH TERMUX AAPT2 ==='\ngradle --no-daemon -Pandroid.aapt2FromMavenOverride=\"$AAPT2\" assembleDebug\nAPK=\"$(find \"$BUILD/android\" -path '*/build/outputs/apk/debug/*.apk' -type f | head -1)\"\ntest -n \"$APK\" && test -f \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\nsync\necho '=== VERIFY APK ==='\nls -lh /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\nsha256sum \"$APK\" /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk\n\"$AAPT2\" dump badging /storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.0.apk | head -12\necho '=== DONE ==='\n"
 }
