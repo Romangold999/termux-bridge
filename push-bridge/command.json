@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-netlify-manual-git-continuous-deploy-setup-790",
-  "sequence": 790,
-  "status": "acknowledged",
+  "id": "20261205-netlify-manual-init-automated-prompts-791",
+  "sequence": 791,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\necho '=== MANUAL NETLIFY CONTINUOUS DEPLOY SETUP ==='\nif ! command -v script >/dev/null 2>&1; then echo 'SCRIPT_TTY_TOOL_MISSING'; exit 3; fi\nprintf '\\n\\n\\n\\n' | timeout 100s script -q -c 'netlify init --manual --skip-agent-setup' /dev/null\nrc=$?\necho \"NETLIFY_INIT_EXIT=$rc\"\necho '=== SITE GIT CONFIG READBACK ==='\ntimeout 30s netlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(git_provider|deploy_hook|repo_path|repo_branch|repo_url|provider|cmd|dir|installation_id|deploy_key_id|stop_builds)\"' | head -80\necho '=== LOCAL STATE ==='\ngit status --short --branch\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:36:19.276682+00:00"
+  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\necho '=== RUN MANUAL NETLIFY INIT WITH SAFE DEFAULTS ==='\nrm -f /tmp/netlify-init-manual.log /tmp/netlify-init-manual.out\nprintf 'n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n' | timeout 95s script -q -c 'netlify init --manual --skip-agent-setup' /tmp/netlify-init-manual.log > /tmp/netlify-init-manual.out 2>&1\nrc=$?\necho \"NETLIFY_INIT_EXIT=$rc\"\npython - <<'PY'\nimport re\np='/tmp/netlify-init-manual.out'\ns=open(p,encoding='utf-8',errors='replace').read()\ns=re.sub(r'https://api\\.netlify\\.com/[^\\s\\x1b]+','<NETLIFY_WEBHOOK_URL_REDACTED>',s)\ns=re.sub(r'(ssh-(?:rsa|ed25519)\\s+)[A-Za-z0-9+/=]+',r'\\1[PUBLIC_KEY_REDACTED]',s)\nprint(s[-9000:])\nPY\necho '=== NETLIFY SITE GIT STATE ==='\ntimeout 25s netlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(git_provider|deploy_hook|repo_path|repo_branch|repo_url|provider|cmd|dir|installation_id|deploy_key_id|stop_builds)\"' | head -80\necho '=== LOCAL CONFIG FILE STATUS ==='\ngit status --short --branch\necho '=== END ==='\nexit 0"
 }
