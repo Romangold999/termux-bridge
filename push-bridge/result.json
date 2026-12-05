@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-netlify-manual-init-retry-homepaths-792",
-  "sequence": 792,
+  "id": "20261205-netlify-git-init-tooling-check-793",
+  "sequence": 793,
   "status": "completed",
-  "started_at": "2026-12-05T16:38:08.678794+00:00",
-  "finished_at": "2026-12-05T16:39:57.748861+00:00",
+  "started_at": "2026-12-05T16:41:04.081623+00:00",
+  "finished_at": "2026-12-05T16:41:06.536090+00:00",
   "exit_code": 0,
-  "stdout": "=== MANUAL NETLIFY INIT ===\nNETLIFY_INIT_EXIT=124\nn\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[34m?\u001b[39m \u001b[1mYour build command (hugo build/yarn run build/etc):\u001b[22m \u001b[2m(bash scripts/build-netlif\u001b[22m\n\u001b[2my.sh)\u001b[22m\u001b[1A\u001b[87G\u001b[88G\u001b[1B\u001b[2K\u001b[1A\u001b[2K\u001b[G\u001b[34m?\u001b[39m \u001b[1mYour build command (hugo build/yarn run build/etc):\u001b[22m n\u001b[56G\u001b[55G\u001b[2K\u001b[G\u001b[34m?\u001b[39m \u001b[1mYour build command (hugo build/yarn run build/etc):\u001b[22m n\u001b[56G\u001b[2K\u001b[G\u001b[32m✔\u001b[39m \u001b[1mYour build command (hugo build/yarn run build/etc):\u001b[22m \u001b[36mn\u001b[39m\u001b[56G\n\u001b[G\u001b[?25h\u001b[34m?\u001b[39m \u001b[1mDirectory to deploy (blank for current dir):\u001b[22m\u001b[48G\nSession terminated, killing shell... ...killed.\n\nWEBHOOK_CAPTURED False DEPLOY_KEY_CAPTURED False\n=== NETLIFY SITE GIT STATE ===\n  \"deploy_hook\": null,\n=== LOCAL STATUS ===\n## main...origin/main\n M .gitignore\n=== END ===\n",
+  "stdout": "=== INTERACTIVE TOOLING ===\nEXPECT_NOT_INSTALLED\nPEXPECT_MISSING ModuleNotFoundError\n=== SCRIPT TOOL INFO ===\n\nUsage:\n script [options] [<file>] [-- <command> [<argument>...]]\n\nMake a typescript of a terminal session.\n\nOptions:\n -I, --log-in <file>           log stdin to file\n -O, --log-out <file>          log stdout to file (default)\n -B, --log-io <file>           log stdin and stdout to file\n\n -T, --log-timing <file>       log timing information to file\n -t[<file>], --timing[=<file>] deprecated alias to -T (default file is stderr)\n -m, --logging-format <name>   force to 'classic' or 'advanced' format\n\n -a, --append                  append to the log file\n -c, --command <command>       run <command> rather than an interactive shell\n                                 (alternative to '-- <command> [<argument...>]')\n -e, --return                  return exit code of the child process\n -f, --flush                   run flush after each write\n     --force                   use output file even when it is a link\n -E, --echo <when>             echo input in session (auto, always or never)\n -o, --output-limit <size>     terminate if output files exceed size\n -q, --quiet                   be quiet\n\n -h, --help                    display this help\n -V, --version                 display version\n\nArguments:\n Values for <size> may be followed by a suffix: KiB, MiB,\n GiB, TiB, PiB, EiB, ZiB, or YiB (where the \"iB\" is optional).\n\nFor more details see script(1).\n=== EXISTING GITHUB DEPLOY KEYS (TITLES ONLY) ===\n=== EXISTING GITHUB WEBHOOKS (ID/EVENTS ONLY) ===\n=== END ===\n",
   "stderr": "",
   "error": null
 }
