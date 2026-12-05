@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-find-supabase-cli-config-703",
-  "sequence": 703,
-  "status": "acknowledged"
+  "id": "20261205-supabase-migration-preflight-704",
+  "sequence": 704,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set -eu\nproot-distro login ubuntu -- bash -lc '\nset -eu\ncd /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase\necho \"=== MIGRATION LIST REMOTE ===\"\n/root/.local/bin/supabase migration list --remote=stfeuknazjvanhbhbopp\necho \"=== DB PUSH HELP ===\"\n/root/.local/bin/supabase db push --help | sed -n \"1,160p\"\necho \"=== DB QUERY HELP ===\"\n/root/.local/bin/supabase db query --help | sed -n \"1,140p\"\n'\n"
 }
