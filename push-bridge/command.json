@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-diagnose-patch-anchor-835",
   "sequence": 835,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor i,line in enumerate(s.splitlines(),1):\n if 'shell(project.name' in line or 'openMasterProject' in line or 'data-code-project' in line:\n  print(i,repr(line[:220]))\nPY\ngit status --short\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor i,line in enumerate(s.splitlines(),1):\n if 'shell(project.name' in line or 'openMasterProject' in line or 'data-code-project' in line:\n  print(i,repr(line[:220]))\nPY\ngit status --short\n",
+  "completed_at": "2026-12-05T18:20:17.586111+00:00"
 }
