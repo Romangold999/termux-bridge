@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-public-actions-test-893",
-  "sequence": 893,
+  "id": "20261206-public-actions-test-894",
+  "sequence": 894,
   "status": "completed",
-  "started_at": "2026-12-05T23:55:32.971475+00:00",
-  "finished_at": "2026-12-05T23:55:37.014830+00:00",
+  "started_at": "2026-12-05T23:56:04.556776+00:00",
+  "finished_at": "2026-12-05T23:56:08.180528+00:00",
   "exit_code": 0,
-  "stdout": "=== BEFORE TEST 1: BILLING SUMMARY ===\n{\"timePeriod\":{\"year\":2026,\"month\":12},\"user\":\"Romangold999\",\"usageItems\":[{\"product\":\"Actions\",\"sku\":\"actions_linux\",\"grossQuantity\":1825.0,\"discountQuantity\":1825.0,\"netQuantity\":0.0,\"grossAmount\":10.95,\"discountAmount\":10.95,\"netAmount\":0.0,\"pricePerUnit\":0.006,\"unitType\":\"minutes\"},{\"product\":\"Actions\",\"sku\":\"actions_storage\",\"grossQuantity\":20.728554344,\"discountQuantity\":20.728554344,\"netQuantity\":0.0,\"grossAmount\":0.006964949,\"discountAmount\":0.006964949,\"netAmount\":0.0,\"pricePerUnit\":0.00033602,\"unitType\":\"gigabyte-hours\"}]}=== PUSHBRIDGE REQUEST 1 ===\nPUSHBRIDGE_TEST_1_OK\nUTC=2026-12-05T23:55:35Z\n=== AFTER TEST 1: BILLING SUMMARY ===\n{\"timePeriod\":{\"year\":2026,\"month\":12},\"user\":\"Romangold999\",\"usageItems\":[{\"product\":\"Actions\",\"sku\":\"actions_linux\",\"grossQuantity\":1825.0,\"discountQuantity\":1826.0,\"netQuantity\":0.0,\"grossAmount\":10.95,\"discountAmount\":10.956,\"netAmount\":0.0,\"pricePerUnit\":0.006,\"unitType\":\"minutes\"},{\"product\":\"Actions\",\"sku\":\"actions_storage\",\"grossQuantity\":20.728554344,\"discountQuantity\":20.728554344,\"netQuantity\":0.0,\"grossAmount\":0.006964949,\"discountAmount\":0.006964949,\"netAmount\":0.0,\"pricePerUnit\":0.00033602,\"unitType\":\"gigabyte-hours\"}]}",
+  "stdout": "=== BEFORE TEST 2: BILLING SUMMARY ===\n{\"timePeriod\":{\"year\":2026,\"month\":12},\"user\":\"Romangold999\",\"usageItems\":[{\"product\":\"Actions\",\"sku\":\"actions_linux\",\"grossQuantity\":1828.0,\"discountQuantity\":1828.0,\"netQuantity\":0.0,\"grossAmount\":10.968,\"discountAmount\":10.968,\"netAmount\":0.0,\"pricePerUnit\":0.006,\"unitType\":\"minutes\"},{\"product\":\"Actions\",\"sku\":\"actions_storage\",\"grossQuantity\":20.728554344,\"discountQuantity\":20.728554344,\"netQuantity\":0.0,\"grossAmount\":0.006964949,\"discountAmount\":0.006964949,\"netAmount\":0.0,\"pricePerUnit\":0.00033602,\"unitType\":\"gigabyte-hours\"}]}=== PUSHBRIDGE REQUEST 2 ===\nPUSHBRIDGE_TEST_2_OK\nUTC=2026-12-05T23:56:06Z\n=== AFTER TEST 2: BILLING SUMMARY ===\n{\"timePeriod\":{\"year\":2026,\"month\":12},\"user\":\"Romangold999\",\"usageItems\":[{\"product\":\"Actions\",\"sku\":\"actions_linux\",\"grossQuantity\":1828.0,\"discountQuantity\":1829.0,\"netQuantity\":0.0,\"grossAmount\":10.968,\"discountAmount\":10.974,\"netAmount\":0.0,\"pricePerUnit\":0.006,\"unitType\":\"minutes\"},{\"product\":\"Actions\",\"sku\":\"actions_storage\",\"grossQuantity\":20.728554344,\"discountQuantity\":20.728554344,\"netQuantity\":0.0,\"grossAmount\":0.006964949,\"discountAmount\":0.006964949,\"netAmount\":0.0,\"pricePerUnit\":0.00033602,\"unitType\":\"gigabyte-hours\"}]}",
   "stderr": "",
   "error": null
 }
