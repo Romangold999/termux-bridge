@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-review-customer-separation-815",
   "sequence": 815,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== DIFF STAT ==='\ngit diff --stat\necho '=== MASTER AUTH / LINK HANDLER ==='\nsed -n '1,55p' cloud-auth-ui.js\necho '=== CUSTOMER JS HEAD / AUTH FLOW ==='\nsed -n '1,220p' customer.js\necho '=== MIGRATION FILES ==='\nfind supabase -maxdepth 3 -type f -print 2>/dev/null | sort | tail -25\necho '=== PACKAGE / BUILD CONFIG ==='\nls -la | head -30\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== DIFF STAT ==='\ngit diff --stat\necho '=== MASTER AUTH / LINK HANDLER ==='\nsed -n '1,55p' cloud-auth-ui.js\necho '=== CUSTOMER JS HEAD / AUTH FLOW ==='\nsed -n '1,220p' customer.js\necho '=== MIGRATION FILES ==='\nfind supabase -maxdepth 3 -type f -print 2>/dev/null | sort | tail -25\necho '=== PACKAGE / BUILD CONFIG ==='\nls -la | head -30\n",
+  "completed_at": "2026-12-05T18:02:15.272225+00:00"
 }
