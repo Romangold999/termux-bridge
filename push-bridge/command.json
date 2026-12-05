@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-fix-pwa-manifest-730",
-  "sequence": 730,
-  "status": "acknowledged",
+  "id": "20261205-fix-storage-mime-731",
+  "sequence": 731,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\ncd \"$HOME/customer-renovation-portal\" || exit 2\ncat > manifest.webmanifest <<'MANIFEST'\n{\n  \"name\": \"Ремонт рядом — кабинет заказчика\",\n  \"short_name\": \"Ремонт рядом\",\n  \"description\": \"Этапы ремонта, смета, расходы и фотоотчёты по объекту\",\n  \"start_url\": \"./index.html\",\n  \"scope\": \"./\",\n  \"display\": \"standalone\",\n  \"orientation\": \"portrait\",\n  \"background_color\": \"#111315\",\n  \"theme_color\": \"#111315\",\n  \"icons\": [\n    {\n      \"src\": \"./assets/icon-192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\",\n      \"purpose\": \"any maskable\"\n    },\n    {\n      \"src\": \"./assets/icon-512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\",\n      \"purpose\": \"any maskable\"\n    }\n  ]\n}\nMANIFEST\necho \"=== LOCAL MANIFEST UPDATED ===\"\ncat manifest.webmanifest\necho \"=== SUPABASE STORAGE CP HELP ===\"\nproot-distro login ubuntu --bind \"$HOME/customer-renovation-portal:/workspace\" -- bash -lc 'export SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"; /root/.local/bin/supabase storage cp --help | head -100'\n",
-  "completed_at": "2026-12-05T12:17:59.609340+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== UPLOAD HTML WITH CORRECT MIME ===\"\n\"$CLI\" storage cp --experimental --remote=\"$REF\" --yes --content-type \"text/html; charset=utf-8\" index.html ss:///portal-web/index.html || exit 1\necho \"=== UPLOAD MANIFEST WITH CORRECT MIME ===\"\n\"$CLI\" storage cp --experimental --remote=\"$REF\" --yes --content-type \"application/manifest+json\" manifest.webmanifest ss:///portal-web/manifest.webmanifest || exit 1\necho \"=== VERIFY HTTP HEADERS AND MANIFEST ===\"\npython3 - <<PY\nimport urllib.request,json\nbase=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/\"\nfor p in [\"index.html\",\"manifest.webmanifest\"]:\n r=urllib.request.urlopen(base+p,timeout=20); b=r.read()\n print(p,\"HTTP\",r.status,\"TYPE\",r.headers.get(\"Content-Type\"),\"BYTES\",len(b))\n if p==\"manifest.webmanifest\": print(\"START_URL\",json.loads(b)[\"start_url\"])\nPY\n'"
 }
