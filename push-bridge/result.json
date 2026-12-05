@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-migration-preflight-704",
-  "sequence": 704,
-  "status": "failed",
-  "started_at": "2026-12-05T11:25:01.899005+00:00",
-  "finished_at": "2026-12-05T11:25:07.915798+00:00",
-  "exit_code": 1,
-  "stdout": "=== MIGRATION LIST REMOTE ===\n",
-  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nIPv6 is not supported on your current network\nPass the project's connection pooler URL with --remote=<pooler db-url> to connect over IPv4.\n",
+  "id": "20261205-read-supabase-migration-history-api-705",
+  "sequence": 705,
+  "status": "completed",
+  "started_at": "2026-12-05T11:26:07.421736+00:00",
+  "finished_at": "2026-12-05T11:26:09.734678+00:00",
+  "exit_code": 0,
+  "stdout": "=== MANAGEMENT API MIGRATION HISTORY ===\n[{\"version\":\"001\",\"name\":\"initial_schema\"},{\"version\":\"002\",\"name\":\"access_codes\"},{\"version\":\"003\",\"name\":\"function_privileges\"}]\nHTTP_STATUS=200\n",
+  "stderr": "",
   "error": null
 }
