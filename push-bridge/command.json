@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-live-finance-deploy-check-859",
-  "sequence": 859,
-  "status": "acknowledged",
+  "id": "20261206-netlify-finance-publish-860",
+  "sequence": 860,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -euo pipefail\nURL=\"https://customer-renovation-portal.netlify.app\"\necho '=== Production headers ==='\ncurl -sSIL --max-time 30 \"$URL/\" | head -20\necho '=== Live index version ==='\ncurl -fsSL --max-time 30 \"$URL/\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Live customer page version ==='\ncurl -fsSL --max-time 30 \"$URL/customer.html\" | grep -o '20261206-[0-9]*' | sort -u\necho '=== Fetch current live JS and syntax check ==='\nmkdir -p \"$HOME/finance-live-check\"\nfor file in cloud-auth-ui.js portal-cloud.js customer.js; do\n  curl -fsSL --max-time 30 \"$URL/$file?v=20261206-2\" -o \"$HOME/finance-live-check/$file\"\n  node --check \"$HOME/finance-live-check/$file\"\ndone\ngrep -q 'Баланс за работы' \"$HOME/finance-live-check/cloud-auth-ui.js\"\ngrep -q 'Баланс материалов' \"$HOME/finance-live-check/customer.js\"\necho 'LIVE_FINANCE_CODE_OK'\n",
-  "completed_at": "2026-12-05T22:11:08.458305+00:00"
+  "timeout_seconds": 900,
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\ngit fetch origin main\ngit checkout -B finance-verify origin/main\necho '=== Latest source commits ==='\ngit log -3 --oneline\necho '=== JavaScript syntax ==='\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\necho 'JS_SYNTAX_OK'\necho '=== Build production dist ==='\nbash scripts/build-netlify.sh\ntest -s dist/index.html && test -s dist/customer.html && test -s dist/customer.js && test -s dist/cloud-auth-ui.js\necho 'DIST_OK'\necho '=== Netlify CLI availability ==='\nif command -v netlify >/dev/null 2>&1; then\n  netlify status --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27\n  echo '=== Deploy production ==='\n  netlify deploy --prod --dir dist --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27\nelse\n  echo 'NETLIFY_CLI_NOT_INSTALLED'\n  exit 20\nfi\necho '=== Verify live version ==='\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/ | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/customer.html | grep -o '20261206-[0-9]*' | sort -u\n"
 }
