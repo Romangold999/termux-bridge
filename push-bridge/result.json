@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-update-backend-docs-764",
-  "sequence": 764,
+  "id": "20261205-netlify-capability-check-765",
+  "sequence": 765,
   "status": "completed",
-  "started_at": "2026-12-05T15:26:56.564632+00:00",
-  "finished_at": "2026-12-05T15:27:00.536483+00:00",
+  "started_at": "2026-12-05T15:58:51.937140+00:00",
+  "finished_at": "2026-12-05T15:58:53.069669+00:00",
   "exit_code": 0,
-  "stdout": "=== VERIFY DOC UPDATE ===\n5:For the verified database rollout and outstanding production requirements, see [ROLLOUT_NOTES.md](ROLLOUT_NOTES.md).\n7:## Current Supabase project\n11:- The publishable key is intended for browser use. **Never place a Supabase service-role key or other secret in browser code, Android assets, or the published `dist/` directory.**\n28:The legacy demo interface remains separate and uses browser local storage. Its records do not automatically migrate to Supabase and are not cloud-synchronized. Do not describe the portal as production-ready until both master and customer roles have passed end-to-end testing.\n32:As recorded in [ROLLOUT_NOTES.md](ROLLOUT_NOTES.md), migrations 001–004 are applied. Row Level Security is enabled on all 12 application tables; the `anon` role has no direct table or application-sequence privileges; `project_access_codes` is accessed through security-definer RPCs; and the `project-reports` bucket is private.\n34:Migration `005_revoke_anon_default_function_execute.sql` is present in source but **has not been applied**. It requires separate explicit approval. Do not apply it automatically.\n36:## Remaining before production\n44:No service-role key belongs in this repository's public frontend or Android assets.\n=== BUILD / SMOKE ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== COMMIT ===\n[netlify-deploy-prep-20261205 4b54455] Document current Supabase rollout state\n 1 file changed, 36 insertions(+), 19 deletions(-)\n=== FINAL ===\n## netlify-deploy-prep-20261205...origin/netlify-deploy-prep-20261205\n4b5445567d7a1a8254322ebdf796b66d8074f8c1\nNO MAIN MERGE NO SUPABASE CHANGES\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   f745b8c..4b54455  netlify-deploy-prep-20261205 -> netlify-deploy-prep-20261205\n",
+  "stdout": "=== PUSHBRIDGE NETLIFY CAPABILITY CHECK ===\nHOME=/data/data/com.termux/files/home\nPROJECT_DIR=FOUND\n## netlify-deploy-prep-20261205...origin/netlify-deploy-prep-20261205\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (fetch)\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (push)\nnetlify-deploy-prep-20261205\n4b54455\n=== RUNTIMES ===\n/data/data/com.termux/files/usr/bin/node\nv24.22.3\n/data/data/com.termux/files/usr/bin/npm\n12.2.3\n/data/data/com.termux/files/usr/bin/git\ngit version 2.56.1\n=== NETLIFY CLI ===\nNETLIFY_CLI=NOT_INSTALLED\n=== BROWSER / AUTOMATION PACKAGES ===\n/data/data/com.termux/files/usr/bin/chromium-browser\nNODE_MODULES=ABSENT\n=== DISK ===\n/dev/block/dm-54 466G 370G   96G  80% /storage/emulated/0/Android/obb\n=== CHECK COMPLETE ===\n",
+  "stderr": "",
   "error": null
 }
