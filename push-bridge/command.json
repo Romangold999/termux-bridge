@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-verify-live-content-markers-828",
-  "sequence": 828,
-  "status": "acknowledged",
+  "id": "20261205-audit-master-link-ui-and-apk-829",
+  "sequence": 829,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nBASE=\"https://customer-renovation-portal.netlify.app\"\ncurl -fsSL \"$BASE/customer.html\" -o \"$HOME/customer-page-live.html\"\ncurl -fsSL \"$BASE/customer.js\" -o \"$HOME/customer-js-live.js\"\ncurl -fsSL \"$BASE/cloud-auth-ui.js\" -o \"$HOME/master-auth-live.js\"\npython - <<'PY'\nfrom pathlib import Path\nchecks={\n 'customer.html':(Path.home()/'customer-page-live.html',['ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА','Создать аккаунт и открыть объект','customer.js']),\n 'customer.js':(Path.home()/'customer-js-live.js',['claimAccessCode','PortalCloud.signUp','/?join=']),\n 'cloud-auth-ui.js':(Path.home()/'master-auth-live.js',['Создать ссылку заказчику','Скопировать ссылку','customer.html?join'])\n}\nfor name,(path,needles) in checks.items():\n s=path.read_text()\n print(name,'bytes',len(s))\n for n in needles: print(' ',repr(n),n in s)\nPY\n",
-  "completed_at": "2026-12-05T18:11:36.536060+00:00"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== git ==='\ngit status --short\ngit log -1 --oneline\necho '=== master link UI references ==='\ngrep -n -C 5 -E 'Создать ссылку заказчику|Скопировать ссылку|createAccessCode|access.?link|join=' cloud-auth-ui.js | head -240 || true\necho '=== project card rendering ==='\ngrep -n -E 'project|render|card|access|link' cloud-auth-ui.js | head -160 || true\necho '=== web shell loading ==='\ngrep -n -E 'customer|cloud-auth-ui|serviceWorker|mode=master|customer.html' index.html\necho '=== build APK files ==='\nfind android -maxdepth 4 -type f | sort | head -80\necho '=== installed package ==='\npm path ru.romgold.renovationmaster 2>&1 || true\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName|versionCode|firstInstallTime|lastUpdateTime' | head -20 || true\necho '=== current download apk ==='\nls -l /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n"
 }
