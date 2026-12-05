@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-apply-anon-grants-hardening-699",
-  "sequence": 699,
-  "status": "acknowledged"
+  "id": "20261205-check-ubuntu-supabase-cli-700",
+  "sequence": 700,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -eu\necho \"=== TERMUX PROOT COMMAND ===\"\ncommand -v proot-distro\necho \"=== UBUNTU CLI ===\"\nproot-distro login ubuntu -- bash -lc 'pwd; ls -ld /root/.local/bin/supabase /root/.config/supabase-management/access-token 2>/dev/null || true; /root/.local/bin/supabase --version; echo ===HOME===; ls -ld /root/customer-renovation-portal /data/data/com.termux/files/home/customer-renovation-portal 2>/dev/null || true'\n"
 }
