@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-netlify-hooks-and-sites-865",
-  "sequence": 865,
-  "status": "acknowledged",
+  "id": "20261206-netlify-site-access-866",
+  "sequence": 866,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Netlify deploy hooks (URLs redacted) ==='\nnetlify status:hooks 2>&1 | sed -E 's#https?://[^[:space:]]+#<URL_REDACTED>#g'\necho '=== Accessible Netlify sites ==='\nnetlify sites:list --json > /tmp/netlify-sites.json\npython3 - <<'PY'\nimport json\np=json.load(open('/tmp/netlify-sites.json'))\nitems=p if isinstance(p,list) else p.get('sites',p.get('items',[]))\nfor x in items:\n    print({k:x.get(k) for k in ('name','id','url','account_name') if x.get(k) is not None})\nPY\n",
-  "completed_at": "2026-12-05T22:15:37.158671+00:00"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\nnetlify sites:list --json > \"$HOME/netlify-sites.json\"\npython3 - <<'PY'\nimport json\np=json.load(open(__import__('os').path.expanduser('~/netlify-sites.json')))\nitems=p if isinstance(p,list) else p.get('sites',p.get('items',[]))\nprint('accessible_sites',len(items))\nfor x in items:\n    print({k:x.get(k) for k in ('name','id','url','account_name','build_settings') if x.get(k) is not None})\nPY\n"
 }
