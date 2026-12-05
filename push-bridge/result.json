@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-public-run-test-880",
-  "sequence": 880,
+  "id": "20261206-public-run-test-881",
+  "sequence": 881,
   "status": "completed",
-  "started_at": "2026-12-05T23:09:53.054537+00:00",
-  "finished_at": "2026-12-05T23:09:53.221540+00:00",
+  "started_at": "2026-12-05T23:10:42.881238+00:00",
+  "finished_at": "2026-12-05T23:10:43.116964+00:00",
   "exit_code": 0,
-  "stdout": "TEST 2: device and storage diagnostics\nLinux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\nAndroid=14\nArchitecture=arm64-v8a\n/dev/block/dm-54 466G 370G   96G  80% /storage/emulated/0/Android/Obb\n               total        used        free      shared  buff/cache   available\nMem:            11Gi       6.8Gi       145Mi        51Mi       4.9Gi       4.7Gi\nSwap:          6.3Gi       3.6Gi       2.7Gi\nTEST2_OK\n",
-  "stderr": "",
+  "stdout": "TEST 3: bridge process and network reachability\n5763 python /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n11342 bash -lc set -euo pipefail echo 'TEST 3: bridge process and network reachability' pgrep -af 'termux-push-bridge|bridge.py' | sed -E 's#https://[REDACTED] || true pushbridge status 2>&1 | sed -E 's#https://[REDACTED] printf 'DNS='; getent hosts github.com | head -n 1 || true echo 'TEST3_OK'\n17416 ssh -n -T -i /data/data/com.termux/files/home/.ssh/termux-push-bridge_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/data/data/com.termux/files/home/.config/termux-push-bridge/known_hosts -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:18766 stable@proxy.tunnl.gg output=json\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://[REDACTED]\nDNS=TEST3_OK\n",
+  "stderr": "bash: line 5: getent: command not found\n",
   "error": null
 }
