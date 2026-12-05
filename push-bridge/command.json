@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-install-supabase-cli-659",
-  "sequence": 659,
-  "status": "acknowledged",
+  "id": "20261205-install-supabase-cli-660",
+  "sequence": 660,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -e\ncd ~/customer-renovation-portal\nprintf '%s\\n' '=== Ubuntu availability ==='\nif ! command -v proot-distro >/dev/null 2>&1; then echo 'PROOT_DISTRO_NOT_FOUND'; exit 21; fi\nproot-distro list | head -30\nprintf '%s\\n' '=== Ubuntu npm + Supabase CLI install ==='\nproot-distro login ubuntu -- bash -lc 'set -e; cd /root/customer-renovation-portal 2>/dev/null || cd \"$HOME/customer-renovation-portal\"; echo \"UBUNTU=$(lsb_release -ds 2>/dev/null || uname -a)\"; node --version; npm --version; npm install --save-dev supabase@latest; npx supabase --version'\nprintf '%s\\n' '=== Installed package metadata ==='\nls -l package.json package-lock.json node_modules/.bin/supabase 2>/dev/null || true\n",
-  "completed_at": "2026-12-05T00:15:48.365765+00:00"
+  "command": "set -e\nTERMUX_HOME=\"$HOME\"\necho \"TERMUX_HOME=$TERMUX_HOME\"\nproot-distro login ubuntu --bind \"$TERMUX_HOME:/mnt/termux-home\" -- bash -lc 'set -e; cd /mnt/termux-home/customer-renovation-portal; echo \"PROJECT=$(pwd)\"; echo \"NODE=$(node --version) NPM=$(npm --version)\"; npm install --save-dev supabase@latest; npx supabase --version; echo \"CLI_INSTALL_OK\"'\ncd \"$TERMUX_HOME/customer-renovation-portal\"\necho '=== package artifacts ==='\nls -l package.json package-lock.json node_modules/.bin/supabase 2>/dev/null || true\n"
 }
