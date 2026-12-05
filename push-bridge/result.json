@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-build-netlify-production-777",
-  "sequence": 777,
+  "id": "20261205-deploy-netlify-production-778",
+  "sequence": 778,
   "status": "completed",
-  "started_at": "2026-12-05T16:19:19.567635+00:00",
-  "finished_at": "2026-12-05T16:19:20.009729+00:00",
+  "started_at": "2026-12-05T16:19:58.896623+00:00",
+  "finished_at": "2026-12-05T16:20:18.635522+00:00",
   "exit_code": 0,
-  "stdout": "=== IGNORE CHANGE ===\ndiff --git a/.gitignore b/.gitignore\nindex dbad4f2..4903734 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -18,3 +18,6 @@ server.pid\n \n # Netlify generated static output\n /dist/\n+\n+# Local Netlify folder\n+.netlify\n=== BUILD NETLIFY DIST ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\nBUILD_EXIT_CODE=0\n=== DIST CONTENTS ===\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== PRIVATE CONTENT CHECK ===\nDIST_PRIVATE_CONTENT_CHECK_OK\n=== REQUIRED FILE CHECK ===\nDIST_REQUIRED_FILES_OK\n=== END ===\n",
+  "stdout": "=== DEPLOY PRODUCTION ===\n{\n  \"site_id\": \"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\",\n  \"site_name\": \"customer-renovation-portal\",\n  \"deploy_id\": \"6b1439bd1cf3809dc6f2677f\",\n  \"deploy_url\": \"https://6b1439bd1cf3809dc6f2677f--customer-renovation-portal.netlify.app\",\n  \"logs\": \"https://app.netlify.com/projects/customer-renovation-portal/deploys/6b1439bd1cf3809dc6f2677f\",\n  \"function_logs\": \"https://app.netlify.com/projects/customer-renovation-portal/logs/functions\",\n  \"edge_function_logs\": \"https://app.netlify.com/projects/customer-renovation-portal/logs/edge-functions\",\n  \"url\": \"https://customer-renovation-portal.netlify.app\"\n}DEPLOY_EXIT_CODE=0\n=== END ===\n",
   "stderr": "",
   "error": null
 }
