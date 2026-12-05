@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-netlify-hooks-and-sites-865",
   "sequence": 865,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
