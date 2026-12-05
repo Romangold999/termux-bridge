@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-publish-validated-main-to-production-787",
   "sequence": 787,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
