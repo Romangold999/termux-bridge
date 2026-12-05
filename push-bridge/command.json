@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-github-cli-user-scope-887",
   "sequence": 887,
-  "status": "ready",
+  "status": "timeout",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '%s\\n' 'Starting GitHub CLI device authorization refresh for approved user scope.'\ngh auth refresh --hostname github.com --scopes user\nRC=$?\necho \"GH_AUTH_REFRESH_EXIT=$RC\"\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nexit $RC"
+  "command": "set +e\nprintf '%s\\n' 'Starting GitHub CLI device authorization refresh for approved user scope.'\ngh auth refresh --hostname github.com --scopes user\nRC=$?\necho \"GH_AUTH_REFRESH_EXIT=$RC\"\ngh auth status 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nexit $RC",
+  "completed_at": "2026-12-05T23:44:02.066710+00:00"
 }
