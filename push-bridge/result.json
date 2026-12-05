@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-token-verify-672",
-  "sequence": 672,
-  "status": "completed",
-  "started_at": "2026-12-05T00:56:06.740469+00:00",
-  "finished_at": "2026-12-05T00:56:14.165678+00:00",
-  "exit_code": 0,
-  "stdout": "TOKEN_FILE_PRESENT\nTOKEN_FILE_MODE=600\nTOKEN_FILE_BYTES=44\nSUPABASE_AUTH_OK_PROJECT_VISIBLE\n",
-  "stderr": "",
+  "id": "20261205-customer-portal-audit-673",
+  "sequence": 673,
+  "status": "failed",
+  "started_at": "2026-12-05T00:58:30.258784+00:00",
+  "finished_at": "2026-12-05T00:58:30.897094+00:00",
+  "exit_code": 20,
+  "stdout": "PROJECT_DIR_NOT_FOUND\n",
+  "stderr": "bash: line 3: cd: /mnt/termux-home/customer-renovation-portal: No such file or directory\n",
   "error": null
 }
