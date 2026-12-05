@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-token-clipboard-transfer-669",
-  "sequence": 669,
+  "id": "20261205-supabase-token-foreground-clipboard-670",
+  "sequence": 670,
   "status": "failed",
-  "started_at": "2026-12-05T00:50:24.050037+00:00",
-  "finished_at": "2026-12-05T00:50:25.099345+00:00",
+  "started_at": "2026-12-05T00:51:48.572528+00:00",
+  "finished_at": "2026-12-05T00:51:53.620699+00:00",
   "exit_code": 32,
-  "stdout": "CLIPBOARD_EMPTY_OR_INVALID\n",
+  "stdout": "CLIPBOARD_EMPTY_AFTER_FOREGROUND\n",
   "stderr": "",
   "error": null
 }
