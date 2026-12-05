@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-verify-live-master-link-and-apk-841",
-  "sequence": 841,
-  "status": "acknowledged",
+  "id": "20261205-renovation-preflight-842",
+  "sequence": 842,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== GitHub main ==='\ngit fetch origin main\ngit rev-parse origin/main\ngit log -1 --oneline origin/main\necho '=== Production link UI ==='\nLIVE=\"$(curl -fsSL \"https://customer-renovation-portal.netlify.app/cloud-auth-ui.js?cb=$(date +%s)\")\"\nprintf '%s' \"$LIVE\" | grep -o 'Доступ заказчика' | head -1\nprintf '%s' \"$LIVE\" | grep -o 'Создать ссылку заказчику' | head -1\nprintf '%s' \"$LIVE\" | grep -o 'Скопировать ссылку' | head -1\nif printf '%s' \"$LIVE\" | grep -q 'data-code-project'; then echo 'ERROR: old list-level link button still present'; exit 3; fi\necho '=== Production cache version ==='\ncurl -fsSL \"https://customer-renovation-portal.netlify.app/sw.js?cb=$(date +%s)\" | head -1\necho '=== Customer page ==='\ncurl -fsSI \"https://customer-renovation-portal.netlify.app/customer.html?cb=$(date +%s)\" | head -5\necho '=== APK on device ==='\n\"$PREFIX/bin/aapt\" dump badging \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\" | head -2\nsha256sum \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\"\necho '=== APK contents ==='\nunzip -l \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.1.apk\" | grep -E 'assets/(cloud-auth-ui.js|customer.html|customer.js|sw.js)' || true\n",
-  "completed_at": "2026-12-05T18:26:12.670601+00:00"
+  "command": "set -euo pipefail\nprintf '%s\\n' '=== PushBridge ==='\npushbridge status\nprintf '%s\\n' '=== Build checkout ==='\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\"; do if [ -d \"$d/.git\" ]; then echo \"DIR=$d\"; git -C \"$d\" status --short --branch; git -C \"$d\" remote -v | head -2; git -C \"$d\" rev-parse HEAD; fi; done\nprintf '%s\\n' '=== Build checkout files ==='\nfind \"$HOME/renovation-apk-build-20261205/android\" -maxdepth 4 -type f | sort | head -80\nprintf '%s\\n' '=== App local source hashes ==='\nfor f in index.html cloud-auth-ui.js portal-cloud.js customer.html customer.js scripts/build-netlify.sh; do if [ -f \"$HOME/renovation-apk-build-20261205/$f\" ]; then sha256sum \"$HOME/renovation-apk-build-20261205/$f\"; fi; done\nprintf '%s\\n' '=== Device APKs ==='\nls -l /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n"
 }
