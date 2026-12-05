@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-portal-proot-audit-717",
   "sequence": 717,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
