@@ -2,8 +2,9 @@
   "version": 1,
   "id": "20261205-portal-pending-hardening-sync-698",
   "sequence": 698,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 180,
-  "command": "set -eu\ncd \"$HOME/customer-renovation-portal\"\necho \"=== SYNC ===\"\ngit pull --ff-only origin main\necho \"=== VERIFY PENDING MIGRATION ===\"\ntest -s backend/supabase/migrations/004_revoke_anon_table_grants.sql\ngrep -q \"revoke all privileges on all tables in schema public from anon\" backend/supabase/migrations/004_revoke_anon_table_grants.sql\ngrep -q \"NOT been applied\" backend/ROLLOUT_NOTES.md || grep -q \"not applied\" backend/ROLLOUT_NOTES.md\necho \"MIGRATION_SOURCE_PRESENT_NOT_APPLIED\"\necho \"=== JS CHECKS ===\"\nnode --check portal-cloud.js\nnode --check cloud-auth-ui.js\nnode --check app.js\nnode --check sw.js\nnode --check android/assets/portal-cloud.js\nnode --check android/assets/cloud-auth-ui.js\nnode --check android/assets/app.js\nnode --check android/assets/sw.js\ncmp -s portal-cloud.js android/assets/portal-cloud.js\ncmp -s cloud-auth-ui.js android/assets/cloud-auth-ui.js\nnode tests/smoke.js\ngit status --short\ngit rev-parse --short HEAD\necho \"PORTAL_FINAL_SOURCE_CHECK_OK\"\n"
+  "command": "set -eu\ncd \"$HOME/customer-renovation-portal\"\necho \"=== SYNC ===\"\ngit pull --ff-only origin main\necho \"=== VERIFY PENDING MIGRATION ===\"\ntest -s backend/supabase/migrations/004_revoke_anon_table_grants.sql\ngrep -q \"revoke all privileges on all tables in schema public from anon\" backend/supabase/migrations/004_revoke_anon_table_grants.sql\ngrep -q \"NOT been applied\" backend/ROLLOUT_NOTES.md || grep -q \"not applied\" backend/ROLLOUT_NOTES.md\necho \"MIGRATION_SOURCE_PRESENT_NOT_APPLIED\"\necho \"=== JS CHECKS ===\"\nnode --check portal-cloud.js\nnode --check cloud-auth-ui.js\nnode --check app.js\nnode --check sw.js\nnode --check android/assets/portal-cloud.js\nnode --check android/assets/cloud-auth-ui.js\nnode --check android/assets/app.js\nnode --check android/assets/sw.js\ncmp -s portal-cloud.js android/assets/portal-cloud.js\ncmp -s cloud-auth-ui.js android/assets/cloud-auth-ui.js\nnode tests/smoke.js\ngit status --short\ngit rev-parse --short HEAD\necho \"PORTAL_FINAL_SOURCE_CHECK_OK\"\n",
+  "completed_at": "2026-12-05T11:19:52.903664+00:00"
 }
