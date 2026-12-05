@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-customer-version-inspect-853",
   "sequence": 853,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Gradle version declarations ==='\ngrep -R -n -E 'version(Code|Name)|VERSION_CODE|VERSION_NAME' android --include='*.gradle' --include='*.gradle.kts' --include='gradle.properties' --exclude-dir=build --exclude-dir=.gradle || true\necho '=== Git status and local SDK asset ==='\ngit status --short\nls -lh assets/supabase.js android/assets/supabase.js\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Gradle version declarations ==='\ngrep -R -n -E 'version(Code|Name)|VERSION_CODE|VERSION_NAME' android --include='*.gradle' --include='*.gradle.kts' --include='gradle.properties' --exclude-dir=build --exclude-dir=.gradle || true\necho '=== Git status and local SDK asset ==='\ngit status --short\nls -lh assets/supabase.js android/assets/supabase.js\n",
+  "completed_at": "2026-12-05T19:00:52.782385+00:00"
 }
