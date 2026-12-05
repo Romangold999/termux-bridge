@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-supabase-apply-690",
-  "sequence": 690,
-  "status": "failed",
-  "started_at": "2026-12-05T01:46:52.772592+00:00",
-  "finished_at": "2026-12-05T01:47:12.626509+00:00",
-  "exit_code": 1,
-  "stdout": "=== APPLY APPROVED MIGRATIONS ===\n",
-  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\nConfirmation required: Apply 3 migrations (target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production). This run can't ask because stdout is not a terminal. Nothing was changed.\nRe-run with --yes to confirm.\n",
+  "id": "20261205-portal-supabase-apply-691",
+  "sequence": 691,
+  "status": "completed",
+  "started_at": "2026-12-05T01:47:44.195799+00:00",
+  "finished_at": "2026-12-05T01:48:13.850993+00:00",
+  "exit_code": 0,
+  "stdout": "=== APPLY APPROVED MIGRATIONS ===\nFinished supabase db push.\n=== VERIFY MIGRATION HISTORY ===\n\n  \n   Local | Remote | Time (UTC) \n  -------|--------|------------\n   ` `   | `001`  | `001`      \n   ` `   | `002`  | `002`      \n   ` `   | `003`  | `003`      \n\n",
+  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\nConfirmed by --yes: Apply 3 migrations on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nApplying migration 001_initial_schema.sql...\nApplying migration 002_access_codes.sql...\nApplying migration 003_function_privileges.sql...\nWarning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\n",
   "error": null
 }
