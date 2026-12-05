@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-build-renovation-apk-027-874",
   "sequence": 874,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 1800,
