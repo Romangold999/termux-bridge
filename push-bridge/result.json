@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-github-cli-user-scope-888",
-  "sequence": 888,
+  "id": "20261206-github-cli-user-scope-check-889",
+  "sequence": 889,
   "status": "completed",
-  "started_at": "2026-12-05T23:45:33.442747+00:00",
-  "finished_at": "2026-12-05T23:45:36.579533+00:00",
+  "started_at": "2026-12-05T23:46:33.458568+00:00",
+  "finished_at": "2026-12-05T23:46:33.555156+00:00",
   "exit_code": 0,
-  "stdout": "BACKGROUND_PID=19623\n--- AUTH OUTPUT ---\n\n--- PROCESS ---\nRUNNING\n",
+  "stdout": "--- AUTH OUTPUT ---\n\n! One-time code (99E1-CA4C) copied to clipboard\nOpen this URL to continue in your web browser: https://github.com/login/device\n--- EXIT CODE ---\nSTILL_RUNNING\nPID=19623\nPROCESS_RUNNING\n",
   "stderr": "",
   "error": null
 }
