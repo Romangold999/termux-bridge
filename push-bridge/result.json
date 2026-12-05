@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-check-supabase-admin-cli-and-bucket-805",
-  "sequence": 805,
+  "id": "20261205-build-renovation-apk-on-tank2-806",
+  "sequence": 806,
   "status": "completed",
-  "started_at": "2026-12-05T17:02:33.535687+00:00",
-  "finished_at": "2026-12-05T17:02:34.696090+00:00",
+  "started_at": "2026-12-05T17:32:32.011783+00:00",
+  "finished_at": "2026-12-05T17:32:32.689049+00:00",
   "exit_code": 0,
-  "stdout": "=== SUPABASE CLI AVAILABILITY (NO CREDENTIAL OUTPUT) ===\nSUPABASE_CLI_NOT_INSTALLED\n=== LOCAL SUPABASE CREDENTIAL FILE PRESENCE ONLY ===\nABSENT /data/data/com.termux/files/home/.supabase/access-token\nABSENT /data/data/com.termux/files/home/.config/supabase/access-token\nABSENT /data/data/com.termux/files/home/.supabase/profile\n=== PRIVATE BUCKET METADATA CHECK ===\nBUCKET_METADATA_HTTP 400 BODY {\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}\n=== END ===\n",
+  "stdout": "=== DEVICE ===\nLinux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\n14\nTANK2\n=== PUSHBRIDGE STATUS (READ ONLY) ===\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== STORAGE ===\nFilesystem       Size Used Avail Use% Mounted on\n/dev/block/dm-54 466G 370G   95G  80% /storage/emulated/0/Android/Obb\n/dev/fuse        466G 370G   95G  80% /storage/emulated\n=== PROJECT CANDIDATES ===\n=== JAVA / GRADLE ===\n/data/data/com.termux/files/usr/bin/java\nopenjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1)\nOpenJDK 64-Bit Server VM (build 21.0.13.1, mixed mode)\n/data/data/com.termux/files/usr/bin/gradle\n=== DOWNLOAD DIR ===\ndrwxrws---. 50 u0_a208 media_rw 122880 Dec  5 02:25 /storage/emulated/0/Download\n",
   "stderr": "",
   "error": null
 }
