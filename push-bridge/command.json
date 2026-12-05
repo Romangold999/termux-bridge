@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-verify-netlify-prep-clone-774",
-  "sequence": 774,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || { echo 'PREP_CLONE_NOT_FOUND'; exit 2; }\necho '=== REPO STATUS ==='\ngit status --short --branch\necho '=== HEAD ==='\ngit rev-parse --short HEAD\ngit log -1 --oneline\necho '=== REMOTES ==='\ngit remote -v\necho '=== NETLIFY CONFIG ==='\ncat netlify.toml\necho '=== BUILD SCRIPT ==='\nsed -n '1,180p' scripts/build-netlify.sh\necho '=== TOP LEVEL ==='\nls -la | head -80\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:16:50.556866+00:00"
-}
+{"version":1,"id":"20261205-verify-netlify-prep-clone-774","sequence":774,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || { echo 'PREP_CLONE_NOT_FOUND'; exit 2; }\necho '=== REPO STATUS ==='\ngit status --short --branch\necho '=== HEAD ==='\ngit rev-parse --short HEAD\ngit log -1 --oneline\necho '=== REMOTES ==='\ngit remote -v\necho '=== NETLIFY CONFIG ==='\ncat netlify.toml\necho '=== BUILD SCRIPT ==='\nsed -n '1,180p' scripts/build-netlify.sh\necho '=== TOP LEVEL ==='\nls -la | head -80\necho '=== END ==='\nexit 0"}
