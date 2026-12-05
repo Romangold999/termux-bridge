@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-verify-pwa-icons-correctly-799",
   "sequence": 799,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 80,
-  "command": "set +x\nset -e\npython - <<'PY'\nimport urllib.request,json\nfrom urllib.parse import urljoin\nbase='https://customer-renovation-portal.netlify.app/'\nwith urllib.request.urlopen(urljoin(base,'manifest.webmanifest'),timeout=20) as r:\n d=json.load(r)\n print('MANIFEST_HTTP',r.status,'NAME',d.get('name'),'DISPLAY',d.get('display'))\n for icon in d.get('icons',[]):\n  u=urljoin(base,icon.get('src',''))\n  with urllib.request.urlopen(u,timeout=20) as a:\n   body=a.read()\n   print('ICON',icon.get('sizes'),a.status,a.headers.get('Content-Type'),len(body),u)\nfor p in ['','styles.css','app.js','cloud-auth-ui.js','portal-cloud.js','supabase-config.js','sw.js']:\n with urllib.request.urlopen(urljoin(base,p),timeout=20) as r:\n  b=r.read()\n  print('RESOURCE',p or '/',r.status,r.headers.get('Content-Type'),len(b))\nPY\necho '=== END ==='"
+  "command": "set +x\nset -e\npython - <<'PY'\nimport urllib.request,json\nfrom urllib.parse import urljoin\nbase='https://customer-renovation-portal.netlify.app/'\nwith urllib.request.urlopen(urljoin(base,'manifest.webmanifest'),timeout=20) as r:\n d=json.load(r)\n print('MANIFEST_HTTP',r.status,'NAME',d.get('name'),'DISPLAY',d.get('display'))\n for icon in d.get('icons',[]):\n  u=urljoin(base,icon.get('src',''))\n  with urllib.request.urlopen(u,timeout=20) as a:\n   body=a.read()\n   print('ICON',icon.get('sizes'),a.status,a.headers.get('Content-Type'),len(body),u)\nfor p in ['','styles.css','app.js','cloud-auth-ui.js','portal-cloud.js','supabase-config.js','sw.js']:\n with urllib.request.urlopen(urljoin(base,p),timeout=20) as r:\n  b=r.read()\n  print('RESOURCE',p or '/',r.status,r.headers.get('Content-Type'),len(b))\nPY\necho '=== END ==='",
+  "completed_at": "2026-12-05T16:49:43.240535+00:00"
 }
