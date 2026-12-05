@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-upload-static-portal-726",
-  "sequence": 726,
-  "status": "acknowledged",
+  "id": "20261205-upload-root-files-727",
+  "sequence": 727,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\nDEPLOY=/tmp/portal-web-deploy-725\necho \"=== UPLOAD STATIC FILES TO OUR SUPABASE ===\"\n\"$CLI\" storage cp --experimental --remote=\"$REF\" --yes -r \"$DEPLOY/\" ss:///portal-web/\nRC=$?\necho \"UPLOAD_EXIT=$RC\"\necho \"=== VERIFY OBJECTS ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" -r ss:///portal-web/\necho \"=== VERIFY PUBLIC INDEX HTTP RESPONSE ===\"\npython3 - <<PY\nimport urllib.request\nu=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\ntry:\n r=urllib.request.urlopen(u,timeout=20)\n print(\"HTTP\",r.status)\n print(\"CONTENT_TYPE\",r.headers.get(\"Content-Type\"))\n b=r.read(1000)\n print(\"INDEX_BYTES_FIRST_1000\",len(b))\n print(\"HAS_PORTAL_TITLE\",b\"\\xd0\\xa0\\xd0\\xb5\\xd0\\xbc\\xd0\\xbe\\xd0\\xbd\\xd1\\x82\" in b)\nexcept Exception as e: print(\"HTTP_CHECK_FAILED\",type(e).__name__,str(e))\nPY\nexit 0\n'",
-  "completed_at": "2026-12-05T12:12:03.076306+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\nDEPLOY=/tmp/portal-web-deploy-725\necho \"=== UPLOAD FILES TO BUCKET ROOT ===\"\nfind \"$DEPLOY\" -type f | while IFS= read -r FILE; do\n REL=${FILE#\"$DEPLOY\"/}\n DEST=\"ss:///portal-web/$REL\"\n echo \"UPLOAD $REL\"\n \"$CLI\" storage cp --experimental --remote=\"$REF\" --yes \"$FILE\" \"$DEST\" || exit 1\ndone\necho \"=== ROOT OBJECT LIST ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" -r ss:///portal-web/\necho \"=== PUBLIC INDEX HTTP CHECK ===\"\npython3 - <<PY\nimport urllib.request\nu=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\ntry:\n r=urllib.request.urlopen(u,timeout=20)\n b=r.read()\n print(\"HTTP\",r.status)\n print(\"CONTENT_TYPE\",r.headers.get(\"Content-Type\"))\n print(\"BYTES\",len(b))\n print(\"HAS_TITLE\",b\"\\xd0\\xa0\\xd0\\xb5\\xd0\\xbc\\xd0\\xbe\\xd0\\xbd\\xd1\\x82\" in b)\nexcept Exception as e: print(\"HTTP_CHECK_FAILED\",type(e).__name__,str(e))\nPY\n'"
 }
