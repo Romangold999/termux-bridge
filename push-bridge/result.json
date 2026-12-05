@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-supabase-deep-readonly-685",
-  "sequence": 685,
-  "status": "failed",
-  "started_at": "2026-12-05T01:24:57.642317+00:00",
-  "finished_at": "2026-12-05T01:25:06.960143+00:00",
-  "exit_code": 2,
-  "stdout": "=== STORAGE BUCKETS ===\nWarning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n\n=== PUBLIC TABLES (READ ONLY) ===\n",
-  "stderr": "TABLE order by table_name;\" 2>&1 || true\necho\necho \"=== RLS POLICIES (READ ONLY) ===\"\n$CLI db query --remote=\"$REF\" --read-only \"select schemaname, tablename, policyname, roles, cmd from pg_policies where schemaname in (public,storage) order by schemaname, tablename, policyname;\" 2>&1 || true\nunset SUPABASE_ACCESS_TOKEN\necho\necho \"READ_ONLY_AUDIT_685_FINISHED\"\n: -c: line 12: unexpected EOF while looking for matching `\"'\n",
+  "id": "20261205-portal-supabase-deep-readonly-686",
+  "sequence": 686,
+  "status": "completed",
+  "started_at": "2026-12-05T01:26:02.886626+00:00",
+  "finished_at": "2026-12-05T01:26:27.815564+00:00",
+  "exit_code": 0,
+  "stdout": "=== STORAGE BUCKETS ===\nWarning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n\n=== PUBLIC SCHEMA TABLES (READ ONLY) ===\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n\n=== PUBLIC RLS POLICIES (READ ONLY) ===\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n\nREAD_ONLY_AUDIT_686_FINISHED\n",
+  "stderr": "",
   "error": null
 }
