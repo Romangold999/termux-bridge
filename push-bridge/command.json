@@ -1,1 +1,10 @@
-{"version":1,"id":"20261205-portal-html-mime-backup-replace-749","sequence":749,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set +x\n# completed task 749; original command retained in repository history"}
+{
+  "version": 1,
+  "id": "20261205-portal-html-get-header-audit-750",
+  "sequence": 750,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nPUBLIC=\"https://stfeuknazjvanhbhbopp.supabase.co/storage/v1/object/public/portal-web/index.html\"\nCB=\"$(date +%s%N)\"\necho \"=== FRESH GET RESPONSE HEADERS ===\"\ncurl -sS -D - -o /dev/null -H \"Cache-Control: no-cache, no-store\" \"$PUBLIC?fresh=$CB\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|content-security-policy:|x-content-type-options:|sb-request-id:)\"\necho \"=== FRESH GET WITH DOWNLOAD PARAMETER ===\"\ncurl -sS -D - -o /dev/null \"$PUBLIC?download=1&fresh=$CB-dl\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|content-security-policy:|x-content-type-options:)\"\necho \"=== FRESH HEAD FOR COMPARISON ===\"\ncurl -sS -I \"$PUBLIC?fresh=$CB-head\" | grep -iE \"^(HTTP/|content-type:|content-disposition:|cf-cache-status:|etag:|last-modified:|cache-control:|content-security-policy:|x-content-type-options:)\"\n'"
+}
