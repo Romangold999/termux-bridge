@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-netlify-login-767",
-  "sequence": 767,
-  "status": "acknowledged",
+  "id": "20261205-netlify-login-refresh-768",
+  "sequence": 768,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 60,
-  "command": "set +x\nset +e\necho '=== NETLIFY LOGIN ==='\ntimeout 45s netlify login 2>&1\nrc=$?\necho \"LOGIN_EXIT_CODE=$rc\"\necho '=== STATUS ==='\nnetlify status 2>&1 || true\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:03:57.730694+00:00"
+  "timeout_seconds": 180,
+  "command": "set +x\nset +e\necho '=== FRESH NETLIFY AUTHORIZATION ==='\ntimeout 150s netlify login 2>&1\nrc=$?\necho \"LOGIN_EXIT_CODE=$rc\"\necho '=== AUTH STATUS ==='\nnetlify status 2>&1 || true\necho '=== END ==='\nexit 0"
 }
