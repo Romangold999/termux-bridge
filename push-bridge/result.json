@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-supabase-auth-project-check-664",
-  "sequence": 664,
+  "id": "20261205-supabase-project-path-auth-check-665",
+  "sequence": 665,
   "status": "completed",
-  "started_at": "2026-12-05T00:22:36.100870+00:00",
-  "finished_at": "2026-12-05T00:22:40.204980+00:00",
+  "started_at": "2026-12-05T00:23:08.276808+00:00",
+  "finished_at": "2026-12-05T00:23:21.732917+00:00",
   "exit_code": 0,
-  "stdout": "CLI_PRESENT=yes\n3.5.0\nTERMUX_HOME_MOUNT=no\nACCESS_TOKEN_ENV=absent\nPROJECT_NOT_FOUND\n",
+  "stdout": "CLI_PRESENT=yes\n3.5.0\nMOUNTED_PROJECT=yes\nPROJECT_PATH=/mnt/termux-home/customer-renovation-portal\nBACKEND_FILES:\n002_access_codes.sql\nconfig.toml\nmigrations/002_access_codes.sql\nschema.sql\nCONFIG_PRESENT=yes\nACCESS_TOKEN_ENV=absent\nPROJECTS_LIST_EXIT=1\nAccess token not provided. Supply an access token by running `supabase login` or setting the SUPABASE_ACCESS_TOKEN environment variable.\nTry rerunning the command with --debug to troubleshoot the error.\n",
   "stderr": "",
   "error": null
 }
