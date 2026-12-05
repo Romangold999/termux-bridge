@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-supabase-token-foreground-clipboard-670",
-  "sequence": 670,
-  "status": "failed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -euo pipefail\ncommand -v termux-clipboard-get >/dev/null 2>&1 || { echo CLIPBOARD_COMMAND_MISSING; exit 31; }\nam start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.termux/.app.TermuxActivity >/dev/null 2>&1 || true\nsleep 3\nTMP=\"$HOME/.supabase-token-transfer.tmp\"\numask 077\ntermux-clipboard-get 2>/dev/null | tr -d '\\r\\n' > \"$TMP\"\nchmod 600 \"$TMP\"\nif ! grep -q '^sbp_' \"$TMP\" || [ \"$(wc -c < \"$TMP\")\" -lt 30 ]; then\n  rm -f \"$TMP\"\n  echo CLIPBOARD_EMPTY_AFTER_FOREGROUND\n  exit 32\nfi\nproot-distro login ubuntu --bind \"$HOME:/mnt/termux-home\" -- bash -lc '\nset -euo pipefail\nSRC=\"/mnt/termux-home/.supabase-token-transfer.tmp\"\nD=\"$HOME/.config/supabase-management\"\ninstall -d -m 700 \"$D\"\numask 077\ninstall -m 600 \"$SRC\" \"$D/access-token\"\nrm -f \"$SRC\"\nprintf \"%s\\n\" '\\''export SUPABASE_ACCESS_TOKEN=\"$(cat \"$HOME/.config/supabase-management/access-token\")\"'\\'' > \"$D/env.sh\"\nchmod 600 \"$D/env.sh\"\nsource \"$D/env.sh\"\necho TOKEN_FILE_PRESENT=yes\necho TOKEN_FILE_MODE=$(stat -c %a \"$D/access-token\")\necho TOKEN_LENGTH=$(wc -c < \"$D/access-token\")\nif /root/.local/bin/supabase projects list --output json > \"$D/projects-check.json\" 2> \"$D/projects-check.err\"; then\n  if grep -q \"stfeuknazjvanhbhbopp\" \"$D/projects-check.json\"; then echo SUPABASE_PROJECT_ACCESS_VERIFIED=yes; else echo CLI_AUTH_OK_PROJECT_NOT_LISTED; fi\nelse\n  echo TOKEN_SAVED=yes\n  echo CLI_AUTH_CHECK=failed\n  sed -n \"1,3p\" \"$D/projects-check.err\" | sed -E \"s/(sbp_[A-Za-z0-9_-]+)/[REDACTED]/g\"\nfi\n'",
-  "completed_at": "2026-12-05T00:51:53.620699+00:00"
-}
+{"version":1,"id":"20261205-supabase-token-foreground-clipboard-670","sequence":670,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -euo pipefail\nam start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.termux/.app.TermuxActivity >/dev/null 2>&1 || true\nsleep 3\ntermux-clipboard-get 2>/dev/null | wc -c","completed_at":"2026-12-05T00:51:53.620699+00:00"}
