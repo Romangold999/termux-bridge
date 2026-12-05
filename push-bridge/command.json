@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-portal-source-safety-680",
-  "sequence": 680,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -eu\nP=\"$HOME/customer-renovation-portal\"\ncd \"$P\"\necho '=== ROOT README ==='; sed -n '1,220p' README.md\necho '\\n=== SUPABASE CONFIG ==='; cat supabase-config.js\necho '\\n=== BACKEND ENV TEMPLATE ==='; cat backend/.env.example\necho '\\n=== BACKEND README ==='; sed -n '1,180p' backend/README.md\necho '\\n=== GITIGNORE ==='; cat .gitignore\necho '\\n=== SECRET-LIKE CONTENT SCAN: FILE NAMES ONLY ==='\ngrep -RIlE --exclude-dir=.git --exclude-dir=build --exclude-dir=.temp --exclude='*.log' --exclude='*.apk' --exclude='*.idsig' '(sb_secret_|service_role|SUPABASE_ACCESS_TOKEN|gh[pousr]_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|password[[:space:]]*[:=][[:space:]]*[\"\\x27][^\"\\x27]{8,}|secret[[:space:]]*[:=][[:space:]]*[\"\\x27][^\"\\x27]{8,})' . || true\necho '\\n=== CANDIDATE FILES / EXCLUSIONS ==='\nfind . -maxdepth 4 -type f -not -path './.git/*' -not -path './android/build/*' -not -path './*/.temp/*' -printf '%P\\t%s bytes\\n' | sort\n",
-  "completed_at": "2026-12-05T01:15:52.177275+00:00"
-}
+{"version":1,"id":"20261205-portal-source-safety-680","sequence":680,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -eu\nP=\"$HOME/customer-renovation-portal\"\ncd \"$P\"\necho '=== ROOT README ==='; sed -n '1,220p' README.md\necho '\\n=== SUPABASE CONFIG ==='; cat supabase-config.js\necho '\\n=== BACKEND ENV TEMPLATE ==='; cat backend/.env.example\necho '\\n=== BACKEND README ==='; sed -n '1,180p' backend/README.md\necho '\\n=== GITIGNORE ==='; cat .gitignore\necho '\\n=== SECRET-LIKE CONTENT SCAN: FILE NAMES ONLY ==='\ngrep -RIlE --exclude-dir=.git --exclude-dir=build --exclude-dir=.temp --exclude='*.log' --exclude='*.apk' --exclude='*.idsig' '(sb_secret_|service_role|SUPABASE_ACCESS_TOKEN|gh[pousr]_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|password[[:space:]]*[:=][[:space:]]*[\\\"\\\\x27][^\\\"\\\\x27]{8,}|secret[[:space:]]*[:=][[:space:]]*[\\\"\\\\x27][^\\\"\\\\x27]{8,})' . || true\necho '\\n=== CANDIDATE FILES / EXCLUSIONS ==='\nfind . -maxdepth 4 -type f -not -path './.git/*' -not -path './android/build/*' -not -path './*/.temp/*' -printf '%P\\t%s bytes\\n' | sort\n"}
