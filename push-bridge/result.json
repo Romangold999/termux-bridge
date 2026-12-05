@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-api-key-shape-audit-744",
-  "sequence": 744,
-  "status": "failed",
-  "started_at": "2026-12-05T14:06:41.131416+00:00",
-  "finished_at": "2026-12-05T14:06:49.137078+00:00",
-  "exit_code": 1,
-  "stdout": "=== API KEY METADATA ONLY; VALUES REDACTED ===\n",
-  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    print(json.dumps(clean(d),ensure_ascii=False,indent=2))\n                     ~~~~~^^^\n  File \"<string>\", line 12, in clean\n    if isinstance(x,list): return [clean(v) for v in x]\n                                   ~~~~~^^^\n  File \"<string>\", line 8, in clean\n    if any(t in k.lower() for t in (key,secret,token,value)):\n                                    ^^^\nNameError: name 'key' is not defined\n",
+  "id": "20261205-portal-api-key-shape-audit-745",
+  "sequence": 745,
+  "status": "completed",
+  "started_at": "2026-12-05T14:07:35.982727+00:00",
+  "finished_at": "2026-12-05T14:07:42.740413+00:00",
+  "exit_code": 0,
+  "stdout": "=== API KEY STRUCTURE WITH ALL SECRET VALUES MASKED ===\n[\n  {\n    \"api_key\": \"[REDACTED length=208]\",\n    \"description\": \"Legacy anon API key\",\n    \"hash\": \"KJAypLeDAV0rqpCEFDkiTHzPpkkZsyPPWPUwI1__G9w\",\n    \"id\": \"anon\",\n    \"name\": \"anon\",\n    \"prefix\": \"R0Woh\",\n    \"type\": \"legacy\"\n  },\n  {\n    \"api_key\": \"[REDACTED length=219]\",\n    \"description\": \"Legacy service_role API key\",\n    \"hash\": \"8zyA-O-49uEl6EIRyk9fL6e7BL9FKzv37ttbpy3olvQ\",\n    \"id\": \"service_role\",\n    \"name\": \"service_role\",\n    \"prefix\": \"zGQXg\",\n    \"type\": \"legacy\"\n  },\n  {\n    \"api_key\": \"[REDACTED length=46]\",\n    \"description\": null,\n    \"hash\": \"tVb-Jb_Pz2h2zdm7yQJnzvjqmm3S3iXukSdBJ465hCY\",\n    \"id\": \"534efcf1-c4a9-4ae2-a748-2f9762497b28\",\n    \"inserted_at\": \"2026-12-04T21:41:48.233533+00:00\",\n    \"name\": \"default\",\n    \"prefix\": \"sb_publishable_udzZD\",\n    \"secret_jwt_template\": null,\n    \"type\": \"publishable\",\n    \"updated_at\": \"2026-12-04T21:41:48.233533+00:00\"\n  },\n  {\n    \"api_key\": \"[REDACTED length=41]\",\n    \"description\": null,\n    \"hash\": \"5pv7LMj2LTeur6jzTZpx7Gu0Al4KFzueQ8XrYI2mboI\",\n    \"id\": \"69dcf414-6630-418f-87c9-27b933c7aa41\",\n    \"inserted_at\": \"2026-12-04T21:41:48.233533+00:00\",\n    \"name\": \"default\",\n    \"prefix\": \"sb_secret_PJytN\",\n    \"secret_jwt_template\": \"[REDACTED length=24]\",\n    \"type\": \"secret\",\n    \"updated_at\": \"2026-12-04T21:41:48.233533+00:00\"\n  }\n]\n",
+  "stderr": "",
   "error": null
 }
