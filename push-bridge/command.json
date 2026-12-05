@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-api-key-shape-audit-745",
-  "sequence": 745,
-  "status": "acknowledged",
+  "id": "20261205-portal-storage-move-help-746",
+  "sequence": 746,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\nKEYS_JSON=\"$(\"$CLI\" projects api-keys --remote=\"$REF\" --reveal --output json 2>/dev/null)\" || { echo \"API_KEY_LIST_FAILED\"; exit 1; }\nexport KEYS_JSON\necho \"=== API KEY STRUCTURE WITH ALL SECRET VALUES MASKED ===\"\npython3 - <<PY\nimport json,os\nd=json.loads(os.environ[\"KEYS_JSON\"])\ndef clean(x):\n    if isinstance(x,dict):\n        out={}\n        for k,v in x.items():\n            if any(t in k.lower() for t in (\"key\",\"secret\",\"token\",\"value\")):\n                out[k] = \"[REDACTED length=%d]\" % len(str(v)) if v is not None else None\n            else:\n                out[k] = clean(v)\n        return out\n    if isinstance(x,list):\n        return [clean(v) for v in x]\n    return x\nprint(json.dumps(clean(d),ensure_ascii=False,indent=2))\nPY\n'",
-  "completed_at": "2026-12-05T14:07:42.740413+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE MV HELP ===\"\n\"$CLI\" storage mv --help | sed -n \"1,180p\"\necho \"=== STORAGE LS HELP ===\"\n\"$CLI\" storage ls --help | sed -n \"1,160p\"\n'"
 }
