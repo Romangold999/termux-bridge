@@ -2,9 +2,5 @@
   "version": 1,
   "id": "20261205-portal-cloud-customer-files-696",
   "sequence": 696,
-  "status": "completed",
-  "operation": "shell",
-  "timeout_seconds": 180,
-  "command": "set -eu\ncd \"$HOME/customer-renovation-portal\"\necho \"=== SYNC SOURCE ===\"\ngit pull --ff-only origin main\necho \"=== NODE SYNTAX ===\"\nnode --check portal-cloud.js\nnode --check cloud-auth-ui.js\nnode --check app.js\nnode --check sw.js\nnode --check android/assets/portal-cloud.js\nnode --check android/assets/cloud-auth-ui.js\nnode --check android/assets/app.js\nnode --check android/assets/sw.js\necho \"=== ROOT AND ANDROID PARITY ===\"\ncmp -s portal-cloud.js android/assets/portal-cloud.js\ncmp -s cloud-auth-ui.js android/assets/cloud-auth-ui.js\necho \"ANDROID_ASSETS_MATCH\"\necho \"=== SMOKE TEST ===\"\nnode tests/smoke.js\necho \"CLOUD_CUSTOMER_FILES_CHECK_OK\"\n",
-  "completed_at": "2026-12-05T11:17:43.043945+00:00"
+  "status": "acknowledged"
 }
