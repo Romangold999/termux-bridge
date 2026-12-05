@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-portal-pages-content-audit-755",
   "sequence": 755,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
