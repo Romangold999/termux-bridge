@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-inspect-843",
   "sequence": 843,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Android sources ==='\nfind android/src -type f -maxdepth 10 -print 2>/dev/null | sort\nfor f in $(find android/src -type f -name '*.java' 2>/dev/null); do echo \"--- $f\"; sed -n '1,240p' \"$f\"; done\necho '=== Build config ==='\nsed -n '1,200p' android/build.gradle\nsed -n '1,200p' android/gradle.properties\nsed -n '1,120p' android/README.md\necho '=== Supabase config shape ==='\nsed -n '1,120p' supabase-config.js\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Android sources ==='\nfind android/src -type f -maxdepth 10 -print 2>/dev/null | sort\nfor f in $(find android/src -type f -name '*.java' 2>/dev/null); do echo \"--- $f\"; sed -n '1,240p' \"$f\"; done\necho '=== Build config ==='\nsed -n '1,200p' android/build.gradle\nsed -n '1,200p' android/gradle.properties\nsed -n '1,120p' android/README.md\necho '=== Supabase config shape ==='\nsed -n '1,120p' supabase-config.js\n",
+  "completed_at": "2026-12-05T18:41:22.970694+00:00"
 }
