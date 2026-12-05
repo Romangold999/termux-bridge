@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-copy-verify-renovation-apk-027-877",
   "sequence": 877,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\nAPK=\"$SRC/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\nNAME=\"Ремонт-рядом-мастер-0.2.7.apk\"\necho \"=== BUILT APK ===\"\ntest -s \"$APK\"\nls -lh \"$APK\"\nsha256sum \"$APK\"\nAAPT=\"$(find \"$HOME/android-sdk/build-tools\" -type f -name aapt 2>/dev/null | sort -V | tail -n 1)\"\ntest -n \"$AAPT\"\n\"$AAPT\" dump badging \"$APK\" | grep -E \"^(package:|application-label:)\"\necho \"=== COPY TO DOWNLOADS ===\"\nCOPIED=\"\"\nfor p in \"$HOME/storage/downloads\" \"/storage/emulated/0/Download\" \"/sdcard/Download\"; do\n  if [ -d \"$p\" ] && [ -w \"$p\" ]; then\n    cp -f \"$APK\" \"$p/$NAME\"\n    test -s \"$p/$NAME\"\n    cmp -s \"$APK\" \"$p/$NAME\"\n    COPIED=\"$p/$NAME\"\n    break\n  fi\ndone\nif [ -z \"$COPIED\" ]; then\n  echo \"No writable shared Download directory\"\n  exit 3\nfi\necho \"COPIED_OK: $COPIED\"\nls -lh \"$COPIED\"\nsha256sum \"$COPIED\"\necho \"=== FINAL APK CHECK ===\"\n\"$AAPT\" dump badging \"$COPIED\" | grep -E \"^(package:|application-label:)\"\necho \"APK_READY_ON_TANK2: $COPIED\"\n"
+  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\nAPK=\"$SRC/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\nNAME=\"Ремонт-рядом-мастер-0.2.7.apk\"\necho \"=== BUILT APK ===\"\ntest -s \"$APK\"\nls -lh \"$APK\"\nsha256sum \"$APK\"\nAAPT=\"$(find \"$HOME/android-sdk/build-tools\" -type f -name aapt 2>/dev/null | sort -V | tail -n 1)\"\ntest -n \"$AAPT\"\n\"$AAPT\" dump badging \"$APK\" | grep -E \"^(package:|application-label:)\"\necho \"=== COPY TO DOWNLOADS ===\"\nCOPIED=\"\"\nfor p in \"$HOME/storage/downloads\" \"/storage/emulated/0/Download\" \"/sdcard/Download\"; do\n  if [ -d \"$p\" ] && [ -w \"$p\" ]; then\n    cp -f \"$APK\" \"$p/$NAME\"\n    test -s \"$p/$NAME\"\n    cmp -s \"$APK\" \"$p/$NAME\"\n    COPIED=\"$p/$NAME\"\n    break\n  fi\ndone\nif [ -z \"$COPIED\" ]; then\n  echo \"No writable shared Download directory\"\n  exit 3\nfi\necho \"COPIED_OK: $COPIED\"\nls -lh \"$COPIED\"\nsha256sum \"$COPIED\"\necho \"=== FINAL APK CHECK ===\"\n\"$AAPT\" dump badging \"$COPIED\" | grep -E \"^(package:|application-label:)\"\necho \"APK_READY_ON_TANK2: $COPIED\"\n",
+  "completed_at": "2026-12-05T22:40:36.350907+00:00"
 }
