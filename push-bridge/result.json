@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-supabase-dryrun-689",
-  "sequence": 689,
-  "status": "completed",
-  "started_at": "2026-12-05T01:45:22.789932+00:00",
-  "finished_at": "2026-12-05T01:45:42.815281+00:00",
-  "exit_code": 0,
-  "stdout": "Updating c1d0308..197641b\nFast-forward\n backend/supabase/migrations/001_initial_schema.sql | 326 +++++++++++++++++++++\n 1 file changed, 326 insertions(+)\n create mode 100644 backend/supabase/migrations/001_initial_schema.sql\n=== MIGRATION FILES ===\ntotal 24\n-rw-------. 1 u0_a564 u0_a564 15317 Dec  5 04:45 001_initial_schema.sql\n-rw-------. 1 u0_a564 u0_a564  3075 Dec  5 03:02 002_access_codes.sql\n-rw-------. 1 u0_a564 u0_a564  1435 Dec  5 04:43 003_function_privileges.sql\n15a55ae36cf48902427395e7e44dfae741bed6a7b22f0f18443e790b7aeb9ea9  /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/schema.sql\n15a55ae36cf48902427395e7e44dfae741bed6a7b22f0f18443e790b7aeb9ea9  /data/data/com.termux/files/home/customer-renovation-portal/backend/supabase/migrations/001_initial_schema.sql\n=== REMOTE DRY RUN ===\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\nDRY RUN: migrations will *not* be pushed to the database.\nWould push these migrations:\n • 001_initial_schema.sql\n • 002_access_codes.sql\n • 003_function_privileges.sql\nFinished supabase db push.\n",
-  "stderr": "From https://github.com/Romangold999/customer-renovation-portal\n * branch            main       -> FETCH_HEAD\n   c1d0308..197641b  main       -> origin/main\n",
+  "id": "20261205-portal-supabase-apply-690",
+  "sequence": 690,
+  "status": "failed",
+  "started_at": "2026-12-05T01:46:52.772592+00:00",
+  "finished_at": "2026-12-05T01:47:12.626509+00:00",
+  "exit_code": 1,
+  "stdout": "=== APPLY APPROVED MIGRATIONS ===\n",
+  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\nConfirmation required: Apply 3 migrations (target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production). This run can't ask because stdout is not a terminal. Nothing was changed.\nRe-run with --yes to confirm.\n",
   "error": null
 }
