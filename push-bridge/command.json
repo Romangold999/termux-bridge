@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-inspect-storage-move-733",
   "sequence": 733,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE MOVE HELP ===\"\n\"$CLI\" storage mv --help | head -100\n'"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== STORAGE MOVE HELP ===\"\n\"$CLI\" storage mv --help | head -100\n'",
+  "completed_at": "2026-12-05T12:20:21.318879+00:00"
 }
