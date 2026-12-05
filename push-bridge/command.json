@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-customer-link-cache-and-copy-817",
   "sequence": 817,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('index.html'); s=p.read_text()\ns=s.replace('<p class=\"eyebrow\">ЛИЧНЫЙ КАБИНЕТ</p><h1>Ваш ремонт.<br><em>Под вашим контролем.</em></h1><p class=\"muted\">Этапы работ, фотоотчёты и расходы — в одном месте.</p>','<p class=\"eyebrow\">КАБИНЕТ МАСТЕРА</p><h1>Управляйте<br><em>своими объектами.</em></h1><p class=\"muted\">Создавайте проекты, ведите этапы работ, расходы и фотоотчёты.</p>',1)\np.write_text(s)\np=Path('sw.js'); s=p.read_text()\ns=s.replace('renovation-portal-static-v2','renovation-portal-static-v3',1)\ns=s.replace('  \"./cloud-auth-ui.js\",','  \"./cloud-auth-ui.js\",\\n  \"./customer.html\",\\n  \"./customer.js\",',1)\np.write_text(s)\nPY\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\nnode --check sw.js\ngit diff --check\necho '=== DIFF ==='\ngit diff --stat\necho '=== SW CACHE ==='\nhead -20 sw.js\necho '=== LOGIN TEXT ==='\ngrep -o 'КАБИНЕТ МАСТЕРА\\\\|Управляйте' index.html | head\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('index.html'); s=p.read_text()\ns=s.replace('<p class=\"eyebrow\">ЛИЧНЫЙ КАБИНЕТ</p><h1>Ваш ремонт.<br><em>Под вашим контролем.</em></h1><p class=\"muted\">Этапы работ, фотоотчёты и расходы — в одном месте.</p>','<p class=\"eyebrow\">КАБИНЕТ МАСТЕРА</p><h1>Управляйте<br><em>своими объектами.</em></h1><p class=\"muted\">Создавайте проекты, ведите этапы работ, расходы и фотоотчёты.</p>',1)\np.write_text(s)\np=Path('sw.js'); s=p.read_text()\ns=s.replace('renovation-portal-static-v2','renovation-portal-static-v3',1)\ns=s.replace('  \"./cloud-auth-ui.js\",','  \"./cloud-auth-ui.js\",\\n  \"./customer.html\",\\n  \"./customer.js\",',1)\np.write_text(s)\nPY\nnode --check cloud-auth-ui.js\nnode --check portal-cloud.js\nnode --check customer.js\nnode --check sw.js\ngit diff --check\necho '=== DIFF ==='\ngit diff --stat\necho '=== SW CACHE ==='\nhead -20 sw.js\necho '=== LOGIN TEXT ==='\ngrep -o 'КАБИНЕТ МАСТЕРА\\\\|Управляйте' index.html | head\n",
+  "completed_at": "2026-12-05T18:04:06.181967+00:00"
 }
