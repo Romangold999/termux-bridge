@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-netlify-login-refresh-768",
   "sequence": 768,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
