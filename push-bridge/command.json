@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-install-supabase-cli-binary-retry-663",
   "sequence": 663,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
