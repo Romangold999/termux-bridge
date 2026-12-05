@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-netlify-traffic-estimate-763",
   "sequence": 763,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
