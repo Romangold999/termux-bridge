@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-portal-supabase-overwrite-method-743",
   "sequence": 743,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== PROJECTS HELP ===\"\n\"$CLI\" projects --help | sed -n \"1,160p\"\necho \"=== API KEYS HELP ===\"\n\"$CLI\" projects api-keys --help 2>&1 | sed -n \"1,200p\"\necho \"=== STORAGE HELP ===\"\n\"$CLI\" storage --help | sed -n \"1,120p\"\n'"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\nCLI=/root/.local/bin/supabase\necho \"=== PROJECTS HELP ===\"\n\"$CLI\" projects --help | sed -n \"1,160p\"\necho \"=== API KEYS HELP ===\"\n\"$CLI\" projects api-keys --help 2>&1 | sed -n \"1,200p\"\necho \"=== STORAGE HELP ===\"\n\"$CLI\" storage --help | sed -n \"1,120p\"\n'",
+  "completed_at": "2026-12-05T14:06:04.244143+00:00"
 }
