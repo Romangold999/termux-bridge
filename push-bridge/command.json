@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-build-renovation-apk-027-874",
-  "sequence": 874,
-  "status": "acknowledged",
+  "id": "20261206-verify-copy-renovation-apk-027-875",
+  "sequence": 875,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 1800,
-  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\nREPO=\"https://github.com/Romangold999/customer-renovation-portal.git\"\nif [ ! -d \"$SRC/.git\" ]; then\n  git clone --branch main --single-branch \"$REPO\" \"$SRC\"\nelse\n  git -C \"$SRC\" fetch origin main\n  git -C \"$SRC\" checkout main\n  git -C \"$SRC\" reset --hard origin/main\nfi\ncd \"$SRC\"\necho \"=== SOURCE REVISION ===\"\ngit rev-parse HEAD\ntest \"$(git rev-parse HEAD)\" = \"72a778838fdd262eae62e3b855a99d3e5b53c473\"\necho \"=== BUILD VERSION ===\"\ngrep -E \"versionCode|versionName\" android/build.gradle\necho \"=== TOOLCHAIN ===\"\njava -version 2>&1 | head -n 2\ngradle --version | head -n 8\necho \"=== BUILD ON TANK 2 ===\"\ncd android\ngradle assembleDebug --no-daemon -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\"\nAPK=\"$SRC/android/build/outputs/apk/debug/app-debug.apk\"\ntest -s \"$APK\"\nDEST=\"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.7.apk\"\ncp \"$APK\" \"$DEST\"\ntest -s \"$DEST\"\necho \"=== APK PACKAGE ===\"\nAAPT=\"$(find \"$HOME/android-sdk/build-tools\" -type f -name aapt 2>/dev/null | sort -V | tail -n 1)\"\nif [ -n \"$AAPT\" ]; then \"$AAPT\" dump badging \"$DEST\" | head -n 3; else echo \"aapt not found; package metadata check skipped\"; fi\necho \"=== FILE AND SHA256 ===\"\nls -lh \"$DEST\"\nsha256sum \"$DEST\"\necho \"=== BUILD RESULT ===\"\necho \"DEVICE_BUILD_SUCCESS: $DEST\"\n",
-  "completed_at": "2026-12-05T22:38:31.717522+00:00"
+  "timeout_seconds": 180,
+  "command": "set -euo pipefail\nSRC=\"$HOME/renovation-apk-build-20261205\"\nAPK=\"$SRC/android/build/outputs/apk/debug/app-debug.apk\"\nNAME=\"Ремонт-рядом-мастер-0.2.7.apk\"\necho \"=== DEVICE ===\"\ngetprop ro.product.model\ngetprop ro.build.version.release\necho \"=== APK SOURCE ===\"\nls -lh \"$APK\"\nsha256sum \"$APK\"\nAAPT=\"$(find \"$HOME/android-sdk/build-tools\" -type f -name aapt 2>/dev/null | sort -V | tail -n 1)\"\nif [ -z \"$AAPT\" ]; then echo \"AAPT_NOT_FOUND\"; exit 2; fi\n\"$AAPT\" dump badging \"$APK\" | grep -E \"^(package:|application-label:)\"\necho \"=== STORAGE PATHS ===\"\nfor p in \"$HOME/storage/downloads\" \"/storage/emulated/0/Download\" \"/sdcard/Download\"; do\n  if [ -d \"$p\" ]; then\n    echo \"DIR_EXISTS $p\"\n    if [ -w \"$p\" ]; then\n      echo \"WRITABLE $p\"\n      cp -f \"$APK\" \"$p/$NAME\"\n      test -s \"$p/$NAME\"\n      cmp -s \"$APK\" \"$p/$NAME\"\n      echo \"COPIED_OK $p/$NAME\"\n      ls -lh \"$p/$NAME\"\n      sha256sum \"$p/$NAME\"\n      exit 0\n    else\n      echo \"NOT_WRITABLE $p\"\n    fi\n  else\n    echo \"MISSING $p\"\n  fi\ndone\necho \"NO_WRITABLE_DOWNLOAD_DIRECTORY\"\nexit 3\n"
 }
