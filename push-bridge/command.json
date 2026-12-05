@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261205-portal-transfer-preflight-679",
-  "sequence": 679,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -eu\nP=\"$HOME/customer-renovation-portal\"\necho '=== PROJECT DIRECTORY ==='\nprintf 'PATH=%s\\n' \"$P\"\nif [ ! -d \"$P\" ]; then echo PROJECT_NOT_FOUND; exit 3; fi\nprintf 'SIZE='; du -sh \"$P\" | cut -f1\nprintf '\\n=== FILE INVENTORY (NO FILE CONTENTS) ===\\n'\nfind \"$P\" -maxdepth 4 -type f \\\n  -not -path '*/node_modules/*' -not -path '*/.git/*' \\\n  -not -path '*/.next/*' -not -path '*/dist/*' \\\n  -printf '%P\\t%s bytes\\n' | sort | head -300\nprintf '\\n=== SECRET FILE NAMES ONLY ===\\n'\nfind \"$P\" -maxdepth 3 -type f \\( -name '.env' -o -name '.env.*' -o -name '*secret*' -o -name '*token*' \\) -printf '%P\\n' | sort\nprintf '\\n=== GIT STATUS ===\\n'\nif [ -d \"$P/.git\" ]; then git -C \"$P\" status --short --branch; else echo NO_GIT_METADATA; fi\nprintf '\\n=== PACKAGE METADATA ===\\n'\nif [ -f \"$P/package.json\" ]; then cat \"$P/package.json\"; else echo NO_PACKAGE_JSON; fi\nprintf '\\n=== UPLOAD TOOLING ===\\n'\ncommand -v git || true\ngit --version 2>&1 || true\ncommand -v gh || true\ngh auth status 2>&1 || true\n",
-  "completed_at": "2026-12-05T01:14:51.950016+00:00"
-}
+{"version":1,"id":"20261205-portal-transfer-preflight-679","sequence":679,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -eu\nP=\"$HOME/customer-renovation-portal\"\necho '=== PROJECT DIRECTORY ==='\nprintf 'PATH=%s\\n' \"$P\"\nif [ ! -d \"$P\" ]; then echo PROJECT_NOT_FOUND; exit 3; fi\nprintf 'SIZE='; du -sh \"$P\" | cut -f1\nprintf '\\n=== FILE INVENTORY (NO FILE CONTENTS) ===\\n'\nfind \"$P\" -maxdepth 4 -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/.next/*' -not -path '*/dist/*' -printf '%P\\t%s bytes\\n' | sort | head -300\nprintf '\\n=== SECRET FILE NAMES ONLY ===\\n'\nfind \"$P\" -maxdepth 3 -type f \\( -name '.env' -o -name '.env.*' -o -name '*secret*' -o -name '*token*' \\) -printf '%P\\n' | sort\nprintf '\\n=== GIT STATUS ===\\n'\nif [ -d \"$P/.git\" ]; then git -C \"$P\" status --short --branch; else echo NO_GIT_METADATA; fi\nprintf '\\n=== PACKAGE METADATA ===\\n'\nif [ -f \"$P/package.json\" ]; then cat \"$P/package.json\"; else echo NO_PACKAGE_JSON; fi\nprintf '\\n=== UPLOAD TOOLING ===\\n'\ncommand -v git || true\ngit --version 2>&1 || true\ncommand -v gh || true\ngh auth status 2>&1 || true\n"}
