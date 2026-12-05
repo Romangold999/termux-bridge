@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-netlify-traffic-estimate-763",
   "sequence": 763,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nset -e\nWORK=\"$HOME/customer-renovation-portal-netlify-prep\"\ncd \"$WORK\"\necho '=== NETLIFY BUILD SIZE / CREDIT ESTIMATE ==='\nbash scripts/build-netlify.sh\ndu -sb dist\ndu -sh dist\nfind dist -type f -printf '%s %P\\n' | sort -nr\npython - <<'PY'\nimport os\nroot='dist'\ntotal=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(root) for f in fs)\nprint('TOTAL_BYTES',total)\nprint('TOTAL_MB_DECIMAL',round(total/1_000_000,3))\nprint('TOTAL_MIB',round(total/1024/1024,3))\nfor target in [1000,10000,50000,100000]:\n    gb=target*total/1_000_000_000\n    credits=15+20*gb+2*(target*10/10000)\n    print(f'PAGE_LOADS_{target}: estimated_bandwidth_GB={gb:.3f} estimated_credits={credits:.2f}')\nPY\necho '=== PR BRANCH / MAIN STATE ==='\ngit rev-parse HEAD\ngit ls-remote --heads origin main netlify-deploy-prep-20261205\necho '=== NO SOURCE CHANGES ==='\ngit status --short --branch\n"
+  "command": "set +x\nset -e\nWORK=\"$HOME/customer-renovation-portal-netlify-prep\"\ncd \"$WORK\"\necho '=== NETLIFY BUILD SIZE / CREDIT ESTIMATE ==='\nbash scripts/build-netlify.sh\ndu -sb dist\ndu -sh dist\nfind dist -type f -printf '%s %P\\n' | sort -nr\npython - <<'PY'\nimport os\nroot='dist'\ntotal=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(root) for f in fs)\nprint('TOTAL_BYTES',total)\nprint('TOTAL_MB_DECIMAL',round(total/1_000_000,3))\nprint('TOTAL_MIB',round(total/1024/1024,3))\nfor target in [1000,10000,50000,100000]:\n    gb=target*total/1_000_000_000\n    credits=15+20*gb+2*(target*10/10000)\n    print(f'PAGE_LOADS_{target}: estimated_bandwidth_GB={gb:.3f} estimated_credits={credits:.2f}')\nPY\necho '=== PR BRANCH / MAIN STATE ==='\ngit rev-parse HEAD\ngit ls-remote --heads origin main netlify-deploy-prep-20261205\necho '=== NO SOURCE CHANGES ==='\ngit status --short --branch\n",
+  "completed_at": "2026-12-05T15:22:45.977583+00:00"
 }
