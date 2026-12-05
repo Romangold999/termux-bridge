@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-main-branch-readiness-and-public-repo-audit-785",
   "sequence": 785,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
