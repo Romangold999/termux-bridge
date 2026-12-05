@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-verify-live-netlify-customer-portal-827",
   "sequence": 827,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nBASE=\"https://customer-renovation-portal.netlify.app\"\necho '=== CUSTOMER PAGE HTTP ==='\ncurl -sS -L -o \"$HOME/customer-page-live.html\" -w 'customer.html HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/customer.html\"\necho '=== CUSTOMER JS HTTP ==='\ncurl -sS -L -o \"$HOME/customer-js-live.js\" -w 'customer.js HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/customer.js\"\necho '=== MASTER PAGE HTTP ==='\ncurl -sS -L -o \"$HOME/master-page-live.html\" -w 'index.html HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/\"\necho '=== LIVE MARKERS ==='\ngrep -o 'ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА\\\\|Войти и открыть объект\\\\|Создать аккаунт и открыть объект' \"$HOME/customer-page-live.html\" | head -5 || true\ngrep -o 'КАБИНЕТ МАСТЕРА\\\\|Управляйте' \"$HOME/master-page-live.html\" | head -5 || true\ngrep -o 'customer.html?join\\\\|Скопировать ссылку' \"$HOME/customer-js-live.js\" \"$HOME/master-page-live.html\" 2>/dev/null | head -5 || true\n"
+  "command": "set -e\nBASE=\"https://customer-renovation-portal.netlify.app\"\necho '=== CUSTOMER PAGE HTTP ==='\ncurl -sS -L -o \"$HOME/customer-page-live.html\" -w 'customer.html HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/customer.html\"\necho '=== CUSTOMER JS HTTP ==='\ncurl -sS -L -o \"$HOME/customer-js-live.js\" -w 'customer.js HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/customer.js\"\necho '=== MASTER PAGE HTTP ==='\ncurl -sS -L -o \"$HOME/master-page-live.html\" -w 'index.html HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/\"\necho '=== LIVE MARKERS ==='\ngrep -o 'ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА\\\\|Войти и открыть объект\\\\|Создать аккаунт и открыть объект' \"$HOME/customer-page-live.html\" | head -5 || true\ngrep -o 'КАБИНЕТ МАСТЕРА\\\\|Управляйте' \"$HOME/master-page-live.html\" | head -5 || true\ngrep -o 'customer.html?join\\\\|Скопировать ссылку' \"$HOME/customer-js-live.js\" \"$HOME/master-page-live.html\" 2>/dev/null | head -5 || true\n",
+  "completed_at": "2026-12-05T18:10:40.096177+00:00"
 }
