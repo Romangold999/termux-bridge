@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-netlify-push-remote-fix-762",
-  "sequence": 762,
-  "status": "acknowledged",
+  "id": "20261205-netlify-traffic-estimate-763",
+  "sequence": 763,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set +x\nset -e\nWORK=\"$HOME/customer-renovation-portal-netlify-prep\"\ncd \"$WORK\" || { echo 'PREP_REPO_NOT_FOUND'; exit 10; }\necho '=== VERIFY PREP BRANCH ==='\nprintf 'branch='; git branch --show-current\nprintf 'commit='; git rev-parse HEAD\ngit status --short --branch\necho '=== REMOTE BEFORE CORRECTION ==='\ngit remote -v\necho '=== AUTH CHECK (NO TOKEN OUTPUT) ==='\ngh auth status\necho '=== SET THE ACTUAL GITHUB REMOTE ==='\ngit remote set-url origin https://github.com/Romangold999/customer-renovation-portal.git\ngh auth setup-git\necho '=== VERIFY REMOTE MAIN AND PUSH FEATURE BRANCH ==='\ngit ls-remote --heads origin main\ngit push -u origin netlify-deploy-prep-20261205\necho '=== VERIFY BRANCH ON GITHUB ==='\ngit ls-remote --heads origin netlify-deploy-prep-20261205\necho '=== FINAL ==='\ngit remote -v\necho 'MAIN_BRANCH_NOT_PUSHED'\necho 'NO_DEPLOYMENT_NO_SUPABASE_CHANGES'\n",
-  "completed_at": "2026-12-05T15:16:11.755325+00:00"
+  "timeout_seconds": 120,
+  "command": "set +x\nset -e\nWORK=\"$HOME/customer-renovation-portal-netlify-prep\"\ncd \"$WORK\"\necho '=== NETLIFY BUILD SIZE / CREDIT ESTIMATE ==='\nbash scripts/build-netlify.sh\ndu -sb dist\ndu -sh dist\nfind dist -type f -printf '%s %P\\n' | sort -nr\npython - <<'PY'\nimport os\nroot='dist'\ntotal=sum(os.path.getsize(os.path.join(dp,f)) for dp,_,fs in os.walk(root) for f in fs)\nprint('TOTAL_BYTES',total)\nprint('TOTAL_MB_DECIMAL',round(total/1_000_000,3))\nprint('TOTAL_MIB',round(total/1024/1024,3))\nfor target in [1000,10000,50000,100000]:\n    gb=target*total/1_000_000_000\n    credits=15+20*gb+2*(target*10/10000)\n    print(f'PAGE_LOADS_{target}: estimated_bandwidth_GB={gb:.3f} estimated_credits={credits:.2f}')\nPY\necho '=== PR BRANCH / MAIN STATE ==='\ngit rev-parse HEAD\ngit ls-remote --heads origin main netlify-deploy-prep-20261205\necho '=== NO SOURCE CHANGES ==='\ngit status --short --branch\n"
 }
