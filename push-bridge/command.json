@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-publish-customer-portal-changes-826",
-  "sequence": 826,
-  "status": "acknowledged",
+  "id": "20261205-verify-live-netlify-customer-portal-827",
+  "sequence": 827,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\ngit config user.name \"Romangold999\"\ngit config user.email \"128872894+Romangold999@users.noreply.github.com\"\ngit diff --cached --check\ngit diff --cached --stat\ngit commit -m \"Separate customer portal and add personal project links\"\ngit push origin main\necho '=== FINAL GIT STATUS ==='\ngit status --short --branch\necho '=== COMMIT ==='\ngit log -1 --oneline\n",
-  "completed_at": "2026-12-05T18:10:01.645409+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\nBASE=\"https://customer-renovation-portal.netlify.app\"\necho '=== CUSTOMER PAGE HTTP ==='\ncurl -sS -L -o \"$HOME/customer-page-live.html\" -w 'customer.html HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/customer.html\"\necho '=== CUSTOMER JS HTTP ==='\ncurl -sS -L -o \"$HOME/customer-js-live.js\" -w 'customer.js HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/customer.js\"\necho '=== MASTER PAGE HTTP ==='\ncurl -sS -L -o \"$HOME/master-page-live.html\" -w 'index.html HTTP %{http_code} bytes %{size_download}\\n' \"$BASE/\"\necho '=== LIVE MARKERS ==='\ngrep -o 'ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА\\\\|Войти и открыть объект\\\\|Создать аккаунт и открыть объект' \"$HOME/customer-page-live.html\" | head -5 || true\ngrep -o 'КАБИНЕТ МАСТЕРА\\\\|Управляйте' \"$HOME/master-page-live.html\" | head -5 || true\ngrep -o 'customer.html?join\\\\|Скопировать ссылку' \"$HOME/customer-js-live.js\" \"$HOME/master-page-live.html\" 2>/dev/null | head -5 || true\n"
 }
