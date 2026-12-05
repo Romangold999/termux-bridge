@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-verify-customer-redirect-820",
   "sequence": 820,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\nfor name in ['index.html','cloud-auth-ui.js','customer.js']:\n s=Path(name).read_text()\n print('\\\\n===',name,'===')\n for term in ['КАБИНЕТ МАСТЕРА','Управляйте','pendingJoin','PortalCloud.signUp','customer.html?join']:\n  if term in s: print('FOUND:',term)\n print('length:',len(s))\nPY\necho '=== DIFF CHECK ==='\ngit diff --check\ngit status --short --branch\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\npython - <<'PY'\nfrom pathlib import Path\nfor name in ['index.html','cloud-auth-ui.js','customer.js']:\n s=Path(name).read_text()\n print('\\\\n===',name,'===')\n for term in ['КАБИНЕТ МАСТЕРА','Управляйте','pendingJoin','PortalCloud.signUp','customer.html?join']:\n  if term in s: print('FOUND:',term)\n print('length:',len(s))\nPY\necho '=== DIFF CHECK ==='\ngit diff --check\ngit status --short --branch\n",
+  "completed_at": "2026-12-05T18:06:30.615474+00:00"
 }
