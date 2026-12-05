@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-netlify-capability-check-765",
-  "sequence": 765,
+  "id": "20261205-install-netlify-cli-766",
+  "sequence": 766,
   "status": "completed",
-  "started_at": "2026-12-05T15:58:51.937140+00:00",
-  "finished_at": "2026-12-05T15:58:53.069669+00:00",
+  "started_at": "2026-12-05T16:00:04.303773+00:00",
+  "finished_at": "2026-12-05T16:01:48.000749+00:00",
   "exit_code": 0,
-  "stdout": "=== PUSHBRIDGE NETLIFY CAPABILITY CHECK ===\nHOME=/data/data/com.termux/files/home\nPROJECT_DIR=FOUND\n## netlify-deploy-prep-20261205...origin/netlify-deploy-prep-20261205\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (fetch)\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (push)\nnetlify-deploy-prep-20261205\n4b54455\n=== RUNTIMES ===\n/data/data/com.termux/files/usr/bin/node\nv24.22.3\n/data/data/com.termux/files/usr/bin/npm\n12.2.3\n/data/data/com.termux/files/usr/bin/git\ngit version 2.56.1\n=== NETLIFY CLI ===\nNETLIFY_CLI=NOT_INSTALLED\n=== BROWSER / AUTOMATION PACKAGES ===\n/data/data/com.termux/files/usr/bin/chromium-browser\nNODE_MODULES=ABSENT\n=== DISK ===\n/dev/block/dm-54 466G 370G   96G  80% /storage/emulated/0/Android/obb\n=== CHECK COMPLETE ===\n",
-  "stderr": "",
+  "stdout": "=== INSTALL NETLIFY CLI ===\n\nadded 940 packages in 2m\n=== VERIFY ===\n/data/data/com.termux/files/usr/bin/netlify\nnetlify-cli/27.23.0 android-arm64 node-v24.22.3\n=== CHECK AUTH WITHOUT CHANGING ACCOUNT ===\nNot logged in. Please log in to see project status.\n\nRun `netlify login --request \"<message>\"` to request access from a team member.\n=== DONE ===\n",
+  "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package\nnpm warn install-scripts 3 packages had install scripts blocked because they are not covered by allowScripts:\nnpm warn install-scripts   netlify-cli@27.23.0 (postinstall: node ./scripts/postinstall.js)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   unix-dgram@2.0.7 (install: node-gyp rebuild)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=netlify-cli,esbuild,unix-dgram` to allow these scripts once, or `npm config set allow-scripts=netlify-cli,esbuild,unix-dgram --location=user` to allow them for all global installs.\n",
   "error": null
 }
