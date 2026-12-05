@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-verify-pwa-icons-correctly-799",
   "sequence": 799,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 80,
