@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-clean-clone-supabase-check-801",
-  "sequence": 801,
-  "status": "failed",
-  "started_at": "2026-12-05T16:57:18.755837+00:00",
-  "finished_at": "2026-12-05T16:57:23.159934+00:00",
-  "exit_code": 1,
-  "stdout": "=== SOURCE REVISION ===\nf658cb7\n=== LOCAL SMOKE TEST ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== JS SYNTAX ===\nOK app.js\nOK cloud-auth-ui.js\nOK portal-cloud.js\nOK supabase-config.js\nOK sw.js\n=== BUILD ===\n",
-  "stderr": "bash: line 14: /tmp/crp-build-check-801.log: No such file or directory\n",
+  "id": "20261205-supabase-live-api-checks-802",
+  "sequence": 802,
+  "status": "completed",
+  "started_at": "2026-12-05T16:58:06.227960+00:00",
+  "finished_at": "2026-12-05T16:58:12.862844+00:00",
+  "exit_code": 0,
+  "stdout": "=== SOURCE REVISION ===\nf658cb7\n=== LOCAL SMOKE TEST ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== JS SYNTAX ===\nOK app.js\nOK cloud-auth-ui.js\nOK portal-cloud.js\nOK supabase-config.js\nOK sw.js\n=== BUILD ===\nNETLIFY_DIST_OK\n_headers\napp.js\nassets/icon-192.png\nassets/icon-512.png\nassets/icon.svg\ncloud-auth-ui.js\nindex.html\nmanifest.webmanifest\nportal-cloud.js\nstyles.css\nsupabase-config.js\nsw.js\n=== LIVE SUPABASE SAFE READ-ONLY CHECKS ===\nAUTH_SETTINGS_HTTP 200\nAUTH_SETTING disable_signup false\nAUTH_SETTING mailer_autoconfirm false\nAUTH_SETTING external {\"anonymous_users\": true, \"apple\": false, \"azure\": false, \"bitbucket\": false, \"discord\": false, \"facebook\": false, \"snapchat\": false, \"figma\": false, \"fly\": false, \"github\": false, \"gitlab\": false, \"google\": false, \"keycloak\": false, \"kakao\": false, \"linkedin\": false, \"linkedin_oidc\": false, \"notion\": false, \"spotify\": false, \"slack\": false, \"slack_oidc\": false, \"workos\": false, \"twitch\": false, \"twitter\": false, \"email\": true, \"phone\": false, \"zoom\": false}\nANON_PROFILES_HTTP 401 DENIED_EXPECTED True\nANON_PROJECTS_HTTP 401 DENIED_EXPECTED True\n=== FRONTEND SECRET PATTERN SCAN (FILENAMES ONLY) ===\n./README.md\n./backend/.env.example\n./backend/ROLLOUT_NOTES.md\n./backend/supabase/functions/create-project-invitation/index.ts\nREVIEW_MATCHES_ABOVE\n=== WORKTREE STATUS ===\n=== END ===\n",
+  "stderr": "",
   "error": null
 }
