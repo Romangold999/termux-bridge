@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-publish-customer-portal-changes-823",
   "sequence": 823,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
