@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-apply-customer-link-detail-ui-836",
   "sequence": 836,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
