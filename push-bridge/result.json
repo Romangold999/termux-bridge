@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-live-netlify-customer-portal-827",
-  "sequence": 827,
+  "id": "20261205-verify-live-content-markers-828",
+  "sequence": 828,
   "status": "completed",
-  "started_at": "2026-12-05T18:10:37.602454+00:00",
-  "finished_at": "2026-12-05T18:10:40.096177+00:00",
+  "started_at": "2026-12-05T18:11:34.084330+00:00",
+  "finished_at": "2026-12-05T18:11:36.536060+00:00",
   "exit_code": 0,
-  "stdout": "=== CUSTOMER PAGE HTTP ===\ncustomer.html HTTP 200 bytes 3706\n=== CUSTOMER JS HTTP ===\ncustomer.js HTTP 200 bytes 6083\n=== MASTER PAGE HTTP ===\nindex.html HTTP 200 bytes 5537\n=== LIVE MARKERS ===\n",
+  "stdout": "customer.html bytes 3455\n  'ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА' True\n  'Создать аккаунт и открыть объект' True\n  'customer.js' True\ncustomer.js bytes 5462\n  'claimAccessCode' True\n  'PortalCloud.signUp' True\n  '/?join=' True\ncloud-auth-ui.js bytes 14670\n  'Создать ссылку заказчику' True\n  'Скопировать ссылку' True\n  'customer.html?join' True\n",
   "stderr": "",
   "error": null
 }
