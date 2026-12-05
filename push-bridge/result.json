@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-check-customer-portal-working-tree-812",
-  "sequence": 812,
-  "status": "completed",
-  "started_at": "2026-12-05T17:57:21.177762+00:00",
-  "finished_at": "2026-12-05T17:57:21.390360+00:00",
-  "exit_code": 0,
-  "stdout": "=== /data/data/com.termux/files/home/renovation-apk-build-20261205 ===\n## main...origin/main\n?? android/.gradle/\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (fetch)\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (push)\n=== /data/data/com.termux/files/home/customer-renovation-portal ===\n## main...origin/main [behind 11]\n M index.html\n M manifest.webmanifest\n?? index.html.pre-sync-20261205\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (fetch)\norigin\thttps://github.com/Romangold999/customer-renovation-portal.git (push)\n",
-  "stderr": "",
+  "id": "20261205-separate-customer-link-flow-813",
+  "sequence": 813,
+  "status": "failed",
+  "started_at": "2026-12-05T18:00:20.159380+00:00",
+  "finished_at": "2026-12-05T18:00:20.205061+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "cp: cannot create regular file '/tmp/renovation-index.before-customer-separation.html': No such file or directory\n",
   "error": null
 }
