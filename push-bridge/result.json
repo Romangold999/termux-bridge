@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-retry-add-link-button-to-project-detail-834",
-  "sequence": 834,
-  "status": "failed",
-  "started_at": "2026-12-05T18:19:39.259305+00:00",
-  "finished_at": "2026-12-05T18:19:39.424103+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Project detail body declaration not found\n",
+  "id": "20261205-diagnose-patch-anchor-835",
+  "sequence": 835,
+  "status": "completed",
+  "started_at": "2026-12-05T18:20:17.459719+00:00",
+  "finished_at": "2026-12-05T18:20:17.586111+00:00",
+  "exit_code": 0,
+  "stdout": "30 ' const body=shell(\\'Кабинет мастера\\',\\'<p>Вход выполнен: \\'+esc(profile.email)+\\'</p><section class=\"panel\" style=\"padding:18px;margin:18px 0\"><h2>Новый объект</h2><form id=\"cloudProjectForm\" class=\"master-form\"><label>Назва'\n32 ' body.querySelectorAll(\\'[data-code-project]\\').forEach(btn=>btn.onclick=async()=>{const out=body.querySelector(\\'[data-code-result=\"\\'+btn.dataset.codeProject+\\'\"]\\');btn.disabled=true;out.textContent=\\'Создаём персональную сс'\n33 \" body.querySelectorAll('[data-manage-project]').forEach(btn=>btn.onclick=()=>openMasterProject(profile,btn.dataset.manageProject));\"\n35 'async function openMasterProject(profile,projectId){'\n43 ' const body=shell(project.name,\\'<button id=\"backProjects\" type=\"button\">← К объектам</button><p>\\'+esc(project.address||\\'\\')+\\'</p><section class=\"panel\" style=\"padding:18px;margin:16px 0\"><h2>Этапы работ</h2><div>\\'+(stages'\n45 \" body.querySelector('#cloudStageForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await PortalCloud.addStage(projectId,{title:f.get('title'),description:f.get('description'),status:f.get('st\"\n47 \" body.querySelector('#cloudExpenseForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await PortalCloud.addExpense(projectId,{title:f.get('title'),amount:f.get('amount'),category:f.get('catego\"\n48 \" body.querySelector('#cloudEstimateForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await PortalCloud.createEstimate(projectId,[{title:f.get('title'),quantity:f.get('quantity'),unit_price:f\"\n49 \" body.querySelector('#cloudReportForm').onsubmit=async e=>{e.preventDefault();const f=e.target;const fd=new FormData(f);const button=f.querySelector('button');button.disabled=true;try{await PortalCloud.createReport(proje\"\n65 ' const body=shell(project.name,\\'<p>\\'+esc(project.address||\\'\\')+\\' · \\'+esc(profile.email)+\\'</p><div class=\"grid stats\"><div class=\"stat\"><div class=\"stat-head\">Бюджет</div><strong>\\'+Number(project.budget||0).toLocaleString('\n?? android/.gradle/\n",
+  "stderr": "",
   "error": null
 }
