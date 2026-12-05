@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-main-branch-build-validation-786",
-  "sequence": 786,
-  "status": "acknowledged",
+  "id": "20261205-publish-validated-main-to-production-787",
+  "sequence": 787,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +x\nset +e\ncd \"$HOME\" || exit 2\nCHECK=\"$HOME/customer-renovation-portal-main-check\"\nif [ -e \"$CHECK\" ]; then\n  echo \"CHECK_DIR_ALREADY_EXISTS=$CHECK\"\n  exit 3\nfi\ngit clone --quiet --depth 1 --branch main https://github.com/Romangold999/customer-renovation-portal.git \"$CHECK\" || exit 4\ncd \"$CHECK\" || exit 5\necho '=== MAIN SOURCE ==='\ngit rev-parse HEAD\ngit status --short --branch\necho '=== BUILD MAIN BRANCH ==='\nbash scripts/build-netlify.sh\nbuild_rc=$?\necho \"BUILD_EXIT_CODE=$build_rc\"\nif [ \"$build_rc\" -ne 0 ]; then exit \"$build_rc\"; fi\necho '=== JS SYNTAX CHECK ==='\nfor f in app.js cloud-auth-ui.js portal-cloud.js supabase-config.js sw.js; do\n  node --check \"$f\" >/dev/null 2>&1\n  echo \"$f NODE_CHECK=$?\"\ndone\necho '=== DIST CONTENT CHECK ==='\nfind dist -type f -printf '%P\\n' | sort\nif find dist -type f | grep -E '(^|/)(backend|android|tests|\\.git)(/|$)|\\.env($|\\.)'; then\n echo 'DIST_PRIVATE_CONTENT_FOUND'\n exit 6\nelse\n echo 'DIST_PRIVATE_CONTENT_CHECK_OK'\nfi\necho '=== DIST SIZE ==='\ndu -sh dist\necho '=== END ==='\nexit 0",
-  "completed_at": "2026-12-05T16:28:34.086285+00:00"
+  "command": "set +x\nset -e\ncd \"$HOME/customer-renovation-portal-main-check\" || exit 2\ntest -s dist/index.html\ntest -s dist/app.js\ntest -s dist/portal-cloud.js\necho '=== PUBLISH VALIDATED MAIN TO NETLIFY PRODUCTION ==='\ntimeout 120s netlify deploy --prod --dir dist --site 3b844cf4-91a2-4fb2-90ff-1f77724a3c27 --message \"Publish validated main branch 6466ed5\"\necho '=== READ PUBLISHED SITE ==='\ntimeout 35s netlify api getSite --data '{\"site_id\":\"3b844cf4-91a2-4fb2-90ff-1f77724a3c27\"}' 2>&1 | grep -E '\"(id|name|deploy_id|state|ssl_url|context|deploy_source|account_type)\"' | head -35\necho '=== LIVE HTTP CHECK ==='\ncurl -sS -o /dev/null -w 'HTTP=%{http_code} SIZE=%{size_download} URL=%{url_effective}\\n' --max-time 25 https://customer-renovation-portal.netlify.app/\necho '=== END ==='"
 }
