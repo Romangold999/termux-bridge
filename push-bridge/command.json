@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-netlify-login-refresh-768",
   "sequence": 768,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +x\nset +e\necho '=== FRESH NETLIFY AUTHORIZATION ==='\ntimeout 150s netlify login 2>&1\nrc=$?\necho \"LOGIN_EXIT_CODE=$rc\"\necho '=== AUTH STATUS ==='\nnetlify status 2>&1 || true\necho '=== END ==='\nexit 0"
+  "command": "set +x\nset +e\necho '=== FRESH NETLIFY AUTHORIZATION ==='\ntimeout 150s netlify login 2>&1\nrc=$?\necho \"LOGIN_EXIT_CODE=$rc\"\necho '=== AUTH STATUS ==='\nnetlify status 2>&1 || true\necho '=== END ==='\nexit 0",
+  "completed_at": "2026-12-05T16:08:52.855515+00:00"
 }
