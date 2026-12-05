@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-publish-customer-portal-changes-824",
-  "sequence": 824,
-  "status": "failed",
-  "started_at": "2026-12-05T18:08:47.321387+00:00",
-  "finished_at": "2026-12-05T18:08:49.101292+00:00",
-  "exit_code": 128,
-  "stdout": "",
-  "stderr": "Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got 'u0_a564@localhost.(none)')\n",
+  "id": "20261205-read-git-commit-identity-825",
+  "sequence": 825,
+  "status": "completed",
+  "started_at": "2026-12-05T18:09:28.474261+00:00",
+  "finished_at": "2026-12-05T18:09:28.582461+00:00",
+  "exit_code": 0,
+  "stdout": "=== EXISTING CHECKOUT GIT IDENTITY ===\nRomangold999\n128872894+Romangold999@users.noreply.github.com\n=== BUILD CHECKOUT IDENTITY ===\n=== STAGED FILES ===\nM  cloud-auth-ui.js\nA  customer.html\nA  customer.js\nM  index.html\nM  portal-cloud.js\nM  scripts/build-netlify.sh\nM  sw.js\n?? android/.gradle/\n",
+  "stderr": "",
   "error": null
 }
