@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-install-supabase-cli-659",
-  "sequence": 659,
+  "id": "20261205-install-supabase-cli-660",
+  "sequence": 660,
   "status": "failed",
-  "started_at": "2026-12-05T00:15:44.052564+00:00",
-  "finished_at": "2026-12-05T00:15:48.365765+00:00",
+  "started_at": "2026-12-05T00:16:19.062154+00:00",
+  "finished_at": "2026-12-05T00:16:40.901171+00:00",
   "exit_code": 1,
-  "stdout": "=== Ubuntu availability ===\n=== Ubuntu npm + Supabase CLI install ===\n",
-  "stderr": "\nInstalled containers:\n\n  * ubuntu\n\nLog in with: proot-distro login <name>\n\nbash: line 1: cd: /root/customer-renovation-portal: No such file or directory\n",
+  "stdout": "TERMUX_HOME=/data/data/com.termux/files/home\nPROJECT=/mnt/termux-home/customer-renovation-portal\nNODE=v22.22.1 NPM=9.2.0\n",
+  "stderr": "npm ERR! code ENOENT\nnpm ERR! syscall rename\nnpm ERR! path /root/.npm/_cacache/tmp/98c90f94\nnpm ERR! dest /root/.npm/_cacache/content-v2/sha512/bf/3c/a9e4ae06295bca5db6ecf9effe9f9095ad42553f06e32f400942a5f0adcc2cfe8117697edf194943d8b5a578c22e69c221c83a31e108b478e5d0575f4a5b\nnpm ERR! errno ENOENT\nnpm ERR! enoent Invalid response body while trying to fetch https://registry.npmjs.org/@noble%2fcurves: ENOENT: no such file or directory, rename '/root/.npm/_cacache/tmp/98c90f94' -> '/root/.npm/_cacache/content-v2/sha512/bf/3c/a9e4ae06295bca5db6ecf9effe9f9095ad42553f06e32f400942a5f0adcc2cfe8117697edf194943d8b5a578c22e69c221c83a31e108b478e5d0575f4a5b'\nnpm ERR! enoent This is related to npm not being able to find a file.\nnpm ERR! enoent \n\nnpm ERR! A complete log of this run can be found in:\nnpm ERR!     /root/.npm/_logs/2026-12-05T00_16_36_801Z-debug-0.log\n",
   "error": null
 }
