@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-customer-bootstrap-retry-855",
-  "sequence": 855,
-  "status": "acknowledged",
+  "id": "20261206-file-chooser-inspect-856",
+  "sequence": 856,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 900,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Verify committed release ==='\ngit status --short\ngit log -1 --oneline\ngrep -n 'versionCode\\|versionName' android/build.gradle\necho '=== Retry push ==='\nfor i in 1 2 3 4; do\n if git push origin HEAD:main; then echo PUSH_OK; break; fi\n if [ \"$i\" -eq 4 ]; then exit 2; fi\n sleep 3\ndone\necho '=== Build production dist ==='\nbash scripts/build-netlify.sh\necho '=== Build APK 0.2.3 ==='\ncd android\ngradle assembleDebug --no-daemon -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\"\nAPK=$(find build/outputs/apk -type f -name '*.apk' | head -1)\ntest -s \"$APK\"\nmkdir -p /storage/emulated/0/Download\ncp \"$APK\" \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.3.apk\"\n\"$PREFIX/bin/aapt\" dump badging \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.3.apk\" | head -2\nsha256sum \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.3.apk\"\nls -lh \"/storage/emulated/0/Download/Ремонт-рядом-мастер-0.2.3.apk\"\necho '=== Wait for Netlify deploy ==='\nLIVE=''\nfor i in 1 2 3 4 5 6 7 8 9 10; do\n LIVE=$(curl -fsSL \"https://customer-renovation-portal.netlify.app/customer.html?check=$(date +%s%N)\") || true\n if printf '%s' \"$LIVE\" | grep -q 'assets/supabase.js?v=20261205-1'; then echo 'LIVE_CUSTOMER_LOCAL_SDK_OK'; break; fi\n sleep 5\ndone\nprintf '%s' \"$LIVE\" | grep -Eo 'assets/supabase.js|customerBootTimer|customer.js\\\\?v=20261205-1' | sort -u\necho '=== Verify vendor asset live ==='\ncurl -fsSL 'https://customer-renovation-portal.netlify.app/assets/supabase.js' | head -c 60\necho\n",
-  "completed_at": "2026-12-05T19:03:54.391184+00:00"
+  "timeout_seconds": 90,
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Native chooser source ==='\nsed -n '1,240p' android/src/ru/romgold/renovationmaster/MainActivity.java\necho '=== Worktree ==='\ngit status --short\necho '=== APK package currently in Download ==='\nls -lh /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n"
 }
