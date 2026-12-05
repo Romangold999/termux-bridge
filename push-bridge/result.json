@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-netlify-login-767",
-  "sequence": 767,
+  "id": "20261205-netlify-login-refresh-768",
+  "sequence": 768,
   "status": "completed",
-  "started_at": "2026-12-05T16:03:09.677739+00:00",
-  "finished_at": "2026-12-05T16:03:57.730694+00:00",
+  "started_at": "2026-12-05T16:06:20.372763+00:00",
+  "finished_at": "2026-12-05T16:08:52.855515+00:00",
   "exit_code": 0,
-  "stdout": "=== NETLIFY LOGIN ===\nLogging into your Netlify account...\nOpening https://app.netlify.com/authorize?response_type=ticket&ticket=d4b3c392f43c58b04e6423142e788588&utm_source=cli&utm_campaign=integrations\n\nTo request authorization from a human, run: netlify login --request \"<msg>\"\n\n⠋ Waiting for authorization...\nLOGIN_EXIT_CODE=124\n=== STATUS ===\nNot logged in. Please log in to see project status.\n\nRun `netlify login --request \"<message>\"` to request access from a team member.\n=== END ===\n",
+  "stdout": "=== FRESH NETLIFY AUTHORIZATION ===\nLogging into your Netlify account...\nOpening https://app.netlify.com/authorize?response_type=ticket&ticket=2fc4ce12dc07d4bce89f606b2f392e20&utm_source=cli&utm_campaign=integrations\n\nTo request authorization from a human, run: netlify login --request \"<msg>\"\n\n⠋ Waiting for authorization...\nLOGIN_EXIT_CODE=124\n=== AUTH STATUS ===\nNot logged in. Please log in to see project status.\n\nRun `netlify login --request \"<message>\"` to request access from a team member.\n=== END ===\n",
   "stderr": "",
   "error": null
 }
