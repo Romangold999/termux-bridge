@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-netlify-finance-deploy-861",
   "sequence": 861,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
