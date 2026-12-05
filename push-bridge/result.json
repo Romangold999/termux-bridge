@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-verify-customer-redirect-820",
-  "sequence": 820,
+  "id": "20261205-verify-netlify-build-and-smoke-821",
+  "sequence": 821,
   "status": "completed",
-  "started_at": "2026-12-05T18:06:30.435255+00:00",
-  "finished_at": "2026-12-05T18:06:30.615474+00:00",
+  "started_at": "2026-12-05T18:07:00.248917+00:00",
+  "finished_at": "2026-12-05T18:07:00.725773+00:00",
   "exit_code": 0,
-  "stdout": "\\n=== index.html ===\nFOUND: КАБИНЕТ МАСТЕРА\nFOUND: Управляйте\nlength: 4197\n\\n=== cloud-auth-ui.js ===\nFOUND: КАБИНЕТ МАСТЕРА\nFOUND: pendingJoin\nFOUND: customer.html?join\nlength: 14670\n\\n=== customer.js ===\nFOUND: PortalCloud.signUp\nlength: 5462\n=== DIFF CHECK ===\n## main...origin/main\n M cloud-auth-ui.js\n M index.html\n M portal-cloud.js\n M sw.js\n?? android/.gradle/\n?? customer.html\n?? customer.js\n",
+  "stdout": "=== NETLIFY BUILD SCRIPT ===\n#!/usr/bin/env bash\nset -euo pipefail\nROOT=\"$(cd \"$(dirname \"$0\")/..\" && pwd)\"\nDIST=\"$ROOT/dist\"\nrm -rf \"$DIST\"\nmkdir -p \"$DIST/assets\"\nfor file in index.html app.js cloud-auth-ui.js portal-cloud.js supabase-config.js styles.css sw.js manifest.webmanifest; do\n  test -f \"$ROOT/$file\" || { echo \"Missing required frontend file: $file\" >&2; exit 1; }\n  cp \"$ROOT/$file\" \"$DIST/$file\"\ndone\ncp -R \"$ROOT/assets/.\" \"$DIST/assets/\"\ntest -f \"$ROOT/netlify/_headers\" && cp \"$ROOT/netlify/_headers\" \"$DIST/_headers\"\ntest -s \"$DIST/index.html\"\ntest -s \"$DIST/portal-cloud.js\"\ntest -s \"$DIST/cloud-auth-ui.js\"\nif find \"$DIST\" -type f | grep -E '(^|/)(backend|android|tests|\\.git)(/|$)|\\.env($|\\.)'; then\n  echo 'Unexpected private/development content in dist' >&2\n  exit 2\nfi\necho 'NETLIFY_DIST_OK'\nfind \"$DIST\" -maxdepth 2 -type f -printf '%P\\n' | sort\n=== SMOKE TEST ===\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== ROOT FILES REFERENCED ===\napp.js:119: if('serviceWorker' in navigator && (location.protocol==='http:' || location.protocol==='https:'))navigator.serviceWorker.register('./sw.js').catch(()=>{});\n=== CONFIG ===\n[build]\n  command = \"bash scripts/build-netlify.sh\"\n  publish = \"dist\"\n",
   "stderr": "",
   "error": null
 }
