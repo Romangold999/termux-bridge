@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-termux-gh-auth-check-752",
-  "sequence": 752,
+  "id": "20261205-make-customer-portal-public-753",
+  "sequence": 753,
   "status": "completed",
-  "started_at": "2026-12-05T14:39:57.984235+00:00",
-  "finished_at": "2026-12-05T14:40:00.421923+00:00",
+  "started_at": "2026-12-05T14:40:42.320957+00:00",
+  "finished_at": "2026-12-05T14:40:46.876436+00:00",
   "exit_code": 0,
-  "stdout": "=== TERMUX GITHUB CLI AUTH ===\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: [REDACTED]\n  - Token [REDACTED] 'gist', 'read:org', 'repo', 'workflow'\nTERMUX_GH_USER:\nRomangold999\n=== AUTH MATERIAL PRESENCE ONLY ===\npresent: /data/data/com.termux/files/home/.config/gh/hosts.yml\nabsent-or-empty: /data/data/com.termux/files/home/.git-credentials\nabsent-or-empty: /data/data/com.termux/files/home/.config/git/credentials\nGH-related environment variable names: \n",
+  "stdout": "=== CHANGE REPOSITORY VISIBILITY VIA TERMUX GH AUTH ===\nvisibility_before=private\nPATCH_RESPONSE={\"full_name\":\"Romangold999/customer-renovation-portal\",\"visibility\":\"public\"}\n=== VERIFY FROM GITHUB API ===\n{\"archived\":false,\"default_branch\":\"main\",\"full_name\":\"Romangold999/customer-renovation-portal\",\"visibility\":\"public\"}\n",
   "stderr": "",
   "error": null
 }
