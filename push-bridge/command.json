@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-netlify-trigger-main-867",
   "sequence": 867,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
-  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Trigger Netlify build from connected GitHub main ==='\nnetlify deploy --trigger --prod-if-unlocked --json\necho '=== Check live asset versions ==='\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/ | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/customer.html | grep -o '20261206-[0-9]*' | sort -u\n"
+  "command": "set -euo pipefail\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== Trigger Netlify build from connected GitHub main ==='\nnetlify deploy --trigger --prod-if-unlocked --json\necho '=== Check live asset versions ==='\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/ | grep -o '20261206-[0-9]*' | sort -u\ncurl -fsSL --max-time 30 https://customer-renovation-portal.netlify.app/customer.html | grep -o '20261206-[0-9]*' | sort -u\n",
+  "completed_at": "2026-12-05T22:17:02.654417+00:00"
 }
