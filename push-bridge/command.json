@@ -2,10 +2,5 @@
   "version": 1,
   "id": "20261205-sync-pending-function-hardening-713",
   "sequence": 713,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -eu\ncd \"$HOME/customer-renovation-portal\"\necho \"=== SYNC SOURCE ===\"\ngit pull --ff-only origin main\necho \"=== MIGRATION SOURCE ===\"\ntest -s backend/supabase/migrations/20261205112642_revoke_anon_table_grants.sql\ntest -s backend/supabase/migrations/005_revoke_anon_default_function_execute.sql\ngrep -q \"REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated\" backend/supabase/migrations/005_revoke_anon_default_function_execute.sql\ngrep -q \"NOT applied\" backend/ROLLOUT_NOTES.md\necho \"MIGRATIONS_004_APPLIED_005_PENDING\"\necho \"=== JS SYNTAX ===\"\nnode --check portal-cloud.js\nnode --check cloud-auth-ui.js\nnode --check app.js\nnode --check sw.js\nnode --check android/assets/portal-cloud.js\nnode --check android/assets/cloud-auth-ui.js\nnode --check android/assets/app.js\nnode --check android/assets/sw.js\necho \"=== ANDROID PARITY ===\"\ncmp -s portal-cloud.js android/assets/portal-cloud.js\ncmp -s cloud-auth-ui.js android/assets/cloud-auth-ui.js\necho \"ANDROID_ASSETS_MATCH\"\necho \"=== SMOKE TEST ===\"\nnode tests/smoke.js\necho \"=== REPO STATE ===\"\ngit status --short\ngit rev-parse --short HEAD\necho \"PORTAL_ACL_SOURCE_SYNC_OK\"\n",
-  "completed_at": "2026-12-05T11:32:29.627291+00:00"
+  "status": "acknowledged"
 }
