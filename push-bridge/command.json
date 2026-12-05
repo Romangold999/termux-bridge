@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-github-cli-user-scope-verify-890",
   "sequence": 890,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nBASE=\"$HOME/.cache/gh-auth-refresh-user\"\necho '--- REFRESH PROCESS ---'\nPID=$(cat \"$BASE/pid\" 2>/dev/null)\nif [ -n \"$PID\" ] && kill -0 \"$PID\" 2>/dev/null; then echo RUNNING; else echo NOT_RUNNING; fi\n[ -f \"$BASE/exit.code\" ] && { printf 'REFRESH_EXIT='; cat \"$BASE/exit.code\"; } || echo REFRESH_EXIT=WAITING\nprintf '%s\\n' '--- GH AUTH STATUS ---'\ngh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- AUTHENTICATED USER ---'\nLOGIN=$(gh api user --jq .login 2>/dev/null)\necho \"LOGIN=$LOGIN\"\nif [ -n \"$LOGIN\" ]; then\n  printf '%s\\n' '--- BILLING USAGE API TEST ---'\n  gh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" --include 2>&1 | sed -E 's/(authorization: bearer ).*/\\1[REDACTED]/I'\n  echo \"BILLING_API_EXIT=${PIPESTATUS[0]}\"\nfi\n"
+  "command": "set +e\nBASE=\"$HOME/.cache/gh-auth-refresh-user\"\necho '--- REFRESH PROCESS ---'\nPID=$(cat \"$BASE/pid\" 2>/dev/null)\nif [ -n \"$PID\" ] && kill -0 \"$PID\" 2>/dev/null; then echo RUNNING; else echo NOT_RUNNING; fi\n[ -f \"$BASE/exit.code\" ] && { printf 'REFRESH_EXIT='; cat \"$BASE/exit.code\"; } || echo REFRESH_EXIT=WAITING\nprintf '%s\\n' '--- GH AUTH STATUS ---'\ngh auth status --hostname github.com 2>&1 | sed -E 's/(token: ).*/\\1[REDACTED]/I'\nprintf '%s\\n' '--- AUTHENTICATED USER ---'\nLOGIN=$(gh api user --jq .login 2>/dev/null)\necho \"LOGIN=$LOGIN\"\nif [ -n \"$LOGIN\" ]; then\n  printf '%s\\n' '--- BILLING USAGE API TEST ---'\n  gh api \"/users/$LOGIN/settings/billing/usage?year=2026&month=12\" --include 2>&1 | sed -E 's/(authorization: bearer ).*/\\1[REDACTED]/I'\n  echo \"BILLING_API_EXIT=${PIPESTATUS[0]}\"\nfi\n",
+  "completed_at": "2026-12-05T23:47:55.941551+00:00"
 }
