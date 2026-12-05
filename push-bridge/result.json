@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-html-mime-backup-replace-749",
-  "sequence": 749,
+  "id": "20261205-portal-html-get-header-audit-750",
+  "sequence": 750,
   "status": "completed",
-  "started_at": "2026-12-05T14:11:08.764187+00:00",
-  "finished_at": "2026-12-05T14:11:32.109789+00:00",
+  "started_at": "2026-12-05T14:12:33.552908+00:00",
+  "finished_at": "2026-12-05T14:12:38.081318+00:00",
   "exit_code": 0,
-  "stdout": "=== PRESERVE CURRENT ROOT OBJECT IN UNIQUE BACKUP ===\nMOVE_EXIT_CODE=0\n=== UPLOAD SAME VERIFIED LOCAL HTML TO EMPTY ROOT PATH ===\nUPLOAD_EXIT_CODE=0\n=== VERIFY OBJECT METADATA (READ ONLY) ===\n┌────────────┬──────────────────────────┬───────────────┬───────────────────────────────┐\n│ name       │ mimetype                 │ cache_control │ updated_at                    │\n├────────────┼──────────────────────────┼───────────────┼───────────────────────────────┤\n│ index.html │ text/html; charset=utf-8 │ max-age=0     │ 2026-12-05 14:11:23.846757+00 │\n└────────────┴──────────────────────────┴───────────────┴───────────────────────────────┘\n=== VERIFY PUBLIC HEAD ===\nHTTP/2 200 \ncontent-type: text/plain\ncf-cache-status: DYNAMIC\ncache-control: private, no-cache\netag: \"ac2eac6216a040b53b383e6bf575d88f\"\nlast-modified: Sat, 05 Dec 2026 14:11:24 GMT\nx-content-type-options: nosniff\n=== VERIFY PUBLIC BODY PREFIX ===\n<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\"><meta\n",
-  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Move /portal-web/index.html to /portal-web/_backup-20261205/index-pre-mime-fix-748.html on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nMoving object: /portal-web/index.html => /portal-web/_backup-20261205/index-pre-mime-fix-748.html\nSuccessfully moved\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Upload index.html to ss:///portal-web/index.html on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n",
+  "stdout": "=== FRESH GET RESPONSE HEADERS ===\nHTTP/2 200 \ncontent-type: text/plain\ncf-cache-status: HIT\ncache-control: public, max-age=0\netag: \"ac2eac6216a040b53b383e6bf575d88f\"\nlast-modified: Sat, 05 Dec 2026 12:22:46 GMT\ncontent-security-policy: default-src 'none'; sandbox\nx-content-type-options: nosniff\nsb-request-id: 01a2468c-b75d-7fef-9c41-0da11b45c54b\n=== FRESH GET WITH DOWNLOAD PARAMETER ===\nHTTP/2 200 \ncontent-type: text/plain\ncf-cache-status: MISS\ncache-control: public, max-age=0\ncontent-disposition: attachment; filename=1; filename*=UTF-8''1\netag: \"ac2eac6216a040b53b383e6bf575d88f\"\nlast-modified: Sat, 05 Dec 2026 14:11:24 GMT\ncontent-security-policy: default-src 'none'; sandbox\nx-content-type-options: nosniff\n=== FRESH HEAD FOR COMPARISON ===\nHTTP/2 200 \ncontent-type: text/plain\ncf-cache-status: DYNAMIC\ncache-control: private, no-cache\netag: \"ac2eac6216a040b53b383e6bf575d88f\"\nlast-modified: Sat, 05 Dec 2026 14:11:24 GMT\ncontent-security-policy: default-src 'none'; sandbox\nx-content-type-options: nosniff\n",
+  "stderr": "",
   "error": null
 }
