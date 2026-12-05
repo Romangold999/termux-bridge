@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-publish-customer-portal-changes-823",
-  "sequence": 823,
+  "id": "20261205-publish-customer-portal-changes-824",
+  "sequence": 824,
   "status": "failed",
-  "started_at": "2026-12-05T18:08:10.789537+00:00",
-  "finished_at": "2026-12-05T18:08:12.243468+00:00",
-  "exit_code": 1,
+  "started_at": "2026-12-05T18:08:47.321387+00:00",
+  "finished_at": "2026-12-05T18:08:49.101292+00:00",
+  "exit_code": 128,
   "stdout": "",
-  "stderr": "bash: line 8: /tmp-netlify-build-check.log: Read-only file system\n",
+  "stderr": "Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got 'u0_a564@localhost.(none)')\n",
   "error": null
 }
