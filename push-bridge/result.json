@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-separate-customer-link-flow-813",
-  "sequence": 813,
-  "status": "failed",
-  "started_at": "2026-12-05T18:00:20.159380+00:00",
-  "finished_at": "2026-12-05T18:00:20.205061+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "cp: cannot create regular file '/tmp/renovation-index.before-customer-separation.html': No such file or directory\n",
+  "id": "20261205-separate-customer-link-flow-814",
+  "sequence": 814,
+  "status": "completed",
+  "started_at": "2026-12-05T18:01:11.176444+00:00",
+  "finished_at": "2026-12-05T18:01:12.285500+00:00",
+  "exit_code": 0,
+  "stdout": "=== STATUS ===\n M cloud-auth-ui.js\n M index.html\n M portal-cloud.js\n?? android/.gradle/\n?? customer.html\n?? customer.js\n=== MASTER LINK FLOW ===\ncloud-auth-ui.js:30: body.querySelectorAll('[data-code-project]').forEach(btn=>btn.onclick=async()=>{const out=body.querySelector('[data-code-result=\"'+btn.dataset.codeProject+'\"]');btn.disabled=true;out.textContent='Создаём персональную ссылку…';try{const code=await PortalCloud.createAccessCode(btn.dataset.codeProject);const link=new URL('/customer.html?join='+encodeURIComponent(code),window.location.origin).href;out.innerHTML='<div style=\"padding:12px 0\"><b>Персональная ссылка готова</b><p style=\"font-size:12px;overflow-wrap:anywhere;margin:8px 0\"><a href=\"'+esc(link)+'\" target=\"_blank\" rel=\"noopener\">'+esc(link)+'</a></p><button type=\"button\" data-copy-customer-link>Скопировать ссылку</button><span data-copy-status style=\"font-size:11px;margin-left:8px\"></span><p style=\"font-size:11px;color:#7b8798;margin:8px 0 0\">Заказчику достаточно открыть ссылку, создать аккаунт или войти — объект подключится автоматически. Код отдельно отправлять не нужно.</p></div>';const copy=out.querySelector('[data-copy-customer-link]');copy.onclick=async()=>{const status=out.querySelector('[data-copy-status]');try{await navigator.clipboard.writeText(link);status.textContent='Ссылка скопирована'}catch(e){const input=document.createElement('textarea');input.value=link;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();const ok=document.execCommand('copy');input.remove();status.textContent=ok?'Ссылка скопирована':'Не удалось скопировать — выдели ссылку выше'}}}catch(err){out.textContent=err.message||String(err)}finally{btn.disabled=false}});\nportal-cloud.js:55:    if (redirectTo) options.emailRedirectTo = redirectTo;\n",
+  "stderr": "",
   "error": null
 }
