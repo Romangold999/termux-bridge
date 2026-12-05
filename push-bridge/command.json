@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-check-customer-portal-working-tree-812",
   "sequence": 812,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
