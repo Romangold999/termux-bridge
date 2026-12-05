@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-netlify-git-setup-preflight-788",
   "sequence": 788,
-  "status": "ready",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
