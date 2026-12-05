@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-verify-live-master-link-and-apk-841",
   "sequence": 841,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
