@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-prepare-customer-link-detail-ui-832",
   "sequence": 832,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== openMasterProject exact block ==='\nsed -n '25,52p' cloud-auth-ui.js\necho '=== root app registration/cache ==='\ngrep -RniE 'serviceWorker|CACHE_NAME|versionCode|versionName|assembleDebug|aapt2FromMavenOverride' app.js index.html sw.js android/build.gradle scripts .github/workflows 2>/dev/null | head -180 || true\necho '=== build script ==='\nsed -n '1,240p' scripts/build-netlify.sh\necho '=== Android readme/workflow ==='\ncat android/README.md\nsed -n '1,220p' .github/workflows/build-android-master.yml\necho '=== package output metadata ==='\ncat android/build/outputs/apk/debug/output-metadata.json 2>/dev/null || true\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== openMasterProject exact block ==='\nsed -n '25,52p' cloud-auth-ui.js\necho '=== root app registration/cache ==='\ngrep -RniE 'serviceWorker|CACHE_NAME|versionCode|versionName|assembleDebug|aapt2FromMavenOverride' app.js index.html sw.js android/build.gradle scripts .github/workflows 2>/dev/null | head -180 || true\necho '=== build script ==='\nsed -n '1,240p' scripts/build-netlify.sh\necho '=== Android readme/workflow ==='\ncat android/README.md\nsed -n '1,220p' .github/workflows/build-android-master.yml\necho '=== package output metadata ==='\ncat android/build/outputs/apk/debug/output-metadata.json 2>/dev/null || true\n",
+  "completed_at": "2026-12-05T18:17:27.226098+00:00"
 }
