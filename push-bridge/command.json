@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-renovation-preflight-842",
   "sequence": 842,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\nprintf '%s\\n' '=== PushBridge ==='\npushbridge status\nprintf '%s\\n' '=== Build checkout ==='\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\"; do if [ -d \"$d/.git\" ]; then echo \"DIR=$d\"; git -C \"$d\" status --short --branch; git -C \"$d\" remote -v | head -2; git -C \"$d\" rev-parse HEAD; fi; done\nprintf '%s\\n' '=== Build checkout files ==='\nfind \"$HOME/renovation-apk-build-20261205/android\" -maxdepth 4 -type f | sort | head -80\nprintf '%s\\n' '=== App local source hashes ==='\nfor f in index.html cloud-auth-ui.js portal-cloud.js customer.html customer.js scripts/build-netlify.sh; do if [ -f \"$HOME/renovation-apk-build-20261205/$f\" ]; then sha256sum \"$HOME/renovation-apk-build-20261205/$f\"; fi; done\nprintf '%s\\n' '=== Device APKs ==='\nls -l /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n"
+  "command": "set -euo pipefail\nprintf '%s\\n' '=== PushBridge ==='\npushbridge status\nprintf '%s\\n' '=== Build checkout ==='\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\"; do if [ -d \"$d/.git\" ]; then echo \"DIR=$d\"; git -C \"$d\" status --short --branch; git -C \"$d\" remote -v | head -2; git -C \"$d\" rev-parse HEAD; fi; done\nprintf '%s\\n' '=== Build checkout files ==='\nfind \"$HOME/renovation-apk-build-20261205/android\" -maxdepth 4 -type f | sort | head -80\nprintf '%s\\n' '=== App local source hashes ==='\nfor f in index.html cloud-auth-ui.js portal-cloud.js customer.html customer.js scripts/build-netlify.sh; do if [ -f \"$HOME/renovation-apk-build-20261205/$f\" ]; then sha256sum \"$HOME/renovation-apk-build-20261205/$f\"; fi; done\nprintf '%s\\n' '=== Device APKs ==='\nls -l /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n",
+  "completed_at": "2026-12-05T18:40:04.446781+00:00"
 }
