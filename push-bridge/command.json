@@ -1,1 +1,11 @@
-{"version":1,"id":"20261205-build-netlify-production-777","sequence":777,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":150,"command":"set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== IGNORE CHANGE ==='\ngit diff -- .gitignore\necho '=== BUILD NETLIFY DIST ==='\nbash scripts/build-netlify.sh\nbuild_rc=$?\necho \"BUILD_EXIT_CODE=$build_rc\"\nif [ \"$build_rc\" -ne 0 ]; then exit \"$build_rc\"; fi\necho '=== DIST CONTENTS ==='\nfind dist -maxdepth 3 -type f -printf '%P\\n' | sort\necho '=== PRIVATE CONTENT CHECK ==='\nif find dist -type f | grep -E '(^|/)(backend|android|tests|\\.git)(/|$)|(^|/)\\.env($|\\.)|service[_-]?role'; then echo 'PRIVATE_CONTENT_FOUND'; exit 3; else echo 'DIST_PRIVATE_CONTENT_CHECK_OK'; fi\necho '=== REQUIRED FILE CHECK ==='\nfor f in index.html app.js cloud-auth-ui.js portal-cloud.js supabase-config.js styles.css sw.js manifest.webmanifest _headers; do test -s \"dist/$f\" || { echo \"MISSING:$f\"; exit 4; }; done\necho 'DIST_REQUIRED_FILES_OK'\necho '=== END ==='\nexit 0"}
+{
+  "version": 1,
+  "id": "20261205-build-netlify-production-777",
+  "sequence": 777,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 150,
+  "command": "set +x\nset +e\ncd \"$HOME/customer-renovation-portal-netlify-prep\" || exit 2\necho '=== IGNORE CHANGE ==='\ngit diff -- .gitignore\necho '=== BUILD NETLIFY DIST ==='\nbash scripts/build-netlify.sh\nbuild_rc=$?\necho \"BUILD_EXIT_CODE=$build_rc\"\nif [ \"$build_rc\" -ne 0 ]; then exit \"$build_rc\"; fi\necho '=== DIST CONTENTS ==='\nfind dist -maxdepth 3 -type f -printf '%P\\n' | sort\necho '=== PRIVATE CONTENT CHECK ==='\nif find dist -type f | grep -E '(^|/)(backend|android|tests|\\.git)(/|$)|(^|/)\\.env($|\\.)|service[_-]?role'; then echo 'PRIVATE_CONTENT_FOUND'; exit 3; else echo 'DIST_PRIVATE_CONTENT_CHECK_OK'; fi\necho '=== REQUIRED FILE CHECK ==='\nfor f in index.html app.js cloud-auth-ui.js portal-cloud.js supabase-config.js styles.css sw.js manifest.webmanifest _headers; do test -s \"dist/$f\" || { echo \"MISSING:$f\"; exit 4; }; done\necho 'DIST_REQUIRED_FILES_OK'\necho '=== END ==='\nexit 0",
+  "completed_at": "2026-12-05T16:19:20.009729+00:00"
+}
