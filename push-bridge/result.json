@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-public-run-test-881",
-  "sequence": 881,
+  "id": "20261206-tunnl-gg-limit-check-882",
+  "sequence": 882,
   "status": "completed",
-  "started_at": "2026-12-05T23:10:42.881238+00:00",
-  "finished_at": "2026-12-05T23:10:43.116964+00:00",
+  "started_at": "2026-12-05T23:13:35.207712+00:00",
+  "finished_at": "2026-12-05T23:13:35.442766+00:00",
   "exit_code": 0,
-  "stdout": "TEST 3: bridge process and network reachability\n5763 python /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n11342 bash -lc set -euo pipefail echo 'TEST 3: bridge process and network reachability' pgrep -af 'termux-push-bridge|bridge.py' | sed -E 's#https://[REDACTED] || true pushbridge status 2>&1 | sed -E 's#https://[REDACTED] printf 'DNS='; getent hosts github.com | head -n 1 || true echo 'TEST3_OK'\n17416 ssh -n -T -i /data/data/com.termux/files/home/.ssh/termux-push-bridge_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/data/data/com.termux/files/home/.config/termux-push-bridge/known_hosts -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:18766 stable@proxy.tunnl.gg output=json\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://[REDACTED]\nDNS=TEST3_OK\n",
-  "stderr": "bash: line 5: getent: command not found\n",
+  "stdout": "PUSHBRIDGE_TUNNEL_CHECK\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://[REDACTED]\n--- tunnel processes ---\n17416 ssh -n -T -i /data/data/com.termux/files/home/.ssh/termux-push-bridge_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/data/data/com.termux/files/home/.config/termux-push-bridge/known_hosts -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:18766 stable@proxy.tunnl.gg output=json\n--- recent tunnel-related log signals (secrets redacted) ---\n[2026-12-05T22:38:37.409642+00:00] Finished [REDACTED] status=failed exit=1\n[2026-12-05T22:38:37.409642+00:00] Finished [REDACTED] status=failed exit=1\n[2026-12-05T22:39:39.127113+00:00] Finished [REDACTED] status=failed exit=2\n[2026-12-05T22:39:39.127113+00:00] Finished [REDACTED] status=failed exit=2\n[2026-12-05T22:40:41.722381+00:00] Finished [REDACTED] status=failed exit=1\n[2026-12-05T22:40:41.722381+00:00] Finished [REDACTED] status=failed exit=1\n[2026-12-05T23:13:35.222579+00:00] Executing #882 [REDACTED]\n[2026-12-05T23:13:35.222579+00:00] Executing #882 [REDACTED]\nCHECK_DONE\n",
+  "stderr": "",
   "error": null
 }
