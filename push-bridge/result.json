@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-create-portal-web-bucket-723",
-  "sequence": 723,
+  "id": "20261205-create-portal-web-bucket-724",
+  "sequence": 724,
   "status": "failed",
-  "started_at": "2026-12-05T12:08:20.866001+00:00",
-  "finished_at": "2026-12-05T12:08:37.269477+00:00",
+  "started_at": "2026-12-05T12:09:28.739660+00:00",
+  "finished_at": "2026-12-05T12:09:29.522359+00:00",
   "exit_code": 2,
-  "stdout": "=== CREATE PUBLIC STATIC-ASSET BUCKET (NO EXISTING BUCKET MODIFIED) ===\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nConfirmed by --yes: Run a SQL statement on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nunexpected status 400: {\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"portal\\\" does not exist\\nLINE 1: insert into storage.buckets (id,name,public) values (portal-web,portal-web,true) on conflict (id) do nothing returning id,name,public;\\n                                                             ^\\n\"}\nTry rerunning the command with --debug to troubleshoot the error.\nDB_QUERY_EXIT=1\n=== VERIFY STORAGE BUCKET LIST ===\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nproject-reports/\n=== API KEY METADATA (NO SECRET REVEAL) ===\n",
-  "stderr": "bash: -c: line 14: syntax error near unexpected token `('\nbash: -c: line 14: `\"$CLI\" projects api-keys --remote=\"$REF\" --output json 2>&1 | grep -E (name|type|id|prefix) | head -40'\n",
+  "stdout": "=== CREATE PUBLIC STATIC-ASSET BUCKET ===\n",
+  "stderr": "bash: -c: line 8: syntax error near unexpected token `('\nbash: -c: line 8: `NAME=\\$(chr 112)'\n",
   "error": null
 }
