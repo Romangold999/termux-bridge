@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-portal-supabase-apply-691",
-  "sequence": 691,
+  "id": "20261205-portal-supabase-verify-692",
+  "sequence": 692,
   "status": "completed",
-  "started_at": "2026-12-05T01:47:44.195799+00:00",
-  "finished_at": "2026-12-05T01:48:13.850993+00:00",
+  "started_at": "2026-12-05T01:49:36.638282+00:00",
+  "finished_at": "2026-12-05T01:50:00.604365+00:00",
   "exit_code": 0,
-  "stdout": "=== APPLY APPROVED MIGRATIONS ===\nFinished supabase db push.\n=== VERIFY MIGRATION HISTORY ===\n\n  \n   Local | Remote | Time (UTC) \n  -------|--------|------------\n   ` `   | `001`  | `001`      \n   ` `   | `002`  | `002`      \n   ` `   | `003`  | `003`      \n\n",
-  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\nConfirmed by --yes: Apply 3 migrations on project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nApplying migration 001_initial_schema.sql...\nApplying migration 002_access_codes.sql...\nApplying migration 003_function_privileges.sql...\nWarning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nInitialising login role...\n",
+  "stdout": "=== PUBLIC TABLES ===\n┌──────────────────────┐\n│ table_name           │\n├──────────────────────┤\n│ activity_log         │\n│ estimate_items       │\n│ estimates            │\n│ expenses             │\n│ profiles             │\n│ project_access_codes │\n│ project_invitations  │\n│ project_members      │\n│ projects             │\n│ report_files         │\n│ reports              │\n│ stages               │\n└──────────────────────┘\n=== RLS STATUS ===\n┌──────────────────────┬─────────────┬────────────┐\n│ table_name           │ rls_enabled │ rls_forced │\n├──────────────────────┼─────────────┼────────────┤\n│ activity_log         │ true        │ false      │\n│ estimate_items       │ true        │ false      │\n│ estimates            │ true        │ false      │\n│ expenses             │ true        │ false      │\n│ profiles             │ true        │ false      │\n│ project_access_codes │ true        │ false      │\n│ project_invitations  │ true        │ false      │\n│ project_members      │ true        │ false      │\n│ projects             │ true        │ false      │\n│ report_files         │ true        │ false      │\n│ reports              │ true        │ false      │\n│ stages               │ true        │ false      │\n└──────────────────────┴─────────────┴────────────┘\n=== STORAGE BUCKETS ===\nproject-reports/\n",
+  "stderr": "Target: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\nWarning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead\nTarget: project remont-ryadom-master (stfeuknazjvanhbhbopp) · production\n",
   "error": null
 }
