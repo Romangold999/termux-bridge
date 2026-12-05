@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-github-cli-user-scope-884",
   "sequence": 884,
-  "status": "timeout",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
