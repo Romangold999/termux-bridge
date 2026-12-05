@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261205-portal-storage-access-721",
-  "sequence": 721,
-  "status": "acknowledged",
+  "id": "20261205-portal-storage-read-722",
+  "sequence": 722,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nTOKEN_FILE=/root/.config/supabase-management/access-token\nexport SUPABASE_ACCESS_TOKEN=\"$(cat \"$TOKEN_FILE\")\"\nREF=stfeuknazjvanhbhbopp\necho \"=== EXISTING STORAGE BUCKETS ===\"\n\"$CLI\" storage ls --remote=\"$REF\" 2>&1 | head -80\necho \"=== API KEY METADATA (NO SECRETS) ===\"\n\"$CLI\" projects api-keys --remote=\"$REF\" --output json 2>&1 | python3 -c \"import json,sys; d=json.load(sys.stdin); print(json.dumps([{k:x.get(k) for k in ('name','type','id','prefix')} for x in d],ensure_ascii=False))\" 2>&1 | head -80\necho \"=== AUTH API IMPLEMENTATION ===\"\nsed -n \"35,78p\" portal-cloud.js\necho \"=== SUPABASE AUTH SETTINGS SUPPORT ===\"\n\"$CLI\" projects --help 2>&1 | head -100\n'",
-  "completed_at": "2026-12-05T12:06:24.241566+00:00"
+  "command": "set +x\nPROJECT=\"$HOME/customer-renovation-portal\"\nproot-distro login ubuntu --bind \"$PROJECT:/workspace\" -- bash -lc '\nset +x\ncd /workspace || exit 2\nCLI=/root/.local/bin/supabase\nexport SUPABASE_ACCESS_TOKEN=\"$(cat /root/.config/supabase-management/access-token)\"\nREF=stfeuknazjvanhbhbopp\necho \"=== STORAGE LIST WITH EXPERIMENTAL ===\"\n\"$CLI\" storage ls --experimental --remote=\"$REF\" 2>&1 | head -80\necho \"=== API KEY METADATA ONLY ===\"\n\"$CLI\" projects api-keys --remote=\"$REF\" --output json 2>&1 | grep -E \"\"(name|type|id|prefix)\"\" | head -40\necho \"=== AUTH CONFIG COMMANDS ===\"\n\"$CLI\" --help 2>&1 | grep -iE \"auth|config|settings|api\" | head -80\n'"
 }
