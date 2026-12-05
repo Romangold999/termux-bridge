@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-file-chooser-inspect-856",
   "sequence": 856,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
