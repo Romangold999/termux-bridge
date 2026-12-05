@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-audit-master-link-ui-and-apk-829",
   "sequence": 829,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== git ==='\ngit status --short\ngit log -1 --oneline\necho '=== master link UI references ==='\ngrep -n -C 5 -E 'Создать ссылку заказчику|Скопировать ссылку|createAccessCode|access.?link|join=' cloud-auth-ui.js | head -240 || true\necho '=== project card rendering ==='\ngrep -n -E 'project|render|card|access|link' cloud-auth-ui.js | head -160 || true\necho '=== web shell loading ==='\ngrep -n -E 'customer|cloud-auth-ui|serviceWorker|mode=master|customer.html' index.html\necho '=== build APK files ==='\nfind android -maxdepth 4 -type f | sort | head -80\necho '=== installed package ==='\npm path ru.romgold.renovationmaster 2>&1 || true\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName|versionCode|firstInstallTime|lastUpdateTime' | head -20 || true\necho '=== current download apk ==='\nls -l /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n"
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== git ==='\ngit status --short\ngit log -1 --oneline\necho '=== master link UI references ==='\ngrep -n -C 5 -E 'Создать ссылку заказчику|Скопировать ссылку|createAccessCode|access.?link|join=' cloud-auth-ui.js | head -240 || true\necho '=== project card rendering ==='\ngrep -n -E 'project|render|card|access|link' cloud-auth-ui.js | head -160 || true\necho '=== web shell loading ==='\ngrep -n -E 'customer|cloud-auth-ui|serviceWorker|mode=master|customer.html' index.html\necho '=== build APK files ==='\nfind android -maxdepth 4 -type f | sort | head -80\necho '=== installed package ==='\npm path ru.romgold.renovationmaster 2>&1 || true\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName|versionCode|firstInstallTime|lastUpdateTime' | head -20 || true\necho '=== current download apk ==='\nls -l /storage/emulated/0/Download/*Ремонт* 2>/dev/null || true\n",
+  "completed_at": "2026-12-05T18:15:10.590505+00:00"
 }
