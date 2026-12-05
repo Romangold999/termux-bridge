@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-customer-link-cache-and-copy-817",
-  "sequence": 817,
-  "status": "completed",
-  "started_at": "2026-12-05T18:04:04.970125+00:00",
-  "finished_at": "2026-12-05T18:04:06.181967+00:00",
-  "exit_code": 0,
-  "stdout": "=== DIFF ===\n cloud-auth-ui.js | 33 +++++++++++----------------------\n index.html       |  4 ++--\n portal-cloud.js  |  6 ++++--\n sw.js            |  4 +++-\n 4 files changed, 20 insertions(+), 27 deletions(-)\n=== SW CACHE ===\nconst CACHE_NAME = \"renovation-portal-static-v3\";\nconst STATIC_ASSETS = [\n  \"./\",\n  \"./index.html\",\n  \"./styles.css\",\n  \"./app.js\",\n  \"./supabase-config.js\",\n  \"./portal-cloud.js\",\n  \"./cloud-auth-ui.js\",\n  \"./customer.html\",\n  \"./customer.js\",\n  \"./manifest.webmanifest\",\n  \"./assets/icon.svg\",\n  \"./assets/icon-192.png\",\n  \"./assets/icon-512.png\"\n];\n\nself.addEventListener(\"install\", event => {\n  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting()));\n});\n=== LOGIN TEXT ===\n",
-  "stderr": "",
+  "id": "20261205-fix-confirmation-redirect-818",
+  "sequence": 818,
+  "status": "failed",
+  "started_at": "2026-12-05T18:05:12.675920+00:00",
+  "finished_at": "2026-12-05T18:05:12.791868+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "master login heading not found\n",
   "error": null
 }
