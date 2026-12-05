@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261205-clean-clone-supabase-check-801",
   "sequence": 801,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
