@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261205-read-supabase-migration-history-api-705",
-  "sequence": 705,
+  "id": "20261205-apply-anon-grants-via-management-api-706",
+  "sequence": 706,
   "status": "completed",
-  "started_at": "2026-12-05T11:26:07.421736+00:00",
-  "finished_at": "2026-12-05T11:26:09.734678+00:00",
+  "started_at": "2026-12-05T11:26:38.385375+00:00",
+  "finished_at": "2026-12-05T11:26:42.824807+00:00",
   "exit_code": 0,
-  "stdout": "=== MANAGEMENT API MIGRATION HISTORY ===\n[{\"version\":\"001\",\"name\":\"initial_schema\"},{\"version\":\"002\",\"name\":\"access_codes\"},{\"version\":\"003\",\"name\":\"function_privileges\"}]\nHTTP_STATUS=200\n",
+  "stdout": "=== APPLY APPROVED MIGRATION VIA MANAGEMENT API ===\n[]\nHTTP_STATUS=200\n=== VERIFY MIGRATION HISTORY ===\n{'version': '001', 'name': 'initial_schema'}\n{'version': '002', 'name': 'access_codes'}\n{'version': '003', 'name': 'function_privileges'}\n{'version': '20261205112642', 'name': 'revoke_anon_table_grants'}\nMIGRATION_004_APPLY_AND_HISTORY_CHECK_OK\n",
   "stderr": "",
   "error": null
 }
