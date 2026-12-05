@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261205-netlify-push-remote-fix-762",
   "sequence": 762,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +x\nset -e\nWORK=\"$HOME/customer-renovation-portal-netlify-prep\"\ncd \"$WORK\" || { echo 'PREP_REPO_NOT_FOUND'; exit 10; }\necho '=== VERIFY PREP BRANCH ==='\nprintf 'branch='; git branch --show-current\nprintf 'commit='; git rev-parse HEAD\ngit status --short --branch\necho '=== REMOTE BEFORE CORRECTION ==='\ngit remote -v\necho '=== AUTH CHECK (NO TOKEN OUTPUT) ==='\ngh auth status\necho '=== SET THE ACTUAL GITHUB REMOTE ==='\ngit remote set-url origin https://github.com/Romangold999/customer-renovation-portal.git\ngh auth setup-git\necho '=== VERIFY REMOTE MAIN AND PUSH FEATURE BRANCH ==='\ngit ls-remote --heads origin main\ngit push -u origin netlify-deploy-prep-20261205\necho '=== VERIFY BRANCH ON GITHUB ==='\ngit ls-remote --heads origin netlify-deploy-prep-20261205\necho '=== FINAL ==='\ngit remote -v\necho 'MAIN_BRANCH_NOT_PUSHED'\necho 'NO_DEPLOYMENT_NO_SUPABASE_CHANGES'\n"
+  "command": "set +x\nset -e\nWORK=\"$HOME/customer-renovation-portal-netlify-prep\"\ncd \"$WORK\" || { echo 'PREP_REPO_NOT_FOUND'; exit 10; }\necho '=== VERIFY PREP BRANCH ==='\nprintf 'branch='; git branch --show-current\nprintf 'commit='; git rev-parse HEAD\ngit status --short --branch\necho '=== REMOTE BEFORE CORRECTION ==='\ngit remote -v\necho '=== AUTH CHECK (NO TOKEN OUTPUT) ==='\ngh auth status\necho '=== SET THE ACTUAL GITHUB REMOTE ==='\ngit remote set-url origin https://github.com/Romangold999/customer-renovation-portal.git\ngh auth setup-git\necho '=== VERIFY REMOTE MAIN AND PUSH FEATURE BRANCH ==='\ngit ls-remote --heads origin main\ngit push -u origin netlify-deploy-prep-20261205\necho '=== VERIFY BRANCH ON GITHUB ==='\ngit ls-remote --heads origin netlify-deploy-prep-20261205\necho '=== FINAL ==='\ngit remote -v\necho 'MAIN_BRANCH_NOT_PUSHED'\necho 'NO_DEPLOYMENT_NO_SUPABASE_CHANGES'\n",
+  "completed_at": "2026-12-05T15:16:11.755325+00:00"
 }
