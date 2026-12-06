@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-post-restart-health-check-1035",
-  "sequence": 1035,
-  "status": "completed",
+  "id": "20261206-moex-options-volat-smoke-test-1036",
+  "sequence": 1036,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 10,
-  "command": "echo 'PUSHBRIDGE_RESTART_HEALTH_CHECK_OK'; date -u",
-  "health_check_attempt": 3,
-  "completed_at": "2026-12-06T18:00:05.856224+00:00"
+  "timeout_seconds": 35,
+  "command": "python3 - <<'PY'\nimport json, urllib.request\nurl='https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&start=0&iss.meta=off'\nreq=urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'})\nwith urllib.request.urlopen(req, timeout=20) as r:\n    body=json.load(r)\n    print('HTTP_STATUS:', r.status)\nblock=body.get('volat', {})\ncols=block.get('columns', [])\nrows=block.get('data', [])\nprint('DATE: 2026-12-04')\nprint('ROWS:', len(rows))\nprint('COLUMNS:', ','.join(cols))\nfor row in rows[:3]: print('SAMPLE:', json.dumps(dict(zip(cols,row)), ensure_ascii=False))\nPY"
 }
