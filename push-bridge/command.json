@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-market-transfer-range-midpoint-1m-1106",
   "sequence": 1106,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
