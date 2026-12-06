@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-check-renovation-webview-logcat-899",
   "sequence": 899,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== PACKAGE MANAGER DETAILS ==='\ncmd package dump ru.romgold.renovationmaster 2>&1 | grep -i -E 'version|firstInstall|lastUpdate|codePath|userId|installer|enabled=' | head -35\necho '=== RECENT APP / WEBVIEW / FILE PICKER LOGS ==='\nlogcat -d -t 2500 2>/dev/null | grep -E -i 'renovationmaster|chromium|WebView|FileChooser|DocumentsUI|ActivityTaskManager|ActivityManager' | tail -160\n"
+  "command": "set +e\necho '=== PACKAGE MANAGER DETAILS ==='\ncmd package dump ru.romgold.renovationmaster 2>&1 | grep -i -E 'version|firstInstall|lastUpdate|codePath|userId|installer|enabled=' | head -35\necho '=== RECENT APP / WEBVIEW / FILE PICKER LOGS ==='\nlogcat -d -t 2500 2>/dev/null | grep -E -i 'renovationmaster|chromium|WebView|FileChooser|DocumentsUI|ActivityTaskManager|ActivityManager' | tail -160\n",
+  "completed_at": "2026-12-06T00:18:11.222045+00:00"
 }
