@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-moex-tls-diagnostics-1037",
-  "sequence": 1037,
-  "status": "completed",
+  "id": "20261206-moex-cert-chain-check-1038",
+  "sequence": 1038,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 25,
-  "command": "python3 - <<'PY'\nimport ssl, sys, importlib.util, subprocess\nprint('PYTHON:', sys.version)\nprint('SSL:', ssl.OPENSSL_VERSION)\nprint('DEFAULT_VERIFY_PATHS:', ssl.get_default_verify_paths())\nspec=importlib.util.find_spec('certifi')\nprint('CERTIFI_INSTALLED:', bool(spec))\nif spec:\n import certifi; print('CERTIFI_CA:', certifi.where())\nurl='https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&start=0&iss.meta=off'\nprint('CURL_TEST:')\np=subprocess.run(['curl','-I','-L','--max-time','12',url],capture_output=True,text=True)\nprint('CURL_EXIT:',p.returncode)\nprint((p.stdout+'\\n'+p.stderr)[-3500:])\nPY",
-  "completed_at": "2026-12-06T18:06:01.290273+00:00"
+  "command": "echo '=== PROXY ENV ==='; env | grep -iE '(^|_)(http|https|all|no)_proxy=' || true; echo '=== OPENSSL CERT CHAIN ==='; timeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts </dev/null 2>&1 | grep -E '^(depth=| [0-9]+ s:|   i:|subject=|issuer=|Verify return code:|verify error:)' | head -n 40; echo '=== CURL ENVIRONMENT ==='; curl -sS -I -L --max-time 10 https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04 2>&1 | tail -n 8"
 }
