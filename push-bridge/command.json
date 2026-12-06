@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-audit-git-history-finance-regression-942",
-  "sequence": 942,
-  "status": "acknowledged",
+  "id": "20261206-verify-live-pages-asset-and-baseline-943",
+  "sequence": 943,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== WORKTREE AND HEAD ===\\n'\ngit status --short --branch\ngit log -1 --format='%H %ad %s' --date=iso\nprintf '\\n=== ALL LOCAL BRANCHES / TAGS ===\\n'\ngit branch -avv\ngit tag --list --sort=-creatordate | head -30\nprintf '\\n=== HISTORY OF MASTER PORTAL FILES ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- cloud-auth-ui.js | head -80\nprintf '\\n=== HISTORY OF CLOUD DATA LAYER ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- portal-cloud.js | head -80\nprintf '\\n=== RELEVANT FORM HANDLERS AT HEAD ===\\n'\ngrep -nE 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Stage|Report|Estimate)Form|createPurchase|addExpense|createFinanceEntry|restoreSavedMasterSession|openMasterProject|openMaster\\(' cloud-auth-ui.js portal-cloud.js | head -220\n",
-  "completed_at": "2026-12-06T01:35:23.338716+00:00"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== LIVE INDEX REFERENCES ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/?check=943' | grep -oE 'cloud-auth-ui.js[^\" ]*|portal-cloud.js[^\" ]*|sw.js[^\" ]*' | head -20\nprintf '\\n=== LIVE SCRIPT MARKERS ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?v=20261206-8' | grep -nE 'Production marker|cloudSubmitGuardV1|document.addEventListener\\(.submit|cloudExpenseForm' | head -20\nprintf '\\n=== OLD STABLE COMMIT AND TAG ===\\n'\ngit show -s --format='%H %ad %s' --date=iso ba6851a\ngit show -s --format='%H %ad %s' --date=iso ae9b14a\ngit show-ref --tags\nprintf '\\n=== DEPENDENCIES FOR DOM TEST ===\\n'\nnode -e \"for (const x of ['jsdom','happy-dom','linkedom','playwright','puppeteer']) { try { console.log(x,require.resolve(x)) } catch (_) {} }\"\n"
 }
