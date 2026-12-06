@@ -59,7 +59,13 @@ def load():
  if not cfg.get("ssh_key"):raise RuntimeError("Run setup first.")
  token=token_from_old()
 def send(h,n,o):
- b=json.dumps(o,ensure_ascii=False).encode();h.send_response(n);h.send_header("Content-Type","application/json");h.send_header("Content-Length",str(len(b)));h.end_headers();h.wfile.write(b)
+ b=json.dumps(o,ensure_ascii=False).encode()
+ try:
+  h.send_response(n);h.send_header("Content-Type","application/json");h.send_header("Content-Length",str(len(b)));h.end_headers();h.wfile.write(b)
+  return True
+ except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError,OSError) as e:
+  log("HTTP response client disconnected: "+type(e).__name__)
+  return False
 OIDC_ISSUER="https://token.actions.githubusercontent.com"
 OIDC_AUDIENCE="termux-push-bridge"
 _jwks_cache={"at":0,"keys":{}}
@@ -180,14 +186,23 @@ class H(http.server.BaseHTTPRequestHandler):
   except:age=999999
   if age>3600:send(self,401,{"error":"stale_event"});return
   if not busy.acquire(False):send(self,409,{"error":"command_in_progress"});return
+  lock_owned_by_handler=True
   try:
    c=getcmd(commit);j=journal()
-   if any(x.get("id")==c["id"] for x in j["items"]):busy.release();send(self,200,{"status":"duplicate","id":c["id"]});return
-   if c["sequence"]<=j.get("last_sequence",0):busy.release();send(self,409,{"error":"old_sequence"});return
-   threading.Thread(target=work,args=(c,commit),daemon=True).start()
+   if any(x.get("id")==c["id"] for x in j["items"]):
+    busy.release();lock_owned_by_handler=False
+    send(self,200,{"status":"duplicate","id":c["id"]});return
+   if c["sequence"]<=j.get("last_sequence",0):
+    busy.release();lock_owned_by_handler=False
+    send(self,409,{"error":"old_sequence"});return
+   worker=threading.Thread(target=work,args=(c,commit),daemon=True)
+   worker.start()
+   lock_owned_by_handler=False
    send(self,202,{"status":"accepted","id":c["id"],"sequence":c["sequence"]})
   except Exception as e:
-   busy.release();log("Rejected event: "+str(e)[:700]);send(self,400,{"error":str(e)[:700]})
+   if lock_owned_by_handler:
+    busy.release();lock_owned_by_handler=False
+   log("Rejected event: "+str(e)[:700]);send(self,400,{"error":str(e)[:700]})
 def set_workflow_url(url):
  try:
   s,sha=getfile(WORKFLOW,BRANCH)
