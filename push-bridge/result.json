@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-fix-file-restore-and-project-context-917",
-  "sequence": 917,
-  "status": "failed",
-  "started_at": "2026-12-06T00:51:44.746069+00:00",
-  "finished_at": "2026-12-06T00:51:44.776791+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "bash: line 3: /tmp/fix-frontend-0.2.9.py: No such file or directory\n",
+  "id": "20261206-apply-file-picker-fix-on-phone-918",
+  "sequence": 918,
+  "status": "completed",
+  "started_at": "2026-12-06T00:52:18.413691+00:00",
+  "finished_at": "2026-12-06T00:52:21.998309+00:00",
+  "exit_code": 0,
+  "stdout": "from pathlib import Path\nFRONTEND_PATCH_APPLIED\nNATIVE_PATCH_APPLIED\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== PATCH DIFF ===\n M android/AndroidManifest.xml\n M android/src/ru/romgold/renovationmaster/MainActivity.java\n M cloud-auth-ui.js\n M index.html\n M sw.js\n M tests/smoke.js\n android/AndroidManifest.xml                        |   4 +-\n .../ru/romgold/renovationmaster/MainActivity.java  | 132 ++++++++++++++++++++-\n cloud-auth-ui.js                                   |  80 ++++++++++++-\n index.html                                         |   2 +-\n sw.js                                              |   2 +-\n tests/smoke.js                                     |   3 +\n 6 files changed, 212 insertions(+), 11 deletions(-)\n=== ANDROID VERSION ===\n3:    package=\"ru.romgold.renovationmaster\" android:versionCode=\"15\" android:versionName=\"0.2.9\">\n15:            android:configChanges=\"orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode\"\n",
+  "stderr": "",
   "error": null
 }
