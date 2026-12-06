@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-vertical-spread-time-split-validation-1053",
-  "sequence": 1053,
+  "id": "20261206-mxi-iss-minute-data-probe-1054",
+  "sequence": 1054,
   "status": "completed",
-  "started_at": "2026-12-06T18:20:29.700704+00:00",
-  "finished_at": "2026-12-06T18:20:29.836914+00:00",
+  "started_at": "2026-12-06T18:27:49.335043+00:00",
+  "finished_at": "2026-12-06T18:27:52.365741+00:00",
   "exit_code": 0,
-  "stdout": "DATES 22 TRAIN_END 2026-11-19 TEST_START 2026-11-19 TEST_DAYS 9\nTRAIN\nsignal n 28 wins 11 winpct 39.3 gross -25.05 mean -0.895 fee0.1 -27.85 ROSN -13.5 SBER -11.55\nreverse n 28 wins 14 winpct 50.0 gross 8.9 mean 0.318 fee0.1 6.1 ROSN 4.65 SBER 4.25\nalways_bull n 28 wins 8 winpct 28.6 gross -33.57 mean -1.199 fee0.1 -36.37 ROSN -37.82 SBER 4.25\nalways_bear n 28 wins 17 winpct 60.7 gross 17.42 mean 0.622 fee0.1 14.62 ROSN 28.97 SBER -11.55\nOOS\nsignal n 16 wins 9 winpct 56.2 gross 3.68 mean 0.23 fee0.1 2.08 ROSN 2.33 SBER 1.35\nreverse n 16 wins 5 winpct 31.2 gross -9.76 mean -0.61 fee0.1 -11.36 ROSN -1.9 SBER -7.86\nalways_bull n 16 wins 3 winpct 18.8 gross -43.27 mean -2.704 fee0.1 -44.87 ROSN -27.05 SBER -16.22\nalways_bear n 16 wins 11 winpct 68.8 gross 37.19 mean 2.324 fee0.1 35.59 ROSN 27.48 SBER 9.71\nLAST_10_DAYS\nsignal n 20 gross -21.36 wins 9\nreverse n 20 gross 9.2 wins 9\nalways_bear n 20 gross 56.15 wins 15\n",
+  "stdout": "live_futures OK rows 500 columns ['open', 'close', 'high', 'low', 'value', 'volume', 'begin', 'end']\n first [2517.75, 2517.75, 2517.75, 2517.75, 0, 50, '2026-11-01 09:59:00', '2026-11-01 09:59:59'] last [2529.85, 2530, 2530.15, 2529.8, 0, 109, '2026-11-02 09:37:00', '2026-11-02 09:37:59']\n blocks ['candles']\nhistory_futures OK rows 0 columns None\n blocks ['history', 'history.cursor']\nhistory_index OK rows 0 columns None\n blocks ['history', 'history.cursor']\nlive_index OK rows 500 columns ['open', 'close', 'high', 'low', 'value', 'volume', 'begin', 'end']\n first [2508.6, 2508.82, 2510.2, 2508.56, 69636360.71, 0, '2026-11-01 10:00:00', '2026-11-01 10:00:59'] last [2514.78, 2514.69, 2514.93, 2514.62, 2561137.5799999237, 0, '2026-11-01 18:19:00', '2026-11-01 18:19:59']\n blocks ['candles']\n",
   "stderr": "",
   "error": null
 }
