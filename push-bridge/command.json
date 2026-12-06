@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-arbitrage-pb-check-969",
   "sequence": 969,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set -e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== DEVICE ==='\ndate -Iseconds\nuname -a\nprintf '%s\\n' '=== STORAGE ==='\ndf -h \"$HOME\" | tail -n 1"
+  "command": "set -e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== DEVICE ==='\ndate -Iseconds\nuname -a\nprintf '%s\\n' '=== STORAGE ==='\ndf -h \"$HOME\" | tail -n 1",
+  "completed_at": "2026-12-06T13:35:42.085159+00:00"
 }
