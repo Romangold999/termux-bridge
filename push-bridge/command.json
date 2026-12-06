@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-check-other-form-listeners-934",
-  "sequence": 934,
-  "status": "acknowledged",
+  "id": "20261206-check-other-form-listeners-935",
+  "sequence": 935,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== ALL FORM SUBMIT / NAVIGATION HANDLERS ===\\n'; grep -RniE 'onsubmit|addEventListener\\([\"'\"']submit|addEventListener\\([\"'\"']beforeunload|location\\.reload|window\\.location|history\\.go|form\\.submit\\(' --include='*.js' --exclude='assets/supabase.js' . | head -240\nprintf '\\n=== MASTER PROJECT RENDER BLOCK ===\\n'; nl -ba cloud-auth-ui.js | sed -n '106,160p'\nprintf '\\n=== GIT REMOTE AND LIVE HASHES ===\\n'; git remote -v; sha256sum cloud-auth-ui.js portal-cloud.js app.js index.html sw.js\n",
-  "completed_at": "2026-12-06T01:23:43.094157+00:00"
+  "command": "cd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\npython - <<'PY'\nfrom pathlib import Path\nimport re\nfor name in ['app.js','cloud-auth-ui.js','portal-cloud.js','index.html']:\n p=Path(name)\n if not p.exists(): continue\n s=p.read_text(errors='replace')\n print('===',name,'===')\n for i,line in enumerate(s.splitlines(),1):\n  if re.search(r'onsubmit|addEventListener.{0,30}submit|beforeunload|location\\\\.reload|window\\\\.location|history\\\\.go|form\\\\.submit\\\\(',line,re.I):\n   print(f'{i}: {line[:600]}')\nprint('=== MASTER BLOCK 106-160 ===')\nlines=Path('cloud-auth-ui.js').read_text(errors='replace').splitlines()\nfor i in range(105,min(160,len(lines))):\n print(f'{i+1}: {lines[i]}')\nprint('=== HASHES ===')\nimport hashlib\nfor name in ['cloud-auth-ui.js','portal-cloud.js','app.js','index.html','sw.js']:\n p=Path(name)\n if p.exists(): print(name,hashlib.sha256(p.read_bytes()).hexdigest())\nPY\n"
 }
