@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-recheck-runtime-1103",
-  "sequence": 1103,
-  "status": "acknowledged",
+  "id": "20261206-pushbridge-pid-permissions-1104",
+  "sequence": 1104,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "printf '%s\\\\n' '=== PID FILE ==='; cat ~/.config/termux-push-bridge/daemon.pid 2>&1; P=$(cat ~/.config/termux-push-bridge/daemon.pid 2>/dev/null || echo 0); printf 'kill -0: '; if kill -0 \"$P\" 2>/dev/null; then echo YES; else echo NO; fi; printf '%s\\\\n' '=== BRIDGE PROCESSES ==='; pgrep -af '[/]termux-push-bridge/bridge.py|[/]ssh .*proxy.tunnl.gg' || true; printf '%s\\\\n' '=== PROCESS DETAILS ==='; ps -A -o pid,ppid,stat,etime,args | grep -E 'bridge.py|proxy.tunnl.gg' | grep -v grep || true; printf '%s\\\\n' '=== RECENT LOG ==='; tail -n 35 ~/.config/termux-push-bridge/bridge.log",
-  "completed_at": "2026-12-06T20:58:39.975937+00:00"
+  "command": "P=22158; echo '=== USER ==='; id; echo '=== KILL CHECK ==='; kill -0 \"$P\" 2>&1; echo \"kill_exit=$?\"; echo '=== PROC UID/STATE ==='; grep -E '^(Name|State|Pid|PPid|Uid|Gid):' \"/proc/$P/status\" 2>&1; echo '=== PROC CMDLINE ==='; tr '\\\\0' ' ' < \"/proc/$P/cmdline\" 2>&1; echo; echo '=== PIDFILE ==='; cat ~/.config/termux-push-bridge/daemon.pid; echo '=== PS ==='; ps -p \"$P\" -o pid,uid,ppid,stat,etime,args 2>&1"
 }
