@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-simple-form-event-scan-936",
   "sequence": 936,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== FORM EVENT REFERENCES ===\\n'\ngrep -nE 'onsubmit|addEventListener|beforeunload|location.reload|window.location|history.go|form.submit' app.js cloud-auth-ui.js portal-cloud.js || true\nprintf '\\n=== MASTER RENDER 106-160 ===\\n'\nsed -n '106,160p' cloud-auth-ui.js\nprintf '\\n=== HASHES ===\\n'\nsha256sum cloud-auth-ui.js portal-cloud.js app.js index.html sw.js\n"
+  "command": "cd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== FORM EVENT REFERENCES ===\\n'\ngrep -nE 'onsubmit|addEventListener|beforeunload|location.reload|window.location|history.go|form.submit' app.js cloud-auth-ui.js portal-cloud.js || true\nprintf '\\n=== MASTER RENDER 106-160 ===\\n'\nsed -n '106,160p' cloud-auth-ui.js\nprintf '\\n=== HASHES ===\\n'\nsha256sum cloud-auth-ui.js portal-cloud.js app.js index.html sw.js\n",
+  "completed_at": "2026-12-06T01:24:46.089651+00:00"
 }
