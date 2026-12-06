@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-test-moex-volat-page-size-1042",
   "sequence": 1042,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os,time\nbase=os.path.expanduser(\"~/.config/termux-push-bridge/certs\")\nctx=ssl.create_default_context(cafile=base+\"/russian_trusted_root_ca_pem.crt\")\nroot=\"https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&iss.meta=off\"\nfor lim in (5000,10000,50000):\n url=root+\"&limit=\"+str(lim)\n t=time.time()\n try:\n  with urllib.request.urlopen(url,context=ctx,timeout=25) as r: d=json.load(r)\n  b=d.get(\"volat\",{}); cur=d.get(\"volat.cursor\",{}).get(\"data\")\n  print(\"LIMIT\",lim,\"ROWS\",len(b.get(\"data\",[])),\"CURSOR\",cur,\"SECONDS\",round(time.time()-t,2))\n except Exception as e: print(\"LIMIT\",lim,\"ERROR\",repr(e))\nPY"
+  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os,time\nbase=os.path.expanduser(\"~/.config/termux-push-bridge/certs\")\nctx=ssl.create_default_context(cafile=base+\"/russian_trusted_root_ca_pem.crt\")\nroot=\"https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&iss.meta=off\"\nfor lim in (5000,10000,50000):\n url=root+\"&limit=\"+str(lim)\n t=time.time()\n try:\n  with urllib.request.urlopen(url,context=ctx,timeout=25) as r: d=json.load(r)\n  b=d.get(\"volat\",{}); cur=d.get(\"volat.cursor\",{}).get(\"data\")\n  print(\"LIMIT\",lim,\"ROWS\",len(b.get(\"data\",[])),\"CURSOR\",cur,\"SECONDS\",round(time.time()-t,2))\n except Exception as e: print(\"LIMIT\",lim,\"ERROR\",repr(e))\nPY",
+  "completed_at": "2026-12-06T18:10:08.495295+00:00"
 }
