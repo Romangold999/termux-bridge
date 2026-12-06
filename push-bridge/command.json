@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-sync-inspect-renovation-source-950",
   "sequence": 950,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== FETCH ORIGIN MAIN ===\\n'\ngit fetch origin main\nprintf '\\n=== LOCAL/REMOTE HEADS ===\\n'\ngit rev-parse HEAD\ngit rev-parse origin/main\ngit log --oneline --decorate -3 HEAD\nprintf '\\n=== DIFF STATUS ===\\n'\ngit status --short --branch\nprintf '\\n=== DIRTY FILE DIFF SUMMARY ===\\n'\ngit diff --stat\nprintf '\\n=== REMOTE RELEVANT FILES ===\\n'\ngit show origin/main:cloud-auth-ui.js | grep -nE 'openMasterProject|workFinanceHtml|cloudWorkTotalForm|cloudWorkPaymentForm|cloudExpenseForm|expenses' | head -100\nprintf '\\n=== REMOTE FINANCE CODE LOCATIONS ===\\n'\ngit show origin/main:portal-cloud.js | grep -nE 'addExpense|createFinance|expense|work_balance|materials_balance' | head -120\n"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== FETCH ORIGIN MAIN ===\\n'\ngit fetch origin main\nprintf '\\n=== LOCAL/REMOTE HEADS ===\\n'\ngit rev-parse HEAD\ngit rev-parse origin/main\ngit log --oneline --decorate -3 HEAD\nprintf '\\n=== DIFF STATUS ===\\n'\ngit status --short --branch\nprintf '\\n=== DIRTY FILE DIFF SUMMARY ===\\n'\ngit diff --stat\nprintf '\\n=== REMOTE RELEVANT FILES ===\\n'\ngit show origin/main:cloud-auth-ui.js | grep -nE 'openMasterProject|workFinanceHtml|cloudWorkTotalForm|cloudWorkPaymentForm|cloudExpenseForm|expenses' | head -100\nprintf '\\n=== REMOTE FINANCE CODE LOCATIONS ===\\n'\ngit show origin/main:portal-cloud.js | grep -nE 'addExpense|createFinance|expense|work_balance|materials_balance' | head -120\n",
+  "completed_at": "2026-12-06T02:14:05.351796+00:00"
 }
