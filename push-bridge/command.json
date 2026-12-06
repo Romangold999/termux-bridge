@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261206-market-data-inventory-1001",
-  "sequence": 1001,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "cd \"$HOME/money-engine\" && echo '--- ROOT ---' && pwd && find data -maxdepth 3 -type f | sort | sed -n '1,240p' && echo '--- MOEX CSV HEADERS ---' && for f in data/moex_universe/*.csv; do echo \"FILE $f\"; head -n 2 \"$f\"; break; done && echo '--- SPACE ---' && du -sh data/* 2>/dev/null",
-  "completed_at": "2026-12-06T16:09:43.958787+00:00"
-}
+{"version":1,"id":"20261206-market-data-inventory-1001","sequence":1001,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":180,"command":"cd \"$HOME/money-engine\" && echo '--- ROOT ---' && pwd && find data -maxdepth 3 -type f | sort | sed -n '1,240p' && echo '--- MOEX CSV HEADERS ---' && for f in data/moex_universe/*.csv; do echo \"FILE $f\"; head -n 2 \"$f\"; break; done && echo '--- SPACE ---' && du -sh data/* 2>/dev/null","completed_at":"2026-12-06T16:09:43.958787+00:00"}
