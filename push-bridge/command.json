@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-ca-test-977",
-  "sequence": 977,
-  "status": "acknowledged",
+  "id": "20261206-money-engine-moex-data-978",
+  "sequence": 978,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "",
-  "completed_at": "2026-12-06T15:08:18.005578+00:00"
+  "command": "set -eu\npython - <<'PY'\nimport ssl, urllib.request, json, os\nca=os.path.expanduser('~/money-engine/certs/combined-ca.pem')\nctx=ssl.create_default_context(cafile=ca)\nbase='https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,PREVPRICE'\ndef get(url):\n req=urllib.request.Request(url,headers={'User-Agent':'money-engine-paper-research/0.1'})\n with urllib.request.urlopen(req,context=ctx,timeout=20) as r:\n  raw=r.read(500000); print('HTTP',r.status,'bytes',len(raw)); return json.loads(raw)\nprint('=== LIVE SECURITY DIRECTORY ===')\nobj=get(base); block=obj.get('securities',{}); print('columns',block.get('columns')); rows=block.get('data',[]); print('SBER matches',[x for x in rows if x and x[0]=='SBER'][:2]); print('first 6',rows[:6])\nprint('=== DAILY HISTORY: SBER ===')\nhurl='https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?from=2026-11-01&till=2026-12-05&iss.meta=off&iss.only=history&history.columns=TRADEDATE,CLOSE,NUMTRADES,VOLUME'\ntry:\n h=get(hurl); b=h.get('history',{}); print('columns',b.get('columns')); print('rows',b.get('data',[])[:6]); print('row_count',len(b.get('data',[])))\nexcept Exception as e: print('HISTORY_ENDPOINT_ERROR',type(e).__name__,str(e))\nPY\n",
+  "branch": "push-bridge"
 }
