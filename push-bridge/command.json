@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-auth-and-submit-lifecycle-933",
   "sequence": 933,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== AUTH RESTORE / SESSION EVENTS ===\\n'; grep -n -E 'onAuthStateChange|restoreSavedMasterSession|sessionRestorePromise|openMaster\\(|openMasterProject\\(|signOut|location\\.|reload\\(|pageshow|beforeunload|visibilitychange|setInterval|setTimeout' cloud-auth-ui.js\nprintf '\\n=== AUTH FILE TAIL ===\\n'; nl -ba cloud-auth-ui.js | sed -n '185,330p'\nprintf '\\n=== PURCHASE API ===\\n'; nl -ba portal-cloud.js | sed -n '295,380p'\nprintf '\\n=== PAGE SCRIPT ORDER ===\\n'; grep -n -E '<script|serviceWorker|cloud-auth-ui|portal-cloud|app.js|supabase' index.html\nprintf '\\n=== SERVICE WORKER ===\\n'; nl -ba sw.js | sed -n '1,180p'\n"
+  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== AUTH RESTORE / SESSION EVENTS ===\\n'; grep -n -E 'onAuthStateChange|restoreSavedMasterSession|sessionRestorePromise|openMaster\\(|openMasterProject\\(|signOut|location\\.|reload\\(|pageshow|beforeunload|visibilitychange|setInterval|setTimeout' cloud-auth-ui.js\nprintf '\\n=== AUTH FILE TAIL ===\\n'; nl -ba cloud-auth-ui.js | sed -n '185,330p'\nprintf '\\n=== PURCHASE API ===\\n'; nl -ba portal-cloud.js | sed -n '295,380p'\nprintf '\\n=== PAGE SCRIPT ORDER ===\\n'; grep -n -E '<script|serviceWorker|cloud-auth-ui|portal-cloud|app.js|supabase' index.html\nprintf '\\n=== SERVICE WORKER ===\\n'; nl -ba sw.js | sed -n '1,180p'\n",
+  "completed_at": "2026-12-06T01:22:19.395011+00:00"
 }
