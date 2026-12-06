@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261206-cert-chain-inspection-1004",
-  "sequence": 1004,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "echo '--- PROXY ENV (values redacted) ---'\nenv | grep -iE '(^|_)https?_proxy=|^no_proxy=' | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1[redacted]@#g'\necho '--- ISS CERT CHAIN ---'\nopenssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts </dev/null 2>&1 | grep -E 'subject=|issuer=|Verify return code|verify error|depth=' | head -n 25\necho '--- SPB CERT CHAIN ---'\nopenssl s_client -connect archives.spbexchange.ru:443 -servername archives.spbexchange.ru -showcerts </dev/null 2>&1 | grep -E 'subject=|issuer=|Verify return code|verify error|depth=' | head -n 25",
-  "completed_at": "2026-12-06T16:11:36.189478+00:00"
-}
+{"version":1,"id":"20261206-cert-chain-inspection-1004","sequence":1004,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":90,"command":"echo '--- PROXY ENV (values redacted) ---'\nenv | grep -iE '(^|_)https?_proxy=|^no_proxy=' | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1[redacted]@#g'\necho '--- ISS CERT CHAIN ---'\nopenssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts </dev/null 2>&1 | grep -E 'subject=|issuer=|Verify return code|verify error|depth=' | head -n 25\necho '--- SPB CERT CHAIN ---'\nopenssl s_client -connect archives.spbexchange.ru:443 -servername archives.spbexchange.ru -showcerts </dev/null 2>&1 | grep -E 'subject=|issuer=|Verify return code|verify error|depth=' | head -n 25","completed_at":"2026-12-06T16:11:36.189478+00:00"}
