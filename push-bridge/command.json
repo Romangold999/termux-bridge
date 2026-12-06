@@ -2,10 +2,9 @@
   "version": 1,
   "id": "20261206-si-short-bars-probe-1078",
   "sequence": 1078,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nbase=\"https://iss.moex.com\"\ntests=[\n\"/iss/engines/futures/markets/forts/securities/SiZ6/candles.json?from=2026-12-01&till=2026-12-05&interval=1&iss.meta=off\",\n\"/iss/engines/futures/markets/forts/securities/SiZ6/candles.json?from=2026-12-01&till=2026-12-05&interval=10&iss.meta=off\",\n\"/iss/engines/futures/markets/forts/securities/SiZ6/candles.json?from=2026-12-01&till=2026-12-05&interval=5&iss.meta=off\"\n]\nfor p in tests:\n try:\n  req=urllib.request.Request(base+p,headers={\"User-Agent\":\"Mozilla/5.0\"})\n  with urllib.request.urlopen(req,context=ctx,timeout=25) as x:\n   d=json.load(x); c=d.get(\"candles\",{})\n   print(\"PATH\",p.split(\"interval=\")[1].split(\"&\")[0],\"HTTP\",x.status,\"COLUMNS\",c.get(\"columns\"),\"ROWS\",len(c.get(\"data\",[])),\"SAMPLE\",c.get(\"data\",[])[:2])\n except Exception as e: print(\"ERROR\",p,str(e))\nPY",
-  "completed_at": "2026-12-06T19:47:24.277709+00:00"
+  "command": ""
 }
