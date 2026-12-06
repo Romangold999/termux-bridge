@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-lqd-chain-cache-audit-1132",
   "sequence": 1132,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY\nimport os,glob,time,json\nhome=os.path.expanduser('~')\nroots=[home+'/storage/shared/Download',home+'/storage/shared/Documents',home+'/storage/shared',home]\nseen=set(); hits=[]\npatterns=['*lqd*','*option*','*onclick*','*chain*','*quote*']\nfor root in roots:\n if not os.path.isdir(root): continue\n for pat in patterns:\n  for p in glob.glob(root+'/**/'+pat,recursive=True):\n   if p in seen or not os.path.isfile(p): continue\n   seen.add(p)\n   try:\n    st=os.stat(p)\n    if st.st_size>0 and st.st_size<50_000_000:\n     hits.append({'path':p,'bytes':st.st_size,'mtime':time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(st.st_mtime))})\n   except: pass\n   if len(hits)>=250: break\n  if len(hits)>=250: break\n if len(hits)>=250: break\nprint(json.dumps({'files_found':len(hits),'files':hits},ensure_ascii=False))\nPY"
+  "command": "python - <<'PY\nimport os,glob,time,json\nhome=os.path.expanduser('~')\nroots=[home+'/storage/shared/Download',home+'/storage/shared/Documents',home+'/storage/shared',home]\nseen=set(); hits=[]\npatterns=['*lqd*','*option*','*onclick*','*chain*','*quote*']\nfor root in roots:\n if not os.path.isdir(root): continue\n for pat in patterns:\n  for p in glob.glob(root+'/**/'+pat,recursive=True):\n   if p in seen or not os.path.isfile(p): continue\n   seen.add(p)\n   try:\n    st=os.stat(p)\n    if st.st_size>0 and st.st_size<50_000_000:\n     hits.append({'path':p,'bytes':st.st_size,'mtime':time.strftime('%Y-%m-%d %H:%M:%S',time.localtime(st.st_mtime))})\n   except: pass\n   if len(hits)>=250: break\n  if len(hits)>=250: break\n if len(hits)>=250: break\nprint(json.dumps({'files_found':len(hits),'files':hits},ensure_ascii=False))\nPY",
+  "completed_at": "2026-12-06T22:26:32.536698+00:00"
 }
