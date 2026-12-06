@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-renovation-project-before-fix-900",
   "sequence": 900,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 | sed -E 's#(https://)[^ ]+#\\1[masked-tunnel]#g'\necho '=== LOCAL GIT ==='\ngit status --short\ngit log -5 --oneline --decorate\necho '=== LOCAL SOURCE CHECK ==='\nfor f in cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java; do\n  echo \"--- $f\"; test -f \"$f\" && wc -c \"$f\" && sha256sum \"$f\" || echo MISSING\ndone\necho '=== AUTH / UPLOAD / COUNTER HOOKS ==='\ngrep -nE 'getSession|onAuthStateChange|cloudReportForm|cloudPurchaseForm|workReceived|materialReceived|purchaseTotal|master-kpi|onSaveInstanceState|onRestoreInstanceState' cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java 2>/dev/null | head -180\necho '=== BUILD CONFIG FILES ==='\nfind android -maxdepth 3 -type f \\( -name 'build.gradle' -o -name 'settings.gradle' -o -name 'gradle.properties' \\) -print\n"
+  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 | sed -E 's#(https://)[^ ]+#\\1[masked-tunnel]#g'\necho '=== LOCAL GIT ==='\ngit status --short\ngit log -5 --oneline --decorate\necho '=== LOCAL SOURCE CHECK ==='\nfor f in cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java; do\n  echo \"--- $f\"; test -f \"$f\" && wc -c \"$f\" && sha256sum \"$f\" || echo MISSING\ndone\necho '=== AUTH / UPLOAD / COUNTER HOOKS ==='\ngrep -nE 'getSession|onAuthStateChange|cloudReportForm|cloudPurchaseForm|workReceived|materialReceived|purchaseTotal|master-kpi|onSaveInstanceState|onRestoreInstanceState' cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java 2>/dev/null | head -180\necho '=== BUILD CONFIG FILES ==='\nfind android -maxdepth 3 -type f \\( -name 'build.gradle' -o -name 'settings.gradle' -o -name 'gradle.properties' \\) -print\n",
+  "completed_at": "2026-12-06T00:20:05.759200+00:00"
 }
