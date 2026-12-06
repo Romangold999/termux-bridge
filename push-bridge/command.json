@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-check-other-form-listeners-934",
   "sequence": 934,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== ALL FORM SUBMIT / NAVIGATION HANDLERS ===\\n'; grep -RniE 'onsubmit|addEventListener\\([\"'\"']submit|addEventListener\\([\"'\"']beforeunload|location\\.reload|window\\.location|history\\.go|form\\.submit\\(' --include='*.js' --exclude='assets/supabase.js' . | head -240\nprintf '\\n=== MASTER PROJECT RENDER BLOCK ===\\n'; nl -ba cloud-auth-ui.js | sed -n '106,160p'\nprintf '\\n=== GIT REMOTE AND LIVE HASHES ===\\n'; git remote -v; sha256sum cloud-auth-ui.js portal-cloud.js app.js index.html sw.js\n"
+  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== ALL FORM SUBMIT / NAVIGATION HANDLERS ===\\n'; grep -RniE 'onsubmit|addEventListener\\([\"'\"']submit|addEventListener\\([\"'\"']beforeunload|location\\.reload|window\\.location|history\\.go|form\\.submit\\(' --include='*.js' --exclude='assets/supabase.js' . | head -240\nprintf '\\n=== MASTER PROJECT RENDER BLOCK ===\\n'; nl -ba cloud-auth-ui.js | sed -n '106,160p'\nprintf '\\n=== GIT REMOTE AND LIVE HASHES ===\\n'; git remote -v; sha256sum cloud-auth-ui.js portal-cloud.js app.js index.html sw.js\n",
+  "completed_at": "2026-12-06T01:23:43.094157+00:00"
 }
