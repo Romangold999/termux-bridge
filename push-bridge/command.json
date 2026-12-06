@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-diagnose-renovationmaster-crash-909",
   "sequence": 909,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\nprintf '\\n=== PUSHBRIDGE STATUS ===\\n'\npushbridge status 2>&1\nprintf '\\n=== INSTALLED APP VERSION ===\\n'\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|codePath=' | head -20\nprintf '\\n=== RECENT APP CRASH / WEBVIEW LOGS ===\\n'\nlogcat -d -t 6000 -v time 2>/dev/null | grep -E -A 8 -B 3 'FATAL EXCEPTION|AndroidRuntime|Process: ru.romgold.renovationmaster|chromium.*(ERROR|WARN)|WebView.*(crash|render)|RenderProcessGone|OutOfMemoryError|SIGSEGV|Fatal signal' | tail -260\nprintf '\\n=== LOCAL BUILD WORKSPACE ===\\n'\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\" \"$HOME/renovation-master\"; do if [ -d \"$d\" ]; then echo \"DIR=$d\"; ls -ld \"$d\"; [ -d \"$d/.git\" ] && git -C \"$d\" status --short --branch; fi; done\nprintf '\\n=== DOWNLOAD APK ===\\n'\nls -l \"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\" 2>&1\n"
+  "command": "set +e\nprintf '\\n=== PUSHBRIDGE STATUS ===\\n'\npushbridge status 2>&1\nprintf '\\n=== INSTALLED APP VERSION ===\\n'\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|codePath=' | head -20\nprintf '\\n=== RECENT APP CRASH / WEBVIEW LOGS ===\\n'\nlogcat -d -t 6000 -v time 2>/dev/null | grep -E -A 8 -B 3 'FATAL EXCEPTION|AndroidRuntime|Process: ru.romgold.renovationmaster|chromium.*(ERROR|WARN)|WebView.*(crash|render)|RenderProcessGone|OutOfMemoryError|SIGSEGV|Fatal signal' | tail -260\nprintf '\\n=== LOCAL BUILD WORKSPACE ===\\n'\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\" \"$HOME/renovation-master\"; do if [ -d \"$d\" ]; then echo \"DIR=$d\"; ls -ld \"$d\"; [ -d \"$d/.git\" ] && git -C \"$d\" status --short --branch; fi; done\nprintf '\\n=== DOWNLOAD APK ===\\n'\nls -l \"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\" 2>&1\n",
+  "completed_at": "2026-12-06T00:37:27.867326+00:00"
 }
