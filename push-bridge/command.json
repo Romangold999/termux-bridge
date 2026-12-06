@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-rebuild-and-copy-apk-029-to-downloads-921",
-  "sequence": 921,
-  "status": "acknowledged",
+  "id": "20261206-publish-source-fix-and-deploy-pages-922",
+  "sequence": 922,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\nsed -i \"s/versionCode 14/versionCode 15/; s/versionName '0.2.8'/versionName '0.2.9'/\" \"$ROOT/android/build.gradle\"\ncd \"$ROOT/android\"\ngradle -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\" assembleDebug --no-daemon\nAPK=\"$ROOT/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\nBADGING=$(\"$PREFIX/bin/aapt\" dump badging \"$APK\")\necho \"$BADGING\" | head -4\necho \"$BADGING\" | grep -q \"versionCode='15' versionName='0.2.9'\"\nsha256sum \"$APK\"\nmkdir -p \"$HOME/storage/downloads\"\ncp \"$APK\" \"$HOME/storage/downloads/RenovationMaster-0.2.9.apk\"\nls -lh \"$HOME/storage/downloads/RenovationMaster-0.2.9.apk\"\nsha256sum \"$HOME/storage/downloads/RenovationMaster-0.2.9.apk\"\necho 'SAVED_TO_DOWNLOADS_AND_VERIFIED'\n",
-  "completed_at": "2026-12-06T00:56:05.653916+00:00"
+  "timeout_seconds": 180,
+  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\ncd \"$ROOT\"\ngit diff --check\nnode tests/smoke.js\ngit status --short\ngit diff --stat\ngit add android/AndroidManifest.xml android/build.gradle android/src/ru/romgold/renovationmaster/MainActivity.java cloud-auth-ui.js index.html sw.js tests/smoke.js\ngit commit -m \"Fix master file picker upload recovery\"\ngit push origin main\necho '=== SOURCE COMMIT PUSHED ==='\ngit rev-parse HEAD\necho '=== RECENT GITHUB WORKFLOWS ==='\ngh run list --limit 8\n"
 }
