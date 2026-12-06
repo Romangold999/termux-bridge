@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261206-money-engine-sma-liquidate-walkforward-983",
   "sequence": 983,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\ncd \"$HOME/money-engine\"\npython - <<'PY'\np='backtest.py'; s=open(p,encoding='utf-8').read()\nold=' final=cash+qty*closes[-1]\\n first=closes[0]*(1+slip); bqty=int(capital//(first*(1+fee)*lot_size))*lot_size; bcost=bqty*first*(1+fee); benchmark=capital-bcost+bqty*closes[-1]*(1-slip)*(1-fee)'\nnew=' if qty:\\n  sell=closes[-1]*(1-slip); gross=qty*sell; cash+=gross-gross*fee\\n  trades.append({\\'date\\':rows[-1][\\'date\\'],\\'side\\':\\'FINAL_SELL\\',\\'price\\':round(sell,6),\\'qty\\':qty,\\'equity_after\\':round(cash,2)})\\n  qty=0\\n  if curve: curve[-1][\\'equity\\']=round(cash,2)\\n final=cash\\n peak=float(capital); max_dd=0.0\\n for point in curve:\\n  peak=max(peak,point[\\'equity\\']); max_dd=max(max_dd,(peak-point[\\'equity\\'])/peak)\\n first=closes[0]*(1+slip); bqty=int(capital//(first*(1+fee)*lot_size))*lot_size; bcost=bqty*first*(1+fee); benchmark=capital-bcost+bqty*closes[-1]*(1-slip)*(1-fee)'\nif old not in s: raise SystemExit('target block not found; no file changed')\ns=s.replace(old,new,1); open(p,'w',encoding='utf-8').write(s)\nPY\npython - <<'PY'\nimport csv\nfrom backtest import load_csv,run\nrows=load_csv('data/SBER_1y.csv'); split=157\nprint('split_date',rows[split]['date'],'train_rows',split,'test_rows',len(rows)-split)\nfor fast,slow in [(10,30),(20,60)]:\n for label,part in [('TRAIN',rows[:split]),('OUT_OF_SAMPLE',rows[split:])]:\n  r=run(part,fast=fast,slow=slow,fee_pct=.15,slippage_pct=.10,stop_pct=8,lot_size=1,capital=1000)\n  print({'strategy':f'SMA {fast}/{slow}','period':label,'start':part[0]['date'],'end':part[-1]['date'],'return_pct':r['return_pct'],'end_rub':r['ending_equity_rub'],'max_dd_pct':r['max_drawdown_pct'],'round_trips':r['completed_round_trips'],'open_position':r['open_position_at_end'],'buy_hold_pct':r['buy_hold_return_pct']})\nPY\npython -m unittest -v test_backtest.py test_mean_reversion.py\n",
-  "branch": "push-bridge"
+  "branch": "push-bridge",
+  "completed_at": "2026-12-06T15:11:52.105132+00:00"
 }
