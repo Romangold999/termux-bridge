@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-minute-median-strategy-1079",
   "sequence": 1079,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
