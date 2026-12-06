@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-onclickmedia-options-coverage-1122",
   "sequence": 1122,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 100,
