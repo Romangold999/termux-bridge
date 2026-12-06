@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-delete-only-release-apk-v028-908",
   "sequence": 908,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\necho '=== CHECK GITHUB CLI AUTH ON PHONE ==='\ncommand -v gh\ngh auth status\necho '=== VERIFY TARGET RELEASE ASSET ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'\necho '=== DELETE ONLY THE APK ASSET ==='\ngh release delete-asset v0.2.8 RenovationMaster-debug.apk --yes --repo Romangold999/customer-renovation-portal\necho '=== VERIFY APK ASSET REMOVED ==='\nif gh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'; then\n  echo 'ERROR_APK_ASSET_STILL_PRESENT'\n  exit 7\nelse\n  echo 'APK_ASSET_REMOVED'\nfi\necho '=== REMAINING RELEASE ASSETS ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\n"
+  "command": "set -e\necho '=== CHECK GITHUB CLI AUTH ON PHONE ==='\ncommand -v gh\ngh auth status\necho '=== VERIFY TARGET RELEASE ASSET ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'\necho '=== DELETE ONLY THE APK ASSET ==='\ngh release delete-asset v0.2.8 RenovationMaster-debug.apk --yes --repo Romangold999/customer-renovation-portal\necho '=== VERIFY APK ASSET REMOVED ==='\nif gh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'; then\n  echo 'ERROR_APK_ASSET_STILL_PRESENT'\n  exit 7\nelse\n  echo 'APK_ASSET_REMOVED'\nfi\necho '=== REMAINING RELEASE ASSETS ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\n",
+  "completed_at": "2026-12-06T00:33:54.361054+00:00"
 }
