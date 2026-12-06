@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-si-quotes-cost-probe-1085",
   "sequence": 1085,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt'))\nbase='https://iss.moex.com/iss/engines/futures/markets/forts/securities/SiZ6'\nfor suffix in ['.json?iss.only=securities,marketdata&iss.meta=off','/orderbook.json?iss.meta=off']:\n print('ENDPOINT',suffix)\n try:\n  req=urllib.request.Request(base+suffix,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,context=ctx,timeout=25) as r:d=json.load(r);print('HTTP',r.status)\n  for k,v in d.items():\n   if isinstance(v,dict) and 'columns' in v and 'data' in v:\n    print('BLOCK',k,'COLUMNS',v['columns'],'DATA',v['data'][:2])\n except Exception as e:print('ERROR',type(e).__name__,str(e)[:500])\nPY"
+  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt'))\nbase='https://iss.moex.com/iss/engines/futures/markets/forts/securities/SiZ6'\nfor suffix in ['.json?iss.only=securities,marketdata&iss.meta=off','/orderbook.json?iss.meta=off']:\n print('ENDPOINT',suffix)\n try:\n  req=urllib.request.Request(base+suffix,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,context=ctx,timeout=25) as r:d=json.load(r);print('HTTP',r.status)\n  for k,v in d.items():\n   if isinstance(v,dict) and 'columns' in v and 'data' in v:\n    print('BLOCK',k,'COLUMNS',v['columns'],'DATA',v['data'][:2])\n except Exception as e:print('ERROR',type(e).__name__,str(e)[:500])\nPY",
+  "completed_at": "2026-12-06T20:02:06.609475+00:00"
 }
