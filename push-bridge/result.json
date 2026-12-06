@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-disconnect-concurrency-regression-1024",
-  "sequence": 1024,
-  "status": "completed",
-  "started_at": "2026-12-06T17:30:09.508010+00:00",
-  "finished_at": "2026-12-06T17:30:11.062640+00:00",
-  "exit_code": 0,
-  "stdout": "DISCONNECTED_CLIENT_NO_DOUBLE_RELEASE=PASS\nNEXT_REQUEST_AFTER_DISCONNECT=PASS\nCONCURRENT_REQUEST_GETS_409=PASS\nREQUEST_AFTER_WORKER_FINISH=PASS\nWORKERS_FINISHED ['test-1', 'test-2', 'test-4']\nEVENTS ['HTTP \"POST /webhook HTTP/1.1\" 202 -', 'HTTP response client disconnected: BrokenPipeError', 'HTTP \"POST /webhook HTTP/1.1\" 202 -', 'HTTP \"POST /webhook HTTP/1.1\" 409 -', 'HTTP \"POST /webhook HTTP/1.1\" 202 -']\n",
-  "stderr": "",
+  "id": "20261206-trading-project-option-data-audit-1025",
+  "sequence": 1025,
+  "status": "failed",
+  "started_at": "2026-12-06T17:31:50.674653+00:00",
+  "finished_at": "2026-12-06T17:31:50.734732+00:00",
+  "exit_code": 128,
+  "stdout": "=== PROJECT STATUS ===\n",
+  "stderr": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n",
   "error": null
 }
