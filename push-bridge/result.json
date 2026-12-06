@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-no-lookahead-fix-974",
-  "sequence": 974,
+  "id": "20261206-money-engine-tls-diagnostics-975",
+  "sequence": 975,
   "status": "completed",
-  "started_at": "2026-12-06T15:03:38.776497+00:00",
-  "finished_at": "2026-12-06T15:03:39.223174+00:00",
+  "started_at": "2026-12-06T15:04:12.277898+00:00",
+  "finished_at": "2026-12-06T15:04:13.446266+00:00",
   "exit_code": 0,
-  "stdout": "SYNTHETIC TEST PASS\n{'starting_rub': 1000, 'ending_equity_rub': 1041.96, 'return_pct': 4.2, 'max_drawdown_pct': 5.69, 'completed_round_trips': 4, 'open_position_at_end': False, 'assumptions': {'fast_sma': 20, 'slow_sma': 60, 'fee_pct_each_side': 0.15, 'slippage_pct_each_side': 0.1, 'stop_loss_pct': 8.0, 'signal_lag': 'previous completed candle; modeled fill at next close'}}\n",
+  "stdout": "=== SSL DEFAULT PATHS ===\nDefaultVerifyPaths(cafile='/data/data/com.termux/files/usr/etc/tls/cert.pem', capath='/data/data/com.termux/files/usr/etc/tls/certs', openssl_cafile_env='SSL_CERT_FILE', openssl_cafile='/data/data/com.termux/files/usr/etc/tls/cert.pem', openssl_capath_env='SSL_CERT_DIR', openssl_capath='/data/data/com.termux/files/usr/etc/tls/certs')\nverify mode: 2\n=== TERMUX CERT FILES ===\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n=== PROXY/SSL VARIABLE NAMES ONLY ===\n=== ISS TLS CERTIFICATE SUBJECT/ISSUER ===\nsubject=CN=*.moex.com, O=MOSCOW EXCHANGE, C=RU, ST=77 Moscow, L=Moscow, street=13 Bolshoy Kislovsky pereulok, 1.2.643.100.4=7702077840, OGRN=1027739387411\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Sub CA\nnotBefore=Apr  6 08:06:04 2026 GMT\nnotAfter=Apr  6 08:06:04 2027 GMT\n=== VERIFIED HTTPS REQUEST ===\nURLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)>\n",
   "stderr": "",
   "error": null
 }
