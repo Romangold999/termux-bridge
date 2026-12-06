@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-ca-test-977",
-  "sequence": 977,
-  "status": "failed",
-  "started_at": "2026-12-06T15:08:17.200860+00:00",
-  "finished_at": "2026-12-06T15:08:18.005578+00:00",
-  "exit_code": 1,
-  "stdout": "=== REBUILD CA BUNDLE WITH PEM SEPARATORS ===\n=== PEM BLOCK COUNTS ===\nBEGIN CERTIFICATE blocks: 120\n=== VERIFIED MOEX ISS AND HISTORY ===\n",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 404: Not Found\n",
+  "id": "20261206-money-engine-moex-data-978",
+  "sequence": 978,
+  "status": "completed",
+  "started_at": "2026-12-06T15:08:50.323632+00:00",
+  "finished_at": "2026-12-06T15:08:51.487171+00:00",
+  "exit_code": 0,
+  "stdout": "=== LIVE SECURITY DIRECTORY ===\nHTTP 200 bytes 19999\ncolumns ['SECID', 'SHORTNAME', 'PREVPRICE']\nSBER matches [['SBER', 'Сбербанк', 283.32]]\nfirst 6 [['ABIO', 'iАРТГЕН ао', 39.48], ['ABRD', 'АбрауДюрсо', 114.4], ['AFKS', 'Система ао', 7.523], ['AFLT', 'Аэрофлот', 32.98], ['AIIQ', 'AIIQ ETF', 10.445], ['AKAI', 'AKAI ETF', 98]]\n=== DAILY HISTORY: SBER ===\nHTTP 200 bytes 1136\ncolumns ['TRADEDATE', 'CLOSE', 'NUMTRADES', 'VOLUME']\nrows [['2026-11-02', 290.8, 200278, 37347319], ['2026-11-03', 292.17, 85986, 16303950], ['2026-11-05', 292.43, 115567, 21116535], ['2026-11-06', 293.99, 91170, 16810851], ['2026-11-09', 295.26, 119954, 18598730], ['2026-11-10', 293.1, 109855, 16236213]]\nrow_count 24\n",
+  "stderr": "",
   "error": null
 }
