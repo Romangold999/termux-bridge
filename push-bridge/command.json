@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-links-downloads-970",
   "sequence": 970,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set -e\nDOWNLOAD_DIR=\"/storage/emulated/0/Download\"\nmkdir -p \"$DOWNLOAD_DIR\"\nFILE=\"$DOWNLOAD_DIR/Полезные_сервисы_для_продажи.txt\"\ncat > \"$FILE\" <<'EOF'\nПолезные сервисы для продажи цифровых товаров\n\nДоброФайл\nhttps://dobrofile.ru/\n\nDigiSeller\nhttps://digiseller.com/?lang=ru-RU\n\nLAVA.TOP\nhttps://lava.top/ru\n\nВИО ВИО\nhttps://vio-vio.ru/\nEOF\nprintf '%s\\n' '=== FILE CREATED ==='\nls -l \"$FILE\"\nprintf '%s\\n' '=== FILE CONTENT ==='\ncat \"$FILE\""
+  "command": "set -e\nDOWNLOAD_DIR=\"/storage/emulated/0/Download\"\nmkdir -p \"$DOWNLOAD_DIR\"\nFILE=\"$DOWNLOAD_DIR/Полезные_сервисы_для_продажи.txt\"\ncat > \"$FILE\" <<'EOF'\nПолезные сервисы для продажи цифровых товаров\n\nДоброФайл\nhttps://dobrofile.ru/\n\nDigiSeller\nhttps://digiseller.com/?lang=ru-RU\n\nLAVA.TOP\nhttps://lava.top/ru\n\nВИО ВИО\nhttps://vio-vio.ru/\nEOF\nprintf '%s\\n' '=== FILE CREATED ==='\nls -l \"$FILE\"\nprintf '%s\\n' '=== FILE CONTENT ==='\ncat \"$FILE\"",
+  "completed_at": "2026-12-06T14:44:13.672878+00:00"
 }
