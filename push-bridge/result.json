@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-onclickmedia-options-coverage-1122",
-  "sequence": 1122,
+  "id": "20261207-onclickmedia-chain-endpoints-1123",
+  "sequence": 1123,
   "status": "completed",
-  "started_at": "2026-12-06T22:03:59.938598+00:00",
-  "finished_at": "2026-12-06T22:04:03.984811+00:00",
+  "started_at": "2026-12-06T22:05:50.223795+00:00",
+  "finished_at": "2026-12-06T22:05:59.380976+00:00",
   "exit_code": 0,
-  "stdout": "SHV DATES 517 FIRST 2024-11-01 LAST 2026-12-04\nTIP DATES 640 FIRST 2013-01-02 LAST 2026-12-04\nLQD DATES 3481 FIRST 2013-01-02 LAST 2026-12-04\n",
+  "stdout": "PAGE https://www.onclickmedia.com/quote/?tab=options-chain&ticker=SHV LEN 54087 TITLE ['Quotes - OnclickMedia']\nSCRIPT https://www.googletagmanager.com/gtag/js?id=G-YX2B5YMNB7 MATCHES ['http://.', 'https://adservice.google.com/pagead/regclk', 'https://cct.google/taggy/agent.js', 'https://www.google.com', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com', 'https://ad.doubleclick.net/activity;', 'https://ade.googlesyndication.com', 'https://www.google.com/gmp/conversion;', 'https://www.google.com/ccm/geo', 'https://www.google.com/', 'https://www.googletagmanager.com/', 'https://www.youtube.com', 'https://m.youtube.com', 'https://www.facebook.com/tr/', 'https://www.youtube.com/iframe_api', 'https://www.googletagmanager.com/static/service_worker/', 'https://www.googletagmanager.com', 'https://www.merchant-center-analytics.goog', 'https://{ga4CollectionSubdomain.}google-analytics.com/g/s/collect', 'https://{ga4CollectionSubdomain.}analytics.google.com/g/s/collect', 'https://www.%/ads/ga-audiences?v=1&t=sr&slf_rd=1&_r=4&', 'https://stats.g.doubleclick.net/g/collect', 'https://stats.g.doubleclick.net/g/collect?', '//www.youtube.com/iframe_api']\nSCRIPT https://www.googletagmanager.com/gtag/js?id=AW-18240239809 MATCHES ['https://adservice.google.com/pagead/regclk', 'https://cct.google/taggy/agent.js', 'https://www.google.com', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com', 'https://ad.doubleclick.net/activity;', 'https://ade.googlesyndication.com', 'https://www.google.com/gmp/conversion;', 'https://www.google.com/ccm/geo', 'https://www.google.com/', 'https://www.googletagmanager.com/', 'https://www.youtube.com', 'https://m.youtube.com', 'https://www.facebook.com/tr/', 'https://www.googletagmanager.com/static/service_worker/', 'https://www.googletagmanager.com', '/quote']\nPAGE https://www.onclickmedia.com/quote/?tab=options-chain&ticker=TIP LEN 54087 TITLE ['Quotes - OnclickMedia']\nPAGE https://www.onclickmedia.com/quote/?tab=options-chain&ticker=LQD LEN 54087 TITLE ['Quotes - OnclickMedia']\nPAGE https://www.onclickmedia.com/ LEN 78220 TITLE ['OnclickMedia - EOD Options Archive']\n",
   "stderr": "",
   "error": null
 }
