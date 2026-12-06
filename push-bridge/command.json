@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-check-option-metadata-download-1048",
-  "sequence": 1048,
-  "status": "completed",
+  "id": "20261206-inspect-moex-security-metadata-schema-1049",
+  "sequence": 1049,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 25,
-  "command": "python3 - <<'PY'\nimport os,json,csv\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\nd=json.load(open(p))\ns=json.dumps(d,ensure_ascii=False)\nkey=\"20261206-fetch-option-contract-metadata-rosn-sber-1047\"\ni=s.find(key)\nprint(\"JOURNAL\",s[max(0,i-200):i+1000] if i>=0 else s[-2500:])\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nq=os.path.join(root,\"option_contract_metadata_rosn_sber.csv\")\nprint(\"METADATA_FILE\",os.path.exists(q),os.path.getsize(q) if os.path.exists(q) else 0)\nif os.path.exists(q):\n with open(q,encoding=\"utf-8-sig\",newline=\"\") as f:\n  rd=csv.DictReader(f); rows=list(rd)\n print(\"METADATA_ROWS\",len(rows),\"FIELDS\",rd.fieldnames)\n print(\"SAMPLE\",json.dumps(rows[:12],ensure_ascii=False))\nPY",
-  "completed_at": "2026-12-06T18:15:33.983022+00:00"
+  "timeout_seconds": 30,
+  "command": "python3 - <<'PY'\nimport os,ssl,json,urllib.request\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nfor sec in (\"RN350CL6\",\"RN300CV6\",\"SR210CX6\"):\n url=\"https://iss.moex.com/iss/securities/\"+sec+\".json?iss.meta=off\"\n with urllib.request.urlopen(url,context=ctx,timeout=20) as r:d=json.load(r)\n print(\"\\nSEC\",sec,\"BLOCKS\",list(d))\n for k,v in d.items():\n  if isinstance(v,dict) and \"columns\" in v:\n   print(\"BLOCK\",k,\"COLUMNS\",v[\"columns\"],\"ROWS\",v.get(\"data\",[])[:30])\nPY"
 }
