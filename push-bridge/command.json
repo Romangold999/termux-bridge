@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-pushbridge-fix-pid-newline-1105",
   "sequence": 1105,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 20,
-  "command": "set -eu; P=22158; PIDFILE=\"$HOME/.config/termux-push-bridge/daemon.pid\"; CMD=\"$(tr '\\\\0' ' ' < \"/proc/$P/cmdline\")\"; case \"$CMD\" in *\"$HOME/.local/share/termux-push-bridge/bridge.py\"*) printf '%s\\n' \"$P\" > \"$PIDFILE\"; chmod 600 \"$PIDFILE\"; echo 'PID file rewritten with a real newline:'; cat -A \"$PIDFILE\"; pushbridge status;; *) echo 'Process identity mismatch; no change made.'; exit 3;; esac"
+  "command": "set -eu; P=22158; PIDFILE=\"$HOME/.config/termux-push-bridge/daemon.pid\"; CMD=\"$(tr '\\\\0' ' ' < \"/proc/$P/cmdline\")\"; case \"$CMD\" in *\"$HOME/.local/share/termux-push-bridge/bridge.py\"*) printf '%s\\n' \"$P\" > \"$PIDFILE\"; chmod 600 \"$PIDFILE\"; echo 'PID file rewritten with a real newline:'; cat -A \"$PIDFILE\"; pushbridge status;; *) echo 'Process identity mismatch; no change made.'; exit 3;; esac",
+  "completed_at": "2026-12-06T21:00:08.670795+00:00"
 }
