@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-inspect-section-replacement-953",
   "sequence": 953,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
