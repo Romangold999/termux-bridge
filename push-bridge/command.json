@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261206-money-engine-ca-test-976",
   "sequence": 976,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\nBASE=\"$HOME/money-engine\"\nCERTDIR=\"$BASE/certs\"\nmkdir -p \"$CERTDIR\"\ncd \"$CERTDIR\"\necho '=== DOWNLOAD OFFICIAL NCA CERTIFICATES ==='\ncurl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 25 'https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt' -o russian_trusted_root_ca.crt\ncurl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 25 'https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt' -o russian_trusted_sub_ca.crt\necho '=== CERTIFICATE DETAILS ==='\nfor f in russian_trusted_root_ca.crt russian_trusted_sub_ca.crt; do echo \"--- $f ---\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256; done\necho '=== BUILD APP-SCOPED CA BUNDLE ==='\ncat \"$PREFIX/etc/tls/cert.pem\" russian_trusted_root_ca.crt russian_trusted_sub_ca.crt > \"$CERTDIR/combined-ca.pem\"\nchmod 600 \"$CERTDIR/combined-ca.pem\"\necho '=== VERIFIED MOEX HTTPS TEST ==='\npython - <<'PY'\nimport ssl, urllib.request, json\nca=__import__('os').path.expanduser('~/money-engine/certs/combined-ca.pem')\nctx=ssl.create_default_context(cafile=ca)\nfor url in ['https://iss.moex.com/iss/','https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,PREVPRICE']:\n    try:\n        req=urllib.request.Request(url,headers={'User-Agent':'money-engine-paper-research/0.1'})\n        with urllib.request.urlopen(req,context=ctx,timeout=18) as r:\n            data=r.read(120000)\n            print('HTTP',r.status,'bytes_read',len(data),'url',url.split('?')[0])\n            if 'securities.json' in url:\n                obj=json.loads(data)\n                rows=obj.get('securities',{}).get('data',[])\n                print('sample securities:',rows[:8])\n    except Exception as e:\n        print(type(e).__name__+':',e)\n        raise\nPY\n",
-  "branch": "push-bridge"
+  "branch": "push-bridge",
+  "completed_at": "2026-12-06T15:07:47.467307+00:00"
 }
