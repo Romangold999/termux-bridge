@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-lqd-chain-cache-audit-1133",
-  "sequence": 1133,
-  "status": "timeout",
-  "started_at": "2026-12-06T22:27:30.448695+00:00",
-  "finished_at": "2026-12-06T22:29:30.493457+00:00",
-  "exit_code": 124,
-  "stdout": "",
+  "id": "20261207-lqd-options-api-probe-1134",
+  "sequence": 1134,
+  "status": "completed",
+  "started_at": "2026-12-06T22:35:25.793415+00:00",
+  "finished_at": "2026-12-06T22:35:33.176474+00:00",
+  "exit_code": 0,
+  "stdout": "\nERR /quote/?ticker=LQD&date=2026-12-04&data=close&output=web <HTTPError 403: 'Forbidden'>\n\nERR /chart/?ticker=LQD&data_only=close&output=web <HTTPError 403: 'Forbidden'>\n\nERR /summery-stock-data/?ticker=LQD <HTTPError 403: 'Forbidden'>\n\nERR /?ticker=LQD&date=2026-12-03&expiration=2026-12-31&data=bid+ask&output=web <HTTPError 403: 'Forbidden'>\n",
   "stderr": "",
-  "error": "Timeout after 120 seconds; process group terminated"
+  "error": null
 }
