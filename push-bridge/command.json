@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-confirm-installed-master-apk-version-930",
-  "sequence": 930,
-  "status": "acknowledged",
+  "id": "20261206-inspect-master-submit-handlers-931",
+  "sequence": 931,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 60,
-  "command": "set +e\nprintf '=== PACKAGE MANAGER DETAILS ===\\n'; cmd package dump ru.romgold.renovationmaster 2>&1 | head -100\nprintf '\\n=== INSTALLED APK PATH AND FILE DETAILS ===\\n'; pm path ru.romgold.renovationmaster 2>&1; P=$(pm path ru.romgold.renovationmaster 2>/dev/null | head -1 | sed 's/^package://'); if [ -n \"$P\" ]; then ls -l \"$P\"; fi\nprintf '\\n=== PACKAGE VERSION FILTER ===\\n'; dumpsys package 2>/dev/null | grep -A24 -B2 'Package \\[ru.romgold.renovationmaster\\]' | head -40\n",
-  "completed_at": "2026-12-06T01:13:38.778861+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\nprintf '=== PUSHBRIDGE STATUS ===\\n'; pushbridge status 2>&1\nprintf '\\n=== WORKTREE ===\\n'; cd \"$HOME/renovation-master-fix-0.2.9\" 2>&1 && { pwd; git status --short --branch; git log -1 --oneline; }\nprintf '\\n=== SOURCE FILES ===\\n'; find \"$HOME/renovation-master-fix-0.2.9\" -maxdepth 2 -type f \\( -name 'cloud-auth-ui.js' -o -name 'portal-cloud.js' -o -name 'index.html' \\) -print\nprintf '\\n=== SUBMIT HANDLERS ===\\n'; grep -n -E 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Report|Estimate|Stage|WorkTotal).*Form|onsubmit|addEventListener\\(.submit|PortalCloud\\.(create|add|upload|insert|save)' \"$HOME/renovation-master-fix-0.2.9/cloud-auth-ui.js\" \"$HOME/renovation-master-fix-0.2.9/portal-cloud.js\" 2>&1\n"
 }
