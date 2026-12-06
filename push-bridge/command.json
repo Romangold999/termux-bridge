@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-check-apk-signing-key-903",
-  "sequence": 903,
-  "status": "acknowledged",
+  "id": "20261206-verify-old-apk-cert-and-aapt2-904",
+  "sequence": 904,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\nOLD=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\necho '=== EXISTING PHONE APK ==='\nif test -s \"$OLD\"; then ls -lh \"$OLD\"; sha256sum \"$OLD\"; else echo OLD_APK_MISSING; fi\necho '=== SIGNING TOOLS ==='\ncommand -v apksigner || true\ncommand -v zipalign || true\ncommand -v keytool || true\nfind \"$HOME\" \"$PREFIX\" -type f -name apksigner 2>/dev/null | head -10\necho '=== LOCAL DEBUG KEYSTORE ==='\nif test -f \"$HOME/.android/debug.keystore\"; then\n ls -lh \"$HOME/.android/debug.keystore\"\n keytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'Alias name:|SHA1:|SHA256:|Valid from:'\nelse echo DEBUG_KEYSTORE_MISSING; fi\necho '=== OLD APK CERTIFICATE ==='\nif test -s \"$OLD\" && command -v apksigner >/dev/null 2>&1; then apksigner verify --print-certs \"$OLD\" 2>&1 | tail -20; fi\necho '=== INSTALLED PACKAGE ==='\npm path ru.romgold.renovationmaster 2>&1\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionCode=|versionName=|signatures=' | head -10\n",
-  "completed_at": "2026-12-06T00:24:58.531171+00:00"
+  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\nOLD=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\necho '=== OLD LOCAL APK CERTIFICATE ==='\n\"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$OLD\" 2>&1 | tail -20\necho '=== LOCAL DEBUG KEY FINGERPRINT ==='\nkeytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'SHA1:|SHA256:'\necho '=== TERMUX AAPT2 AVAILABILITY ==='\ncommand -v aapt2 || true\nls -l \"$PREFIX/bin/aapt2\" \"$PREFIX/bin/aapt\" 2>/dev/null || true\npkg search aapt2 2>&1 | head -30\n"
 }
