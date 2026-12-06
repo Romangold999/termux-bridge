@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-read-add-handlers-and-api-932",
   "sequence": 932,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== CLOUD AUTH HANDLERS 145-185 ===\\n'; nl -ba cloud-auth-ui.js | sed -n '145,190p'\nprintf '\\n=== PORTAL CLOUD API SYMBOLS ===\\n'; grep -n -E 'async function (addStage|addExpense|createPurchase|createReport|createEstimate|createFinanceEntry)|const (addStage|addExpense|createPurchase|createReport|createEstimate|createFinanceEntry)|addStage:|addExpense:|createPurchase:|createReport:|createEstimate:|createFinanceEntry:' portal-cloud.js\nprintf '\\n=== PORTAL CLOUD FULL ===\\n'; nl -ba portal-cloud.js | sed -n '1,300p'\n"
+  "command": "set +e\ncd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== CLOUD AUTH HANDLERS 145-185 ===\\n'; nl -ba cloud-auth-ui.js | sed -n '145,190p'\nprintf '\\n=== PORTAL CLOUD API SYMBOLS ===\\n'; grep -n -E 'async function (addStage|addExpense|createPurchase|createReport|createEstimate|createFinanceEntry)|const (addStage|addExpense|createPurchase|createReport|createEstimate|createFinanceEntry)|addStage:|addExpense:|createPurchase:|createReport:|createEstimate:|createFinanceEntry:' portal-cloud.js\nprintf '\\n=== PORTAL CLOUD FULL ===\\n'; nl -ba portal-cloud.js | sed -n '1,300p'\n",
+  "completed_at": "2026-12-06T01:21:39.560329+00:00"
 }
