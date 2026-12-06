@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-lqd-chain-cache-audit-1132",
-  "sequence": 1132,
-  "status": "failed",
-  "started_at": "2026-12-06T22:26:32.515602+00:00",
-  "finished_at": "2026-12-06T22:26:32.536698+00:00",
-  "exit_code": 2,
+  "id": "20261207-lqd-chain-cache-audit-1133",
+  "sequence": 1133,
+  "status": "timeout",
+  "started_at": "2026-12-06T22:27:30.448695+00:00",
+  "finished_at": "2026-12-06T22:29:30.493457+00:00",
+  "exit_code": 124,
   "stdout": "",
-  "stderr": "bash: -c: line 21: unexpected EOF while looking for matching `''\nbash: line 23: warning: here-document at line 23 delimited by end-of-file (wanted `PY\nimport os,glob,time,json\nhome=os.path.expanduser(~)\nroots=[home+/storage/shared/Download,home+/storage/shared/Documents,home+/storage/shared,home]\nseen=set(); hits=[]\npatterns=[*lqd*,*option*,*onclick*,*chain*,*quote*]\nfor root in roots:\n if not os.path.isdir(root): continue\n for pat in patterns:\n  for p in glob.glob(root+/**/+pat,recursive=True):\n   if p in seen or not os.path.isfile(p): continue\n   seen.add(p)\n   try:\n    st=os.stat(p)\n    if st.st_size>0 and st.st_size<50_000_000:\n     hits.append({path:p,bytes:st.st_size,mtime:time.strftime(%Y-%m-%d')\n",
-  "error": null
+  "stderr": "",
+  "error": "Timeout after 120 seconds; process group terminated"
 }
