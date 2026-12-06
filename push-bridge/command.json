@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-option-history-schema-and-candidates-1019",
-  "sequence": 1019,
-  "status": "completed",
+  "id": "20261206-pushbridge-root-cause-diagnostics-1020",
+  "sequence": 1020,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "cd \"$HOME/money-engine/data/certs\" && python - <<'PY'\nimport pathlib,csv,collections,ssl,json,urllib.request,urllib.parse\nbase=pathlib.Path('../options_history')\nfor name in ['Si_options_2026-10-01_2026-12-04.csv','ROSN_options_2026-10-01_2026-12-04.csv','SBRF_options_2026-10-01_2026-12-04.csv']:\n p=base/name\n with p.open(newline='') as f:\n  rd=csv.DictReader(f); rows=list(rd); cols=rd.fieldnames\n print('FILE',name,'cols',cols,'rows',len(rows))\n for r in rows[:3]: print('SAMPLE',r)\n print('CONTRACTS_TOP',collections.Counter(r.get('SECID') for r in rows).most_common(10))\n print('NUMTRADES_DIST',collections.Counter(r.get('NUMTRADES') for r in rows).most_common(8))\n print('VOLUME_TOP',sorted([(float(r.get('VOLUME') or 0),r.get('SECID'),r.get('TRADEDATE'),r.get('CLOSE')) for r in rows],reverse=True)[:8])\n# Inspect available files in relevant data folders\nfor d in [pathlib.Path('../calendar_spreads'),pathlib.Path('../options_history'),pathlib.Path('../')]:\n print('DIR',d,[(x.name,x.stat().st_size) for x in sorted(d.iterdir()) if x.is_file()][:60])\nPY",
-  "completed_at": "2026-12-06T17:21:00.699833+00:00"
+  "timeout_seconds": 60,
+  "command": "python - <<'PY'\nimport os,json,pathlib,subprocess,urllib.request,urllib.error\nroot=pathlib.Path.home()/'.config/termux-push-bridge'\nprint('=== BRIDGE LOG (last 160 lines) ===')\np=root/'bridge.log'\nif p.exists():\n lines=p.read_text(errors='replace').splitlines()\n print('\\n'.join(lines[-160:]))\nelse: print('bridge.log NOT FOUND')\nprint('=== LOCAL JOURNAL ===')\nj=root/'journal.json'\nprint(j.read_text(errors='replace')[-12000:] if j.exists() else 'journal.json NOT FOUND')\nprint('=== NON-SECRET CONFIG ===')\ncfg={}\ntry: cfg=json.loads((root/'config.json').read_text())\nexcept Exception as e: print('config read:',type(e).__name__,str(e))\nprint({k:cfg.get(k) for k in ('tunnel_url','ssh_pid')})\npid=cfg.get('ssh_pid')\nif pid:\n print('SSH_PID_EXISTS',os.path.exists('/proc/'+str(pid)))\n try: print('SSH_CMD',open('/proc/'+str(pid)+'/cmdline','rb').read().replace(b'\\0',b' ').decode(errors='replace')[:500])\n except Exception as e: print('SSH_PROC',type(e).__name__,str(e))\nprint('=== PROCESS SNAPSHOT ===')\ntry:\n out=subprocess.check_output(['ps','-A','-o','pid,ppid,stat,etime,args'],text=True,stderr=subprocess.STDOUT)\n print('\\n'.join(x for x in out.splitlines() if 'push-bridge' in x or 'bridge.py' in x or 'ssh ' in x or 'tunnl' in x)[:5000])\nexcept Exception as e: print('PS_ERROR',type(e).__name__,str(e))\nprint('=== LOCAL HEALTH ===')\nfor url in ['http://127.0.0.1:18766/health']:\n try:\n  with urllib.request.urlopen(url,timeout=5) as r: print(url,r.status,r.read(1000).decode(errors='replace'))\n except Exception as e: print(url,type(e).__name__,str(e))\nu=cfg.get('tunnel_url')\nprint('=== PUBLIC TUNNEL HEALTH FROM PHONE ===')\nif u:\n try:\n  with urllib.request.urlopen(u.rstrip('/')+'/health',timeout=12) as r: print(r.status,r.read(1000).decode(errors='replace'))\n except Exception as e: print(type(e).__name__,str(e))\nPY"
 }
