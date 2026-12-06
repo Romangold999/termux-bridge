@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-tick-multipage-backtest-1083",
   "sequence": 1083,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
