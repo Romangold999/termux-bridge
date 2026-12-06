@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261207-lqd-chain-cache-audit-1133",
-  "sequence": 1133,
-  "status": "acknowledged",
+  "id": "20261207-lqd-options-api-probe-1134",
+  "sequence": 1134,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "echo aW1wb3J0IG9zLGdsb2IsdGltZSxqc29uCmhvbWU9b3MucGF0aC5leHBhbmR1c2VyKCJ+IikKcm9vdHM9W2hvbWUrIi9zdG9yYWdlL3NoYXJlZC9Eb3dubG9hZCIsaG9tZSsiL3N0b3JhZ2Uvc2hhcmVkL0RvY3VtZW50cyIsaG9tZSsiL3N0b3JhZ2Uvc2hhcmVkIixob21lXQpzZWVuPXNldCgpOyBoaXRzPVtdCnBhdHRlcm5zPVsiKmxxZCoiLCIqb3B0aW9uKiIsIipvbmNsaWNrKiIsIipjaGFpbioiLCIqcXVvdGUqIl0KZm9yIHJvb3QgaW4gcm9vdHM6CiBpZiBub3Qgb3MucGF0aC5pc2Rpcihyb290KTogY29udGludWUKIGZvciBwYXQgaW4gcGF0dGVybnM6CiAgZm9yIHAgaW4gZ2xvYi5nbG9iKHJvb3QrIi8qKi8iK3BhdCxyZWN1cnNpdmU9VHJ1ZSk6CiAgIGlmIHAgaW4gc2VlbiBvciBub3Qgb3MucGF0aC5pc2ZpbGUocCk6IGNvbnRpbnVlCiAgIHNlZW4uYWRkKHApCiAgIHRyeToKICAgIHN0PW9zLnN0YXQocCkKICAgIGlmIDA8c3Quc3Rfc2l6ZTw1MDAwMDAwMDoKICAgICBoaXRzLmFwcGVuZCh7InBhdGgiOnAsImJ5dGVzIjpzdC5zdF9zaXplLCJtdGltZSI6dGltZS5zdHJmdGltZSgiJVktJW0tJWQgJUg6JU06JVMiLHRpbWUubG9jYWx0aW1lKHN0LnN0X210aW1lKSl9KQogICBleGNlcHQ6IHBhc3MKICAgaWYgbGVuKGhpdHMpPj0xNTA6IGJyZWFrCiAgaWYgbGVuKGhpdHMpPj0xNTA6IGJyZWFrCiBpZiBsZW4oaGl0cyk+PTE1MDogYnJlYWsKcHJpbnQoanNvbi5kdW1wcyh7ImZpbGVzX2ZvdW5kIjpsZW4oaGl0cyksImZpbGVzIjpoaXRzfSxlbnN1cmVfYXNjaWk9RmFsc2UpKQ== | base64 -d | python -",
+  "command": "python - <<'PY'\nimport urllib.request,http.cookiejar,json,secrets\ncj=http.cookiejar.CookieJar(); op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))\nH={'User-Agent':'Mozilla/5.0','Accept':'application/json, text/plain, */*','Referer':'https://www.onclickmedia.com/options-chain/?ticker=LQD'}\nop.open(urllib.request.Request('https://www.onclickmedia.com/options-chain/?ticker=LQD',headers=H),timeout=20).read()\nbase='https://web2.onclickmedia.com'\npaths=['/quote/?ticker=LQD&date=2026-12-04&data=close&output=web','/chart/?ticker=LQD&data_only=close&output=web','/summery-stock-data/?ticker=LQD','/?ticker=LQD&date=2026-12-03&expiration=2026-12-31&data=bid+ask&output=web']\nfor path in paths:\n try:\n  u=base+path+('&' if '?' in path else '?')+'key='+secrets.token_hex(16)+'&id=HOPT'\n  r=op.open(urllib.request.Request(u,headers=H),timeout=20); b=r.read()\n  print('\\nPATH',path,'STATUS',r.status,'LEN',len(b))\n  try:\n   d=json.loads(b); print('SAMPLE',str(d)[:1800])\n  except: print('RAW',b[:1000])\n except Exception as e: print('\\nERR',path,repr(e))\n\nPY",
   "completed_at": "2026-12-06T22:29:30.493457+00:00"
 }
