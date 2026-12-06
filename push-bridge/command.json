@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-vertical-spread-time-split-validation-1053",
-  "sequence": 1053,
-  "status": "acknowledged",
+  "id": "20261206-mxi-iss-minute-data-probe-1054",
+  "sequence": 1054,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 30,
-  "command": "python3 - <<'PY'\nimport os,csv,statistics,collections\np=os.path.expanduser(\"~/money-engine/data/options_history/vertical_spread_variant_sweep.csv\")\nwith open(p,encoding=\"utf-8-sig\",newline=\"\") as f: rows=list(csv.DictReader(f))\ndates=sorted({r[\"date\"] for r in rows})\ncut=dates[int(len(dates)*.6)]\nprint(\"DATES\",len(dates),\"TRAIN_END\",cut,\"TEST_START\",dates[int(len(dates)*.6)],\"TEST_DAYS\",len(dates)-int(len(dates)*.6))\nfor part,subset in [(\"TRAIN\",[r for r in rows if r[\"date\"]<=cut]),(\"OOS\",[r for r in rows if r[\"date\"]>cut])]:\n print(part)\n for v in (\"signal\",\"reverse\",\"always_bull\",\"always_bear\"):\n  a=[r for r in subset if r[\"variant\"]==v]\n  if not a:continue\n  p=[float(x[\"pnl\"]) for x in a]\n  print(v,\"n\",len(a),\"wins\",sum(x>0 for x in p),\"winpct\",round(100*sum(x>0 for x in p)/len(p),1),\"gross\",round(sum(p),2),\"mean\",round(statistics.mean(p),3),\"fee0.1\",round(sum(p)-.1*len(p),2),\"ROSN\",round(sum(float(x[\"pnl\"]) for x in a if x[\"underlying\"]==\"ROSN\"),2),\"SBER\",round(sum(float(x[\"pnl\"]) for x in a if x[\"underlying\"]==\"SBER\"),2))\nprint(\"LAST_10_DAYS\")\nfor v in (\"signal\",\"reverse\",\"always_bear\"):\n a=[r for r in rows if r[\"variant\"]==v and r[\"date\"]>dates[-11]]\n print(v,\"n\",len(a),\"gross\",round(sum(float(x[\"pnl\"]) for x in a),2),\"wins\",sum(float(x[\"pnl\"])>0 for x in a))\nPY",
-  "completed_at": "2026-12-06T18:20:29.836914+00:00"
+  "timeout_seconds": 120,
+  "command": "python3 - <<'PY'\nimport urllib.request, ssl, json, os, time\nca=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\")\nctx=ssl.create_default_context(cafile=ca)\nurls=[\n(\"live_futures\",\"https://iss.moex.com/iss/engines/futures/markets/forts/securities/MMZ6/candles.json?interval=1&from=2026-11-01&till=2026-12-05&iss.meta=off\"),\n(\"history_futures\",\"https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/MMZ6/candles.json?interval=1&from=2026-11-01&till=2026-12-05&iss.meta=off\"),\n(\"history_index\",\"https://iss.moex.com/iss/history/engines/stock/markets/index/securities/IMOEX/candles.json?interval=1&from=2026-11-01&till=2026-12-05&iss.meta=off\"),\n(\"live_index\",\"https://iss.moex.com/iss/engines/stock/markets/index/securities/IMOEX/candles.json?interval=1&from=2026-11-01&till=2026-12-05&iss.meta=off\")\n]\nfor name,url in urls:\n try:\n  req=urllib.request.Request(url,headers={\"User-Agent\":\"Mozilla/5.0\"})\n  with urllib.request.urlopen(req,context=ctx,timeout=25) as x: data=json.load(x)\n  b=data.get(\"candles\",{})\n  rows=b.get(\"data\",[])\n  print(name,\"OK\",\"rows\",len(rows),\"columns\",b.get(\"columns\"))\n  if rows: print(\" first\",rows[0],\"last\",rows[-1])\n  print(\" blocks\",list(data.keys()))\n except Exception as e: print(name,\"ERROR\",type(e).__name__,str(e)[:350])\nPY"
 }
