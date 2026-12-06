@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-prepare-clean-phone-fix-worktree-916",
-  "sequence": 916,
-  "status": "completed",
-  "started_at": "2026-12-06T00:45:09.720289+00:00",
-  "finished_at": "2026-12-06T00:45:17.575132+00:00",
-  "exit_code": 0,
-  "stdout": "=== GITHUB CLI AUTH ===\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Token scopes: 'gist', 'read:org', 'repo', 'user', 'workflow'\n=== CLONE CURRENT MAIN USING GH CLI ===\nHEAD=88bb6a5\nBRANCH=main\n=== LOCAL BUILD TOOLCHAIN ===\n/data/data/com.termux/files/usr/bin/gradle\n\n------------------------------------------------------------\nGradle 9.9.2\n------------------------------------------------------------\n\nBuild time:    2026-11-19 19:52:07 UTC\nRevision:      53873705aa44e5f145f335eefd2a254f2adff009\n\n/data/data/com.termux/files/usr/bin/aapt2\nPREFIX=/data/data/com.termux/files/usr\n=== ANDROID PROJECT FILES ===\ntotal 38\ndrwx------.  5 u0_a564 u0_a564 3452 Dec  6 03:45 .\ndrwx------. 10 u0_a564 u0_a564 3452 Dec  6 03:45 ..\n-rw-------.  1 u0_a564 u0_a564 1110 Dec  6 03:45 AndroidManifest.xml\n-rw-------.  1 u0_a564 u0_a564  413 Dec  6 03:45 README.md\ndrwx------.  3 u0_a564 u0_a564 3452 Dec  6 03:45 assets\n-rw-------.  1 u0_a564 u0_a564  644 Dec  6 03:45 build.gradle\n-rw-------.  1 u0_a564 u0_a564   97 Dec  6 03:45 gradle.properties\ndrwx------.  4 u0_a564 u0_a564 3452 Dec  6 03:45 res\n-rw-------.  1 u0_a564 u0_a564  320 Dec  6 03:45 settings.gradle\ndrwx------.  3 u0_a564 u0_a564 3452 Dec  6 03:45 src\n",
-  "stderr": "Cloning into '/data/data/com.termux/files/home/renovation-master-fix-0.2.9'...\n",
+  "id": "20261206-fix-file-restore-and-project-context-917",
+  "sequence": 917,
+  "status": "failed",
+  "started_at": "2026-12-06T00:51:44.746069+00:00",
+  "finished_at": "2026-12-06T00:51:44.776791+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "bash: line 3: /tmp/fix-frontend-0.2.9.py: No such file or directory\n",
   "error": null
 }
