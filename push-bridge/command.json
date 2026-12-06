@@ -2,10 +2,9 @@
   "version": 1,
   "id": "20261207-onclickmedia-inline-api-inspection-1124",
   "sequence": 1124,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,re,json\nurls=['https://www.onclickmedia.com/quote/?tab=options-chain&ticker=SHV','https://www.onclickmedia.com/','https://www.onclickmedia.com/backtest/api-docs']\nh={'User-Agent':'Mozilla/5.0'}\nfor url in urls:\n print('\\n===',url,'===')\n try:\n  d=urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=25).read().decode('utf-8','replace')\n  print('LEN',len(d))\n  for pat in [r'<script[^>]*>(.*?)</script>',r'<form[^>]*>',r'<iframe[^>]*>',r'<link[^>]+>']:\n   matches=re.findall(pat,d,re.I|re.S)\n   print('PATTERN',pat,'COUNT',len(matches))\n   for m in matches:\n    s=re.sub(r'\\s+',' ',m)\n    if re.search(r'option|chain|quote|api|fetch\\(|ajax|xhr|graphql|ticker|symbol|endpoint|backtest',s,re.I): print(s[:2500])\n  hits=sorted(set(re.findall(r'https?://[^\\\"\\'\\s<>]+|/[A-Za-z0-9_?&=./-]*(?:option|chain|quote|api|data)[A-Za-z0-9_?&=./-]*',d,re.I)))\n  print('URL_HITS',hits[:100])\n except Exception as e: print('ERROR',repr(e))\nPY",
-  "completed_at": "2026-12-06T22:07:08.107782+00:00"
+  "command": "python - <<'PY'\nimport urllib.request,re,json\nurls=['https://www.onclickmedia.com/quote/?tab=options-chain&ticker=SHV','https://www.onclickmedia.com/','https://www.onclickmedia.com/backtest/api-docs']\nh={'User-Agent':'Mozilla/5.0'}\nfor url in urls:\n print('\\n===',url,'===')\n try:\n  d=urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=25).read().decode('utf-8','replace')\n  print('LEN',len(d))\n  for pat in [r'<script[^>]*>(.*?)</script>',r'<form[^>]*>',r'<iframe[^>]*>',r'<link[^>]+>']:\n   matches=re.findall(pat,d,re.I|re.S)\n   print('PATTERN',pat,'COUNT',len(matches))\n   for m in matches:\n    s=re.sub(r'\\s+',' ',m)\n    if re.search(r'option|chain|quote|api|fetch\\(|ajax|xhr|graphql|ticker|symbol|endpoint|backtest',s,re.I): print(s[:2500])\n  hits=sorted(set(re.findall(r'https?://[^\\\"\\'\\s<>]+|/[A-Za-z0-9_?&=./-]*(?:option|chain|quote|api|data)[A-Za-z0-9_?&=./-]*',d,re.I)))\n  print('URL_HITS',hits[:100])\n except Exception as e: print('ERROR',repr(e))\nPY"
 }
