@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-commit-and-deploy-finance-markup-fix-947",
   "sequence": 947,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\ngit diff --check\ngit add cloud-auth-ui.js index.html sw.js tests/smoke.js\ngit diff --cached --check\ngit commit -m \"Render finance forms before binding master submit handlers\"\ngit push origin main\nprintf '\\n=== DEPLOYED COMMIT ===\\n'\ngit log -1 --format='%H%n%s'\nprintf '\\n=== WORKTREE ===\\n'\ngit status --short --branch\n"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\ngit diff --check\ngit add cloud-auth-ui.js index.html sw.js tests/smoke.js\ngit diff --cached --check\ngit commit -m \"Render finance forms before binding master submit handlers\"\ngit push origin main\nprintf '\\n=== DEPLOYED COMMIT ===\\n'\ngit log -1 --format='%H%n%s'\nprintf '\\n=== WORKTREE ===\\n'\ngit status --short --branch\n",
+  "completed_at": "2026-12-06T01:44:37.144849+00:00"
 }
