@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-links-downloads-970",
   "sequence": 970,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
