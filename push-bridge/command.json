@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-money-engine-tls-diagnostics-975",
   "sequence": 975,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
