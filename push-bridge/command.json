@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-dolthub-lqd-availability-1139",
   "sequence": 1139,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport requests, json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries={\n 'schema':\"DESCRIBE option_chain\",\n 'lqd_summary':\"SELECT COUNT(*) AS n, MIN(date) AS first_date, MAX(date) AS last_date, COUNT(DISTINCT date) AS dates FROM option_chain WHERE act_symbol='LQD'\",\n 'lqd_dates':\"SELECT date, COUNT(*) AS rows FROM option_chain WHERE act_symbol='LQD' GROUP BY date ORDER BY date DESC LIMIT 20\",\n 'lqd_expiries':\"SELECT date, expiration, COUNT(*) AS rows FROM option_chain WHERE act_symbol='LQD' GROUP BY date, expiration ORDER BY date DESC, expiration LIMIT 30\"\n}\nfor name,sql in queries.items():\n try:\n  x=requests.get(API,params={'q':sql},timeout=90)\n  print('###',name,'HTTP',x.status_code,'URL',x.url)\n  print(x.text[:18000])\n except Exception as e: print('###',name,'ERROR',repr(e))\nPY"
+  "command": "python - <<'PY'\nimport requests, json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries={\n 'schema':\"DESCRIBE option_chain\",\n 'lqd_summary':\"SELECT COUNT(*) AS n, MIN(date) AS first_date, MAX(date) AS last_date, COUNT(DISTINCT date) AS dates FROM option_chain WHERE act_symbol='LQD'\",\n 'lqd_dates':\"SELECT date, COUNT(*) AS rows FROM option_chain WHERE act_symbol='LQD' GROUP BY date ORDER BY date DESC LIMIT 20\",\n 'lqd_expiries':\"SELECT date, expiration, COUNT(*) AS rows FROM option_chain WHERE act_symbol='LQD' GROUP BY date, expiration ORDER BY date DESC, expiration LIMIT 30\"\n}\nfor name,sql in queries.items():\n try:\n  x=requests.get(API,params={'q':sql},timeout=90)\n  print('###',name,'HTTP',x.status_code,'URL',x.url)\n  print(x.text[:18000])\n except Exception as e: print('###',name,'ERROR',repr(e))\nPY",
+  "completed_at": "2026-12-06T22:46:07.076083+00:00"
 }
