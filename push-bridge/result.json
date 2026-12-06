@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-exchange-data-access-1002",
-  "sequence": 1002,
+  "id": "20261206-tls-trust-diagnosis-1003",
+  "sequence": 1003,
   "status": "completed",
-  "started_at": "2026-12-06T16:10:21.177017+00:00",
-  "finished_at": "2026-12-06T16:10:23.632770+00:00",
+  "started_at": "2026-12-06T16:11:05.827392+00:00",
+  "finished_at": "2026-12-06T16:11:06.880619+00:00",
   "exit_code": 0,
-  "stdout": "\n### moex_futures_current ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### moex_options_current ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### moex_futures_history ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### moex_option_volat ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### spb_futures_archive ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n",
+  "stdout": "--- TLS PATHS ---\npython 3.14.10 (main, Nov 29 2026, 15:10:59) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d\nverify_paths DefaultVerifyPaths(cafile='/data/data/com.termux/files/usr/etc/tls/cert.pem', capath='/data/data/com.termux/files/usr/etc/tls/certs', openssl_cafile_env='SSL_CERT_FILE', openssl_cafile='/data/data/com.termux/files/usr/etc/tls/cert.pem', openssl_capath_env='SSL_CERT_DIR', openssl_capath='/data/data/com.termux/files/usr/etc/tls/certs')\ncertifi /data/data/com.termux/files/usr/lib/python3.14/site-packages/certifi/cacert.pem\n--- CERT FILES ---\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n--- CURL VERIFY ---\ncurl: (60) SSL certificate OpenSSL verify result: self-signed certificate in certificate chain (19)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.\ncurl: (60) SSL certificate OpenSSL verify result: self-signed certificate in certificate chain (19)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.\n",
   "stderr": "",
   "error": null
 }
