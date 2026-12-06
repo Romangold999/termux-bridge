@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-pushbridge-pid-permissions-1104",
   "sequence": 1104,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "P=22158; echo '=== USER ==='; id; echo '=== KILL CHECK ==='; kill -0 \"$P\" 2>&1; echo \"kill_exit=$?\"; echo '=== PROC UID/STATE ==='; grep -E '^(Name|State|Pid|PPid|Uid|Gid):' \"/proc/$P/status\" 2>&1; echo '=== PROC CMDLINE ==='; tr '\\\\0' ' ' < \"/proc/$P/cmdline\" 2>&1; echo; echo '=== PIDFILE ==='; cat ~/.config/termux-push-bridge/daemon.pid; echo '=== PS ==='; ps -p \"$P\" -o pid,uid,ppid,stat,etime,args 2>&1"
+  "command": "P=22158; echo '=== USER ==='; id; echo '=== KILL CHECK ==='; kill -0 \"$P\" 2>&1; echo \"kill_exit=$?\"; echo '=== PROC UID/STATE ==='; grep -E '^(Name|State|Pid|PPid|Uid|Gid):' \"/proc/$P/status\" 2>&1; echo '=== PROC CMDLINE ==='; tr '\\\\0' ' ' < \"/proc/$P/cmdline\" 2>&1; echo; echo '=== PIDFILE ==='; cat ~/.config/termux-push-bridge/daemon.pid; echo '=== PS ==='; ps -p \"$P\" -o pid,uid,ppid,stat,etime,args 2>&1",
+  "completed_at": "2026-12-06T20:59:26.271500+00:00"
 }
