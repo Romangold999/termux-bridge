@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-trading-project-locate-research-files-1026",
-  "sequence": 1026,
-  "status": "acknowledged",
+  "id": "20261206-trading-project-option-history-inspection-1027",
+  "sequence": 1027,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -u\necho '=== HOME ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nls -la \"$HOME\" | head -80\necho '=== CANDIDATE PROJECT DIRS ==='\nfor d in \"$HOME/money-engine\" \"$HOME/money_engine\" \"$HOME/storage/shared/money-engine\" \"$HOME/projects/money-engine\"; do\n if [ -e \"$d\" ]; then echo \"FOUND $d\"; ls -la \"$d\" | head -30; fi\ndone\necho '=== FIND DATA DIRECTORIES ==='\nfind \"$HOME\" -maxdepth 4 -type d \\( -name options_history -o -name expanded_test -o -name money-engine \\) -print 2>/dev/null | head -100\necho '=== OPTION FILES ==='\nfind \"$HOME\" -maxdepth 6 -type f \\( -iname '*options*2026*.csv' -o -iname '*option*results*.json' -o -iname '*candidate*.json' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100",
-  "completed_at": "2026-12-06T17:32:41.504632+00:00"
+  "command": "set -eu\ncd \"$HOME/money-engine\"\necho '=== README ==='\ncat README.md\necho '=== DATA TREE ==='\nfind data -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort\necho '=== OPTION HISTORY SCHEMAS / SAMPLES ==='\npython - <<'PY'\nfrom pathlib import Path\nimport csv,collections,json\nfor p in sorted(Path('data/options_history').glob('*.csv')):\n print('\\\\nFILE',p,'bytes',p.stat().st_size)\n with p.open(encoding='utf-8-sig',newline='') as f:\n  rd=csv.DictReader(f); rows=list(rd)\n  print('N',len(rows),'FIELDS',rd.fieldnames)\n  for r in rows[:2]: print('SAMPLE',r)\n  if rows:\n   for k in rd.fieldnames:\n    vals=[r.get(k,'') for r in rows]\n    print('FIELD',k,'nonempty',sum(bool(v) for v in vals),'unique',len(set(vals)),'first_last',vals[0],vals[-1])\nprint('\\\\n=== DATA JSON ===')\nfor p in sorted(Path('data').rglob('*.json')):\n try:\n  d=json.loads(p.read_text()); print('\\\\n',p,'type',type(d).__name__,'keys',list(d)[:30] if isinstance(d,dict) else 'len '+str(len(d)))\n  print(json.dumps(d,ensure_ascii=False)[:2200])\n except Exception as e: print('ERR',p,e)\nPY\necho '=== OPTION-RELATED SOURCES ==='\ngrep -RIlE 'option|vertical|strike|premium|bid|ask|implied.vol|волат' --include='*.py' . | sort"
 }
