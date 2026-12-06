@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-leadpocket-validate-968",
-  "sequence": 968,
+  "id": "20261206-arbitrage-pb-check-969",
+  "sequence": 969,
   "status": "completed",
-  "started_at": "2026-12-06T13:31:28.777657+00:00",
-  "finished_at": "2026-12-06T13:31:29.194311+00:00",
+  "started_at": "2026-12-06T13:35:41.825957+00:00",
+  "finished_at": "2026-12-06T13:35:42.085159+00:00",
   "exit_code": 0,
-  "stdout": "JavaScript syntax: OK\nHTML bytes: 11972\nFeatures: localStorage:true | data-edit:true | Экспорт CSV:true | Новая заявка:true\n",
+  "stdout": "=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== DEVICE ===\n2026-12-06T16:35:42+03:00\nLinux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\n=== STORAGE ===\n/dev/block/dm-54 466G 371G   95G  80% /storage/emulated/0/Android/Obb\n",
   "stderr": "",
   "error": null
 }
