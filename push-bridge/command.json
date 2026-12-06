@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-copy-renovation-apk-to-phone-downloads-028-907",
-  "sequence": 907,
-  "status": "acknowledged",
+  "id": "20261206-delete-only-release-apk-v028-908",
+  "sequence": 908,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nAPK_URL='https://github.com/Romangold999/customer-renovation-portal/releases/download/v0.2.8/RenovationMaster-debug.apk'\nEXPECTED='95ba01eb19c9edc3106a5fd25a31a1cd48b12b4aefb65c5b90a864c556f2ba22'\necho '=== CHECK ANDROID DOWNLOADS ACCESS ==='\nmkdir -p \"$HOME/storage/downloads\"\nDEST=\"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\"\ntest -d \"$HOME/storage/downloads\"\ntest -w \"$HOME/storage/downloads\"\necho \"DOWNLOADS=$HOME/storage/downloads\"\necho '=== DOWNLOAD APK TO PHONE ==='\ncurl -fL --retry 3 --connect-timeout 20 \"$APK_URL\" -o \"$DEST\"\necho '=== VERIFY FILE ==='\ntest -s \"$DEST\"\nACTUAL=\"$(sha256sum \"$DEST\" | awk '{print $1}')\"\necho \"EXPECTED_SHA256=$EXPECTED\"\necho \"ACTUAL_SHA256=$ACTUAL\"\ntest \"$ACTUAL\" = \"$EXPECTED\"\necho '=== APK METADATA ==='\naapt dump badging \"$DEST\" | grep -E \"package:|application-label:\"\necho '=== FINAL FILE IN DOWNLOADS ==='\nls -lh \"$DEST\"\necho \"SAVED_TO=$DEST\"\n",
-  "completed_at": "2026-12-06T00:31:31.701894+00:00"
+  "command": "set -e\necho '=== CHECK GITHUB CLI AUTH ON PHONE ==='\ncommand -v gh\ngh auth status\necho '=== VERIFY TARGET RELEASE ASSET ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'\necho '=== DELETE ONLY THE APK ASSET ==='\ngh release delete-asset v0.2.8 RenovationMaster-debug.apk --yes --repo Romangold999/customer-renovation-portal\necho '=== VERIFY APK ASSET REMOVED ==='\nif gh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'; then\n  echo 'ERROR_APK_ASSET_STILL_PRESENT'\n  exit 7\nelse\n  echo 'APK_ASSET_REMOVED'\nfi\necho '=== REMAINING RELEASE ASSETS ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\n"
 }
