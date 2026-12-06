@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-delete-only-release-apk-v028-908",
-  "sequence": 908,
-  "status": "acknowledged",
+  "id": "20261206-diagnose-renovationmaster-crash-909",
+  "sequence": 909,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\necho '=== CHECK GITHUB CLI AUTH ON PHONE ==='\ncommand -v gh\ngh auth status\necho '=== VERIFY TARGET RELEASE ASSET ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'\necho '=== DELETE ONLY THE APK ASSET ==='\ngh release delete-asset v0.2.8 RenovationMaster-debug.apk --yes --repo Romangold999/customer-renovation-portal\necho '=== VERIFY APK ASSET REMOVED ==='\nif gh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name' | grep -Fx 'RenovationMaster-debug.apk'; then\n  echo 'ERROR_APK_ASSET_STILL_PRESENT'\n  exit 7\nelse\n  echo 'APK_ASSET_REMOVED'\nfi\necho '=== REMAINING RELEASE ASSETS ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json assets --jq '.assets[].name'\n",
-  "completed_at": "2026-12-06T00:33:54.361054+00:00"
+  "command": "set +e\nprintf '\\n=== PUSHBRIDGE STATUS ===\\n'\npushbridge status 2>&1\nprintf '\\n=== INSTALLED APP VERSION ===\\n'\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|codePath=' | head -20\nprintf '\\n=== RECENT APP CRASH / WEBVIEW LOGS ===\\n'\nlogcat -d -t 6000 -v time 2>/dev/null | grep -E -A 8 -B 3 'FATAL EXCEPTION|AndroidRuntime|Process: ru.romgold.renovationmaster|chromium.*(ERROR|WARN)|WebView.*(crash|render)|RenderProcessGone|OutOfMemoryError|SIGSEGV|Fatal signal' | tail -260\nprintf '\\n=== LOCAL BUILD WORKSPACE ===\\n'\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\" \"$HOME/renovation-master\"; do if [ -d \"$d\" ]; then echo \"DIR=$d\"; ls -ld \"$d\"; [ -d \"$d/.git\" ] && git -C \"$d\" status --short --branch; fi; done\nprintf '\\n=== DOWNLOAD APK ===\\n'\nls -l \"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\" 2>&1\n"
 }
