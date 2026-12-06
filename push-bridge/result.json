@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-restart-with-api-retries-1034",
-  "sequence": 1034,
-  "status": "interrupted",
-  "started_at": "2026-12-06T17:54:33.651463+00:00",
-  "finished_at": "2026-12-06T17:59:50.644465+00:00",
-  "exit_code": 125,
-  "stdout": "",
+  "id": "20261206-pushbridge-post-restart-health-check-1035",
+  "sequence": 1035,
+  "status": "completed",
+  "started_at": "2026-12-06T18:00:05.831648+00:00",
+  "finished_at": "2026-12-06T18:00:05.856224+00:00",
+  "exit_code": 0,
+  "stdout": "PUSHBRIDGE_RESTART_HEALTH_CHECK_OK\nSun Dec  6 18:00:05 UTC 2026\n",
   "stderr": "",
-  "error": "Service restarted while command was running; command was NOT rerun."
+  "error": null
 }
