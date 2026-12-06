@@ -12,7 +12,7 @@ concurrency:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
       - name: Check out exact pushed commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -44,7 +44,7 @@ jobs:
               method="POST", headers={"Content-Type":"application/json","Authorization":"Bearer "+oidc,
               "User-Agent":"GitHub-Actions-Termux-Push-Bridge"})
           try:
-              with urllib.request.urlopen(req, timeout=30) as response:
+              with urllib.request.urlopen(req, timeout=120) as response:
                   answer=response.read(2000).decode("utf-8","replace")
                   print("Termux response:",response.status,answer)
                   if response.status not in (200,202): raise SystemExit("Termux rejected event.")
