@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-options-chain-api-extract-1127",
   "sequence": 1127,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
