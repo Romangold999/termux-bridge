@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-pushbridge-inspect-live-source-1021",
   "sequence": 1021,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -eu\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== LOCAL SOURCE IDENTITY ==='\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\nprint('path',p,'exists',p.exists())\nif p.exists():\n b=p.read_bytes();print('bytes',len(b),'sha256',hashlib.sha256(b).hexdigest())\n s=b.decode(errors='replace').splitlines()\n for a,z in [(52,68),(145,198)]:\n  print(f'--- lines {a}-{z} ---')\n  for i in range(a-1,min(z,len(s))):print(f'{i+1}: {s[i]}')\nq=Path.home()/'.local/bin/pushbridge'\nprint('launcher_exists',q.exists())\nif q.exists(): print('launcher:\\\\n'+q.read_text(errors='replace')[:5000])\nPY\necho '=== PROCESSES ==='\nps -A -o pid,ppid,stat,etime,args | grep -E 'bridge.py|ssh .*proxy.tunnl.gg' | grep -v grep || true"
+  "command": "set -eu\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== LOCAL SOURCE IDENTITY ==='\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\nprint('path',p,'exists',p.exists())\nif p.exists():\n b=p.read_bytes();print('bytes',len(b),'sha256',hashlib.sha256(b).hexdigest())\n s=b.decode(errors='replace').splitlines()\n for a,z in [(52,68),(145,198)]:\n  print(f'--- lines {a}-{z} ---')\n  for i in range(a-1,min(z,len(s))):print(f'{i+1}: {s[i]}')\nq=Path.home()/'.local/bin/pushbridge'\nprint('launcher_exists',q.exists())\nif q.exists(): print('launcher:\\\\n'+q.read_text(errors='replace')[:5000])\nPY\necho '=== PROCESSES ==='\nps -A -o pid,ppid,stat,etime,args | grep -E 'bridge.py|ssh .*proxy.tunnl.gg' | grep -v grep || true",
+  "completed_at": "2026-12-06T17:25:52.935965+00:00"
 }
