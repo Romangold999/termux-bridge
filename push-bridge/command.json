@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-onclickmedia-options-coverage-1122",
   "sequence": 1122,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 100,
-  "command": "python - <<'PY'\nimport urllib.request,json,urllib.parse\nbase='https://backtest.onclickmedia.com/'\nfor sym in ['SHV','TIP','LQD']:\n    q=urllib.parse.urlencode({'ticker':sym,'list':'date'})\n    req=urllib.request.Request(base+'?'+q,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})\n    try:\n        with urllib.request.urlopen(req,timeout=25) as r:\n            raw=r.read()\n        try:\n            data=json.loads(raw)\n            if isinstance(data,dict):\n                dates=data.get('dates') or data.get('data') or data\n            else: dates=data\n            if isinstance(dates,list):\n                print(sym,'DATES',len(dates),'FIRST',dates[0] if dates else None,'LAST',dates[-1] if dates else None)\n            else: print(sym,'RESPONSE',str(data)[:700])\n        except Exception:\n            print(sym,'NONJSON',raw[:500].decode('utf-8','replace'))\n    except Exception as e: print(sym,'ERROR',type(e).__name__,str(e))\nPY"
+  "command": "python - <<'PY'\nimport urllib.request,json,urllib.parse\nbase='https://backtest.onclickmedia.com/'\nfor sym in ['SHV','TIP','LQD']:\n    q=urllib.parse.urlencode({'ticker':sym,'list':'date'})\n    req=urllib.request.Request(base+'?'+q,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})\n    try:\n        with urllib.request.urlopen(req,timeout=25) as r:\n            raw=r.read()\n        try:\n            data=json.loads(raw)\n            if isinstance(data,dict):\n                dates=data.get('dates') or data.get('data') or data\n            else: dates=data\n            if isinstance(dates,list):\n                print(sym,'DATES',len(dates),'FIRST',dates[0] if dates else None,'LAST',dates[-1] if dates else None)\n            else: print(sym,'RESPONSE',str(data)[:700])\n        except Exception:\n            print(sym,'NONJSON',raw[:500].decode('utf-8','replace'))\n    except Exception as e: print(sym,'ERROR',type(e).__name__,str(e))\nPY",
+  "completed_at": "2026-12-06T22:04:03.984811+00:00"
 }
