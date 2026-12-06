@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-process-inspect-1101",
-  "sequence": 1101,
-  "status": "acknowledged",
+  "id": "20261206-pushbridge-fix-stale-pid-1102",
+  "sequence": 1102,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "printf '%s\\n' '=== LAUNCHER ==='; sed -n '1,240p' ~/.local/bin/pushbridge 2>&1; printf '%s\\n' '=== PROCESS MATCHES ==='; pgrep -af 'bridge.py|termux-push-bridge|pushbridge' 2>&1; printf '%s\\n' '=== PID FILE ==='; if [ -f ~/.config/termux-push-bridge/daemon.pid ]; then cat ~/.config/termux-push-bridge/daemon.pid; else echo MISSING; fi; printf '%s\\n' '=== PID PROCESS ==='; if [ -f ~/.config/termux-push-bridge/daemon.pid ]; then p=$(cat ~/.config/termux-push-bridge/daemon.pid); ps -p \"$p\" -o pid,ppid,stat,etime,args 2>&1; fi; printf '%s\\n' '=== LISTEN PORT ==='; (ss -ltnp 2>/dev/null | grep 18766 || true)",
-  "completed_at": "2026-12-06T20:57:15.420891+00:00"
+  "command": "set -eu; P=22158; PIDFILE=\"$HOME/.config/termux-push-bridge/daemon.pid\"; CMD=\"$(tr '\\\\0' ' ' < \"/proc/$P/cmdline\" 2>/dev/null || true)\"; printf 'Verified process: %s\\\\n' \"$CMD\"; case \"$CMD\" in *\"$HOME/.local/share/termux-push-bridge/bridge.py\"*) printf '%s\\\\n' \"$P\" > \"$PIDFILE\"; chmod 600 \"$PIDFILE\"; echo 'Corrected stale PID file only; no process restarted.'; pushbridge status;; *) echo 'Refusing PID-file change: process identity did not match.'; exit 3;; esac"
 }
