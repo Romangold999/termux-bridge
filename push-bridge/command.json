@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-aligned-intraday-no-lookahead-1074",
   "sequence": 1074,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
