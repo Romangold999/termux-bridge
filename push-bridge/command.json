@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-public-actions-test-894",
-  "sequence": 894,
-  "status": "acknowledged",
+  "id": "20261206-delete-old-artifacts-895",
+  "sequence": 895,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +e\nLOGIN=\"$(gh api user --jq .login 2>/dev/null)\"\necho '=== BEFORE TEST 2: BILLING SUMMARY ==='\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\"\necho '=== PUSHBRIDGE REQUEST 2 ==='\necho \"PUSHBRIDGE_TEST_2_OK\"\ndate -u '+UTC=%Y-%m-%dT%H:%M:%SZ'\necho '=== AFTER TEST 2: BILLING SUMMARY ==='\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\"\n",
-  "completed_at": "2026-12-05T23:56:08.180528+00:00"
+  "timeout_seconds": 300,
+  "command": "set -u\ntargets='\nsmeta-pro 15063781340\nsmeta-pro 15063950952\nsmeta-pro 15063661026\nsmeta-pro 15064353768\nsmeta-pro 14980096861\nsmeta-pro 14780103433\nsmeta-pro 14781055366\nsmeta-pro 14783744679\nsmeta-pro 14784905216\nsmeta-pro 14784781834\nsmeta-pro 14785176755\nsmeta-pro 14784254451\nsmeta-pro 14785565324\nsmeta-pro 14785337359\nsmeta-pro 14786050277\nfree-my-tv 13776209941\nfree-my-tv 13778210469\nfree-my-tv 13777770894\nfree-my-tv 13777263048\nfree-my-tv 13772312246\nfree-my-tv 13772372141\nfree-my-tv 13771738466\nfree-my-tv 13771464078\nfree-my-tv 13772765671\nfree-my-tv 13771628803\nfree-my-tv 13770909502\nfree-my-tv 13772591458\nfree-my-tv 13772841579\nfree-my-tv 13774775153\nfree-my-tv 13773737234\nfree-my-tv 13773857132\nfree-my-tv 13774420940\nfree-my-tv 13773697747\nfree-my-tv 13768353935\nfree-my-tv 13769282666\nfree-my-tv 13770645022\nfree-my-tv 13770189178\nfree-my-tv 13769528685\nAir-Mouse-Bluetooth 13777298598\nAir-Mouse-Bluetooth 13779705444\nAir-Mouse-Bluetooth 13779072833\nAir-Mouse-Bluetooth 13778293708\nAir-Mouse-Bluetooth 13780011426\nAir-Mouse-Bluetooth 13781195318\nAir-Mouse-Bluetooth 13784562063\ncustomer-renovation-portal 15944052439\ncustomer-renovation-portal 15946183358\ncustomer-renovation-portal 15947374180\ncustomer-renovation-portal 15948112772\ncustomer-renovation-portal 15954907290\ncustomer-renovation-portal 15954942062\ncustomer-renovation-portal 15955851441\ncustomer-renovation-portal 15955486478\ncustomer-renovation-portal 15956199255\ncustomer-renovation-portal 15955883566\ncustomer-renovation-portal 15956433571\ncustomer-renovation-portal 15956284510\ncustomer-renovation-portal 15957331563\n'\nok=0\nfail=0\nwhile read -r repo id; do\n  [ -n \"${repo:-}\" ] || continue\n  if gh api --method DELETE \"/repos/Romangold999/$repo/actions/artifacts/$id\" >/dev/null 2>&1; then\n    echo \"DELETED $repo $id\"\n    ok=$((ok+1))\n  else\n    echo \"FAILED $repo $id\"\n    fail=$((fail+1))\n  fi\ndone <<EOF\n$targets\nEOF\necho \"DELETE_SUMMARY success=$ok failed=$fail\"\nfor repo in smeta-pro free-my-tv Air-Mouse-Bluetooth customer-renovation-portal; do\n  echo \"=== VERIFY $repo ===\"\n  gh api \"/repos/Romangold999/$repo/actions/artifacts?per_page=100&page=1\" --jq '\"count=\"+(.total_count|tostring)+\"; MiB=\"+(([.artifacts[].size_in_bytes]|add // 0)/1048576|tostring)+\"; artifacts=\"+([.artifacts[]|{id,name,created_at,size_in_bytes}]|tostring)'\ndone\n"
 }
