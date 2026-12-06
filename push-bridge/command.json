@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-pushbridge-restart-with-api-retries-1034",
   "sequence": 1034,
-  "status": "ready",
+  "status": "restarting",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 40,
