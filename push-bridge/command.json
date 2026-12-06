@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-pushbridge-fix-stale-pid-1102",
   "sequence": 1102,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
