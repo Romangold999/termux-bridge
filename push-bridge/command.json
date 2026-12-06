@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-build-local-signed-renovation-apk-028-905",
   "sequence": 905,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
