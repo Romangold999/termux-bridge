@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-test-binance-bookticker-1094",
-  "sequence": 1094,
-  "status": "failed",
-  "started_at": "2026-12-06T20:24:09.707173+00:00",
-  "finished_at": "2026-12-06T20:24:10.340165+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "[eval]:1\nconst WebSocket = globalThis.WebSocket;\\nif (typeof WebSocket !== \"function\") { console.log(\"NO_GLOBAL_WEBSOCKET\"); process.exit(2); }\\nconst url = \"wss://stream.binance.com:9443/ws/btcusdt@bookTicker\";\\nconst start = Date.now();\\nconst events = [];\\nlet ws;\\nconst timer = setTimeout(() => { try { ws.close(); } catch {} }, 45000);\\nws = new WebSocket(url);\\nws.addEventListener(\"open\", () => console.log(\"OPEN\", new Date().toISOString()));\\nws.addEventListener(\"message\", ev => {\\n  try {\\n    const d = JSON.parse(String(ev.data));\\n    const bid = Number(d.b), ask = Number(d.a);\\n    events.push({t:Date.now(),u:d.u,bid,ask,mid:(bid+ask)/2});\\n    if (events.length >= 100) { clearTimeout(timer); ws.close(); }\\n  } catch(e) { console.log(\"PARSE_ERROR\", String(e)); }\\n});\\nws.addEventListener(\"error\", e => console.log(\"WS_ERROR\", String(e.message || e)));\\nws.addEventListener(\"close\", e => {\\n  clearTimeout(timer);\\n  const mids = events.map(x=>x.mid);\\n  let midChanges=0, bidChanges=0, askChanges=0, repeatedMid=0;\\n  for(let i=1;i<events.length;i++){\\n    if(events[i].mid!==events[i-1].mid) midChanges++;\\n    else repeatedMid++;\\n    if(events[i].bid!==events[i-1].bid) bidChanges++;\\n    if(events[i].ask!==events[i-1].ask) askChanges++;\\n  }\\n  console.log(\"SUMMARY\", JSON.stringify({\\n    elapsed_ms:Date.now()-start,close_code:e.code,events:events.length,\\n    bid_changes:bidChanges,ask_changes:askChanges,mid_changes:midChanges,\\n    repeated_mid:repeatedMid,first:events.slice(0,5),last:events.slice(-5)\\n  }));\\n});\\n\n                                       ^\nExpected unicode escape\n\nSyntaxError: Invalid or unexpected token\n    at makeContextifyScript (node:internal/vm:194:14)\n    at compileScript (node:internal/process/execution:388:10)\n    at evalTypeScript (node:internal/process/execution:260:22)\n    at node:internal/main/eval_string:71:3\n\nNode.js v24.22.3\n",
+  "id": "20261206-test-binance-bookticker-1095",
+  "sequence": 1095,
+  "status": "completed",
+  "started_at": "2026-12-06T20:24:37.704882+00:00",
+  "finished_at": "2026-12-06T20:24:48.002440+00:00",
+  "exit_code": 0,
+  "stdout": "OPEN 2026-12-06T20:24:40.234Z\nSUMMARY {\"elapsed_ms\":9759,\"close_code\":1005,\"events\":100,\"bid_changes\":17,\"ask_changes\":11,\"mid_changes\":28,\"repeated_mid\":71,\"first\":[{\"t\":1796588680261,\"u\":104735626177,\"bid\":46695.42,\"ask\":46695.43,\"mid\":46695.425},{\"t\":1796588680263,\"u\":104735626184,\"bid\":46695.42,\"ask\":46695.43,\"mid\":46695.425},{\"t\":1796588680302,\"u\":104735626195,\"bid\":46695.42,\"ask\":46695.43,\"mid\":46695.425},{\"t\":1796588680311,\"u\":104735626197,\"bid\":46695.42,\"ask\":46695.43,\"mid\":46695.425},{\"t\":1796588680361,\"u\":104735626204,\"bid\":46695.42,\"ask\":46695.43,\"mid\":46695.425}],\"last\":[{\"t\":1796588680782,\"u\":104735626703,\"bid\":46683.34,\"ask\":46683.35,\"mid\":46683.345},{\"t\":1796588680784,\"u\":104735626704,\"bid\":46683.34,\"ask\":46683.35,\"mid\":46683.345},{\"t\":1796588680785,\"u\":104735626725,\"bid\":46683.34,\"ask\":46683.35,\"mid\":46683.345},{\"t\":1796588680787,\"u\":104735626736,\"bid\":46683.34,\"ask\":46683.35,\"mid\":46683.345},{\"t\":1796588680789,\"u\":104735626742,\"bid\":46683.34,\"ask\":46683.35,\"mid\":46683.345}]}\n",
+  "stderr": "",
   "error": null
 }
