@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-bust-web-cache-for-submit-guard-939",
-  "sequence": 939,
-  "status": "acknowledged",
+  "id": "20261206-trigger-clean-pages-deploy-940",
+  "sequence": 940,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\npython - <<'PY'\nfrom pathlib import Path\nimport shutil,time\nindex=Path('index.html'); sw=Path('sw.js')\na=index.read_text(); b=sw.read_text()\nold='cloud-auth-ui.js?v=20261206-7'\nif old not in a: raise SystemExit('Expected script version marker not found')\nif 'renovation-portal-static-v11' not in b: raise SystemExit('Expected cache version marker not found')\nstamp=str(int(time.time()))\nshutil.copy2(index,Path.home()/('index.html.before-cache-bust.'+stamp))\nshutil.copy2(sw,Path.home()/('sw.js.before-cache-bust.'+stamp))\nindex.write_text(a.replace(old,'cloud-auth-ui.js?v=20261206-8',1))\nsw.write_text(b.replace('renovation-portal-static-v11','renovation-portal-static-v12',1))\nprint('Updated cloud-auth-ui query version to 20261206-8')\nprint('Updated service-worker cache to v12')\nPY\ngit diff --check\nnode --check sw.js\ngit diff -- index.html sw.js\ngit add index.html sw.js\ngit diff --cached --check\ngit commit -m \"Bust cached master submit guard assets\"\ngit push origin main\nprintf '\\n=== DEPLOYED COMMIT ===\\n'; git log -1 --format='%H%n%s'\nprintf '\\n=== STATUS ===\\n'; git status --short --branch\n",
-  "completed_at": "2026-12-06T01:27:43.205755+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\ngit status --short --branch\ngit commit --allow-empty -m \"Retry Pages deployment after duplicate artifact collision\"\ngit push origin main\nprintf '\\n=== CURRENT COMMIT ===\\n'; git log -1 --format='%H%n%s'\nprintf '\\n=== STATUS ===\\n'; git status --short --branch\n"
 }
