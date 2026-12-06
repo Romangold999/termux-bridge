@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-stable-price-pair-screen-1111",
   "sequence": 1111,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
