@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-moex-data-978",
-  "sequence": 978,
+  "id": "20261206-money-engine-mean-reversion-979",
+  "sequence": 979,
   "status": "completed",
-  "started_at": "2026-12-06T15:08:50.323632+00:00",
-  "finished_at": "2026-12-06T15:08:51.487171+00:00",
+  "started_at": "2026-12-06T15:09:26.000543+00:00",
+  "finished_at": "2026-12-06T15:09:26.485790+00:00",
   "exit_code": 0,
-  "stdout": "=== LIVE SECURITY DIRECTORY ===\nHTTP 200 bytes 19999\ncolumns ['SECID', 'SHORTNAME', 'PREVPRICE']\nSBER matches [['SBER', 'Сбербанк', 283.32]]\nfirst 6 [['ABIO', 'iАРТГЕН ао', 39.48], ['ABRD', 'АбрауДюрсо', 114.4], ['AFKS', 'Система ао', 7.523], ['AFLT', 'Аэрофлот', 32.98], ['AIIQ', 'AIIQ ETF', 10.445], ['AKAI', 'AKAI ETF', 98]]\n=== DAILY HISTORY: SBER ===\nHTTP 200 bytes 1136\ncolumns ['TRADEDATE', 'CLOSE', 'NUMTRADES', 'VOLUME']\nrows [['2026-11-02', 290.8, 200278, 37347319], ['2026-11-03', 292.17, 85986, 16303950], ['2026-11-05', 292.43, 115567, 21116535], ['2026-11-06', 293.99, 91170, 16810851], ['2026-11-09', 295.26, 119954, 18598730], ['2026-11-10', 293.1, 109855, 16236213]]\nrow_count 24\n",
-  "stderr": "",
+  "stdout": "=== UNIT TESTS ===\n=== FILES ===\n-rw-------. 1 u0_a564 u0_a564 4897 Dec  6 18:09 mean_reversion.py\n-rw-------. 1 u0_a564 u0_a564  938 Dec  6 18:09 test_mean_reversion.py\n",
+  "stderr": "test_no_trades_when_price_is_flat (test_mean_reversion.MeanReversionTests.test_no_trades_when_price_is_flat) ... ok\ntest_synthetic_oscillation_runs_and_has_integer_lots (test_mean_reversion.MeanReversionTests.test_synthetic_oscillation_runs_and_has_integer_lots) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.024s\n\nOK\n",
   "error": null
 }
