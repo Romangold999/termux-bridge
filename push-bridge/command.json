@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-verify-live-finance-fix-948",
-  "sequence": 948,
-  "status": "acknowledged",
+  "id": "20261206-inspect-expense-ui-949",
+  "sequence": 949,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nprintf '=== LIVE INDEX SCRIPT VERSION ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/?verify=948' | grep -o 'cloud-auth-ui.js?v=[^\" ]*'\nprintf '\\n=== LIVE MASTER FINANCE INSERTION ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?v=20261206-9' | grep -nF '+workFinanceHtml+purchaseHtml+' | cut -c1-220\nprintf '\\n=== LIVE CACHE VERSION ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/sw.js?verify=948' | head -1\nprintf '\\n=== LIVE SCRIPT HASH ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?v=20261206-9' | sha256sum\n",
-  "completed_at": "2026-12-06T01:45:21.716785+00:00"
+  "command": "set -e\nROOT=$(find \"$HOME\" -maxdepth 4 -type d -name customer-renovation-portal -print -quit)\nif [ -z \"$ROOT\" ]; then echo 'PROJECT_NOT_FOUND'; exit 2; fi\ncd \"$ROOT\"\nprintf 'ROOT=%s\\n' \"$ROOT\"\nprintf '\\n=== GIT ===\\n'\ngit status --short --branch\ngit log -1 --oneline\nprintf '\\n=== EXPENSE REFERENCES ===\\n'\ngrep -RInE 'Дополнительные расходы|Доп расходы|Расходы за работу|cloudWorkTotalForm|cloudWorkPaymentForm|project_expenses|expenses' --include='*.js' --include='*.html' . | head -240\nprintf '\\n=== TOP FILES ===\\n'\nfind . -maxdepth 2 -type f | sort | head -100\n"
 }
