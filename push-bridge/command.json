@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-inspect-android-restarts-and-logcat-929",
   "sequence": 929,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
