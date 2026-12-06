@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261206-center-rule-summary-989",
-  "sequence": 989,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "cd \"$HOME/money-engine\" && python - <<'PY'\nimport json\nd=json.load(open(\"data/center_rule_sber.json\"))\nprint(\"SPLIT\",d[\"split\"])\nfor r in d[\"results\"]:\n print(\"SMA\",r[\"sma\"],\n       \"ACC\",r[\"accuracy_all\"][\"accuracy_pct\"],\"TRAIN\",r[\"accuracy_train\"][\"accuracy_pct\"],\"OOS\",r[\"accuracy_oos\"][\"accuracy_pct\"],\n       \"ALL_PNL\",r[\"trading_all\"][\"return_pct\"],\"ALL_DD\",r[\"trading_all\"][\"max_drawdown_pct\"],\"ALL_BH\",r[\"trading_all\"][\"buy_hold_return_pct\"],\n       \"OOS_PNL\",r[\"trading_oos\"][\"return_pct\"],\"OOS_DD\",r[\"trading_oos\"][\"max_drawdown_pct\"],\"OOS_BH\",r[\"trading_oos\"][\"buy_hold_return_pct\"],\n       \"OOS_TRIPS\",r[\"trading_oos\"][\"round_trips\"])\nPY",
-  "completed_at": "2026-12-06T15:25:37.777563+00:00"
-}
+{"version":1,"id":"20261206-center-rule-summary-989","sequence":989,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"cd \"$HOME/money-engine\" && python - <<'PY'\nimport json\nd=json.load(open(\"data/center_rule_sber.json\"))\nprint(\"SPLIT\",d[\"split\"])\nfor r in d[\"results\"]:\n print(\"SMA\",r[\"sma\"],\n       \"ACC\",r[\"accuracy_all\"][\"accuracy_pct\"],\"TRAIN\",r[\"accuracy_train\"][\"accuracy_pct\"],\"OOS\",r[\"accuracy_oos\"][\"accuracy_pct\"],\n       \"ALL_PNL\",r[\"trading_all\"][\"return_pct\"],\"ALL_DD\",r[\"trading_all\"][\"max_drawdown_pct\"],\"ALL_BH\",r[\"trading_all\"][\"buy_hold_return_pct\"],\n       \"OOS_PNL\",r[\"trading_oos\"][\"return_pct\"],\"OOS_DD\",r[\"trading_oos\"][\"max_drawdown_pct\"],\"OOS_BH\",r[\"trading_oos\"][\"buy_hold_return_pct\"],\n       \"OOS_TRIPS\",r[\"trading_oos\"][\"round_trips\"])\nPY","completed_at":"2026-12-06T15:25:37.777563+00:00"}
