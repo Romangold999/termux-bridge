@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-commit-and-deploy-finance-markup-fix-947",
   "sequence": 947,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
