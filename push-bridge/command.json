@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-options-date-index-probe-1120",
-  "sequence": 1120,
-  "status": "acknowledged",
+  "id": "20261207-current-option-chain-yahoo-1121",
+  "sequence": 1121,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 110,
-  "command": "python - <<'PY'\nimport urllib.request, urllib.parse\nbase='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries=[\n ('max_date',\"SELECT MAX(date) AS max_date FROM option_chain\"),\n ('recent_shv',\"SELECT date,act_symbol,expiration,strike,call_put,bid,ask FROM option_chain WHERE date >= '2026-10-01' AND act_symbol='SHV' ORDER BY date DESC LIMIT 3\"),\n ('recent_tip',\"SELECT date,act_symbol,expiration,strike,call_put,bid,ask FROM option_chain WHERE date >= '2026-10-01' AND act_symbol='TIP' ORDER BY date DESC LIMIT 3\"),\n ('recent_lqd',\"SELECT date,act_symbol,expiration,strike,call_put,bid,ask FROM option_chain WHERE date >= '2026-10-01' AND act_symbol='LQD' ORDER BY date DESC LIMIT 3\")\n]\nfor name,q in queries:\n try:\n  url=base+'?'+urllib.parse.urlencode({'q':q})\n  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=18) as r:\n   print(name.upper(),r.read(9000).decode('utf-8','replace'))\n except Exception as e: print(name.upper(),'ERROR',type(e).__name__,str(e))\nPY",
-  "completed_at": "2026-12-06T22:00:24.888438+00:00"
+  "timeout_seconds": 60,
+  "command": "python - <<'PY'\nimport urllib.request,json\nfor sym in ['SHV','TIP','LQD']:\n url='https://query1.finance.yahoo.com/v7/finance/options/'+sym\n req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n try:\n  with urllib.request.urlopen(req,timeout=12) as r: data=json.loads(r.read().decode())\n  res=data.get('optionChain',{}).get('result') or []\n  if not res: print(sym,'NO_CHAIN',data.get('optionChain',{}).get('error')); continue\n  x=res[0]; opts=x.get('options',[{}])[0]\n  print(sym,'expiries',len(x.get('expirationDates',[])),'calls',len(opts.get('calls',[])),'puts',len(opts.get('puts',[])),'first_expiry',opts.get('calls',[{}])[0].get('expiration') if opts.get('calls') else None)\n except Exception as e: print(sym,'ERROR',type(e).__name__,str(e))\nPY"
 }
