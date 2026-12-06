@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-tls-diagnostics-975",
-  "sequence": 975,
-  "status": "acknowledged",
+  "id": "20261206-money-engine-ca-test-976",
+  "sequence": 976,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 60,
-  "command": "set -e\necho '=== SSL DEFAULT PATHS ==='\npython - <<'PY'\nimport ssl\nprint(ssl.get_default_verify_paths())\nprint(\"verify mode:\", ssl.create_default_context().verify_mode)\nPY\necho '=== TERMUX CERT FILES ==='\nls -l \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" 2>/dev/null || true\necho '=== PROXY/SSL VARIABLE NAMES ONLY ==='\nenv | cut -d= -f1 | grep -iE 'proxy|ssl|cert|curl|requests' || true\necho '=== ISS TLS CERTIFICATE SUBJECT/ISSUER ==='\ntimeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates || true\necho '=== VERIFIED HTTPS REQUEST ==='\npython - <<'PY'\nimport urllib.request\nu='https://iss.moex.com/iss/'\ntry:\n    with urllib.request.urlopen(u,timeout=12) as r:\n        print(\"HTTP\",r.status,\"content-type\",r.headers.get(\"Content-Type\"))\n        print(r.read(160).decode(\"utf-8\",\"replace\"))\nexcept Exception as e:\n    print(type(e).__name__+':',e)\nPY\n",
-  "completed_at": "2026-12-06T15:04:13.446266+00:00"
+  "timeout_seconds": 120,
+  "command": "set -eu\nBASE=\"$HOME/money-engine\"\nCERTDIR=\"$BASE/certs\"\nmkdir -p \"$CERTDIR\"\ncd \"$CERTDIR\"\necho '=== DOWNLOAD OFFICIAL NCA CERTIFICATES ==='\ncurl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 25 'https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt' -o russian_trusted_root_ca.crt\ncurl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 25 'https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt' -o russian_trusted_sub_ca.crt\necho '=== CERTIFICATE DETAILS ==='\nfor f in russian_trusted_root_ca.crt russian_trusted_sub_ca.crt; do echo \"--- $f ---\"; openssl x509 -in \"$f\" -noout -subject -issuer -dates -fingerprint -sha256; done\necho '=== BUILD APP-SCOPED CA BUNDLE ==='\ncat \"$PREFIX/etc/tls/cert.pem\" russian_trusted_root_ca.crt russian_trusted_sub_ca.crt > \"$CERTDIR/combined-ca.pem\"\nchmod 600 \"$CERTDIR/combined-ca.pem\"\necho '=== VERIFIED MOEX HTTPS TEST ==='\npython - <<'PY'\nimport ssl, urllib.request, json\nca=__import__('os').path.expanduser('~/money-engine/certs/combined-ca.pem')\nctx=ssl.create_default_context(cafile=ca)\nfor url in ['https://iss.moex.com/iss/','https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,PREVPRICE']:\n    try:\n        req=urllib.request.Request(url,headers={'User-Agent':'money-engine-paper-research/0.1'})\n        with urllib.request.urlopen(req,context=ctx,timeout=18) as r:\n            data=r.read(120000)\n            print('HTTP',r.status,'bytes_read',len(data),'url',url.split('?')[0])\n            if 'securities.json' in url:\n                obj=json.loads(data)\n                rows=obj.get('securities',{}).get('data',[])\n                print('sample securities:',rows[:8])\n    except Exception as e:\n        print(type(e).__name__+':',e)\n        raise\nPY\n",
+  "branch": "push-bridge"
 }
