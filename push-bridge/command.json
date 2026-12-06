@@ -1,1 +1,11 @@
-{"version":1,"id":"20261206-official-ca-download-links-1008","sequence":1008,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":90,"command":"python - <<'PY'\nimport urllib.request,re\nu='https://www.gosuslugi.ru/crt'\nreq=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\ntry:\n r=urllib.request.urlopen(req,timeout=25)\n data=r.read(300000).decode('utf-8','replace')\n print('HTTP',r.status,'FINAL_URL',r.url,'LEN',len(data))\n for x in re.findall(r'''(?:href|src)=[\"']([^\"']+)[\"']''',data):\n  if any(k in x.lower() for k in ('crt','cert','root','sub','pem','cer','zip')): print(x)\n print('TEXT',re.sub('<[^>]+>',' ',data)[:6000])\nexcept Exception as e: print('ERROR',repr(e))\nPY"}
+{
+  "version": 1,
+  "id": "20261206-official-ca-download-links-1008",
+  "sequence": 1008,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 90,
+  "command": "python - <<'PY'\nimport urllib.request,re\nu='https://www.gosuslugi.ru/crt'\nreq=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\ntry:\n r=urllib.request.urlopen(req,timeout=25)\n data=r.read(300000).decode('utf-8','replace')\n print('HTTP',r.status,'FINAL_URL',r.url,'LEN',len(data))\n for x in re.findall(r'''(?:href|src)=[\"']([^\"']+)[\"']''',data):\n  if any(k in x.lower() for k in ('crt','cert','root','sub','pem','cer','zip')): print(x)\n print('TEXT',re.sub('<[^>]+>',' ',data)[:6000])\nexcept Exception as e: print('ERROR',repr(e))\nPY",
+  "completed_at": "2026-12-06T16:17:22.729879+00:00"
+}
