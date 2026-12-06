@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-trading-project-option-data-audit-1025",
   "sequence": 1025,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
