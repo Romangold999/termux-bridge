@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-move-work-expenses-961",
-  "sequence": 961,
-  "status": "failed",
-  "started_at": "2026-12-06T02:29:54.873804+00:00",
-  "finished_at": "2026-12-06T02:29:55.446044+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/shutil.py\", line 529, in copy2\n    copyfile(src, dst, follow_symlinks=follow_symlinks)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/shutil.py\", line 315, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/data/com.termux/files/home/renovation-expenses-backup-20261206-052955/tests/smoke.js'\n",
+  "id": "20261206-move-work-expenses-962",
+  "sequence": 962,
+  "status": "completed",
+  "started_at": "2026-12-06T02:30:42.763067+00:00",
+  "finished_at": "2026-12-06T02:30:46.310062+00:00",
+  "exit_code": 0,
+  "stdout": "BACKUP /data/data/com.termux/files/home/renovation-expenses-backup-20261206-053042\nPATCH_APPLIED\nSMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n=== DIFF ===\n app.js           | 2 +-\n cloud-auth-ui.js | 5 +++--\n customer.html    | 2 +-\n customer.js      | 4 ++--\n index.html       | 4 ++--\n sw.js            | 2 +-\n tests/smoke.js   | 3 +++\n 7 files changed, 13 insertions(+), 9 deletions(-)\n M app.js\n M cloud-auth-ui.js\n M customer.html\n M customer.js\n M index.html\n M sw.js\n M tests/smoke.js\n",
+  "stderr": "",
   "error": null
 }
