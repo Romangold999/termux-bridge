@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-pid-permissions-1104",
-  "sequence": 1104,
+  "id": "20261206-pushbridge-fix-pid-newline-1105",
+  "sequence": 1105,
   "status": "completed",
-  "started_at": "2026-12-06T20:59:26.149159+00:00",
-  "finished_at": "2026-12-06T20:59:26.271500+00:00",
+  "started_at": "2026-12-06T21:00:08.370299+00:00",
+  "finished_at": "2026-12-06T21:00:08.670795+00:00",
   "exit_code": 0,
-  "stdout": "=== USER ===\nuid=10564(u0_a564) gid=10564(u0_a564) groups=10564(u0_a564),3003(inet),9997(everybody),20564(u0_a564_cache),50564(all_a564) context=u:r:untrusted_app_27:s0:c52,c258,c512,c768\n=== KILL CHECK ===\nkill_exit=0\n=== PROC UID/STATE ===\nName:\tpython3\nState:\tS (sleeping)\nPid:\t22158\nPPid:\t21263\nUid:\t10564\t10564\t10564\t10564\nGid:\t10564\t10564\t10564\t10564\n=== PROC CMDLINE ===\n/data/data/com.termux/files/usr/bin/python3\u0000-u\u0000/data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\u0000\n=== PIDFILE ===\n22158\\n=== PS ===\n  PID   UID  PPID STAT     ELAPSED COMMAND\n22158 10564 21263 Sl      02:59:35 /data/data/com.termux/files/usr/bin/python3 -u /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n",
-  "stderr": "",
+  "stdout": "PID file rewritten with a real newline:\n22158$\nPush bridge: RUNNING (PID 22158)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "stderr": "bash: line 1: warning: command substitution: ignored null byte in input\n",
   "error": null
 }
