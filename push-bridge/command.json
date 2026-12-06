@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-ewj-bil-3y-online-sma10-1116",
   "sequence": 1116,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
