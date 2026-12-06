@@ -1,1 +1,11 @@
-{"version":1,"id":"20261206-income-experiment-bootstrap-966","sequence":966,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== WORKSPACE ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nfor d in \"$HOME/customer-renovation-portal\" \"$HOME\"; do if [ -d \"$d\" ]; then echo \"--- $d\"; ls -la \"$d\" | head -35; fi; done\nif [ -d \"$HOME/customer-renovation-portal/.git\" ]; then cd \"$HOME/customer-renovation-portal\"; echo '=== GIT ==='; git status --short --branch; git log -3 --oneline; echo '=== TOP FILES ==='; find . -maxdepth 2 -type f ! -path './.git/*' | sort | head -100; fi"}
+{
+  "version": 1,
+  "id": "20261206-income-experiment-bootstrap-966",
+  "sequence": 966,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== WORKSPACE ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nfor d in \"$HOME/customer-renovation-portal\" \"$HOME\"; do if [ -d \"$d\" ]; then echo \"--- $d\"; ls -la \"$d\" | head -35; fi; done\nif [ -d \"$HOME/customer-renovation-portal/.git\" ]; then cd \"$HOME/customer-renovation-portal\"; echo '=== GIT ==='; git status --short --branch; git log -3 --oneline; echo '=== TOP FILES ==='; find . -maxdepth 2 -type f ! -path './.git/*' | sort | head -100; fi",
+  "completed_at": "2026-12-06T13:30:06.427930+00:00"
+}
