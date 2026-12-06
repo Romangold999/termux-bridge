@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-verify-pages-deploy-and-local-apk-925",
   "sequence": 925,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
