@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-inspect-finance-markup-952",
-  "sequence": 952,
-  "status": "acknowledged",
+  "id": "20261206-inspect-section-replacement-953",
+  "sequence": 953,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml=', \"const body=shell(project.name\", 'body.querySelector(\\'#cloudExpenseForm\\')', 'async function openCustomer']:\n i=s.find(marker)\n print('\\n===',marker,'AT',i,'===')\n if i>=0: print(s[max(0,i-250):i+1900])\nprint('\\n=== VERSION STRINGS ===')\nfor f in ['index.html','sw.js','tests/smoke.js']:\n t=Path(f).read_text()\n print('\\nFILE',f)\n for line in t.splitlines():\n  if 'cloud-auth-ui.js?v=' in line or 'CACHE_NAME' in line or 'finance' in line.lower() or 'expense' in line.lower(): print(line[:500])\nPY\n",
-  "completed_at": "2026-12-06T02:16:04.872834+00:00"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\na=s.index('<section class=\\\\\"panel\\\\\" style=\\\\\"padding:18px;margin:16px 0\\\\\"><h2>Расходы</h2>')\nb=s.index(\"+'</section>'+workFinanceHtml\",a)+len(\"+'</section>'+workFinanceHtml\")\nprint('MASTER EXPENSE SECTION REPR:')\nprint(repr(s[a:b]))\nprint('\\nOPEN CUSTOMER EXPENSE REPR:')\nc=s.index(\"'<section class=\\\\\\\"panel\\\\\\\"\",s.index('async function openCustomer')) if \"'<section class=\\\\\\\"panel\\\\\\\"\" in s[s.index('async function openCustomer'):] else s.index('<section class=\\\\\"panel\\\\\"',s.index('async function openCustomer'))\nprint(repr(s[c:c+1200]))\nprint('\\nINDEX NAV:')\nt=Path('index.html').read_text()\nfor line in t.splitlines():\n if 'master-tab' in line: print(line)\nprint('\\nCUSTOMER SCRIPT TAG:')\nfor line in Path('customer.html').read_text().splitlines():\n if 'customer.js' in line: print(line)\nPY\n"
 }
