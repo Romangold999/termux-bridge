@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-compare-vertical-spread-signal-baselines-1052",
-  "sequence": 1052,
+  "id": "20261206-vertical-spread-time-split-validation-1053",
+  "sequence": 1053,
   "status": "completed",
-  "started_at": "2026-12-06T18:19:57.329856+00:00",
-  "finished_at": "2026-12-06T18:19:57.714543+00:00",
+  "started_at": "2026-12-06T18:20:29.700704+00:00",
+  "finished_at": "2026-12-06T18:20:29.836914+00:00",
   "exit_code": 0,
-  "stdout": "VARIANT_SWEEP\nsignal n 44 wins 20 win_pct 45.5 sum_gross -21.37 mean_pnl -0.486 median_pnl -0.16 mean_return_pct -5.8 fee0.1_net -25.77 fee0.25_net -32.37 fee0.5_net -43.37\n  per_underlying [('ROSN', -11.17, 22), ('SBER', -10.2, 22)]\nreverse n 44 wins 19 win_pct 43.2 sum_gross -0.86 mean_pnl -0.02 median_pnl -0.57 mean_return_pct -1.0 fee0.1_net -5.26 fee0.25_net -11.86 fee0.5_net -22.86\n  per_underlying [('ROSN', 2.75, 22), ('SBER', -3.61, 22)]\nalways_bull n 44 wins 11 win_pct 25.0 sum_gross -76.84 mean_pnl -1.746 median_pnl -2.265 mean_return_pct -28.0 fee0.1_net -81.24 fee0.25_net -87.84 fee0.5_net -98.84\n  per_underlying [('ROSN', -64.87, 22), ('SBER', -11.97, 22)]\nalways_bear n 44 wins 28 win_pct 63.6 sum_gross 54.61 mean_pnl 1.241 median_pnl 1.48 mean_return_pct 21.2 fee0.1_net 50.21 fee0.25_net 43.61 fee0.5_net 32.61\n  per_underlying [('ROSN', 56.45, 22), ('SBER', -1.84, 22)]\nOUTPUT /data/data/com.termux/files/home/money-engine/data/options_history/vertical_spread_variant_sweep.csv rows 176\n",
+  "stdout": "DATES 22 TRAIN_END 2026-11-19 TEST_START 2026-11-19 TEST_DAYS 9\nTRAIN\nsignal n 28 wins 11 winpct 39.3 gross -25.05 mean -0.895 fee0.1 -27.85 ROSN -13.5 SBER -11.55\nreverse n 28 wins 14 winpct 50.0 gross 8.9 mean 0.318 fee0.1 6.1 ROSN 4.65 SBER 4.25\nalways_bull n 28 wins 8 winpct 28.6 gross -33.57 mean -1.199 fee0.1 -36.37 ROSN -37.82 SBER 4.25\nalways_bear n 28 wins 17 winpct 60.7 gross 17.42 mean 0.622 fee0.1 14.62 ROSN 28.97 SBER -11.55\nOOS\nsignal n 16 wins 9 winpct 56.2 gross 3.68 mean 0.23 fee0.1 2.08 ROSN 2.33 SBER 1.35\nreverse n 16 wins 5 winpct 31.2 gross -9.76 mean -0.61 fee0.1 -11.36 ROSN -1.9 SBER -7.86\nalways_bull n 16 wins 3 winpct 18.8 gross -43.27 mean -2.704 fee0.1 -44.87 ROSN -27.05 SBER -16.22\nalways_bear n 16 wins 11 winpct 68.8 gross 37.19 mean 2.324 fee0.1 35.59 ROSN 27.48 SBER 9.71\nLAST_10_DAYS\nsignal n 20 gross -21.36 wins 9\nreverse n 20 gross 9.2 wins 9\nalways_bear n 20 gross 56.15 wins 15\n",
   "stderr": "",
   "error": null
 }
