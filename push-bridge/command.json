@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-audit-git-history-finance-regression-942",
   "sequence": 942,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== WORKTREE AND HEAD ===\\n'\ngit status --short --branch\ngit log -1 --format='%H %ad %s' --date=iso\nprintf '\\n=== ALL LOCAL BRANCHES / TAGS ===\\n'\ngit branch -avv\ngit tag --list --sort=-creatordate | head -30\nprintf '\\n=== HISTORY OF MASTER PORTAL FILES ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- cloud-auth-ui.js | head -80\nprintf '\\n=== HISTORY OF CLOUD DATA LAYER ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- portal-cloud.js | head -80\nprintf '\\n=== RELEVANT FORM HANDLERS AT HEAD ===\\n'\ngrep -nE 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Stage|Report|Estimate)Form|createPurchase|addExpense|createFinanceEntry|restoreSavedMasterSession|openMasterProject|openMaster\\(' cloud-auth-ui.js portal-cloud.js | head -220\n"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== WORKTREE AND HEAD ===\\n'\ngit status --short --branch\ngit log -1 --format='%H %ad %s' --date=iso\nprintf '\\n=== ALL LOCAL BRANCHES / TAGS ===\\n'\ngit branch -avv\ngit tag --list --sort=-creatordate | head -30\nprintf '\\n=== HISTORY OF MASTER PORTAL FILES ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- cloud-auth-ui.js | head -80\nprintf '\\n=== HISTORY OF CLOUD DATA LAYER ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- portal-cloud.js | head -80\nprintf '\\n=== RELEVANT FORM HANDLERS AT HEAD ===\\n'\ngrep -nE 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Stage|Report|Estimate)Form|createPurchase|addExpense|createFinanceEntry|restoreSavedMasterSession|openMasterProject|openMaster\\(' cloud-auth-ui.js portal-cloud.js | head -220\n",
+  "completed_at": "2026-12-06T01:35:23.338716+00:00"
 }
