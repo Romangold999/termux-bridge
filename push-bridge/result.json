@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-gazp-tick-median-check-1088",
-  "sequence": 1088,
-  "status": "completed",
-  "started_at": "2026-12-06T20:05:58.915339+00:00",
-  "finished_at": "2026-12-06T20:06:06.411247+00:00",
-  "exit_code": 0,
-  "stdout": "GAZP_RAW 9067 PAGES 10 FROM ('2026-12-06', '09:59:38') TO ('2026-12-06', '18:59:56') COMPRESSED 3172 UNIQUE 58\nCUT ('2026-12-06', '14:53:08')\nWINDOW 20 ALL {'N': 2783, 'hit': 61.37, 'below_n': 1430, 'below_hit': 58.88, 'above_n': 1353, 'above_hit': 64.01, 'gross_avg_points': 0.01014, 'profit_factor': 3.077} OOS_LAST30 {'N': 816, 'hit': 69.0, 'below_n': 426, 'below_hit': 66.9, 'above_n': 390, 'above_hit': 71.28, 'gross_avg_points': 0.01045, 'profit_factor': 3.815}\nWINDOW 50 ALL {'N': 2713, 'hit': 57.35, 'below_n': 1464, 'below_hit': 55.87, 'above_n': 1249, 'above_hit': 59.09, 'gross_avg_points': 0.00742, 'profit_factor': 2.258} OOS_LAST30 {'N': 772, 'hit': 66.06, 'below_n': 464, 'below_hit': 65.3, 'above_n': 308, 'above_hit': 67.21, 'gross_avg_points': 0.00898, 'profit_factor': 3.094}\nWINDOW 100 ALL {'N': 2736, 'hit': 54.09, 'below_n': 1506, 'below_hit': 52.39, 'above_n': 1230, 'above_hit': 56.18, 'gross_avg_points': 0.00537, 'profit_factor': 1.806} OOS_LAST30 {'N': 793, 'hit': 62.04, 'below_n': 497, 'below_hit': 59.56, 'above_n': 296, 'above_hit': 66.22, 'gross_avg_points': 0.00702, 'profit_factor': 2.336}\nWINDOW 200 ALL {'N': 2751, 'hit': 52.45, 'below_n': 1460, 'below_hit': 50.27, 'above_n': 1291, 'above_hit': 54.92, 'gross_avg_points': 0.00363, 'profit_factor': 1.493} OOS_LAST30 {'N': 845, 'hit': 57.75, 'below_n': 555, 'below_hit': 55.32, 'above_n': 290, 'above_hit': 62.41, 'gross_avg_points': 0.00486, 'profit_factor': 1.773}\n",
-  "stderr": "",
+  "id": "20261206-sma-volatility-filter-test-1089",
+  "sequence": 1089,
+  "status": "failed",
+  "started_at": "2026-12-06T20:08:51.795787+00:00",
+  "finished_at": "2026-12-06T20:08:51.975957+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "  File \"<stdin>\", line 18\n    raw=sorted([(float(z[ix['PRICE']]),int(z[ix['TRADENO']]),str(z[ix['TRADEDATE']),),str(z[ix['TRADETIME'])) for z in rows if z[ix['PRICE']] is not None],key=lambda x:x[1])\n                                                                                  ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '['\n",
   "error": null
 }
