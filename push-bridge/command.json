@@ -7,5 +7,5 @@
   "approval": "approved",
   "timeout_seconds": 10,
   "command": "echo 'PUSHBRIDGE_RESTART_HEALTH_CHECK_OK'; date -u",
-  "health_check_attempt": 2
+  "health_check_attempt": 3
 }
