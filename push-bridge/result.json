@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-copy-renovation-apk-to-phone-downloads-028-907",
-  "sequence": 907,
+  "id": "20261206-delete-only-release-apk-v028-908",
+  "sequence": 908,
   "status": "completed",
-  "started_at": "2026-12-06T00:31:28.922076+00:00",
-  "finished_at": "2026-12-06T00:31:31.701894+00:00",
+  "started_at": "2026-12-06T00:33:47.053068+00:00",
+  "finished_at": "2026-12-06T00:33:54.361054+00:00",
   "exit_code": 0,
-  "stdout": "=== CHECK ANDROID DOWNLOADS ACCESS ===\nDOWNLOADS=/data/data/com.termux/files/home/storage/downloads\n=== DOWNLOAD APK TO PHONE ===\n=== VERIFY FILE ===\nEXPECTED_SHA256=95ba01eb19c9edc3106a5fd25a31a1cd48b12b4aefb65c5b90a864c556f2ba22\nACTUAL_SHA256=95ba01eb19c9edc3106a5fd25a31a1cd48b12b4aefb65c5b90a864c556f2ba22\n=== APK METADATA ===\npackage: name='ru.romgold.renovationmaster' versionCode='14' versionName='0.2.8' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\napplication-label:'Ремонт рядом — мастер'\n=== FINAL FILE IN DOWNLOADS ===\n-rw-rw----. 1 u0_a208 media_rw 122K Dec  6 03:31 /data/data/com.termux/files/home/storage/downloads/RenovationMaster-0.2.8.apk\nSAVED_TO=/data/data/com.termux/files/home/storage/downloads/RenovationMaster-0.2.8.apk\n",
-  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n\n  0      0   0      0   0      0      0      0           00:02              0\n100 121.4k 100 121.4k   0      0  47649      0   00:02   00:02              0\n100 121.4k 100 121.4k   0      0  47647      0   00:02   00:02              0\n100 121.4k 100 121.4k   0      0  47647      0   00:02   00:02              0\n12-06 03:31:31.678 12745 12745 W ResourceType: CREATING STRING CACHE OF 16 bytes\n",
+  "stdout": "=== CHECK GITHUB CLI AUTH ON PHONE ===\n/data/data/com.termux/files/usr/bin/gh\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Token scopes: 'gist', 'read:org', 'repo', 'user', 'workflow'\n=== VERIFY TARGET RELEASE ASSET ===\nRenovationMaster-debug.apk\nRenovationMaster-debug.apk\n=== DELETE ONLY THE APK ASSET ===\n=== VERIFY APK ASSET REMOVED ===\nAPK_ASSET_REMOVED\n=== REMAINING RELEASE ASSETS ===\n",
+  "stderr": "",
   "error": null
 }
