@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-trace-webview-reload-and-upload-913",
-  "sequence": 913,
-  "status": "acknowledged",
+  "id": "20261206-inspect-manifest-cache-and-upload-cleanup-914",
+  "sequence": 914,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 150,
-  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== SESSION RESTORE END ===\\n'\ngit show origin/main:cloud-auth-ui.js 2>/dev/null | nl -ba | sed -n '139,190p'\nprintf '\\n=== REPORT STORAGE IMPLEMENTATION ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '170,235p'\nprintf '\\n=== ANDROID ACTIVITY SOURCE PATHS ===\\n'\nfind \"$HOME/renovation-apk-build-20261205\" -type f \\( -name 'MainActivity.java' -o -name 'MainActivity.kt' \\) -print\nprintf '\\n=== FILE PICKER CALLBACK SOURCE ===\\n'\ngrep -R -n -E 'onShowFileChooser|onActivityResult|filePathCallback|FileChooserParams|onSaveInstanceState|onRestoreInstanceState|loadUrl\\(' \"$HOME/renovation-apk-build-20261205/android\" --include='*.java' --include='*.kt' 2>/dev/null | head -160\nprintf '\\n=== APK WRAPPER LOAD URL AND CACHE SETTINGS ===\\n'\ngrep -R -n -E 'github.io|setDomStorageEnabled|setDatabaseEnabled|setCacheMode|WebViewClient|onPageStarted|onCreate' \"$HOME/renovation-apk-build-20261205/android\" --include='*.java' --include='*.kt' 2>/dev/null | head -120\nprintf '\\n=== DEPLOYED FRONTEND SCRIPT HEADERS ===\\n'\nfor f in cloud-auth-ui.js portal-cloud.js; do echo \"--- $f\"; curl -Ls --max-time 15 \"https://romangold999.github.io/customer-renovation-portal/$f\" | grep -n -E 'restoreSavedMasterSession|cloudReportForm|Загружаем фотографии|onAuthStateChange' | head -15; done\n",
-  "completed_at": "2026-12-06T00:41:14.839807+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 2\nprintf '\\n=== MANIFEST ===\\n'\nfind android -name AndroidManifest.xml -print -exec sh -c 'nl -ba \"$1\" | sed -n \"1,180p\"' _ {} \\;\nprintf '\\n=== CURRENT WEBVIEW ACTIVITY FULL ===\\n'\nnl -ba android/src/ru/romgold/renovationmaster/MainActivity.java | sed -n '1,190p'\nprintf '\\n=== WEB APP SERVICE WORKER ===\\n'\ncd \"$HOME/customer-renovation-portal\" && git show origin/main:sw.js 2>/dev/null | nl -ba | sed -n '1,180p'\nprintf '\\n=== REPORT UPLOAD CLEANUP / RETURN ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '252,300p'\nprintf '\\n=== RESTORE TEST ASSERTIONS ===\\n'\ngit show origin/main:tests/smoke.js 2>/dev/null | nl -ba | sed -n '38,62p'\n"
 }
