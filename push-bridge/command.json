@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-inspect-finance-markup-952",
   "sequence": 952,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
