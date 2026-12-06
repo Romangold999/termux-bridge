@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-inspect-manifest-cache-and-upload-cleanup-914",
   "sequence": 914,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
