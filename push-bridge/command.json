@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-check-expense-change-state-959",
   "sequence": 959,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
