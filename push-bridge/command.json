@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-review-work-expense-diff-963",
   "sequence": 963,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\ngit diff -- cloud-auth-ui.js customer.js index.html app.js customer.html sw.js tests/smoke.js\necho '=== SOURCE ASSERTIONS ==='\ngrep -n 'cloudWorkExpenseForm\\|Расходы за работу\\|Дополнительные расходы\\|data-master-tab=\"finance\"' cloud-auth-ui.js customer.js index.html || true\nnode --check cloud-auth-ui.js && node --check customer.js && node tests/smoke.js"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\ngit diff -- cloud-auth-ui.js customer.js index.html app.js customer.html sw.js tests/smoke.js\necho '=== SOURCE ASSERTIONS ==='\ngrep -n 'cloudWorkExpenseForm\\|Расходы за работу\\|Дополнительные расходы\\|data-master-tab=\"finance\"' cloud-auth-ui.js customer.js index.html || true\nnode --check cloud-auth-ui.js && node --check customer.js && node tests/smoke.js",
+  "completed_at": "2026-12-06T02:31:17.231925+00:00"
 }
