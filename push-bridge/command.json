@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-inspect-android-restarts-and-logcat-929",
-  "sequence": 929,
-  "status": "acknowledged",
+  "id": "20261206-confirm-installed-master-apk-version-930",
+  "sequence": 930,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +e\nprintf '=== INSTALLED APP ===\\n'; dumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime' | head -8; pm path ru.romgold.renovationmaster\nprintf '\\n=== ACTIVITY STATE ===\\n'; dumpsys activity activities 2>/dev/null | grep -E 'ResumedActivity|mResumedActivity|ru.romgold.renovationmaster' | tail -12\nprintf '\\n=== RECENT WEBVIEW / APP ERRORS ===\\n'; logcat -d -t 2500 -v time 2>/dev/null | grep -Ei 'FATAL EXCEPTION|Fatal signal|chromium|RenovationMaster|ActivityTaskManager|lowmemorykiller|lmkd|WebView.*(crash|destroy|render)|RenderProcess' | tail -120 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/[EMAIL]/g; s/(Bearer )[A-Za-z0-9._-]+/\\1[REDACTED]/g; s/(access_token[=: ]+)[A-Za-z0-9._-]+/\\1[REDACTED]/g'\nprintf '\\n=== ANDROID MANIFEST / CONFIG ===\\n'; grep -nE 'configChanges|screenOrientation|windowSoftInputMode|targetSdkVersion' \"$HOME/renovation-master-fix-0.2.9/android/AndroidManifest.xml\" 2>/dev/null\nprintf '\\n=== LOCAL APP ENTRY / LOAD URL ===\\n'; grep -nE 'loadUrl|onCreate|onDestroy|onSaveInstanceState|onConfigurationChanged|onActivityResult|onShowFileChooser' \"$HOME/renovation-master-fix-0.2.9/android/src/ru/romgold/renovationmaster/MainActivity.java\" | head -40\n",
-  "completed_at": "2026-12-06T01:12:01.453075+00:00"
+  "timeout_seconds": 60,
+  "command": "set +e\nprintf '=== PACKAGE MANAGER DETAILS ===\\n'; cmd package dump ru.romgold.renovationmaster 2>&1 | head -100\nprintf '\\n=== INSTALLED APK PATH AND FILE DETAILS ===\\n'; pm path ru.romgold.renovationmaster 2>&1; P=$(pm path ru.romgold.renovationmaster 2>/dev/null | head -1 | sed 's/^package://'); if [ -n \"$P\" ]; then ls -l \"$P\"; fi\nprintf '\\n=== PACKAGE VERSION FILTER ===\\n'; dumpsys package 2>/dev/null | grep -A24 -B2 'Package \\[ru.romgold.renovationmaster\\]' | head -40\n"
 }
