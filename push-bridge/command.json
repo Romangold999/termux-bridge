@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-inspect-moex-marketdata-orderbook-1093",
   "sequence": 1093,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
