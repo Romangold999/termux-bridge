@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-publish-source-fix-and-deploy-pages-922",
   "sequence": 922,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
