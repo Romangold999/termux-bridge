@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-read-report-submit-and-session-handlers-912",
   "sequence": 912,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== REMOTE HEAD / LOCAL HEAD ===\\n'\ngit rev-parse HEAD; git rev-parse origin/main; git status --short --branch\nprintf '\\n=== CLOUD AUTH UI CURRENT MAIN ===\\n'\ngit show origin/main:cloud-auth-ui.js 2>/dev/null | nl -ba | sed -n '1,150p'\nprintf '\\n=== PORTAL CLOUD REPORT / AUTH METHODS CURRENT MAIN ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '1,285p'\nprintf '\\n=== ENTRY HTML SCRIPT ORDER ===\\n'\ngit show origin/main:index.html 2>/dev/null | grep -nE '<script|cloud-auth|portal-cloud|file|master'\nprintf '\\n=== ANDROID WEBVIEW FILE PICKER IMPLEMENTATION ===\\n'\nfind \"$HOME/renovation-apk-build-20261205\" -type f -name 'MainActivity.java' -print -exec sh -c 'nl -ba \"$1\" | sed -n \"1,260p\"' _ {} \\;\n"
+  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== REMOTE HEAD / LOCAL HEAD ===\\n'\ngit rev-parse HEAD; git rev-parse origin/main; git status --short --branch\nprintf '\\n=== CLOUD AUTH UI CURRENT MAIN ===\\n'\ngit show origin/main:cloud-auth-ui.js 2>/dev/null | nl -ba | sed -n '1,150p'\nprintf '\\n=== PORTAL CLOUD REPORT / AUTH METHODS CURRENT MAIN ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '1,285p'\nprintf '\\n=== ENTRY HTML SCRIPT ORDER ===\\n'\ngit show origin/main:index.html 2>/dev/null | grep -nE '<script|cloud-auth|portal-cloud|file|master'\nprintf '\\n=== ANDROID WEBVIEW FILE PICKER IMPLEMENTATION ===\\n'\nfind \"$HOME/renovation-apk-build-20261205\" -type f -name 'MainActivity.java' -print -exec sh -c 'nl -ba \"$1\" | sed -n \"1,260p\"' _ {} \\;\n",
+  "completed_at": "2026-12-06T00:40:20.377816+00:00"
 }
