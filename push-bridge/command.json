@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-inspect-section-replacement-953",
-  "sequence": 953,
-  "status": "acknowledged",
+  "id": "20261206-inspect-section-replacement-954",
+  "sequence": 954,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\na=s.index('<section class=\\\\\"panel\\\\\" style=\\\\\"padding:18px;margin:16px 0\\\\\"><h2>Расходы</h2>')\nb=s.index(\"+'</section>'+workFinanceHtml\",a)+len(\"+'</section>'+workFinanceHtml\")\nprint('MASTER EXPENSE SECTION REPR:')\nprint(repr(s[a:b]))\nprint('\\nOPEN CUSTOMER EXPENSE REPR:')\nc=s.index(\"'<section class=\\\\\\\"panel\\\\\\\"\",s.index('async function openCustomer')) if \"'<section class=\\\\\\\"panel\\\\\\\"\" in s[s.index('async function openCustomer'):] else s.index('<section class=\\\\\"panel\\\\\"',s.index('async function openCustomer'))\nprint(repr(s[c:c+1200]))\nprint('\\nINDEX NAV:')\nt=Path('index.html').read_text()\nfor line in t.splitlines():\n if 'master-tab' in line: print(line)\nprint('\\nCUSTOMER SCRIPT TAG:')\nfor line in Path('customer.html').read_text().splitlines():\n if 'customer.js' in line: print(line)\nPY\n",
-  "completed_at": "2026-12-06T02:18:46.362935+00:00"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\na=s.index('Расходы</h2>',s.index('async function openMasterProject'))\nprint('MASTER AROUND HEADING:')\nprint(repr(s[a-180:a+1400]))\nprint('\\nMASTER BODY TAIL MARKERS:')\nfor m in [\"+'</section>'+workFinanceHtml\",'workFinanceHtml+purchaseHtml','cloudExpenseForm']:\n print(m, s.find(m,s.index('async function openMasterProject')))\nprint('\\nCUSTOMER JS HEADING SECTION:')\nc=Path('customer.js').read_text()\na=c.index('Дополнительные расходы')\nprint(repr(c[a-250:a+600]))\nprint('\\nINDEX NAV:')\nfor line in Path('index.html').read_text().splitlines():\n if 'master-tab' in line: print(line)\nprint('\\nCUSTOMER SCRIPT TAG:')\nfor line in Path('customer.html').read_text().splitlines():\n if 'customer.js' in line: print(line)\nPY\n"
 }
