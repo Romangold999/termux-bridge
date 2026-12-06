@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-review-work-expense-diff-963",
-  "sequence": 963,
-  "status": "acknowledged",
+  "id": "20261206-commit-work-expense-ui-964",
+  "sequence": 964,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\ngit diff -- cloud-auth-ui.js customer.js index.html app.js customer.html sw.js tests/smoke.js\necho '=== SOURCE ASSERTIONS ==='\ngrep -n 'cloudWorkExpenseForm\\|Расходы за работу\\|Дополнительные расходы\\|data-master-tab=\"finance\"' cloud-auth-ui.js customer.js index.html || true\nnode --check cloud-auth-ui.js && node --check customer.js && node tests/smoke.js",
-  "completed_at": "2026-12-06T02:31:17.231925+00:00"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nnode --check cloud-auth-ui.js\nnode --check customer.js\nnode tests/smoke.js\ngit diff --check\n# Confirm the old panel is hidden and the new work form is wired.\ngrep -q 'style=\"display:none\"><h2>Расходы</h2>' cloud-auth-ui.js\ngrep -q \"body.querySelector('#cloudWorkExpenseForm').onsubmit\" cloud-auth-ui.js\n! grep -q 'Дополнительные расходы' customer.js\n! grep -q 'data-master-tab=\"finance\"' index.html\ngit add app.js cloud-auth-ui.js customer.html customer.js index.html sw.js tests/smoke.js\ngit commit -m \"Move work expenses into work balance\"\ngit push origin main\necho '=== COMMIT ==='\ngit log -1 --oneline\necho '=== STATUS ==='\ngit status --short --branch"
 }
