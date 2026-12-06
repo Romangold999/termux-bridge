@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-inspect-section-replacement-954",
-  "sequence": 954,
-  "status": "completed",
-  "started_at": "2026-12-06T02:19:24.430675+00:00",
-  "finished_at": "2026-12-06T02:19:24.565170+00:00",
-  "exit_code": 0,
-  "stdout": "MASTER AROUND HEADING:\n'ion value=\"completed\">Завершено</option></select></label><button type=\"submit\">Добавить этап</button></form></section><section class=\"panel\" style=\"padding:18px;margin:16px 0\"><h2>Расходы</h2>\\'+(expenses.length?expenses.map(x=>\\'<p>\\'+esc(x.title)+\\' · \\'+Number(x.amount).toLocaleString(\\'ru-RU\\')+\\' ₽</p>\\').join(\\'\\'):\\'<p>Расходов пока нет.</p>\\')+\\'<form id=\"cloudExpenseForm\" class=\"master-form\"><label>Наименование<input name=\"title\" required></label><label>Сумма, ₽<input name=\"amount\" type=\"number\" min=\"0\" step=\"0.01\" required></label><label>Категория<select name=\"category\"><option value=\"materials\">Материалы</option><option value=\"work\">Работа</option><option value=\"services\">Услуги</option></select></label><label>Комментарий<input name=\"note\"></label><button type=\"submit\">Добавить расход</button></form></section>\\'+workFinanceHtml+purchaseHtml+\\'<section class=\"panel\" style=\"padding:18px;margin:16px 0\"><h2>Сметы</h2>\\'+(estimates.length?estimates.map(x=>\\'<p>Версия \\'+x.version+\\' · \\'+esc(x.status)+\\'</p>\\').join(\\'\\'):\\'<p>Смет пока нет.</p>\\')+\\'<form id=\"cloudEstimateForm\" class=\"master-form\"><label>Позиция сметы<input name=\"title\" required></label><label>Количество<input name=\"quantity\" type=\"number\" min=\"0\" step=\"0.01\" value=\"1\"></label><label>Цена за единицу, ₽<input name=\"unit_price\" type=\"number\" min=\"0\" step=\"0.01\" required></label><button type=\"submit\">Создать смету с позицией</button></form></section><section class=\"panel\" style=\"padding:18px;margin:16px 0\"><h2>Фотоотчёты</h2>\\'+(reports.length?reports.map(x=>\\'<p><b>\\'+esc(x.title)+\\'</b> · \\'+esc(x.note)+\\'</p>\\').jo'\n\nMASTER BODY TAIL MARKERS:\n+'</section>'+workFinanceHtml 30882\nworkFinanceHtml+purchaseHtml 19802\ncloudExpenseForm 19334\n\nCUSTOMER JS HEADING SECTION:\n' — \\'+esc(statusName(x.status))+(x.description?\\'<br><span class=\"customer-muted\">\\'+esc(x.description)+\\'</span>\\':\\'\\')+\\'</p>\\').join(\\'\\'):\\'<p class=\"customer-muted\">Мастер пока не добавил этапы.</p>\\')+\\'</section>\\'+\\n  \\'<section class=\"customer-section\"><h2>Дополнительные расходы</h2>\\'+(expenses.filter(x=>x.category!==\\'work\\').length?expenses.filter(x=>x.category!==\\'work\\').map(x=>\\'<p>\\'+esc(x.title)+\\' — <b>\\'+money(x.amount)+\\'</b></p>\\').join(\\'\\'):\\'<p class=\"customer-muted\">Дополнительных расходов пока нет.</p>\\')+\\'</section>\\'+\\n  \\'<section class=\"customer-section\"><h2>Покупки и чеки</h2><div class=\"customer-material-total\">\\'+money(materialSpend)+\\' потрачено на материалы</div>\\'+purchaseHtml+\\'</section>\\'+\\n  \\'<section class=\"customer-section\"><h2>Сметы</h2>\\'+estimateHtml+\\'</section>\\'+\\n  \\'<section class=\"customer-section\"><h2>Фотоотчёты</h2>\\'+reportHtml+\\'<'\n\nINDEX NAV:\n  <nav class=\"master-tabs\"><button class=\"master-tab active\" data-master-tab=\"overview\">Обзор</button><button class=\"master-tab\" data-master-tab=\"customers\">Проекты</button><button class=\"master-tab\" data-master-tab=\"stages\">Этапы работ</button><button class=\"master-tab\" data-master-tab=\"finance\">Расходы</button><button class=\"master-tab\" data-master-tab=\"reports\">Фотоотчёты</button><button class=\"master-tab\" data-master-tab=\"estimate\">Смета</button></nav>\n\nCUSTOMER SCRIPT TAG:\n<script defer src=\"customer.js?v=20261206-5\"></script></body></html>\n",
-  "stderr": "",
+  "id": "20261206-move-work-expenses-into-work-balance-955",
+  "sequence": 955,
+  "status": "failed",
+  "started_at": "2026-12-06T02:21:09.465759+00:00",
+  "finished_at": "2026-12-06T02:21:09.932003+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 27, in <module>\nAssertionError: old expense submit handler missing\n",
   "error": null
 }
