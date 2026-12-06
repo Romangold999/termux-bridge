@@ -2,11 +2,10 @@
   "version": 1,
   "id": "20261206-money-engine-sma-realdata-981",
   "sequence": 981,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\ncd \"$HOME/money-engine\"\necho '=== SMA BACKTEST INTERFACE ==='\npython backtest.py --help 2>&1 || true\necho '=== SMA SOURCE ==='\nsed -n '1,240p' backtest.py\necho '=== MEAN-REVERSION PARAMETER SENSITIVITY ON REAL SBER DATA ==='\npython - <<'PY'\nimport csv\nfrom mean_reversion import backtest\nrows=[]\nwith open('data/SBER_1y.csv',newline='') as f:\n for r in csv.DictReader(f): rows.append((r['date'],float(r['close'])))\nfor window,entry,exitz in [(10,1.0,0.2),(10,1.5,0.2),(20,1.0,0.2),(20,1.5,0.2),(20,2.0,0.2),(30,1.5,0.2),(30,2.0,0.2)]:\n r=backtest(rows,1000,window,entry,exitz,0.15,0.10,0.08,10,1)\n print({'window':window,'entry_z':entry,'end':r['ending_equity_rub'],'return_pct':r['return_pct'],'max_dd_pct':r['max_drawdown_pct'],'trades':r['completed_trades'],'win_pct':r['win_rate_pct'],'buy_hold_end':r['buy_hold_equity_rub']})\nPY\n",
-  "branch": "push-bridge",
+  "command": "",
   "completed_at": "2026-12-06T15:10:28.027187+00:00"
 }
