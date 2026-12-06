@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-dolthub-lqd-direct-quotes-1141",
   "sequence": 1141,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request, urllib.parse, json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries={\n 'recent_rows':\"SELECT date, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE act_symbol='LQD' AND date >= '2026-11-01' ORDER BY date DESC LIMIT 100\",\n 'single_day':\"SELECT date, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE act_symbol='LQD' AND date = '2026-12-04' ORDER BY expiration, strike, call_put LIMIT 100\"\n}\nfor name,sql in queries.items():\n try:\n  url=API+'?'+urllib.parse.urlencode({'q':sql})\n  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=100) as resp: raw=resp.read().decode('utf-8','replace')\n  data=json.loads(raw)\n  print('###',name,'status=',data.get('query_execution_status'),'message=',data.get('query_execution_message'))\n  print('schema=',data.get('schema')); print('rows=',json.dumps(data.get('rows'),ensure_ascii=False)[:24000])\n except Exception as e: print('###',name,'ERROR',repr(e))\nPY"
+  "command": "python - <<'PY'\nimport urllib.request, urllib.parse, json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries={\n 'recent_rows':\"SELECT date, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE act_symbol='LQD' AND date >= '2026-11-01' ORDER BY date DESC LIMIT 100\",\n 'single_day':\"SELECT date, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE act_symbol='LQD' AND date = '2026-12-04' ORDER BY expiration, strike, call_put LIMIT 100\"\n}\nfor name,sql in queries.items():\n try:\n  url=API+'?'+urllib.parse.urlencode({'q':sql})\n  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=100) as resp: raw=resp.read().decode('utf-8','replace')\n  data=json.loads(raw)\n  print('###',name,'status=',data.get('query_execution_status'),'message=',data.get('query_execution_message'))\n  print('schema=',data.get('schema')); print('rows=',json.dumps(data.get('rows'),ensure_ascii=False)[:24000])\n except Exception as e: print('###',name,'ERROR',repr(e))\nPY",
+  "completed_at": "2026-12-06T22:51:49.416592+00:00"
 }
