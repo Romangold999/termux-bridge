@@ -34,11 +34,22 @@ def token_from_old():
  return found[0]
 def api(method,path,data=None):
  raw=None if data is None else json.dumps(data,separators=(",",":"),ensure_ascii=False).encode()
- req=urllib.request.Request("https://api.github.com"+path,data=raw,method=method,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Termux-Push-Bridge"})
- try:
-  with urllib.request.urlopen(req,timeout=25) as r:
-   b=r.read();return json.loads(b.decode()) if b else {}
- except urllib.error.HTTPError as e:raise RuntimeError("GitHub API HTTP "+str(e.code)+": "+e.read(1000).decode("utf-8","replace"))
+ headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Termux-Push-Bridge"}
+ for attempt in range(4):
+  req=urllib.request.Request("https://api.github.com"+path,data=raw,method=method,headers=headers)
+  try:
+   with urllib.request.urlopen(req,timeout=25) as r:
+    b=r.read();return json.loads(b.decode()) if b else {}
+  except urllib.error.HTTPError as e:
+   detail=e.read(1000).decode("utf-8","replace")
+   if e.code not in (408,429,500,502,503,504) or attempt==3:
+    raise RuntimeError("GitHub API HTTP "+str(e.code)+": "+detail)
+   log("GitHub API transient HTTP "+str(e.code)+"; retry "+str(attempt+1)+"/3")
+  except (urllib.error.URLError,TimeoutError,ConnectionError,OSError) as e:
+   if attempt==3:raise RuntimeError("GitHub API connection failed after 4 attempts: "+type(e).__name__+": "+str(e)[:500])
+   log("GitHub API connection retry "+str(attempt+1)+"/3: "+type(e).__name__+": "+str(e)[:250])
+  time.sleep((1,2,4)[attempt])
+ raise RuntimeError("GitHub API retry loop exhausted")
 def getfile(path,ref):
  q=urllib.parse.urlencode({"ref":ref});o=api("GET",f"/repos/{REPO}/contents/{path}?{q}")
  return base64.b64decode(o["content"]).decode(),o["sha"]
