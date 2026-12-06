@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-inspect-android-restarts-and-logcat-929",
-  "sequence": 929,
+  "id": "20261206-confirm-installed-master-apk-version-930",
+  "sequence": 930,
   "status": "completed",
-  "started_at": "2026-12-06T01:12:01.162578+00:00",
-  "finished_at": "2026-12-06T01:12:01.453075+00:00",
+  "started_at": "2026-12-06T01:13:38.498370+00:00",
+  "finished_at": "2026-12-06T01:13:38.778861+00:00",
   "exit_code": 0,
-  "stdout": "=== INSTALLED APP ===\npackage:/data/app/~~mVXJfE5_RuxBMoss_RXShQ==/ru.romgold.renovationmaster-MR8fOfL4ZsFjI1FEqw6obQ==/base.apk\n\n=== ACTIVITY STATE ===\n\n=== RECENT WEBVIEW / APP ERRORS ===\n\n=== ANDROID MANIFEST / CONFIG ===\n4:    <uses-sdk android:minSdkVersion=\"23\" android:targetSdkVersion=\"34\" />\n15:            android:configChanges=\"orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode\"\n17:            android:screenOrientation=\"portrait\">\n\n=== LOCAL APP ENTRY / LOAD URL ===\n37:    protected void onCreate(Bundle savedInstanceState) {\n38:        super.onCreate(savedInstanceState);\n71:            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,\n132:            webView.loadUrl(\"https://\" + PORTAL_HOST + PORTAL_PATH + \"?mode=master&build=0.2.9\");\n137:    protected void onActivityResult(int requestCode, int resultCode, Intent data) {\n138:        super.onActivityResult(requestCode, resultCode, data);\n274:    protected void onSaveInstanceState(Bundle outState) {\n275:        super.onSaveInstanceState(outState);\n288:    protected void onDestroy() {\n291:        super.onDestroy();\n",
+  "stdout": "=== PACKAGE MANAGER DETAILS ===\nDUMP OF SERVICE package:\nPermission Denial: can't dump PackageManager from from pid=2412, uid=10564 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE activity:\nPermission Denial: can't dump ActivityManager from from pid=2412, uid=10564 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE meminfo:\nPermission Denial: can't dump meminfo from from pid=2412, uid=10564 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE procstats:\nPermission Denial: can't dump ProcessStatsService from from pid=2412, uid=10564 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE usagestats:\nPermission Denial: can't dump UsageStatsService from from pid=2412, uid=10564 due to missing android.permission.DUMP permission\n\nDUMP OF SERVICE batterystats:\nPermission Denial: can't dump BatteryStatsService from from pid=2412, uid=10564 due to missing android.permission.DUMP permission\n\n=== INSTALLED APK PATH AND FILE DETAILS ===\npackage:/data/app/~~mVXJfE5_RuxBMoss_RXShQ==/ru.romgold.renovationmaster-MR8fOfL4ZsFjI1FEqw6obQ==/base.apk\n-rw-r--r--. 1 system system 128029 Dec  6 04:06 /data/app/~~mVXJfE5_RuxBMoss_RXShQ==/ru.romgold.renovationmaster-MR8fOfL4ZsFjI1FEqw6obQ==/base.apk\n\n=== PACKAGE VERSION FILTER ===\n",
   "stderr": "",
   "error": null
 }
