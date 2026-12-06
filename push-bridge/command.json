@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-ordinal-controls-1075",
   "sequence": 1075,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
