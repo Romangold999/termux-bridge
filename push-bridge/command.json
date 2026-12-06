@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-policy-params-inspect-1138",
   "sequence": 1138,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
