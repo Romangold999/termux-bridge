@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-ewj-bil-strict-online-1115",
   "sequence": 1115,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
