@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-verify-live-pages-asset-and-baseline-943",
   "sequence": 943,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
