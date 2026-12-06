@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-fix-pid-newline-1105",
-  "sequence": 1105,
+  "id": "20261207-market-transfer-range-midpoint-1m-1106",
+  "sequence": 1106,
   "status": "completed",
-  "started_at": "2026-12-06T21:00:08.370299+00:00",
-  "finished_at": "2026-12-06T21:00:08.670795+00:00",
+  "started_at": "2026-12-06T21:07:10.875349+00:00",
+  "finished_at": "2026-12-06T21:07:15.393671+00:00",
   "exit_code": 0,
-  "stdout": "PID file rewritten with a real newline:\n22158$\nPush bridge: RUNNING (PID 22158)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
-  "stderr": "bash: line 1: warning: command substitution: ignored null byte in input\n",
+  "stdout": "RULE: center=(max-min)/2 of preceding 100 CLOSED 1m closes; if current close<center predict next close higher; if current>center predict next close lower; equality no signal. Every eligible candle counted. No lookahead.\nFetched 1000 recent 1m candles per symbol from Binance public klines.\n{\"symbol\":\"BTCUSDT\",\"candles\":999,\"window\":100,\"signals\":898,\"hits\":444,\"accuracy_pct\":49.44,\"below_center\":{\"signals\":338,\"hits\":170,\"accuracy_pct\":50.3},\"above_center\":{\"signals\":560,\"hits\":274,\"accuracy_pct\":48.93},\"from\":\"2026-12-06T04:28:00.000Z\",\"to\":\"2026-12-06T21:06:00.000Z\"}\n{\"symbol\":\"ETHUSDT\",\"candles\":999,\"window\":100,\"signals\":897,\"hits\":456,\"accuracy_pct\":50.84,\"below_center\":{\"signals\":333,\"hits\":164,\"accuracy_pct\":49.25},\"above_center\":{\"signals\":564,\"hits\":292,\"accuracy_pct\":51.77},\"from\":\"2026-12-06T04:28:00.000Z\",\"to\":\"2026-12-06T21:06:00.000Z\"}\n{\"symbol\":\"SOLUSDT\",\"candles\":999,\"window\":100,\"signals\":895,\"hits\":424,\"accuracy_pct\":47.37,\"below_center\":{\"signals\":326,\"hits\":152,\"accuracy_pct\":46.63},\"above_center\":{\"signals\":569,\"hits\":272,\"accuracy_pct\":47.8},\"from\":\"2026-12-06T04:28:00.000Z\",\"to\":\"2026-12-06T21:06:00.000Z\"}\n{\"symbol\":\"XRPUSDT\",\"candles\":999,\"window\":100,\"signals\":896,\"hits\":434,\"accuracy_pct\":48.44,\"below_center\":{\"signals\":373,\"hits\":191,\"accuracy_pct\":51.21},\"above_center\":{\"signals\":523,\"hits\":243,\"accuracy_pct\":46.46},\"from\":\"2026-12-06T04:28:00.000Z\",\"to\":\"2026-12-06T21:06:00.000Z\"}\nAGGREGATE {\"symbols\":4,\"signals\":3586,\"hits\":1758,\"accuracy_pct\":49.02}\n",
+  "stderr": "",
   "error": null
 }
