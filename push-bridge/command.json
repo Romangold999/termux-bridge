@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-check-project-repos-and-build-sources-915",
   "sequence": 915,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '\\n=== APK BUILD WORKSPACE GIT ===\\n'\ncd \"$HOME/renovation-apk-build-20261205\" && git remote -v && git log -1 --oneline && git status --short --branch\nprintf '\\n=== FRONTEND WORKSPACE GIT ===\\n'\ncd \"$HOME/customer-renovation-portal\" && git remote -v && git log -1 --oneline && git status --short --branch\nprintf '\\n=== FRONTEND REMOTE MAIN TRACKED FILES ===\\n'\ngit ls-tree --name-only origin/main | head -100\nprintf '\\n=== RESTORE CODE IN DEPLOYED FILE: SCRIPT REVISION ===\\n'\ncurl -Ls --max-time 15 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?inspect=915' | sed -n '135,165p'\nprintf '\\n=== SUPABASE REPORT UPLOAD CODE ===\\n'\ncd \"$HOME/customer-renovation-portal\" && git show origin/main:portal-cloud.js | sed -n '252,300p'\n"
+  "command": "set +e\nprintf '\\n=== APK BUILD WORKSPACE GIT ===\\n'\ncd \"$HOME/renovation-apk-build-20261205\" && git remote -v && git log -1 --oneline && git status --short --branch\nprintf '\\n=== FRONTEND WORKSPACE GIT ===\\n'\ncd \"$HOME/customer-renovation-portal\" && git remote -v && git log -1 --oneline && git status --short --branch\nprintf '\\n=== FRONTEND REMOTE MAIN TRACKED FILES ===\\n'\ngit ls-tree --name-only origin/main | head -100\nprintf '\\n=== RESTORE CODE IN DEPLOYED FILE: SCRIPT REVISION ===\\n'\ncurl -Ls --max-time 15 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?inspect=915' | sed -n '135,165p'\nprintf '\\n=== SUPABASE REPORT UPLOAD CODE ===\\n'\ncd \"$HOME/customer-renovation-portal\" && git show origin/main:portal-cloud.js | sed -n '252,300p'\n",
+  "completed_at": "2026-12-06T00:43:14.646120+00:00"
 }
