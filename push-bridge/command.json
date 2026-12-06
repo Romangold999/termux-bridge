@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-chain-cache-audit-1133",
   "sequence": 1133,
-  "status": "timeout",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
