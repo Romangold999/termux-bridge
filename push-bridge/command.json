@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-tick-exact-ties-1081",
   "sequence": 1081,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
