@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-prepare-clean-phone-fix-worktree-916",
   "sequence": 916,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
