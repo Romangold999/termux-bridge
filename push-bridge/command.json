@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-sma10-options-pilot-1131",
   "sequence": 1131,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
