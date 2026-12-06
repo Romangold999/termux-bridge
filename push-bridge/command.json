@@ -2,10 +2,10 @@
   "version": 1,
   "id": "20261207-lqd-public-interface-inspect-1135",
   "sequence": 1135,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "python - <<'PY'\nimport urllib.request,re,json\nurls=['https://www.onclickmedia.com/options-chain/?ticker=LQD','https://www.onclickmedia.com/']\nfor u in urls:\n print('\\\\nPAGE',u)\n try:\n  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36','Accept':'text/html,application/xhtml+xml'})\n  x=urllib.request.urlopen(req,timeout=25); b=x.read().decode('utf-8','replace')\n  print('STATUS',x.status,'LEN',len(b),'FINAL',x.geturl())\n  for label,pat in [('iframes',r'<iframe[^>]+>'),('scripts',r'<script[^>]+src=[^>]+>'),('api strings',r'[^\"\\\\']{0,100}(?:web2\\\\.onclickmedia|/chart/|/options-chain/|/quote/)[^\"\\\\']{0,180}')]:\n   hits=re.findall(pat,b,re.I)\n   print(label, '\\\\n'.join(hits[:25])[:10000])\n except Exception as e: print('ERROR',repr(e))\nPY",
-  "completed_at": "2026-12-06T22:35:33.176474+00:00"
+  "completed_at": "2026-12-06T22:39:30.745727+00:00"
 }
