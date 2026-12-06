@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-apply-file-picker-fix-on-phone-918",
-  "sequence": 918,
-  "status": "acknowledged",
+  "id": "20261206-build-renovationmaster-029-in-termux-919",
+  "sequence": 919,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\nmkdir -p \"$HOME/tmp\"\ncd \"$HOME/renovation-master-fix-0.2.9\"\ngh api -H 'Accept: application/vnd.github.raw' 'repos/Romangold999/termux-bridge/contents/push-bridge/fix-frontend-0.2.9.py?ref=push-bridge' > \"$HOME/tmp/fix-frontend-0.2.9.py\"\ngh api -H 'Accept: application/vnd.github.raw' 'repos/Romangold999/termux-bridge/contents/push-bridge/fix-native-0.2.9.py?ref=push-bridge' > \"$HOME/tmp/fix-native-0.2.9.py\"\nhead -1 \"$HOME/tmp/fix-frontend-0.2.9.py\"\npython \"$HOME/tmp/fix-frontend-0.2.9.py\"\npython \"$HOME/tmp/fix-native-0.2.9.py\"\nnode --check cloud-auth-ui.js\nnode --check tests/smoke.js\nnode tests/smoke.js\necho '=== PATCH DIFF ==='\ngit status --short\ngit diff --stat\necho '=== ANDROID VERSION ==='\ngrep -n 'versionCode\\|configChanges' android/AndroidManifest.xml\n",
-  "completed_at": "2026-12-06T00:52:21.998309+00:00"
+  "timeout_seconds": 900,
+  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\ncd \"$ROOT\"\necho '=== DIFF CHECK ==='\ngit diff --check\nnode --check cloud-auth-ui.js\nnode tests/smoke.js\necho '=== BUILD APK LOCALLY IN TERMUX ==='\ncd \"$ROOT/android\"\ngradle -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\" assembleDebug --no-daemon\nAPK=\"$ROOT/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== APK METADATA ==='\n\"$PREFIX/bin/aapt\" dump badging \"$APK\" | head -8\nls -lh \"$APK\"\nsha256sum \"$APK\"\necho '=== BUILD FINISHED ON PHONE ==='\n"
 }
