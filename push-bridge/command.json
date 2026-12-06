@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-dolthub-lqd-date-probe-1142",
-  "sequence": 1142,
-  "status": "acknowledged",
+  "id": "20261207-pushbridge-doc-preflight-1143",
+  "sequence": 1143,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,urllib.parse,json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nfor day in ['2026-03-05','2025-12-04','2024-12-04']:\n sql=f\"SELECT date, act_symbol, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE date='{day}' AND act_symbol='LQD' LIMIT 20\"\n try:\n  u=API+'?'+urllib.parse.urlencode({'q':sql}); req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=100) as x: d=json.loads(x.read().decode())\n  print('###',day,d.get('query_execution_status'),d.get('query_execution_message')); print(json.dumps(d.get('rows'),ensure_ascii=False))\n except Exception as e: print('###',day,'ERROR',repr(e))\nPY",
-  "completed_at": "2026-12-06T22:55:43.761522+00:00"
+  "command": "printf '%s\\n' '=== PUSHBRIDGE STATUS ==='; pushbridge status; printf '%s\\n' '=== INSTALLED DAEMON ==='; python - <<'PY'\nimport os,hashlib,py_compile,json\np=os.path.expanduser('~/.local/share/termux-push-bridge/bridge.py')\nprint('exists:',os.path.isfile(p))\nif os.path.isfile(p):\n b=open(p,'rb').read();print('bytes:',len(b));print('sha256:',hashlib.sha256(b).hexdigest());py_compile.compile(p,doraise=True);print('syntax: OK')\nc=os.path.expanduser('~/.config/termux-push-bridge/config.json')\nif os.path.isfile(c):\n d=json.load(open(c));print('config_present: yes');print('tunnel_url_present:',bool(d.get('tunnel_url')));print('ssh_key_present:',bool(d.get('ssh_key')));print('known_hosts_present:',bool(d.get('known_hosts')))\nelse: print('config_present: no')\nPY"
 }
