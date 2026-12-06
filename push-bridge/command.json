@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-tick-trades-probe-1080",
   "sequence": 1080,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
