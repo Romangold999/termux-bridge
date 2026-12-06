@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-raw-tick-sequence-no-filters-1091",
   "sequence": 1091,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
