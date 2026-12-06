@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-expanded-data-inspect-990",
-  "sequence": 990,
+  "id": "20261206-moex-universe-download-991",
+  "sequence": 991,
   "status": "completed",
-  "started_at": "2026-12-06T15:29:38.312449+00:00",
-  "finished_at": "2026-12-06T15:29:39.318762+00:00",
+  "started_at": "2026-12-06T15:30:20.962748+00:00",
+  "finished_at": "2026-12-06T15:31:32.204971+00:00",
   "exit_code": 0,
-  "stdout": "--- files ---\n./README.md 651 bytes\n./__pycache__/backtest.cpython-314.pyc 9177 bytes\n./__pycache__/mean_reversion.cpython-314.pyc 8658 bytes\n./__pycache__/test_backtest.cpython-314.pyc 2045 bytes\n./__pycache__/test_mean_reversion.cpython-314.pyc 2922 bytes\n./backtest.py 3946 bytes\n./center_rule_test.py 3820 bytes\n./certs/combined-ca.pem 204823 bytes\n./certs/russian_trusted_root_ca.crt 2088 bytes\n./certs/russian_trusted_sub_ca.crt 2616 bytes\n./data/SBER_1y.csv 4832 bytes\n./data/center_rule_sber.json 33791 bytes\n./data/sber_sma_10_30.json 18841 bytes\n./data/sber_sma_20_60.json 17428 bytes\n./mean_reversion.py 4897 bytes\n./test_backtest.py 627 bytes\n./test_mean_reversion.py 938 bytes\n--- python/network/certs ---\n3.14.10 (main, Nov 29 2026, 15:10:59) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d\ncombined cert True\ncert size 204823\nMOEX TLS OK b'{\\n\"securities\": {\\n\\t\"columns\": [\"SECID\", \"SHORTNAME\"], \\n\\t\"data\": [\\n\\t\\t[\"ABRD\", \"\\xd0\\x90\\xd0\\xb1\\xd1\\x80\\xd0\\xb0\\xd1\\x83\\xd0\\x94\\xd1\\x8e\\xd1\\x80\\xd1\\x81\\xd0\\xbe\"],\\n\\t\\t[\"AFKS\", \"\\xd0\\xa1\\xd0\\xb8\\xd1\\x81\\xd1\\x82\\xd0\\xb5\\xd0\\xbc\\xd0\\xb0 \\xd0\\xb0\\xd0\\xbe\"],\\n\\t\\t[\"AFLT\", \"\\xd0\\x90\\xd1\\x8d\\xd1\\x80\\xd0\\xbe\\xd1\\x84\\xd0\\xbb\\xd0\\xbe\\xd1\\x82\"],\\n\\t\\t[\"ALRS\", \"\\xd0\\x90\\xd0\\x9b\\xd0\\xa0\\xd0\\x9e\\xd0\\xa1\\xd0\\x90 \\xd0\\xb0\\xd0\\xbe\"]'\n",
+  "stdout": "SBER 766 2023-12-01 2026-12-04 \nGAZP 766 2023-12-01 2026-12-04 \nLKOH 766 2023-12-01 2026-12-04 \nROSN 766 2023-12-01 2026-12-04 \nTATN 766 2023-12-01 2026-12-04 \nNVTK 766 2023-12-01 2026-12-04 \nGMKN 762 2023-12-01 2026-12-04 \nMTSS 766 2023-12-01 2026-12-04 \nMOEX 766 2023-12-01 2026-12-04 \nAFLT 766 2023-12-01 2026-12-04 \nALRS 766 2023-12-01 2026-12-04 \nCHMF 766 2023-12-01 2026-12-04 \nNLMK 766 2023-12-01 2026-12-04 \nRUAL 766 2023-12-01 2026-12-04 \nVTBR 762 2023-12-01 2026-12-04 \nSNGS 766 2023-12-01 2026-12-04 \nPHOR 766 2023-12-01 2026-12-04 \nYDEX 604 2024-07-24 2026-12-04 \nTOTAL 13618 TICKERS 18\n",
   "stderr": "",
   "error": null
 }
