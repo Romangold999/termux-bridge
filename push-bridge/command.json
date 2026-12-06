@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-fix-file-restore-and-project-context-917",
   "sequence": 917,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
