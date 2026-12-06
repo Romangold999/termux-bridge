@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-delete-only-release-apk-v028-908",
-  "sequence": 908,
+  "id": "20261206-diagnose-renovationmaster-crash-909",
+  "sequence": 909,
   "status": "completed",
-  "started_at": "2026-12-06T00:33:47.053068+00:00",
-  "finished_at": "2026-12-06T00:33:54.361054+00:00",
+  "started_at": "2026-12-06T00:37:27.335078+00:00",
+  "finished_at": "2026-12-06T00:37:27.867326+00:00",
   "exit_code": 0,
-  "stdout": "=== CHECK GITHUB CLI AUTH ON PHONE ===\n/data/data/com.termux/files/usr/bin/gh\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Token scopes: 'gist', 'read:org', 'repo', 'user', 'workflow'\n=== VERIFY TARGET RELEASE ASSET ===\nRenovationMaster-debug.apk\nRenovationMaster-debug.apk\n=== DELETE ONLY THE APK ASSET ===\n=== VERIFY APK ASSET REMOVED ===\nAPK_ASSET_REMOVED\n=== REMAINING RELEASE ASSETS ===\n",
+  "stdout": "\n=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n\n=== INSTALLED APP VERSION ===\n\n=== RECENT APP CRASH / WEBVIEW LOGS ===\n\n=== LOCAL BUILD WORKSPACE ===\nDIR=/data/data/com.termux/files/home/renovation-apk-build-20261205\ndrwx------. 13 u0_a564 u0_a564 3452 Dec  6 03:23 /data/data/com.termux/files/home/renovation-apk-build-20261205\n## main...origin/main\n?? .backup-20261205-before-link-delete/\n?? android/.gradle/\nDIR=/data/data/com.termux/files/home/customer-renovation-portal\ndrwx------. 9 u0_a564 u0_a564 3452 Dec  5 15:22 /data/data/com.termux/files/home/customer-renovation-portal\n## main...origin/main [behind 11]\n M index.html\n M manifest.webmanifest\n?? index.html.pre-sync-20261205\n\n=== DOWNLOAD APK ===\n-rw-rw----. 1 u0_a208 media_rw 124382 Dec  6 03:31 /data/data/com.termux/files/home/storage/downloads/RenovationMaster-0.2.8.apk\n",
   "stderr": "",
   "error": null
 }
