@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-simple-form-event-scan-936",
-  "sequence": 936,
-  "status": "acknowledged",
+  "id": "20261206-add-safe-cloud-submit-guard-937",
+  "sequence": 937,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd \"$HOME/renovation-master-fix-0.2.9\" || exit 2\nprintf '=== FORM EVENT REFERENCES ===\\n'\ngrep -nE 'onsubmit|addEventListener|beforeunload|location.reload|window.location|history.go|form.submit' app.js cloud-auth-ui.js portal-cloud.js || true\nprintf '\\n=== MASTER RENDER 106-160 ===\\n'\nsed -n '106,160p' cloud-auth-ui.js\nprintf '\\n=== HASHES ===\\n'\nsha256sum cloud-auth-ui.js portal-cloud.js app.js index.html sw.js\n",
-  "completed_at": "2026-12-06T01:24:46.089651+00:00"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\npython - <<'PY'\nfrom pathlib import Path\nimport shutil, time\np=Path('cloud-auth-ui.js')\ns=p.read_text()\nmarker=\"const $=s=>document.querySelector(s);\"\nif marker not in s: raise SystemExit('Expected insertion point not found; no changes made')\nif 'cloudSubmitGuardV1' in s: raise SystemExit('Guard already exists; no changes made')\nbackup=Path.home()/('cloud-auth-ui.js.pre-submit-guard.'+str(int(time.time())))\nshutil.copy2(p,backup)\naddition=\"\"\"\nconst cloudSubmitGuardV1 = (() => {\n document.addEventListener('submit', event => {\n  const form=event.target;\n  if(!form || !form.closest || !form.closest('#cloudWorkspace')) return;\n  event.preventDefault();\n  if(typeof form.onsubmit !== 'function') {\n   let notice=document.getElementById('cloudSubmitGuardNotice');\n   if(!notice) {\n    notice=document.createElement('p');\n    notice.id='cloudSubmitGuardNotice';\n    notice.setAttribute('role','alert');\n    notice.style.cssText='position:sticky;top:8px;z-index:9999;padding:12px;background:#fff0d8;color:#7a3d00;border:1px solid #e6a23c;border-radius:10px';\n    const root=document.getElementById('cloudWorkspaceBody')||document.getElementById('cloudWorkspace');\n    if(root) root.prepend(notice);\n   }\n   if(notice) notice.textContent='Ошибка интерфейса: обработчик формы «'+(form.id||'без ID')+'» не был подключён. Страница не будет перезагружена; данные не отправлены.';\n   console.error('[Ремонт рядом] submit handler missing',form.id);\n  }\n }, true);\n window.addEventListener('error', event => {\n  console.error('[Ремонт рядом] uncaught UI error',event.message,event.filename,event.lineno,event.error);\n });\n window.addEventListener('unhandledrejection', event => {\n  console.error('[Ремонт рядом] unhandled promise rejection',event.reason);\n });\n return true;\n})();\n\"\"\"\ns=s.replace(marker,marker+addition,1)\np.write_text(s)\nprint('BACKUP',backup)\nprint('PATCHED',p,'bytes',p.stat().st_size)\nPY\nnode --check cloud-auth-ui.js\nprintf '\\n=== PATCH DIFF ===\\n'\ngit diff -- cloud-auth-ui.js\nprintf '\\n=== STATUS ===\\n'\ngit status --short\n"
 }
