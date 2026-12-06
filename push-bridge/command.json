@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-verify-old-apk-cert-and-aapt2-904",
-  "sequence": 904,
-  "status": "acknowledged",
+  "id": "20261206-build-local-signed-renovation-apk-028-905",
+  "sequence": 905,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\nOLD=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\necho '=== OLD LOCAL APK CERTIFICATE ==='\n\"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$OLD\" 2>&1 | tail -20\necho '=== LOCAL DEBUG KEY FINGERPRINT ==='\nkeytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'SHA1:|SHA256:'\necho '=== TERMUX AAPT2 AVAILABILITY ==='\ncommand -v aapt2 || true\nls -l \"$PREFIX/bin/aapt2\" \"$PREFIX/bin/aapt\" 2>/dev/null || true\npkg search aapt2 2>&1 | head -30\n",
-  "completed_at": "2026-12-06T00:26:02.088520+00:00"
+  "timeout_seconds": 900,
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== TERMUX AAPT2 ==='\n\"$PREFIX/bin/aapt2\" version\necho '=== BUILD WITH NATIVE AAPT2 ==='\ncd android\ngradle -Pandroid.aapt2FromMavenOverride=\"$PREFIX/bin/aapt2\" assembleDebug --no-daemon\nAPK=\"$PWD/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== SIGNED APK CERTIFICATE ==='\n\"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$APK\"\necho '=== LOCAL DEBUG KEY ==='\nkeytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'SHA1:|SHA256:'\necho '=== APK OUTPUT ==='\nls -lh \"$APK\"\nsha256sum \"$APK\"\necho '=== GH CLI ==='\ncommand -v gh || true\nif command -v gh >/dev/null 2>&1; then gh auth status 2>&1 | head -15; fi\n"
 }
