@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-market-data-inventory-1001",
-  "sequence": 1001,
+  "id": "20261206-exchange-data-access-1002",
+  "sequence": 1002,
   "status": "completed",
-  "started_at": "2026-12-06T16:09:43.870907+00:00",
-  "finished_at": "2026-12-06T16:09:43.958787+00:00",
+  "started_at": "2026-12-06T16:10:21.177017+00:00",
+  "finished_at": "2026-12-06T16:10:23.632770+00:00",
   "exit_code": 0,
-  "stdout": "--- ROOT ---\n/data/data/com.termux/files/home/money-engine\ndata/SBER_1y.csv\ndata/center_rule_sber.json\ndata/expanded_test/amplitude_filter_results.json\ndata/expanded_test/amplitude_filter_summary.csv\ndata/expanded_test/confirmation_trend_results.json\ndata/expanded_test/expanded_center_results.json\ndata/expanded_test/original_model_market_results.json\ndata/expanded_test/probability_map_results.json\ndata/expanded_test/profitability_decomposition_results.json\ndata/expanded_test/risk_sizing_results.json\ndata/expanded_test/summary.csv\ndata/moex_universe/AFLT.csv\ndata/moex_universe/ALRS.csv\ndata/moex_universe/CHMF.csv\ndata/moex_universe/GAZP.csv\ndata/moex_universe/GMKN.csv\ndata/moex_universe/LKOH.csv\ndata/moex_universe/MOEX.csv\ndata/moex_universe/MTSS.csv\ndata/moex_universe/NLMK.csv\ndata/moex_universe/NVTK.csv\ndata/moex_universe/PHOR.csv\ndata/moex_universe/ROSN.csv\ndata/moex_universe/RUAL.csv\ndata/moex_universe/SBER.csv\ndata/moex_universe/SNGS.csv\ndata/moex_universe/TATN.csv\ndata/moex_universe/VTBR.csv\ndata/moex_universe/YDEX.csv\ndata/moex_universe_download.json\ndata/sber_sma_10_30.json\ndata/sber_sma_20_60.json\n--- MOEX CSV HEADERS ---\nFILE data/moex_universe/AFLT.csv\ndate,close\n2023-12-01,36.51\n--- SPACE ---\n8.0K\tdata/SBER_1y.csv\n36K\tdata/center_rule_sber.json\n33M\tdata/expanded_test\n288K\tdata/moex_universe\n4.0K\tdata/moex_universe_download.json\n20K\tdata/sber_sma_10_30.json\n20K\tdata/sber_sma_20_60.json\n",
+  "stdout": "\n### moex_futures_current ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### moex_options_current ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### moex_futures_history ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### moex_option_volat ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n\n### spb_futures_archive ERROR URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)'))\n",
   "stderr": "",
   "error": null
 }
