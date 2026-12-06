@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-lqd-sma10-options-backtest-1130",
-  "sequence": 1130,
-  "status": "timeout",
-  "started_at": "2026-12-06T22:19:23.478730+00:00",
-  "finished_at": "2026-12-06T22:21:23.609077+00:00",
-  "exit_code": 124,
+  "id": "20261207-lqd-sma10-options-pilot-1131",
+  "sequence": 1131,
+  "status": "failed",
+  "started_at": "2026-12-06T22:23:02.249923+00:00",
+  "finished_at": "2026-12-06T22:23:11.217817+00:00",
+  "exit_code": 1,
   "stdout": "",
-  "stderr": "",
-  "error": "Timeout after 120 seconds; process group terminated"
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 37, in <module>\n  File \"<stdin>\", line 12, in api\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n",
+  "error": null
 }
