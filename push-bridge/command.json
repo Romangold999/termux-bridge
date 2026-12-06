@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-options-probe-small-1119",
   "sequence": 1119,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 115,
-  "command": "python - <<'PY'\nimport urllib.request, urllib.parse, json, time\nbase='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries=[\n ('schema','SHOW COLUMNS FROM option_chain'),\n ('shv',\"SELECT * FROM option_chain WHERE act_symbol='SHV' ORDER BY date DESC LIMIT 3\"),\n ('tip',\"SELECT * FROM option_chain WHERE act_symbol='TIP' ORDER BY date DESC LIMIT 3\"),\n ('lqd',\"SELECT * FROM option_chain WHERE act_symbol='LQD' ORDER BY date DESC LIMIT 3\")\n]\nfor name,q in queries:\n try:\n  url=base+'?'+urllib.parse.urlencode({'q':q})\n  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=22) as r:\n   raw=r.read(15000).decode('utf-8','replace')\n  print(name.upper(),raw[:12000])\n except Exception as e: print(name.upper(),'ERROR',type(e).__name__,str(e))\nPY"
+  "command": "python - <<'PY'\nimport urllib.request, urllib.parse, json, time\nbase='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nqueries=[\n ('schema','SHOW COLUMNS FROM option_chain'),\n ('shv',\"SELECT * FROM option_chain WHERE act_symbol='SHV' ORDER BY date DESC LIMIT 3\"),\n ('tip',\"SELECT * FROM option_chain WHERE act_symbol='TIP' ORDER BY date DESC LIMIT 3\"),\n ('lqd',\"SELECT * FROM option_chain WHERE act_symbol='LQD' ORDER BY date DESC LIMIT 3\")\n]\nfor name,q in queries:\n try:\n  url=base+'?'+urllib.parse.urlencode({'q':q})\n  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=22) as r:\n   raw=r.read(15000).decode('utf-8','replace')\n  print(name.upper(),raw[:12000])\n except Exception as e: print(name.upper(),'ERROR',type(e).__name__,str(e))\nPY",
+  "completed_at": "2026-12-06T21:58:22.917354+00:00"
 }
