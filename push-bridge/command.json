@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "20261206-original-model-market-diagnostics-997",
-  "sequence": 997,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "cd \"$HOME/money-engine\" && echo '--- ROOT ---' && pwd && echo '--- DATA FILES ---' && find data/moex_universe -maxdepth 1 -type f -name '*.csv' -printf '%f %s bytes\\n' | sort && echo '--- SAMPLE CSV ---' && f=$(find data/moex_universe -maxdepth 1 -type f -name '*.csv' | sort | head -n 1) && echo \"$f\" && head -n 4 \"$f\" && echo '--- PREVIOUS RESULT SUMMARY ---' && python - <<'PY'\nimport json\nfrom pathlib import Path\nfor f in ['data/expanded_test/expanded_center_results.json','data/expanded_test/amplitude_filter_results.json']:\n p=Path(f); print('\\nFILE',f,'exists',p.exists())\n if p.exists():\n  d=json.loads(p.read_text()); print('keys',list(d)[:25])\n  for k,v in d.items():\n   if isinstance(v,list): print(k,'count',len(v),'sample',v[:2])\n   elif isinstance(v,dict): print(k,'keys',list(v)[:20])\nPY",
-  "completed_at": "2026-12-06T15:46:01.968082+00:00"
-}
+{"version":1,"id":"20261206-original-model-market-diagnostics-997","sequence":997,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"cd \"$HOME/money-engine\" && echo '--- ROOT ---' && pwd && echo '--- DATA FILES ---' && find data/moex_universe -maxdepth 1 -type f -name '*.csv' -printf '%f %s bytes\\n' | sort && echo '--- SAMPLE CSV ---' && f=$(find data/moex_universe -maxdepth 1 -type f -name '*.csv' | sort | head -n 1) && echo \"$f\" && head -n 4 \"$f\" && echo '--- PREVIOUS RESULT SUMMARY ---' && python - <<'PY'\nimport json\nfrom pathlib import Path\nfor f in ['data/expanded_test/expanded_center_results.json','data/expanded_test/amplitude_filter_results.json']:\n p=Path(f); print('\\nFILE',f,'exists',p.exists())\n if p.exists():\n  d=json.loads(p.read_text()); print('keys',list(d)[:25])\n  for k,v in d.items():\n   if isinstance(v,list): print(k,'count',len(v),'sample',v[:2])\n   elif isinstance(v,dict): print(k,'keys',list(v)[:20])\nPY","completed_at":"2026-12-06T15:46:01.968082+00:00"}
