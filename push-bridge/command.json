@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-move-work-expenses-962",
   "sequence": 962,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
