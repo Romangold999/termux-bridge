@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-fix-file-restore-and-project-context-917",
-  "sequence": 917,
-  "status": "acknowledged",
+  "id": "20261206-apply-file-picker-fix-on-phone-918",
+  "sequence": 918,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\ngh api -H 'Accept: application/vnd.github.raw' 'repos/Romangold999/termux-bridge/contents/push-bridge/fix-frontend-0.2.9.py?ref=push-bridge' > /tmp/fix-frontend-0.2.9.py\ngh api -H 'Accept: application/vnd.github.raw' 'repos/Romangold999/termux-bridge/contents/push-bridge/fix-native-0.2.9.py?ref=push-bridge' > /tmp/fix-native-0.2.9.py\npython /tmp/fix-frontend-0.2.9.py\npython /tmp/fix-native-0.2.9.py\nnode --check cloud-auth-ui.js\nnode --check tests/smoke.js\nnode tests/smoke.js\necho '=== PATCH DIFF ==='\ngit status --short\ngit diff --stat\necho '=== ANDROID VERSION ==='\ngrep -n 'versionCode\\|configChanges' android/AndroidManifest.xml\n",
-  "completed_at": "2026-12-06T00:51:44.776791+00:00"
+  "command": "set -e\nmkdir -p \"$HOME/tmp\"\ncd \"$HOME/renovation-master-fix-0.2.9\"\ngh api -H 'Accept: application/vnd.github.raw' 'repos/Romangold999/termux-bridge/contents/push-bridge/fix-frontend-0.2.9.py?ref=push-bridge' > \"$HOME/tmp/fix-frontend-0.2.9.py\"\ngh api -H 'Accept: application/vnd.github.raw' 'repos/Romangold999/termux-bridge/contents/push-bridge/fix-native-0.2.9.py?ref=push-bridge' > \"$HOME/tmp/fix-native-0.2.9.py\"\nhead -1 \"$HOME/tmp/fix-frontend-0.2.9.py\"\npython \"$HOME/tmp/fix-frontend-0.2.9.py\"\npython \"$HOME/tmp/fix-native-0.2.9.py\"\nnode --check cloud-auth-ui.js\nnode --check tests/smoke.js\nnode tests/smoke.js\necho '=== PATCH DIFF ==='\ngit status --short\ngit diff --stat\necho '=== ANDROID VERSION ==='\ngrep -n 'versionCode\\|configChanges' android/AndroidManifest.xml\n"
 }
