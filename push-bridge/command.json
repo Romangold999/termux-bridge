@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-onclickmedia-options-chain-route-1126",
   "sequence": 1126,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
