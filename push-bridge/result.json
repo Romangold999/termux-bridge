@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-center-rule-summary-989",
-  "sequence": 989,
+  "id": "20261206-expanded-data-inspect-990",
+  "sequence": 990,
   "status": "completed",
-  "started_at": "2026-12-06T15:25:37.669587+00:00",
-  "finished_at": "2026-12-06T15:25:37.777563+00:00",
+  "started_at": "2026-12-06T15:29:38.312449+00:00",
+  "finished_at": "2026-12-06T15:29:39.318762+00:00",
   "exit_code": 0,
-  "stdout": "SPLIT {'train_end': '2026-07-13', 'oos_start': '2026-07-14', 'oos_end': '2026-12-04'}\nSMA 5 ACC 53.57 TRAIN 48.67 OOS 60.78 ALL_PNL -17.45 ALL_DD 17.48 ALL_BH -7.61 OOS_PNL -9.44 OOS_DD 9.49 OOS_BH -3.81 OOS_TRIPS 15\nSMA 10 ACC 51.63 TRAIN 52.08 OOS 50.98 ALL_PNL -16.76 ALL_DD 19.12 ALL_BH -6.6 OOS_PNL -8.74 OOS_DD 10.29 OOS_BH -3.81 OOS_TRIPS 6\nSMA 20 ACC 54.43 TRAIN 54.81 OOS 53.92 ALL_PNL -0.34 ALL_DD 18.01 ALL_BH -6.2 OOS_PNL 1.76 OOS_DD 10.29 OOS_BH -3.81 OOS_TRIPS 6\nSMA 30 ACC 55.51 TRAIN 55.2 OOS 55.88 ALL_PNL -6.76 ALL_DD 18.53 ALL_BH -5.19 OOS_PNL -1.65 OOS_DD 10.29 OOS_BH -3.81 OOS_TRIPS 7\nSMA 60 ACC 53.81 TRAIN 54.74 OOS 52.94 ALL_PNL -11.39 ALL_DD 17.92 ALL_BH -10.14 OOS_PNL -3.77 OOS_DD 10.29 OOS_BH -3.81 OOS_TRIPS 6\n",
+  "stdout": "--- files ---\n./README.md 651 bytes\n./__pycache__/backtest.cpython-314.pyc 9177 bytes\n./__pycache__/mean_reversion.cpython-314.pyc 8658 bytes\n./__pycache__/test_backtest.cpython-314.pyc 2045 bytes\n./__pycache__/test_mean_reversion.cpython-314.pyc 2922 bytes\n./backtest.py 3946 bytes\n./center_rule_test.py 3820 bytes\n./certs/combined-ca.pem 204823 bytes\n./certs/russian_trusted_root_ca.crt 2088 bytes\n./certs/russian_trusted_sub_ca.crt 2616 bytes\n./data/SBER_1y.csv 4832 bytes\n./data/center_rule_sber.json 33791 bytes\n./data/sber_sma_10_30.json 18841 bytes\n./data/sber_sma_20_60.json 17428 bytes\n./mean_reversion.py 4897 bytes\n./test_backtest.py 627 bytes\n./test_mean_reversion.py 938 bytes\n--- python/network/certs ---\n3.14.10 (main, Nov 29 2026, 15:10:59) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d\ncombined cert True\ncert size 204823\nMOEX TLS OK b'{\\n\"securities\": {\\n\\t\"columns\": [\"SECID\", \"SHORTNAME\"], \\n\\t\"data\": [\\n\\t\\t[\"ABRD\", \"\\xd0\\x90\\xd0\\xb1\\xd1\\x80\\xd0\\xb0\\xd1\\x83\\xd0\\x94\\xd1\\x8e\\xd1\\x80\\xd1\\x81\\xd0\\xbe\"],\\n\\t\\t[\"AFKS\", \"\\xd0\\xa1\\xd0\\xb8\\xd1\\x81\\xd1\\x82\\xd0\\xb5\\xd0\\xbc\\xd0\\xb0 \\xd0\\xb0\\xd0\\xbe\"],\\n\\t\\t[\"AFLT\", \"\\xd0\\x90\\xd1\\x8d\\xd1\\x80\\xd0\\xbe\\xd1\\x84\\xd0\\xbb\\xd0\\xbe\\xd1\\x82\"],\\n\\t\\t[\"ALRS\", \"\\xd0\\x90\\xd0\\x9b\\xd0\\xa0\\xd0\\x9e\\xd0\\xa1\\xd0\\x90 \\xd0\\xb0\\xd0\\xbe\"]'\n",
   "stderr": "",
   "error": null
 }
