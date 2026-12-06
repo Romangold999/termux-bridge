@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-ca-test-976",
-  "sequence": 976,
-  "status": "acknowledged",
+  "id": "20261206-money-engine-ca-test-977",
+  "sequence": 977,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "",
-  "completed_at": "2026-12-06T15:07:47.467307+00:00"
+  "command": "set -eu\nCERTDIR=\"$HOME/money-engine/certs\"\nmkdir -p \"$CERTDIR\"\ncd \"$CERTDIR\"\necho '=== REBUILD CA BUNDLE WITH PEM SEPARATORS ==='\n{ cat \"$PREFIX/etc/tls/cert.pem\"; printf '\\n'; cat russian_trusted_root_ca.crt; printf '\\n'; cat russian_trusted_sub_ca.crt; printf '\\n'; } > combined-ca.pem\nchmod 600 combined-ca.pem\necho '=== PEM BLOCK COUNTS ==='\nprintf 'BEGIN CERTIFICATE blocks: '; grep -c -- '-----BEGIN CERTIFICATE-----' combined-ca.pem\necho '=== VERIFIED MOEX ISS AND HISTORY ==='\npython - <<'PY'\nimport ssl, urllib.request, json, os\nca=os.path.expanduser('~/money-engine/certs/combined-ca.pem')\nctx=ssl.create_default_context(cafile=ca)\nurls=[\n 'https://iss.moex.com/iss/',\n 'https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?from=2026-11-01&till=2026-12-05&iss.meta=off&iss.only=history&history.columns=TRADEDATE,CLOSE,NUMTRADES,VOLUME'\n]\nfor url in urls:\n req=urllib.request.Request(url,headers={'User-Agent':'money-engine-paper-research/0.1'})\n with urllib.request.urlopen(req,context=ctx,timeout=20) as r:\n  raw=r.read(200000)\n  print('HTTP',r.status,'bytes',len(raw),'url',url.split('?')[0])\n  if '/history/' in url:\n   obj=json.loads(raw); block=obj.get('history',{}); print('columns:',block.get('columns')); print('rows:',block.get('data',[])[:5]); print('row_count:',len(block.get('data',[])))\nPY\n",
+  "branch": "push-bridge"
 }
