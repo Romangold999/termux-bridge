@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-trigger-clean-pages-deploy-940",
   "sequence": 940,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
