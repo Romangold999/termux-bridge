@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-commit-work-expense-ui-964",
-  "sequence": 964,
+  "id": "20261206-verify-live-pages-965",
+  "sequence": 965,
   "status": "completed",
-  "started_at": "2026-12-06T02:31:51.847540+00:00",
-  "finished_at": "2026-12-06T02:31:57.671185+00:00",
+  "started_at": "2026-12-06T02:32:33.222446+00:00",
+  "finished_at": "2026-12-06T02:32:37.967294+00:00",
   "exit_code": 0,
-  "stdout": "SMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n[main 11caf09] Move work expenses into work balance\n 7 files changed, 13 insertions(+), 9 deletions(-)\n=== COMMIT ===\n11caf09 Move work expenses into work balance\n=== STATUS ===\n## main...origin/main\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   b8fba21..11caf09  main -> main\n",
+  "stdout": "=== LOCAL COMMIT ===\n11caf09 Move work expenses into work balance\n## main...origin/main\n=== LIVE INDEX ===\ndata-master-tab=\"reports\"\ncloud-auth-ui.js?v=20261206-10\n=== LIVE CUSTOMER SCRIPT VERSION ===\ncustomer.js?v=20261206-6\n=== LIVE WORK FORM ===\n      2 cloudWorkExpenseForm\n      1 Расходы за работу\n=== LIVE CUSTOMER LABELS ===\n      1 Расходы за работу\n=== LIVE SW CACHE ===\nconst CACHE_NAME = \"renovation-portal-static-v14\";\n",
+  "stderr": "",
   "error": null
 }
