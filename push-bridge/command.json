@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-si-tick-pagination-1082",
   "sequence": 1082,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt'))\nbase='https://iss.moex.com/iss/engines/futures/markets/forts/securities/SiZ6/trades.json'\nqueries=[('older_reverse','recno=359029968286&reversed=1&limit=1000&iss.meta=off'),('after_last','recno=359030416808&next_trade=1&limit=1000&iss.meta=off')]\nfor name,q in queries:\n try:\n  req=urllib.request.Request(base+'?'+q,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,context=ctx,timeout=30) as r:d=json.load(r)\n  t=d.get('trades',{}); cols=t.get('columns',[]); rows=t.get('data',[]); ix={x:i for i,x in enumerate(cols)}\n  print('QUERY',name,'ROWS',len(rows),'COLUMNS',cols)\n  if rows:\n   for label,z in [('FIRST',rows[0]),('LAST',rows[-1])]:\n    print(label,'RECNO',z[ix['RECNO']],'TRADENO',z[ix['TRADENO']],'DATE',z[ix['TRADEDATE']],'TIME',z[ix['TRADETIME']],'PRICE',z[ix['PRICE']])\n except Exception as e: print('QUERY',name,'ERROR',type(e).__name__,str(e)[:400])\nPY"
+  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt'))\nbase='https://iss.moex.com/iss/engines/futures/markets/forts/securities/SiZ6/trades.json'\nqueries=[('older_reverse','recno=359029968286&reversed=1&limit=1000&iss.meta=off'),('after_last','recno=359030416808&next_trade=1&limit=1000&iss.meta=off')]\nfor name,q in queries:\n try:\n  req=urllib.request.Request(base+'?'+q,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,context=ctx,timeout=30) as r:d=json.load(r)\n  t=d.get('trades',{}); cols=t.get('columns',[]); rows=t.get('data',[]); ix={x:i for i,x in enumerate(cols)}\n  print('QUERY',name,'ROWS',len(rows),'COLUMNS',cols)\n  if rows:\n   for label,z in [('FIRST',rows[0]),('LAST',rows[-1])]:\n    print(label,'RECNO',z[ix['RECNO']],'TRADENO',z[ix['TRADENO']],'DATE',z[ix['TRADEDATE']],'TIME',z[ix['TRADETIME']],'PRICE',z[ix['PRICE']])\n except Exception as e: print('QUERY',name,'ERROR',type(e).__name__,str(e)[:400])\nPY",
+  "completed_at": "2026-12-06T19:59:21.860726+00:00"
 }
