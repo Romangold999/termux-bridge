@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-install-verified-moex-root-ca-1039",
-  "sequence": 1039,
-  "status": "completed",
+  "id": "20261206-inspect-moex-volat-pagination-and-local-history-1040",
+  "sequence": 1040,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 60,
-  "command": "set -eu\nBASE=\"$HOME/.config/termux-push-bridge\"\nmkdir -p \"$BASE/certs\"\nCERT=\"$BASE/certs/russian_trusted_root_ca_pem.crt\"\nURL=\"https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt\"\necho \"DOWNLOAD_OFFICIAL_GOSUSLUGI_SOURCE\"\ncurl -fL --connect-timeout 10 --max-time 25 \"$URL\" -o \"$CERT\"\necho \"CERTIFICATE_DETAILS\"\nopenssl x509 -in \"$CERT\" -noout -subject -issuer -dates -fingerprint -sha256\nFP=\"$(openssl x509 -in \"$CERT\" -noout -fingerprint -sha256 | tr -d ':' | tr '[:lower:]' '[:upper:]' | sed 's/.*=//')\"\nEXPECTED=\"D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31\"\nif [ \"$FP\" != \"$EXPECTED\" ]; then echo \"FINGERPRINT_MISMATCH expected=$EXPECTED got=$FP\"; exit 21; fi\necho \"FINGERPRINT_VERIFIED\"\necho \"MOEX_CURL_TEST\"\ncurl --cacert \"$CERT\" -fLsS --connect-timeout 10 --max-time 20 \"https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&start=0&iss.meta=off\" -o \"$BASE/certs/moex-smoke.json\"\npython3 - <<'PY'\nimport json, os\np=os.path.expanduser(\"~/.config/termux-push-bridge/certs/moex-smoke.json\")\nd=json.load(open(p))\nprint(\"MOEX_JSON_OK keys=\",list(d)[:8])\nfor k,v in d.items():\n if isinstance(v,dict) and \"data\" in v:\n  print(\"BLOCK\",k,\"rows\",len(v[\"data\"]),\"columns\",len(v.get(\"columns\",[])))\nPY\necho \"ROOT_CERT_PATH=$CERT\"\n",
-  "completed_at": "2026-12-06T18:08:52.153861+00:00"
+  "timeout_seconds": 25,
+  "command": "python3 - <<'PY'\nimport json, os, glob\nbase=os.path.expanduser(\"~/.config/termux-push-bridge/certs\")\nd=json.load(open(base+\"/moex-smoke.json\"))\nfor key in (\"volat.cursor\",\"volat.dates\"):\n b=d.get(key,{})\n print(\"\\n\"+key, \"columns=\",b.get(\"columns\"),\"data=\",b.get(\"data\"))\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nprint(\"\\nOPTIONS_HISTORY_FILES\")\nfor p in sorted(glob.glob(root+\"/*\")):\n print(os.path.basename(p),os.path.getsize(p))\n for line in open(p,encoding=\"utf-8\",errors=\"replace\"):\n  if line.strip():\n   print(\"FIRST_LINE\",line[:500].rstrip()); break\nPY"
 }
