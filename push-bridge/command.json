@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-correct-apk-version-metadata-920",
   "sequence": 920,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
