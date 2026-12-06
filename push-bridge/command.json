@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-options-and-spread-data-probe-1013",
   "sequence": 1013,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
