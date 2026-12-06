@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-moex-universe-download-991",
-  "sequence": 991,
-  "status": "completed",
-  "started_at": "2026-12-06T15:30:20.962748+00:00",
-  "finished_at": "2026-12-06T15:31:32.204971+00:00",
-  "exit_code": 0,
-  "stdout": "SBER 766 2023-12-01 2026-12-04 \nGAZP 766 2023-12-01 2026-12-04 \nLKOH 766 2023-12-01 2026-12-04 \nROSN 766 2023-12-01 2026-12-04 \nTATN 766 2023-12-01 2026-12-04 \nNVTK 766 2023-12-01 2026-12-04 \nGMKN 762 2023-12-01 2026-12-04 \nMTSS 766 2023-12-01 2026-12-04 \nMOEX 766 2023-12-01 2026-12-04 \nAFLT 766 2023-12-01 2026-12-04 \nALRS 766 2023-12-01 2026-12-04 \nCHMF 766 2023-12-01 2026-12-04 \nNLMK 766 2023-12-01 2026-12-04 \nRUAL 766 2023-12-01 2026-12-04 \nVTBR 762 2023-12-01 2026-12-04 \nSNGS 766 2023-12-01 2026-12-04 \nPHOR 766 2023-12-01 2026-12-04 \nYDEX 604 2024-07-24 2026-12-04 \nTOTAL 13618 TICKERS 18\n",
-  "stderr": "",
+  "id": "20261206-expanded-center-test-992",
+  "sequence": 992,
+  "status": "failed",
+  "started_at": "2026-12-06T15:33:29.139308+00:00",
+  "finished_at": "2026-12-06T15:33:36.034675+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/data/data/com.termux/files/home/money-engine/expanded_center_test.py\", line 117, in <module>\n    \"train\":pool(\"train\",\"train\"),\"validation\":pool(\"validation\",\"validation\"),\"oos\":pool(\"oos\",\"oos\"),\n            ~~~~^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/home/money-engine/expanded_center_test.py\", line 99, in pool\n    ns=[x[key][part][\"n\"] for x in selected if x[key][part].get(\"n\",0)]\n                                               ~~~~~~^^^^^^\nKeyError: 'train'\n",
   "error": null
 }
