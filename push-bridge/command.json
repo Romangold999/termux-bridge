@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-dolthub-lqd-availability-1140",
   "sequence": 1140,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
