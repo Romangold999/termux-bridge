@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-trigger-pages-on-source-change-941",
-  "sequence": 941,
-  "status": "acknowledged",
+  "id": "20261206-audit-git-history-finance-regression-942",
+  "sequence": 942,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('cloud-auth-ui.js')\ns=p.read_text()\nmarker='// Production marker: cloud submit guard deployed with cache version 20261206-8.\\n'\nif marker in s: raise SystemExit('Deployment marker already exists')\nanchor='const cloudSubmitGuardV1 = (() => {'\nif anchor not in s: raise SystemExit('Submit guard not found')\np.write_text(s.replace(anchor,marker+anchor,1))\nPY\nnode --check cloud-auth-ui.js\ngit diff --check\ngit add cloud-auth-ui.js\ngit commit -m \"Trigger Pages deployment for cached submit guard\"\ngit push origin main\nprintf '\\n=== CURRENT COMMIT ===\\n'; git log -1 --format='%H%n%s'\nprintf '\\n=== STATUS ===\\n'; git status --short --branch\n",
-  "completed_at": "2026-12-06T01:29:26.846395+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== WORKTREE AND HEAD ===\\n'\ngit status --short --branch\ngit log -1 --format='%H %ad %s' --date=iso\nprintf '\\n=== ALL LOCAL BRANCHES / TAGS ===\\n'\ngit branch -avv\ngit tag --list --sort=-creatordate | head -30\nprintf '\\n=== HISTORY OF MASTER PORTAL FILES ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- cloud-auth-ui.js | head -80\nprintf '\\n=== HISTORY OF CLOUD DATA LAYER ===\\n'\ngit log --all --date=iso --format='%h %ad %s' -- portal-cloud.js | head -80\nprintf '\\n=== RELEVANT FORM HANDLERS AT HEAD ===\\n'\ngrep -nE 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Stage|Report|Estimate)Form|createPurchase|addExpense|createFinanceEntry|restoreSavedMasterSession|openMasterProject|openMaster\\(' cloud-auth-ui.js portal-cloud.js | head -220\n"
 }
