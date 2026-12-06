@@ -1,1 +1,11 @@
-{"version":1,"id":"20261206-mxi-contract-universe-metadata-1066","sequence":1066,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nbase=\"https://iss.moex.com\"\npaths=[\n\"/iss/engines/futures/markets/forts/boards/rfud/securities.json?iss.meta=off&limit=10\",\n\"/iss/engines/futures/markets/forts/boards/rfud/securities/MMZ6.json?iss.meta=off\",\n\"/iss/engines/futures/markets/forts/securities.json?iss.meta=off&limit=10\",\n]\nfor p in paths:\n try:\n  req=urllib.request.Request(base+p,headers={\"User-Agent\":\"Mozilla/5.0\"})\n  with urllib.request.urlopen(req,context=ctx,timeout=30) as x:d=json.load(x)\n  print(\"\\nPATH\",p)\n  for k,v in d.items():\n   if isinstance(v,dict) and \"columns\" in v:\n    print(\"TABLE\",k,\"COLUMNS\",v[\"columns\"][:60],\"ROWS\",v.get(\"data\",[])[:5])\n except Exception as e:print(\"ERROR\",p,type(e).__name__,str(e)[:200])\nPY"}
+{
+  "version": 1,
+  "id": "20261206-mxi-contract-universe-metadata-1066",
+  "sequence": 1066,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nbase=\"https://iss.moex.com\"\npaths=[\n\"/iss/engines/futures/markets/forts/boards/rfud/securities.json?iss.meta=off&limit=10\",\n\"/iss/engines/futures/markets/forts/boards/rfud/securities/MMZ6.json?iss.meta=off\",\n\"/iss/engines/futures/markets/forts/securities.json?iss.meta=off&limit=10\",\n]\nfor p in paths:\n try:\n  req=urllib.request.Request(base+p,headers={\"User-Agent\":\"Mozilla/5.0\"})\n  with urllib.request.urlopen(req,context=ctx,timeout=30) as x:d=json.load(x)\n  print(\"\\nPATH\",p)\n  for k,v in d.items():\n   if isinstance(v,dict) and \"columns\" in v:\n    print(\"TABLE\",k,\"COLUMNS\",v[\"columns\"][:60],\"ROWS\",v.get(\"data\",[])[:5])\n except Exception as e:print(\"ERROR\",p,type(e).__name__,str(e)[:200])\nPY",
+  "completed_at": "2026-12-06T19:13:23.576706+00:00"
+}
