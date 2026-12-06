@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-build-renovationmaster-029-in-termux-919",
   "sequence": 919,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
