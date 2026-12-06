@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-lqd-sma10-options-pilot-1131",
-  "sequence": 1131,
+  "id": "20261207-lqd-chain-cache-audit-1132",
+  "sequence": 1132,
   "status": "failed",
-  "started_at": "2026-12-06T22:23:02.249923+00:00",
-  "finished_at": "2026-12-06T22:23:11.217817+00:00",
-  "exit_code": 1,
+  "started_at": "2026-12-06T22:26:32.515602+00:00",
+  "finished_at": "2026-12-06T22:26:32.536698+00:00",
+  "exit_code": 2,
   "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 37, in <module>\n  File \"<stdin>\", line 12, in api\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n",
+  "stderr": "bash: -c: line 21: unexpected EOF while looking for matching `''\nbash: line 23: warning: here-document at line 23 delimited by end-of-file (wanted `PY\nimport os,glob,time,json\nhome=os.path.expanduser(~)\nroots=[home+/storage/shared/Download,home+/storage/shared/Documents,home+/storage/shared,home]\nseen=set(); hits=[]\npatterns=[*lqd*,*option*,*onclick*,*chain*,*quote*]\nfor root in roots:\n if not os.path.isdir(root): continue\n for pat in patterns:\n  for p in glob.glob(root+/**/+pat,recursive=True):\n   if p in seen or not os.path.isfile(p): continue\n   seen.add(p)\n   try:\n    st=os.stat(p)\n    if st.st_size>0 and st.st_size<50_000_000:\n     hits.append({path:p,bytes:st.st_size,mtime:time.strftime(%Y-%m-%d')\n",
   "error": null
 }
