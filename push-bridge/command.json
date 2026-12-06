@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-check-storage-896",
   "sequence": 896,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\nLOGIN=\"$(gh api user --jq .login)\"\necho \"=== BILLING_USAGE_SUMMARY ===\"\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\" --jq '{usageItems: [.usageItems[]? | select((.product // \"\" | ascii_downcase | contains(\"action\")) or (.sku // \"\" | ascii_downcase | contains(\"storage\"))) | {product,sku,unit,grossQuantity,discountQuantity,netQuantity,grossAmount,discountAmount,netAmount}], total: .total}'\necho \"=== CURRENT_ACTIONS_ARTIFACTS ===\"\nfor r in smeta-pro free-my-tv Air-Mouse-Bluetooth customer-renovation-portal; do\n  gh api \"/repos/$LOGIN/$r/actions/artifacts?per_page=100&page=1\" --jq --arg r \"$r\" '\"\\($r): count=\\(.total_count), bytes=\\([.artifacts[].size_in_bytes]|add // 0), MiB=\\(([.artifacts[].size_in_bytes]|add // 0)/1048576)'\"\ndone\n"
+  "command": "set -euo pipefail\nLOGIN=\"$(gh api user --jq .login)\"\necho \"=== BILLING_USAGE_SUMMARY ===\"\ngh api \"/users/$LOGIN/settings/billing/usage/summary?year=2026&month=12\" --jq '{usageItems: [.usageItems[]? | select((.product // \"\" | ascii_downcase | contains(\"action\")) or (.sku // \"\" | ascii_downcase | contains(\"storage\"))) | {product,sku,unit,grossQuantity,discountQuantity,netQuantity,grossAmount,discountAmount,netAmount}], total: .total}'\necho \"=== CURRENT_ACTIONS_ARTIFACTS ===\"\nfor r in smeta-pro free-my-tv Air-Mouse-Bluetooth customer-renovation-portal; do\n  gh api \"/repos/$LOGIN/$r/actions/artifacts?per_page=100&page=1\" --jq --arg r \"$r\" '\"\\($r): count=\\(.total_count), bytes=\\([.artifacts[].size_in_bytes]|add // 0), MiB=\\(([.artifacts[].size_in_bytes]|add // 0)/1048576)'\"\ndone\n",
+  "completed_at": "2026-12-06T00:04:21.647783+00:00"
 }
