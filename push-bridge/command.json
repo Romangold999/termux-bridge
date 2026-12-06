@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-mean-reversion-979",
-  "sequence": 979,
-  "status": "acknowledged",
+  "id": "20261206-money-engine-sber-history-980",
+  "sequence": 980,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "",
-  "completed_at": "2026-12-06T15:09:26.485790+00:00"
+  "command": "set -eu\ncd \"$HOME/money-engine\"\nmkdir -p data\npython - <<'PY'\nimport ssl, urllib.request, json, os, csv\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/money-engine/certs/combined-ca.pem'))\ndef get(url):\n req=urllib.request.Request(url,headers={'User-Agent':'money-engine-paper-research/0.1'})\n with urllib.request.urlopen(req,context=ctx,timeout=25) as r: return json.loads(r.read(600000))\nprint('=== SBER LOT SIZE METADATA ===')\nmeta=get('https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,LOTSIZE,PREVPRICE')\nb=meta.get('securities',{}); print('columns',b.get('columns')); print('SBER',b.get('data',[])[:2])\nprint('=== FETCH 1 YEAR DAILY HISTORY ===')\nallrows=[]; start=0\nwhile start<1200:\n url=f'https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?from=2025-12-01&till=2026-12-05&start={start}&iss.meta=off&iss.only=history&history.columns=TRADEDATE,CLOSE,NUMTRADES,VOLUME'\n obj=get(url); rows=obj.get('history',{}).get('data',[]); print('page_start',start,'rows',len(rows))\n if not rows: break\n allrows.extend(rows); start+=len(rows)\n if len(rows)<100: break\nallrows=sorted({r[0]:r for r in allrows if len(r)>1 and r[1] is not None}.values(),key=lambda x:x[0])\nwith open('data/SBER_1y.csv','w',newline='',encoding='utf-8') as f:\n w=csv.writer(f); w.writerow(['date','close']); w.writerows((r[0],r[1]) for r in allrows)\nprint('saved_rows',len(allrows),'first',allrows[:2],'last',allrows[-2:])\nPY\npython mean_reversion.py data/SBER_1y.csv --capital 1000 --window 20 --entry-z 1.5 --exit-z 0.2 --fee 0.15 --slippage 0.10 --lot-size 1\n",
+  "branch": "push-bridge"
 }
