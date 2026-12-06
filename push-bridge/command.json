@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-dolthub-lqd-date-probe-1142",
   "sequence": 1142,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,urllib.parse,json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nfor day in ['2026-03-05','2025-12-04','2024-12-04']:\n sql=f\"SELECT date, act_symbol, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE date='{day}' AND act_symbol='LQD' LIMIT 20\"\n try:\n  u=API+'?'+urllib.parse.urlencode({'q':sql}); req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=100) as x: d=json.loads(x.read().decode())\n  print('###',day,d.get('query_execution_status'),d.get('query_execution_message')); print(json.dumps(d.get('rows'),ensure_ascii=False))\n except Exception as e: print('###',day,'ERROR',repr(e))\nPY"
+  "command": "python - <<'PY'\nimport urllib.request,urllib.parse,json\nAPI='https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master'\nfor day in ['2026-03-05','2025-12-04','2024-12-04']:\n sql=f\"SELECT date, act_symbol, expiration, strike, call_put, bid, ask, vol FROM option_chain WHERE date='{day}' AND act_symbol='LQD' LIMIT 20\"\n try:\n  u=API+'?'+urllib.parse.urlencode({'q':sql}); req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(req,timeout=100) as x: d=json.loads(x.read().decode())\n  print('###',day,d.get('query_execution_status'),d.get('query_execution_message')); print(json.dumps(d.get('rows'),ensure_ascii=False))\n except Exception as e: print('###',day,'ERROR',repr(e))\nPY",
+  "completed_at": "2026-12-06T22:55:43.761522+00:00"
 }
