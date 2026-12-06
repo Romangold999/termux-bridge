@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-verify-live-pages-asset-and-baseline-943",
   "sequence": 943,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== LIVE INDEX REFERENCES ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/?check=943' | grep -oE 'cloud-auth-ui.js[^\" ]*|portal-cloud.js[^\" ]*|sw.js[^\" ]*' | head -20\nprintf '\\n=== LIVE SCRIPT MARKERS ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?v=20261206-8' | grep -nE 'Production marker|cloudSubmitGuardV1|document.addEventListener\\(.submit|cloudExpenseForm' | head -20\nprintf '\\n=== OLD STABLE COMMIT AND TAG ===\\n'\ngit show -s --format='%H %ad %s' --date=iso ba6851a\ngit show -s --format='%H %ad %s' --date=iso ae9b14a\ngit show-ref --tags\nprintf '\\n=== DEPENDENCIES FOR DOM TEST ===\\n'\nnode -e \"for (const x of ['jsdom','happy-dom','linkedom','playwright','puppeteer']) { try { console.log(x,require.resolve(x)) } catch (_) {} }\"\n"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== LIVE INDEX REFERENCES ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/?check=943' | grep -oE 'cloud-auth-ui.js[^\" ]*|portal-cloud.js[^\" ]*|sw.js[^\" ]*' | head -20\nprintf '\\n=== LIVE SCRIPT MARKERS ===\\n'\ncurl -fsSL 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?v=20261206-8' | grep -nE 'Production marker|cloudSubmitGuardV1|document.addEventListener\\(.submit|cloudExpenseForm' | head -20\nprintf '\\n=== OLD STABLE COMMIT AND TAG ===\\n'\ngit show -s --format='%H %ad %s' --date=iso ba6851a\ngit show -s --format='%H %ad %s' --date=iso ae9b14a\ngit show-ref --tags\nprintf '\\n=== DEPENDENCIES FOR DOM TEST ===\\n'\nnode -e \"for (const x of ['jsdom','happy-dom','linkedom','playwright','puppeteer']) { try { console.log(x,require.resolve(x)) } catch (_) {} }\"\n",
+  "completed_at": "2026-12-06T01:40:23.358266+00:00"
 }
