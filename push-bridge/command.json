@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-gazp-tick-median-check-1088",
   "sequence": 1088,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
