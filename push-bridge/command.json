@@ -2,10 +2,11 @@
   "version": 1,
   "id": "20261206-pushbridge-post-restart-health-check-1035",
   "sequence": 1035,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 10,
   "command": "echo 'PUSHBRIDGE_RESTART_HEALTH_CHECK_OK'; date -u",
-  "health_check_attempt": 3
+  "health_check_attempt": 3,
+  "completed_at": "2026-12-06T18:00:05.856224+00:00"
 }
