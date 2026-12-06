@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-tls-diagnostics-975",
-  "sequence": 975,
-  "status": "completed",
-  "started_at": "2026-12-06T15:04:12.277898+00:00",
-  "finished_at": "2026-12-06T15:04:13.446266+00:00",
-  "exit_code": 0,
-  "stdout": "=== SSL DEFAULT PATHS ===\nDefaultVerifyPaths(cafile='/data/data/com.termux/files/usr/etc/tls/cert.pem', capath='/data/data/com.termux/files/usr/etc/tls/certs', openssl_cafile_env='SSL_CERT_FILE', openssl_cafile='/data/data/com.termux/files/usr/etc/tls/cert.pem', openssl_capath_env='SSL_CERT_DIR', openssl_capath='/data/data/com.termux/files/usr/etc/tls/certs')\nverify mode: 2\n=== TERMUX CERT FILES ===\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n=== PROXY/SSL VARIABLE NAMES ONLY ===\n=== ISS TLS CERTIFICATE SUBJECT/ISSUER ===\nsubject=CN=*.moex.com, O=MOSCOW EXCHANGE, C=RU, ST=77 Moscow, L=Moscow, street=13 Bolshoy Kislovsky pereulok, 1.2.643.100.4=7702077840, OGRN=1027739387411\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Sub CA\nnotBefore=Apr  6 08:06:04 2026 GMT\nnotAfter=Apr  6 08:06:04 2027 GMT\n=== VERIFIED HTTPS REQUEST ===\nURLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1085)>\n",
-  "stderr": "",
+  "id": "20261206-money-engine-ca-test-976",
+  "sequence": 976,
+  "status": "failed",
+  "started_at": "2026-12-06T15:07:45.962565+00:00",
+  "finished_at": "2026-12-06T15:07:47.467307+00:00",
+  "exit_code": 1,
+  "stdout": "=== DOWNLOAD OFFICIAL NCA CERTIFICATES ===\n=== CERTIFICATE DETAILS ===\n--- russian_trusted_root_ca.crt ---\nsubject=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nnotBefore=Mar  1 21:04:15 2022 GMT\nnotAfter=Feb 27 21:04:15 2032 GMT\nsha256 Fingerprint=D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31\n--- russian_trusted_sub_ca.crt ---\nsubject=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Sub CA\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nnotBefore=Mar  2 11:25:19 2022 GMT\nnotAfter=Mar  6 11:25:19 2027 GMT\nsha256 Fingerprint=BB:BD:E2:10:3E:79:0B:99:9E:C6:2B:D0:3C:F6:25:A5:A2:E7:C3:16:E1:0A:FE:6A:49:0E:ED:EA:D8:B3:FD:9B\n=== BUILD APP-SCOPED CA BUNDLE ===\n=== VERIFIED MOEX HTTPS TEST ===\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/ssl.py\", line 731, in create_default_context\n    context.load_verify_locations(cafile, capath, cadata)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nssl.SSLError: [X509] PEM lib (_ssl.c:4489)\n",
   "error": null
 }
