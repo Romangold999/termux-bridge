@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-inspect-file-picker-upload-flow-911",
-  "sequence": 911,
-  "status": "acknowledged",
+  "id": "20261206-read-report-submit-and-session-handlers-912",
+  "sequence": 912,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== REMOTE / WORKTREE ===\\n'\ngit remote -v\ngit status --short --branch\nprintf '\\n=== FETCH CURRENT FRONTEND SOURCE ===\\n'\ngit fetch origin main 2>&1\nprintf '\\n=== AUTH / FILE INPUT / UPLOAD REFERENCES IN CURRENT MAIN ===\\n'\ngit grep -n -i -E 'getSession|onAuthStateChange|file.*change|change.*file|input.*file|type=.file|upload|add.*photo|add.*file|master.*login|signIn' origin/main -- '*.js' '*.html' '*.ts' 2>/dev/null | head -260\nprintf '\\n=== LOCAL CHANGES AROUND FILE AND AUTH FLOW ===\\n'\ngrep -R -n -i -E 'getSession|onAuthStateChange|type=.file|upload|master.*login|add.*photo|add.*file' --include='*.js' --include='*.html' --include='*.ts' . 2>/dev/null | head -200\nprintf '\\n=== CURRENT FRONTEND FILES ===\\n'\nfind . -maxdepth 2 -type f \\( -name '*.js' -o -name '*.html' \\) | head -80\n",
-  "completed_at": "2026-12-06T00:39:41.160622+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== REMOTE HEAD / LOCAL HEAD ===\\n'\ngit rev-parse HEAD; git rev-parse origin/main; git status --short --branch\nprintf '\\n=== CLOUD AUTH UI CURRENT MAIN ===\\n'\ngit show origin/main:cloud-auth-ui.js 2>/dev/null | nl -ba | sed -n '1,150p'\nprintf '\\n=== PORTAL CLOUD REPORT / AUTH METHODS CURRENT MAIN ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '1,285p'\nprintf '\\n=== ENTRY HTML SCRIPT ORDER ===\\n'\ngit show origin/main:index.html 2>/dev/null | grep -nE '<script|cloud-auth|portal-cloud|file|master'\nprintf '\\n=== ANDROID WEBVIEW FILE PICKER IMPLEMENTATION ===\\n'\nfind \"$HOME/renovation-apk-build-20261205\" -type f -name 'MainActivity.java' -print -exec sh -c 'nl -ba \"$1\" | sed -n \"1,260p\"' _ {} \\;\n"
 }
