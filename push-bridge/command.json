@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-diagnose-renovation-apk-897",
   "sequence": 897,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\necho '=== DEVICE ==='\ngetprop ro.build.version.release\ngetprop ro.product.model\necho '=== INSTALLED PACKAGE ==='\ncmd package path ru.romgold.renovationmaster 2>&1\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionCode=|versionName=|firstInstallTime=|lastUpdateTime=|userId=' | head -10\necho '=== PROCESS ==='\npidof ru.romgold.renovationmaster 2>/dev/null\necho '=== APK FILES ==='\nfind \"$HOME\" -maxdepth 7 -type f -iname '*renovation*.apk' -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | head -30\nfind \"$HOME\" -maxdepth 7 -type f -iname '*.apk' -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | tail -30\necho '=== PROJECT DIRS ==='\nfind \"$HOME\" -maxdepth 5 -type d -iname '*renovation*' -print 2>/dev/null | head -30\necho '=== ADB ==='\ncommand -v adb\nadb devices -l 2>&1 | head -20\n"
+  "command": "set +e\necho '=== DEVICE ==='\ngetprop ro.build.version.release\ngetprop ro.product.model\necho '=== INSTALLED PACKAGE ==='\ncmd package path ru.romgold.renovationmaster 2>&1\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionCode=|versionName=|firstInstallTime=|lastUpdateTime=|userId=' | head -10\necho '=== PROCESS ==='\npidof ru.romgold.renovationmaster 2>/dev/null\necho '=== APK FILES ==='\nfind \"$HOME\" -maxdepth 7 -type f -iname '*renovation*.apk' -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | head -30\nfind \"$HOME\" -maxdepth 7 -type f -iname '*.apk' -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | tail -30\necho '=== PROJECT DIRS ==='\nfind \"$HOME\" -maxdepth 5 -type d -iname '*renovation*' -print 2>/dev/null | head -30\necho '=== ADB ==='\ncommand -v adb\nadb devices -l 2>&1 | head -20\n",
+  "completed_at": "2026-12-06T00:17:05.878376+00:00"
 }
