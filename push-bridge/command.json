@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-root-cause-diagnostics-1020",
-  "sequence": 1020,
-  "status": "acknowledged",
+  "id": "20261206-pushbridge-inspect-live-source-1021",
+  "sequence": 1021,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "python - <<'PY'\nimport os,json,pathlib,subprocess,urllib.request,urllib.error\nroot=pathlib.Path.home()/'.config/termux-push-bridge'\nprint('=== BRIDGE LOG (last 160 lines) ===')\np=root/'bridge.log'\nif p.exists():\n lines=p.read_text(errors='replace').splitlines()\n print('\\n'.join(lines[-160:]))\nelse: print('bridge.log NOT FOUND')\nprint('=== LOCAL JOURNAL ===')\nj=root/'journal.json'\nprint(j.read_text(errors='replace')[-12000:] if j.exists() else 'journal.json NOT FOUND')\nprint('=== NON-SECRET CONFIG ===')\ncfg={}\ntry: cfg=json.loads((root/'config.json').read_text())\nexcept Exception as e: print('config read:',type(e).__name__,str(e))\nprint({k:cfg.get(k) for k in ('tunnel_url','ssh_pid')})\npid=cfg.get('ssh_pid')\nif pid:\n print('SSH_PID_EXISTS',os.path.exists('/proc/'+str(pid)))\n try: print('SSH_CMD',open('/proc/'+str(pid)+'/cmdline','rb').read().replace(b'\\0',b' ').decode(errors='replace')[:500])\n except Exception as e: print('SSH_PROC',type(e).__name__,str(e))\nprint('=== PROCESS SNAPSHOT ===')\ntry:\n out=subprocess.check_output(['ps','-A','-o','pid,ppid,stat,etime,args'],text=True,stderr=subprocess.STDOUT)\n print('\\n'.join(x for x in out.splitlines() if 'push-bridge' in x or 'bridge.py' in x or 'ssh ' in x or 'tunnl' in x)[:5000])\nexcept Exception as e: print('PS_ERROR',type(e).__name__,str(e))\nprint('=== LOCAL HEALTH ===')\nfor url in ['http://127.0.0.1:18766/health']:\n try:\n  with urllib.request.urlopen(url,timeout=5) as r: print(url,r.status,r.read(1000).decode(errors='replace'))\n except Exception as e: print(url,type(e).__name__,str(e))\nu=cfg.get('tunnel_url')\nprint('=== PUBLIC TUNNEL HEALTH FROM PHONE ===')\nif u:\n try:\n  with urllib.request.urlopen(u.rstrip('/')+'/health',timeout=12) as r: print(r.status,r.read(1000).decode(errors='replace'))\n except Exception as e: print(type(e).__name__,str(e))\nPY",
-  "completed_at": "2026-12-06T17:22:09.015252+00:00"
+  "command": "set -eu\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== LOCAL SOURCE IDENTITY ==='\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\nprint('path',p,'exists',p.exists())\nif p.exists():\n b=p.read_bytes();print('bytes',len(b),'sha256',hashlib.sha256(b).hexdigest())\n s=b.decode(errors='replace').splitlines()\n for a,z in [(52,68),(145,198)]:\n  print(f'--- lines {a}-{z} ---')\n  for i in range(a-1,min(z,len(s))):print(f'{i+1}: {s[i]}')\nq=Path.home()/'.local/bin/pushbridge'\nprint('launcher_exists',q.exists())\nif q.exists(): print('launcher:\\\\n'+q.read_text(errors='replace')[:5000])\nPY\necho '=== PROCESSES ==='\nps -A -o pid,ppid,stat,etime,args | grep -E 'bridge.py|ssh .*proxy.tunnl.gg' | grep -v grep || true"
 }
