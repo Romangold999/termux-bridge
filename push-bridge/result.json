@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-install-verified-moex-root-ca-1039",
-  "sequence": 1039,
+  "id": "20261206-inspect-moex-volat-pagination-and-local-history-1040",
+  "sequence": 1040,
   "status": "completed",
-  "started_at": "2026-12-06T18:08:50.716544+00:00",
-  "finished_at": "2026-12-06T18:08:52.153861+00:00",
+  "started_at": "2026-12-06T18:09:14.233433+00:00",
+  "finished_at": "2026-12-06T18:09:14.399448+00:00",
   "exit_code": 0,
-  "stdout": "DOWNLOAD_OFFICIAL_GOSUSLUGI_SOURCE\nCERTIFICATE_DETAILS\nsubject=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nnotBefore=Mar  1 21:04:15 2022 GMT\nnotAfter=Feb 27 21:04:15 2032 GMT\nsha256 Fingerprint=D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31\nFINGERPRINT_VERIFIED\nMOEX_CURL_TEST\nMOEX_JSON_OK keys= ['volat', 'volat.cursor', 'volat.dates']\nBLOCK volat rows 1000 columns 10\nBLOCK volat.cursor rows 1 columns 3\nBLOCK volat.dates rows 1 columns 2\nROOT_CERT_PATH=/data/data/com.termux/files/home/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\n",
-  "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n100   2088 100   2088   0      0   3792      0                              0\n100   2088 100   2088   0      0   3770      0                              0\n100   2088 100   2088   0      0   3769      0                              0\n",
+  "stdout": "\nvolat.cursor columns= ['INDEX', 'TOTAL', 'PAGESIZE'] data= [[0, 39446, 1000]]\n\nvolat.dates columns= ['from', 'till'] data= [['2025-03-20', '2026-12-07']]\n\nOPTIONS_HISTORY_FILES\nROSN_options_2026-09-01_2026-12-04.csv 2298\nFIRST_LINE TRADEDATE,SECID,BOARDID,OPEN,HIGH,LOW,CLOSE,NUMTRADES,VOLUME,VALUE,OPENPOSITION\nROSN_options_2026-10-01_2026-12-04.csv 124574\nFIRST_LINE TRADEDATE,SECID,BOARDID,OPEN,HIGH,LOW,CLOSE,NUMTRADES,VOLUME,VALUE,OPENPOSITION\nSBRF_options_2026-09-01_2026-12-04.csv 4923\nFIRST_LINE TRADEDATE,SECID,BOARDID,OPEN,HIGH,LOW,CLOSE,NUMTRADES,VOLUME,VALUE,OPENPOSITION\nSBRF_options_2026-10-01_2026-12-04.csv 267531\nFIRST_LINE TRADEDATE,SECID,BOARDID,OPEN,HIGH,LOW,CLOSE,NUMTRADES,VOLUME,VALUE,OPENPOSITION\nSi_options_2026-09-01_2026-12-04.csv 10170\nFIRST_LINE TRADEDATE,SECID,BOARDID,OPEN,HIGH,LOW,CLOSE,NUMTRADES,VOLUME,VALUE,OPENPOSITION\nSi_options_2026-10-01_2026-12-04.csv 542604\nFIRST_LINE TRADEDATE,SECID,BOARDID,OPEN,HIGH,LOW,CLOSE,NUMTRADES,VOLUME,VALUE,OPENPOSITION\n",
+  "stderr": "",
   "error": null
 }
