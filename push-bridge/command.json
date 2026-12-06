@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-sber-tick-oos-backtest-1087",
   "sequence": 1087,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
