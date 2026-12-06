@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-bust-web-cache-for-submit-guard-939",
   "sequence": 939,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
