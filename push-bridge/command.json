@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-trading-project-locate-research-files-1026",
   "sequence": 1026,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -u\necho '=== HOME ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nls -la \"$HOME\" | head -80\necho '=== CANDIDATE PROJECT DIRS ==='\nfor d in \"$HOME/money-engine\" \"$HOME/money_engine\" \"$HOME/storage/shared/money-engine\" \"$HOME/projects/money-engine\"; do\n if [ -e \"$d\" ]; then echo \"FOUND $d\"; ls -la \"$d\" | head -30; fi\ndone\necho '=== FIND DATA DIRECTORIES ==='\nfind \"$HOME\" -maxdepth 4 -type d \\( -name options_history -o -name expanded_test -o -name money-engine \\) -print 2>/dev/null | head -100\necho '=== OPTION FILES ==='\nfind \"$HOME\" -maxdepth 6 -type f \\( -iname '*options*2026*.csv' -o -iname '*option*results*.json' -o -iname '*candidate*.json' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100"
+  "command": "set -u\necho '=== HOME ==='\nprintf 'HOME=%s\\n' \"$HOME\"\nls -la \"$HOME\" | head -80\necho '=== CANDIDATE PROJECT DIRS ==='\nfor d in \"$HOME/money-engine\" \"$HOME/money_engine\" \"$HOME/storage/shared/money-engine\" \"$HOME/projects/money-engine\"; do\n if [ -e \"$d\" ]; then echo \"FOUND $d\"; ls -la \"$d\" | head -30; fi\ndone\necho '=== FIND DATA DIRECTORIES ==='\nfind \"$HOME\" -maxdepth 4 -type d \\( -name options_history -o -name expanded_test -o -name money-engine \\) -print 2>/dev/null | head -100\necho '=== OPTION FILES ==='\nfind \"$HOME\" -maxdepth 6 -type f \\( -iname '*options*2026*.csv' -o -iname '*option*results*.json' -o -iname '*candidate*.json' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100",
+  "completed_at": "2026-12-06T17:32:41.504632+00:00"
 }
