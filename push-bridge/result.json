@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-backtest-972",
-  "sequence": 972,
-  "status": "completed",
-  "started_at": "2026-12-06T15:02:15.868234+00:00",
-  "finished_at": "2026-12-06T15:02:16.250169+00:00",
-  "exit_code": 0,
-  "stdout": "=== FILES ===\ntotal 12\n-rw-------. 1 u0_a564 u0_a564  651 Dec  6 18:02 README.md\ndrwx------. 2 u0_a564 u0_a564 3452 Dec  6 18:02 __pycache__\n-rw-------. 1 u0_a564 u0_a564 3211 Dec  6 18:02 backtest.py\n=== PYTHON CHECK ===\nPython 3.14.10\n=== TLS CA DIAGNOSTIC ===\n-rw-------. 1 u0_a564 u0_a564 200116 Nov 10 06:29 /data/data/com.termux/files/usr/etc/tls/cert.pem\n=== DONE ===\n",
-  "stderr": "",
+  "id": "20261206-money-engine-no-lookahead-973",
+  "sequence": 973,
+  "status": "failed",
+  "started_at": "2026-12-06T15:02:54.460793+00:00",
+  "finished_at": "2026-12-06T15:02:54.619392+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '$HOME/money-engine/backtest.py'\n",
   "error": null
 }
