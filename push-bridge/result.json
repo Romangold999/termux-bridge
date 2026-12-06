@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-commit-and-deploy-finance-markup-fix-947",
-  "sequence": 947,
+  "id": "20261206-verify-live-finance-fix-948",
+  "sequence": 948,
   "status": "completed",
-  "started_at": "2026-12-06T01:44:33.066010+00:00",
-  "finished_at": "2026-12-06T01:44:37.144849+00:00",
+  "started_at": "2026-12-06T01:45:18.550566+00:00",
+  "finished_at": "2026-12-06T01:45:21.716785+00:00",
   "exit_code": 0,
-  "stdout": "[main b8fba21] Render finance forms before binding master submit handlers\n 4 files changed, 8 insertions(+), 4 deletions(-)\n\n=== DEPLOYED COMMIT ===\nb8fba21e26ed8413d59c743a171fe3384afea106\nRender finance forms before binding master submit handlers\n\n=== WORKTREE ===\n## main...origin/main\n?? android/.gradle/\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   3ddcf13..b8fba21  main -> main\n",
+  "stdout": "=== LIVE INDEX SCRIPT VERSION ===\ncloud-auth-ui.js?v=20261206-9\n\n=== LIVE MASTER FINANCE INSERTION ===\n161: const body=shell(project.name,'<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><button id=\"backProjects\" type=\"button\">← К объектам</button><button id=\"deleteCurrentProject\" type=\"button\" style=\"background:#a83232;\n\n=== LIVE CACHE VERSION ===\nconst CACHE_NAME = \"renovation-portal-static-v13\";\n\n=== LIVE SCRIPT HASH ===\n0e35ee2588995660861e8d6e63831d88404e5efbbb6c563a38fc06117ff07189  -\n",
+  "stderr": "",
   "error": null
 }
