@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-trading-project-option-metadata-and-volat-pages-1031",
-  "sequence": 1031,
+  "id": "20261206-pushbridge-process-check-1032",
+  "sequence": 1032,
   "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -eu\ncd \"$HOME/money-engine\"\npython - <<'PY'\nimport urllib.request,ssl,json,collections\nctx=ssl.create_default_context(cafile='data/certs/project-ca-bundle.pem')\nbase='https://iss.moex.com/iss'\nfor sec in ['RN350CL6','RN350CJ6B','SR270CJ6','SR270CV6','SR26000BX6','Si100000BL6']:\n u=f'{base}/engines/futures/markets/options/securities/{sec}.json?iss.meta=off'\n print('\\\\nEXACT',sec)\n try:\n  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'money-engine research'}),context=ctx,timeout=20) as r:d=json.loads(r.read())\n  for k,v in d.items():\n   if isinstance(v,dict) and 'columns' in v and k in ('securities','marketdata'):\n    print(k,dict(zip(v['columns'],v.get('data',[[]])[0])) if v.get('data') else 'NO_DATA')\n except Exception as e: print('ERROR',type(e).__name__,str(e)[:300])\nfor date in ['2026-10-01','2026-12-04']:\n u=f'{base}/history/engines/futures/markets/options/volat.json?date={date}&iss.meta=off'\n print('\\\\nVOLAT_DATE',date)\n try:\n  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'money-engine research'}),context=ctx,timeout=20) as r:d=json.loads(r.read())\n  for k,v in d.items():\n   if isinstance(v,dict) and 'columns' in v:\n    if k=='volat':\n     idx={x:i for i,x in enumerate(v['columns'])}\n     cnt=collections.Counter(row[idx['SECID']][:2] for row in v['data'])\n     print('ROWS',len(v['data']),'PREFIXES',cnt.most_common(20))\n     print('RN_SR',[(row[idx['SECID']],row[idx['THEOR_PRICE']]) for row in v['data'] if row[idx['SECID']].startswith(('RN','SR'))][:8])\n    elif k=='volat.cursor': print('CURSOR',v.get('columns'),v.get('data'))\n except Exception as e: print('ERROR',type(e).__name__,str(e)[:300])\nPY"
+  "timeout_seconds": 20,
+  "command": "echo '--- PUSHBRIDGE PROCESS ---'; ps -p 7673 -o pid=,args= || true; echo '--- MATCHING PROCESSES ---'; ps -A -o pid=,args= | grep '[t]ermux-push-bridge/bridge.py' || true; echo '--- LOCAL HEALTH ---'; curl -sS --max-time 3 http://127.0.0.1:18766/health || true; echo; echo '--- JOURNAL ---'; cat \"$HOME/.config/termux-push-bridge/journal.json\" 2>/dev/null || true; echo '--- LOG TAIL ---'; tail -n 60 \"$HOME/.config/termux-push-bridge/bridge.log\" 2>/dev/null || true"
 }
