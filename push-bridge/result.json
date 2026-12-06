@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-diagnose-renovationmaster-crash-909",
-  "sequence": 909,
+  "id": "20261206-identify-renovation-app-and-crash-logs-910",
+  "sequence": 910,
   "status": "completed",
-  "started_at": "2026-12-06T00:37:27.335078+00:00",
-  "finished_at": "2026-12-06T00:37:27.867326+00:00",
+  "started_at": "2026-12-06T00:38:10.441696+00:00",
+  "finished_at": "2026-12-06T00:38:10.935383+00:00",
   "exit_code": 0,
-  "stdout": "\n=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n\n=== INSTALLED APP VERSION ===\n\n=== RECENT APP CRASH / WEBVIEW LOGS ===\n\n=== LOCAL BUILD WORKSPACE ===\nDIR=/data/data/com.termux/files/home/renovation-apk-build-20261205\ndrwx------. 13 u0_a564 u0_a564 3452 Dec  6 03:23 /data/data/com.termux/files/home/renovation-apk-build-20261205\n## main...origin/main\n?? .backup-20261205-before-link-delete/\n?? android/.gradle/\nDIR=/data/data/com.termux/files/home/customer-renovation-portal\ndrwx------. 9 u0_a564 u0_a564 3452 Dec  5 15:22 /data/data/com.termux/files/home/customer-renovation-portal\n## main...origin/main [behind 11]\n M index.html\n M manifest.webmanifest\n?? index.html.pre-sync-20261205\n\n=== DOWNLOAD APK ===\n-rw-rw----. 1 u0_a208 media_rw 124382 Dec  6 03:31 /data/data/com.termux/files/home/storage/downloads/RenovationMaster-0.2.8.apk\n",
+  "stdout": "\n=== INSTALLED THIRD-PARTY PACKAGES MATCHING APP ===\npackage:ru.planmaster3d.app\npackage:ru.ral.masterpro\npackage:com.my.master\npackage:ru.remontmaster.admin\npackage:ru.romgold.renovationmaster\npackage:free.vpn.unblock.proxy.vpn.master.pro\n\n=== PACKAGE METADATA FOR CANDIDATE ===\n--- ru.planmaster3d.app\n--- ru.ral.masterpro\n--- com.my.master\n--- ru.remontmaster.admin\n--- ru.romgold.renovationmaster\n--- free.vpn.unblock.proxy.vpn.master.pro\n\n=== APK MANIFEST METADATA ===\nAAPT=/data/data/com.termux/files/usr/bin/aapt\n12-06 03:38:10.851 20835 20835 W ResourceType: CREATING STRING CACHE OF 16 bytes\npackage: name='ru.romgold.renovationmaster' versionCode='14' versionName='0.2.8' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nsdkVersion:'23'\ntargetSdkVersion:'34'\nuses-permission: name='android.permission.INTERNET'\napplication-label:'Ремонт рядом — мастер'\napplication-icon-160:'res/drawable/app_icon.png'\napplication: label='Ремонт рядом — мастер' icon='res/drawable/app_icon.png'\napplication-debuggable\nlaunchable-activity: name='ru.romgold.renovationmaster.MainActivity'  label='' icon=''\nfeature-group: label=''\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.portrait'\n  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n\n=== RECENT GLOBAL CRASH LOGS ===\n\n=== APP SOURCE PACKAGE CONFIG ===\n",
   "stderr": "",
   "error": null
 }
