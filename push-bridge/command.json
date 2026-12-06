@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-verify-apk-update-signature-compatibility-926",
   "sequence": 926,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nOLD=\"$HOME/renovation-apk-build-20261205/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\nNEW=\"$HOME/storage/downloads/RenovationMaster-0.2.9.apk\"\necho '=== SIGNER TOOL ==='\nAPKSIGNER=$(find \"$HOME\" \"$PREFIX\" -type f -name apksigner 2>/dev/null | head -1)\nif [ -n \"$APKSIGNER\" ]; then\n echo \"APKSIGNER=$APKSIGNER\"\n echo '--- OLD APK'; \"$APKSIGNER\" verify --print-certs \"$OLD\" 2>&1 | grep -E 'Signer #1 certificate SHA-256 digest|Signer #1 certificate SHA-1 digest' | head -2\n echo '--- NEW APK'; \"$APKSIGNER\" verify --print-certs \"$NEW\" 2>&1 | grep -E 'Signer #1 certificate SHA-256 digest|Signer #1 certificate SHA-1 digest' | head -2\nelse\n echo 'APKSIGNER_NOT_FOUND'\nfi\necho '=== INSTALLED PACKAGE ==='\npm path ru.romgold.renovationmaster 2>&1\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=' | head -4\necho '=== APK DOWNLOAD FILE ==='\nls -l \"$NEW\"\n"
+  "command": "set +e\nOLD=\"$HOME/renovation-apk-build-20261205/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\nNEW=\"$HOME/storage/downloads/RenovationMaster-0.2.9.apk\"\necho '=== SIGNER TOOL ==='\nAPKSIGNER=$(find \"$HOME\" \"$PREFIX\" -type f -name apksigner 2>/dev/null | head -1)\nif [ -n \"$APKSIGNER\" ]; then\n echo \"APKSIGNER=$APKSIGNER\"\n echo '--- OLD APK'; \"$APKSIGNER\" verify --print-certs \"$OLD\" 2>&1 | grep -E 'Signer #1 certificate SHA-256 digest|Signer #1 certificate SHA-1 digest' | head -2\n echo '--- NEW APK'; \"$APKSIGNER\" verify --print-certs \"$NEW\" 2>&1 | grep -E 'Signer #1 certificate SHA-256 digest|Signer #1 certificate SHA-1 digest' | head -2\nelse\n echo 'APKSIGNER_NOT_FOUND'\nfi\necho '=== INSTALLED PACKAGE ==='\npm path ru.romgold.renovationmaster 2>&1\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=' | head -4\necho '=== APK DOWNLOAD FILE ==='\nls -l \"$NEW\"\n",
+  "completed_at": "2026-12-06T01:00:24.115577+00:00"
 }
