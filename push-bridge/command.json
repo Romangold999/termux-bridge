@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-set-git-author-and-push-fix-924",
   "sequence": 924,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\ncd \"$ROOT\"\nLOGIN=$(gh api user --jq .login)\nGH_USER_ID=$(gh api user --jq .id)\ngit config user.name \"$LOGIN\"\ngit config user.email \"${GH_USER_ID}+${LOGIN}@users.noreply.github.com\"\ngit add android/AndroidManifest.xml android/build.gradle android/src/ru/romgold/renovationmaster/MainActivity.java cloud-auth-ui.js index.html sw.js tests/smoke.js\ngit commit -m \"Fix master file picker upload recovery\"\ngit push origin main\necho 'SOURCE_COMMIT='$(git rev-parse HEAD)\necho '=== RECENT GITHUB WORKFLOWS ==='\ngh run list --limit 8\n"
+  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\ncd \"$ROOT\"\nLOGIN=$(gh api user --jq .login)\nGH_USER_ID=$(gh api user --jq .id)\ngit config user.name \"$LOGIN\"\ngit config user.email \"${GH_USER_ID}+${LOGIN}@users.noreply.github.com\"\ngit add android/AndroidManifest.xml android/build.gradle android/src/ru/romgold/renovationmaster/MainActivity.java cloud-auth-ui.js index.html sw.js tests/smoke.js\ngit commit -m \"Fix master file picker upload recovery\"\ngit push origin main\necho 'SOURCE_COMMIT='$(git rev-parse HEAD)\necho '=== RECENT GITHUB WORKFLOWS ==='\ngh run list --limit 8\n",
+  "completed_at": "2026-12-06T00:58:16.895651+00:00"
 }
