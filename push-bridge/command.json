@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-expense-markup-960",
   "sequence": 960,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\necho '=== cloud-auth-ui workFinance and panel ==='\nsed -n '145,205p' cloud-auth-ui.js\necho '=== customer expense area ==='\ngrep -n -C 3 'Дополнительные расходы\\|Расходы по работам' customer.js\necho '=== master tab ==='\ngrep -n -C 2 'data-master-tab=\"finance\"' index.html\necho '=== app finance references ==='\ngrep -n -C 2 'data-master-go=\"finance\"\\|tab===.finance.\\|Добавить расход' app.js || true\necho '=== cache versions ==='\ngrep -n 'cloud-auth-ui.js?v=' index.html\ngrep -n 'renovation-portal-static-v' sw.js\necho '=== tests tail ==='\ntail -100 tests/smoke.js"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\necho '=== cloud-auth-ui workFinance and panel ==='\nsed -n '145,205p' cloud-auth-ui.js\necho '=== customer expense area ==='\ngrep -n -C 3 'Дополнительные расходы\\|Расходы по работам' customer.js\necho '=== master tab ==='\ngrep -n -C 2 'data-master-tab=\"finance\"' index.html\necho '=== app finance references ==='\ngrep -n -C 2 'data-master-go=\"finance\"\\|tab===.finance.\\|Добавить расход' app.js || true\necho '=== cache versions ==='\ngrep -n 'cloud-auth-ui.js?v=' index.html\ngrep -n 'renovation-portal-static-v' sw.js\necho '=== tests tail ==='\ntail -100 tests/smoke.js",
+  "completed_at": "2026-12-06T02:28:05.145663+00:00"
 }
