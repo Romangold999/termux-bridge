@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-money-engine-ca-test-976",
-  "sequence": 976,
+  "id": "20261206-money-engine-ca-test-977",
+  "sequence": 977,
   "status": "failed",
-  "started_at": "2026-12-06T15:07:45.962565+00:00",
-  "finished_at": "2026-12-06T15:07:47.467307+00:00",
+  "started_at": "2026-12-06T15:08:17.200860+00:00",
+  "finished_at": "2026-12-06T15:08:18.005578+00:00",
   "exit_code": 1,
-  "stdout": "=== DOWNLOAD OFFICIAL NCA CERTIFICATES ===\n=== CERTIFICATE DETAILS ===\n--- russian_trusted_root_ca.crt ---\nsubject=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nnotBefore=Mar  1 21:04:15 2022 GMT\nnotAfter=Feb 27 21:04:15 2032 GMT\nsha256 Fingerprint=D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31\n--- russian_trusted_sub_ca.crt ---\nsubject=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Sub CA\nissuer=C=RU, O=The Ministry of Digital Development and Communications, CN=Russian Trusted Root CA\nnotBefore=Mar  2 11:25:19 2022 GMT\nnotAfter=Mar  6 11:25:19 2027 GMT\nsha256 Fingerprint=BB:BD:E2:10:3E:79:0B:99:9E:C6:2B:D0:3C:F6:25:A5:A2:E7:C3:16:E1:0A:FE:6A:49:0E:ED:EA:D8:B3:FD:9B\n=== BUILD APP-SCOPED CA BUNDLE ===\n=== VERIFIED MOEX HTTPS TEST ===\n",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/ssl.py\", line 731, in create_default_context\n    context.load_verify_locations(cafile, capath, cadata)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nssl.SSLError: [X509] PEM lib (_ssl.c:4489)\n",
+  "stdout": "=== REBUILD CA BUNDLE WITH PEM SEPARATORS ===\n=== PEM BLOCK COUNTS ===\nBEGIN CERTIFICATE blocks: 120\n=== VERIFIED MOEX ISS AND HISTORY ===\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 404: Not Found\n",
   "error": null
 }
