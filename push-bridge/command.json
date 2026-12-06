@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-commit-work-expense-ui-964",
-  "sequence": 964,
-  "status": "acknowledged",
+  "id": "20261206-verify-live-pages-965",
+  "sequence": 965,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nnode --check cloud-auth-ui.js\nnode --check customer.js\nnode tests/smoke.js\ngit diff --check\n# Confirm the old panel is hidden and the new work form is wired.\ngrep -q 'style=\"display:none\"><h2>Расходы</h2>' cloud-auth-ui.js\ngrep -q \"body.querySelector('#cloudWorkExpenseForm').onsubmit\" cloud-auth-ui.js\n! grep -q 'Дополнительные расходы' customer.js\n! grep -q 'data-master-tab=\"finance\"' index.html\ngit add app.js cloud-auth-ui.js customer.html customer.js index.html sw.js tests/smoke.js\ngit commit -m \"Move work expenses into work balance\"\ngit push origin main\necho '=== COMMIT ==='\ngit log -1 --oneline\necho '=== STATUS ==='\ngit status --short --branch",
-  "completed_at": "2026-12-06T02:31:57.671185+00:00"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\necho '=== LOCAL COMMIT ==='; git log -1 --oneline; git status --short --branch\necho '=== LIVE INDEX ==='; curl -fsSL 'https://romangold999.github.io/customer-renovation-portal/?verify=20261206-10' | grep -o 'cloud-auth-ui.js?v=[^\" ]*\\|data-master-tab=\"finance\"\\|data-master-tab=\"reports\"' | head -10\necho '=== LIVE CUSTOMER SCRIPT VERSION ==='; curl -fsSL 'https://romangold999.github.io/customer-renovation-portal/customer.html?verify=20261206-6' | grep -o 'customer.js?v=[^\" ]*'\necho '=== LIVE WORK FORM ==='; curl -fsSL 'https://romangold999.github.io/customer-renovation-portal/cloud-auth-ui.js?v=20261206-10' | grep -o 'cloudWorkExpenseForm\\|Расходы за работу' | sort | uniq -c\necho '=== LIVE CUSTOMER LABELS ==='; curl -fsSL 'https://romangold999.github.io/customer-renovation-portal/customer.js?v=20261206-6' | grep -o 'Дополнительные расходы\\|Расходы за работу' | sort | uniq -c\necho '=== LIVE SW CACHE ==='; curl -fsSL 'https://romangold999.github.io/customer-renovation-portal/sw.js?verify=14' | head -1"
 }
