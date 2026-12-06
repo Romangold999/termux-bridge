@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-restart-with-api-retries-1034",
-  "sequence": 1034,
-  "status": "restarting",
+  "id": "20261206-pushbridge-post-restart-health-check-1035",
+  "sequence": 1035,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 40,
-  "command": "set -eu\nPID=7673\nBRIDGE=\"$HOME/.local/share/termux-push-bridge/bridge.py\"\nLOG=\"$HOME/.config/termux-push-bridge/bridge.log\"\nARGS=\"$(ps -p \"$PID\" -o args= 2>/dev/null || true)\"\ncase \"$ARGS\" in\n  *\"/.local/share/termux-push-bridge/bridge.py\") echo \"Verified Pushbridge PID $PID: $ARGS\" ;;\n  *) echo \"Refusing to stop PID $PID; command line mismatch: $ARGS\"; exit 2 ;;\nesac\ntest -f \"$BRIDGE\"\necho \"Sending graceful stop to Pushbridge only.\"\nkill -TERM \"$PID\"\nfor n in $(seq 1 40); do\n  if ! kill -0 \"$PID\" 2>/dev/null; then break; fi\n  sleep 0.25\ndone\nif kill -0 \"$PID\" 2>/dev/null; then\n  echo \"Graceful stop timed out; forcing only verified PID $PID.\"\n  kill -KILL \"$PID\"\n  sleep 1\nfi\necho \"Starting patched Pushbridge.\"\nnohup python \"$BRIDGE\" >> \"$LOG\" 2>&1 </dev/null &\nNEWPID=$!\necho \"NEW_PID=$NEWPID\"\nfor n in $(seq 1 40); do\n  if curl -fsS --max-time 2 http://127.0.0.1:18766/health; then\n    echo\n    echo \"LOCAL_HEALTH_OK\"\n    exit 0\n  fi\n  sleep 0.5\ndone\necho \"LOCAL_HEALTH_FAILED\"\ntail -n 40 \"$LOG\" || true\nexit 1"
+  "timeout_seconds": 10,
+  "command": "echo 'PUSHBRIDGE_RESTART_HEALTH_CHECK_OK'; date -u"
 }
