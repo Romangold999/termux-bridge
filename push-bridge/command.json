@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-lqd-policy-params-inspect-1138",
   "sequence": 1138,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,re\nu='https://www.onclickmedia.com/options-chain/?ticker=LQD'\nr=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\ns=urllib.request.urlopen(r,timeout=25).read().decode('utf-8','replace')\nfor term in ['withPolicyParams','policy','session','credentials']:\n print('---',term)\n for m in list(re.finditer(term,s,re.I))[:10]: print(s[max(0,m.start()-500):m.start()+1100])\nPY"
+  "command": "python - <<'PY'\nimport urllib.request,re\nu='https://www.onclickmedia.com/options-chain/?ticker=LQD'\nr=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})\ns=urllib.request.urlopen(r,timeout=25).read().decode('utf-8','replace')\nfor term in ['withPolicyParams','policy','session','credentials']:\n print('---',term)\n for m in list(re.finditer(term,s,re.I))[:10]: print(s[max(0,m.start()-500):m.start()+1100])\nPY",
+  "completed_at": "2026-12-06T22:44:24.348384+00:00"
 }
