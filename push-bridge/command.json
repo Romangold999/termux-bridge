@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-live-btc-midprice-rolling-test-1096",
   "sequence": 1096,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 210,
