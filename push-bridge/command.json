@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-options-csv-schemas-1045",
   "sequence": 1045,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 25,
-  "command": "python3 - <<'PY'\nimport os,csv,json\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nfor name in [\"volat_theor_targeted_2026-10-01_2026-12-04.csv\",\"ROSN_options_2026-10-01_2026-12-04.csv\",\"SBRF_options_2026-10-01_2026-12-04.csv\",\"Si_options_2026-10-01_2026-12-04.csv\"]:\n p=os.path.join(root,name)\n print(\"\\nFILE\",name,\"bytes\",os.path.getsize(p))\n with open(p,encoding=\"utf-8-sig\",newline=\"\") as f:\n  rd=csv.reader(f); print(\"HEADER\",next(rd)); print(\"ROW1\",next(rd,None))\nPY"
+  "command": "python3 - <<'PY'\nimport os,csv,json\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nfor name in [\"volat_theor_targeted_2026-10-01_2026-12-04.csv\",\"ROSN_options_2026-10-01_2026-12-04.csv\",\"SBRF_options_2026-10-01_2026-12-04.csv\",\"Si_options_2026-10-01_2026-12-04.csv\"]:\n p=os.path.join(root,name)\n print(\"\\nFILE\",name,\"bytes\",os.path.getsize(p))\n with open(p,encoding=\"utf-8-sig\",newline=\"\") as f:\n  rd=csv.reader(f); print(\"HEADER\",next(rd)); print(\"ROW1\",next(rd,None))\nPY",
+  "completed_at": "2026-12-06T18:12:51.106131+00:00"
 }
