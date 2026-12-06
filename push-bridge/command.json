@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-lqd-options-chain-api-extract-1127",
   "sequence": 1127,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,re\nu='https://www.onclickmedia.com/options-chain/?ticker=LQD'\nr=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25)\nd=r.read().decode('utf8','replace')\nprint('PAGE',r.status,len(d))\nfor pat in [r'<script[^>]*>(.*?)</script>',r'fetch\\s*\\(',r'XMLHttpRequest',r'\\.json',r'options-chain',r'&key=',r'&id=']:\n print('\\n###',pat)\n if pat.startswith('<script'):\n  arr=re.findall(pat,d,re.I|re.S)\n  for i,s in enumerate(arr):\n   if any(x in s.lower() for x in ['fetch','xmlhttprequest','options','&key=','&id=']):\n    print('SCRIPT',i,'LEN',len(s))\n    for line in s.splitlines():\n     if any(x in line.lower() for x in ['fetch','xmlhttprequest','options','&key=','&id=','bid','ask','expiration','strike','api']): print(line.strip()[:1200])\n else:\n  for m in list(re.finditer(pat,d,re.I))[:30]: print(d[max(0,m.start()-350):min(len(d),m.end()+600)].replace('\\n',' ')[:1000])\nPY"
+  "command": "python - <<'PY'\nimport urllib.request,re\nu='https://www.onclickmedia.com/options-chain/?ticker=LQD'\nr=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25)\nd=r.read().decode('utf8','replace')\nprint('PAGE',r.status,len(d))\nfor pat in [r'<script[^>]*>(.*?)</script>',r'fetch\\s*\\(',r'XMLHttpRequest',r'\\.json',r'options-chain',r'&key=',r'&id=']:\n print('\\n###',pat)\n if pat.startswith('<script'):\n  arr=re.findall(pat,d,re.I|re.S)\n  for i,s in enumerate(arr):\n   if any(x in s.lower() for x in ['fetch','xmlhttprequest','options','&key=','&id=']):\n    print('SCRIPT',i,'LEN',len(s))\n    for line in s.splitlines():\n     if any(x in line.lower() for x in ['fetch','xmlhttprequest','options','&key=','&id=','bid','ask','expiration','strike','api']): print(line.strip()[:1200])\n else:\n  for m in list(re.finditer(pat,d,re.I))[:30]: print(d[max(0,m.start()-350):min(len(d),m.end()+600)].replace('\\n',' ')[:1000])\nPY",
+  "completed_at": "2026-12-06T22:14:29.481621+00:00"
 }
