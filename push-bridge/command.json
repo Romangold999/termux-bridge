@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-moex-cert-chain-check-1038",
   "sequence": 1038,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 25,
-  "command": "echo '=== PROXY ENV ==='; env | grep -iE '(^|_)(http|https|all|no)_proxy=' || true; echo '=== OPENSSL CERT CHAIN ==='; timeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts </dev/null 2>&1 | grep -E '^(depth=| [0-9]+ s:|   i:|subject=|issuer=|Verify return code:|verify error:)' | head -n 40; echo '=== CURL ENVIRONMENT ==='; curl -sS -I -L --max-time 10 https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04 2>&1 | tail -n 8"
+  "command": "echo '=== PROXY ENV ==='; env | grep -iE '(^|_)(http|https|all|no)_proxy=' || true; echo '=== OPENSSL CERT CHAIN ==='; timeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts </dev/null 2>&1 | grep -E '^(depth=| [0-9]+ s:|   i:|subject=|issuer=|Verify return code:|verify error:)' | head -n 40; echo '=== CURL ENVIRONMENT ==='; curl -sS -I -L --max-time 10 https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04 2>&1 | tail -n 8",
+  "completed_at": "2026-12-06T18:07:32.663078+00:00"
 }
