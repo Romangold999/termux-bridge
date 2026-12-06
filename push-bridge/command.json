@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-pushbridge-diagnostic-logs-1100",
   "sequence": 1100,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "printf '%s\\n' '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; printf '%s\\n' '=== PUSHBRIDGE LOGS (last 120 lines) ==='; pushbridge logs 2>&1 | tail -n 120"
+  "command": "printf '%s\\n' '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; printf '%s\\n' '=== PUSHBRIDGE LOGS (last 120 lines) ==='; pushbridge logs 2>&1 | tail -n 120",
+  "completed_at": "2026-12-06T20:56:32.292920+00:00"
 }
