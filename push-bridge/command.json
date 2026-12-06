@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-moex-volat-pagination-and-local-history-1040",
   "sequence": 1040,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 25,
-  "command": "python3 - <<'PY'\nimport json, os, glob\nbase=os.path.expanduser(\"~/.config/termux-push-bridge/certs\")\nd=json.load(open(base+\"/moex-smoke.json\"))\nfor key in (\"volat.cursor\",\"volat.dates\"):\n b=d.get(key,{})\n print(\"\\n\"+key, \"columns=\",b.get(\"columns\"),\"data=\",b.get(\"data\"))\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nprint(\"\\nOPTIONS_HISTORY_FILES\")\nfor p in sorted(glob.glob(root+\"/*\")):\n print(os.path.basename(p),os.path.getsize(p))\n for line in open(p,encoding=\"utf-8\",errors=\"replace\"):\n  if line.strip():\n   print(\"FIRST_LINE\",line[:500].rstrip()); break\nPY"
+  "command": "python3 - <<'PY'\nimport json, os, glob\nbase=os.path.expanduser(\"~/.config/termux-push-bridge/certs\")\nd=json.load(open(base+\"/moex-smoke.json\"))\nfor key in (\"volat.cursor\",\"volat.dates\"):\n b=d.get(key,{})\n print(\"\\n\"+key, \"columns=\",b.get(\"columns\"),\"data=\",b.get(\"data\"))\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nprint(\"\\nOPTIONS_HISTORY_FILES\")\nfor p in sorted(glob.glob(root+\"/*\")):\n print(os.path.basename(p),os.path.getsize(p))\n for line in open(p,encoding=\"utf-8\",errors=\"replace\"):\n  if line.strip():\n   print(\"FIRST_LINE\",line[:500].rstrip()); break\nPY",
+  "completed_at": "2026-12-06T18:09:14.399448+00:00"
 }
