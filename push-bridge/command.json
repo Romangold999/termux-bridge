@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-check-volat-download-local-journal-1044",
-  "sequence": 1044,
-  "status": "completed",
+  "id": "20261206-inspect-options-csv-schemas-1045",
+  "sequence": 1045,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 30,
-  "command": "python3 - <<'PY'\nimport os,csv,json\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nfor name in [\"volat_theor_targeted_2026-10-01_2026-12-04.csv\",\"volat_theor_targeted_summary.json\",\"ROSN_options_2026-10-01_2026-12-04.csv\",\"SBRF_options_2026-10-01_2026-12-04.csv\",\"Si_options_2026-10-01_2026-12-04.csv\"]:\n p=os.path.join(root,name)\n print(\"\\nFILE\",name,\"exists\",os.path.exists(p),\"bytes\",os.path.getsize(p) if os.path.exists(p) else 0)\n if not os.path.exists(p): continue\n if name.endswith(\".json\"): print(open(p).read()[:2000])\n else:\n  with open(p,encoding=\"utf-8-sig\",newline=\"\") as f:\n   rd=csv.reader(f); print(\"HEADER\",next(rd)); print(\"ROW1\",next(rd,None)); print(\"ROW2\",next(rd,None))\nPY",
-  "completed_at": "2026-12-06T18:12:18.800065+00:00"
+  "timeout_seconds": 25,
+  "command": "python3 - <<'PY'\nimport os,csv,json\nroot=os.path.expanduser(\"~/money-engine/data/options_history\")\nfor name in [\"volat_theor_targeted_2026-10-01_2026-12-04.csv\",\"ROSN_options_2026-10-01_2026-12-04.csv\",\"SBRF_options_2026-10-01_2026-12-04.csv\",\"Si_options_2026-10-01_2026-12-04.csv\"]:\n p=os.path.join(root,name)\n print(\"\\nFILE\",name,\"bytes\",os.path.getsize(p))\n with open(p,encoding=\"utf-8-sig\",newline=\"\") as f:\n  rd=csv.reader(f); print(\"HEADER\",next(rd)); print(\"ROW1\",next(rd,None))\nPY"
 }
