@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-prepare-clean-phone-fix-worktree-916",
   "sequence": 916,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nTARGET=\"$HOME/renovation-master-fix-0.2.9\"\nif [ -e \"$TARGET\" ]; then echo \"REFUSING_EXISTING_DIR=$TARGET\"; exit 3; fi\necho '=== GITHUB CLI AUTH ==='\ngh auth status\necho '=== CLONE CURRENT MAIN USING GH CLI ==='\ngh repo clone Romangold999/customer-renovation-portal \"$TARGET\"\ncd \"$TARGET\"\necho \"HEAD=$(git rev-parse --short HEAD)\"\necho \"BRANCH=$(git branch --show-current)\"\necho '=== LOCAL BUILD TOOLCHAIN ==='\ncommand -v gradle\ngradle --version | head -8\ncommand -v aapt2\nprintf 'PREFIX=%s\\n' \"$PREFIX\"\necho '=== ANDROID PROJECT FILES ==='\nls -la android | head -40\n"
+  "command": "set -e\nTARGET=\"$HOME/renovation-master-fix-0.2.9\"\nif [ -e \"$TARGET\" ]; then echo \"REFUSING_EXISTING_DIR=$TARGET\"; exit 3; fi\necho '=== GITHUB CLI AUTH ==='\ngh auth status\necho '=== CLONE CURRENT MAIN USING GH CLI ==='\ngh repo clone Romangold999/customer-renovation-portal \"$TARGET\"\ncd \"$TARGET\"\necho \"HEAD=$(git rev-parse --short HEAD)\"\necho \"BRANCH=$(git branch --show-current)\"\necho '=== LOCAL BUILD TOOLCHAIN ==='\ncommand -v gradle\ngradle --version | head -8\ncommand -v aapt2\nprintf 'PREFIX=%s\\n' \"$PREFIX\"\necho '=== ANDROID PROJECT FILES ==='\nls -la android | head -40\n",
+  "completed_at": "2026-12-06T00:45:17.575132+00:00"
 }
