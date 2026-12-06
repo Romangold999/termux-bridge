@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-links-downloads-970",
-  "sequence": 970,
-  "status": "acknowledged",
+  "id": "20261206-trading-prototype-env-971",
+  "sequence": 971,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set -e\nDOWNLOAD_DIR=\"/storage/emulated/0/Download\"\nmkdir -p \"$DOWNLOAD_DIR\"\nFILE=\"$DOWNLOAD_DIR/Полезные_сервисы_для_продажи.txt\"\ncat > \"$FILE\" <<'EOF'\nПолезные сервисы для продажи цифровых товаров\n\nДоброФайл\nhttps://dobrofile.ru/\n\nDigiSeller\nhttps://digiseller.com/?lang=ru-RU\n\nLAVA.TOP\nhttps://lava.top/ru\n\nВИО ВИО\nhttps://vio-vio.ru/\nEOF\nprintf '%s\\n' '=== FILE CREATED ==='\nls -l \"$FILE\"\nprintf '%s\\n' '=== FILE CONTENT ==='\ncat \"$FILE\"",
-  "completed_at": "2026-12-06T14:44:13.672878+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1\nprintf '%s\\n' '=== SYSTEM ==='\nuname -a\npython --version 2>&1\nprintf '%s\\n' '=== PYTHON LIBRARIES ==='\npython - <<'PY'\nimport importlib.util\nfor name in ['requests','pandas','numpy','websocket','pytest']:\n print(name + ': ' + ('yes' if importlib.util.find_spec(name) else 'no'))\nPY\nprintf '%s\\n' '=== MOEX PUBLIC ISS CONNECTIVITY ==='\nif command -v curl >/dev/null 2>&1; then curl -L -sS --max-time 15 'https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,LOTSIZE,MINSTEP' | python -c \"import sys,json; d=json.load(sys.stdin); rows=d.get('securities',{}).get('data',[]); print('rows:',len(rows)); print('sample:',rows[:5])\" 2>&1; else echo 'curl missing'; fi\nprintf '%s\\n' '=== STORAGE ==='\ndf -h \"$HOME\" | tail -n 1"
 }
