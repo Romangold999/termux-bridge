@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-lqd-public-interface-inspect-1135",
-  "sequence": 1135,
-  "status": "failed",
-  "started_at": "2026-12-06T22:39:30.558675+00:00",
-  "finished_at": "2026-12-06T22:39:30.745727+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "  File \"<stdin>\", line 9\n    for label,pat in [('iframes',r'<iframe[^>]+>'),('scripts',r'<script[^>]+src=[^>]+>'),('api strings',r'[^\"\\\\']{0,100}(?:web2\\\\.onclickmedia|/chart/|/options-chain/|/quote/)[^\"\\\\']{0,180}')]:\n                                                                                                                ^\nSyntaxError: closing parenthesis ']' does not match opening parenthesis '('\n",
+  "id": "20261207-lqd-public-interface-inspect-1136",
+  "sequence": 1136,
+  "status": "completed",
+  "started_at": "2026-12-06T22:41:09.553290+00:00",
+  "finished_at": "2026-12-06T22:41:12.865302+00:00",
+  "exit_code": 0,
+  "stdout": "\nPAGE https://www.onclickmedia.com/options-chain/?ticker=LQD\nSTATUS 200 LEN 102098 FINAL https://www.onclickmedia.com/options-chain/?ticker=LQD\niframes \nscripts <script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js\">\napi strings web2.onclickmedia\n/chart/\n\nPAGE https://www.onclickmedia.com/\nSTATUS 200 LEN 78220 FINAL https://www.onclickmedia.com/\niframes \nscripts <script async src=\"https://www.googletagmanager.com/gtag/js?id=G-YX2B5YMNB7\">\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=AW-18240239809\">\napi strings web2.onclickmedia\n/quote/\n/quote/\n/quote/\n/quote/\n/quote/\n",
+  "stderr": "",
   "error": null
 }
