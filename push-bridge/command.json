@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-compare-local-renovation-sources-901",
   "sequence": 901,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "cd \"$HOME/renovation-apk-build-20261205\" || exit 20\necho '=== LOCAL FILE VS GIT OBJECT ==='\nfor f in cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java; do\n echo \"--- $f\"; wc -c \"$f\"; git cat-file -s \"HEAD:$f\" 2>&1; git hash-object \"$f\"; git rev-parse \"HEAD:$f\" 2>&1\ndone\necho '=== GIT STATUS ==='\ngit status --porcelain=v2\necho '=== BRANCH / REMOTE ==='\ngit branch -vv\ngit remote -v | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1[masked]@#g'\necho '=== PROJECT BUILD SCRIPTS ==='\nfind android -maxdepth 3 -type f \\( -name 'build.gradle' -o -name 'settings.gradle' -o -name 'gradle.properties' \\) -print\necho '=== FINANCE / UPLOAD HANDLERS IN LOCAL FILE ==='\ngrep -nE 'getSession|onAuthStateChange|cloudReportForm|cloudPurchaseForm|workReceived|materialReceived|purchaseTotal' cloud-auth-ui.js | tail -40\n"
+  "command": "cd \"$HOME/renovation-apk-build-20261205\" || exit 20\necho '=== LOCAL FILE VS GIT OBJECT ==='\nfor f in cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java; do\n echo \"--- $f\"; wc -c \"$f\"; git cat-file -s \"HEAD:$f\" 2>&1; git hash-object \"$f\"; git rev-parse \"HEAD:$f\" 2>&1\ndone\necho '=== GIT STATUS ==='\ngit status --porcelain=v2\necho '=== BRANCH / REMOTE ==='\ngit branch -vv\ngit remote -v | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1[masked]@#g'\necho '=== PROJECT BUILD SCRIPTS ==='\nfind android -maxdepth 3 -type f \\( -name 'build.gradle' -o -name 'settings.gradle' -o -name 'gradle.properties' \\) -print\necho '=== FINANCE / UPLOAD HANDLERS IN LOCAL FILE ==='\ngrep -nE 'getSession|onAuthStateChange|cloudReportForm|cloudPurchaseForm|workReceived|materialReceived|purchaseTotal' cloud-auth-ui.js | tail -40\n",
+  "completed_at": "2026-12-06T00:20:50.709429+00:00"
 }
