@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-bust-web-cache-for-submit-guard-939",
-  "sequence": 939,
+  "id": "20261206-trigger-clean-pages-deploy-940",
+  "sequence": 940,
   "status": "completed",
-  "started_at": "2026-12-06T01:27:39.744958+00:00",
-  "finished_at": "2026-12-06T01:27:43.205755+00:00",
+  "started_at": "2026-12-06T01:28:53.710476+00:00",
+  "finished_at": "2026-12-06T01:28:56.667185+00:00",
   "exit_code": 0,
-  "stdout": "Updated cloud-auth-ui query version to 20261206-8\nUpdated service-worker cache to v12\ndiff --git a/index.html b/index.html\nindex e039639..1358340 100644\n--- a/index.html\n+++ b/index.html\n@@ -7,4 +7,4 @@\n   <nav class=\"master-tabs\"><button class=\"master-tab active\" data-master-tab=\"overview\">Обзор</button><button class=\"master-tab\" data-master-tab=\"customers\">Проекты</button><button class=\"master-tab\" data-master-tab=\"stages\">Этапы работ</button><button class=\"master-tab\" data-master-tab=\"finance\">Расходы</button><button class=\"master-tab\" data-master-tab=\"reports\">Фотоотчёты</button><button class=\"master-tab\" data-master-tab=\"estimate\">Смета</button></nav>\n   <section id=\"masterContent\"></section><p class=\"master-disclaimer\">Локальный режим: данные пока сохраняются на этом устройстве. Подключение общей синхронизации ещё не выполнено.</p></main>\n </div>\n-<script defer src=\"supabase-config.js?v=20261206-7\"></script><script defer src=\"assets/supabase.js?v=20261206-7\"></script><script defer src=\"portal-cloud.js?v=20261206-7\"></script><script defer src=\"cloud-auth-ui.js?v=20261206-7\"></script><script defer src=\"app.js?v=20261206-7\"></script></body></html>\n\\ No newline at end of file\n+<script defer src=\"supabase-config.js?v=20261206-7\"></script><script defer src=\"assets/supabase.js?v=20261206-7\"></script><script defer src=\"portal-cloud.js?v=20261206-7\"></script><script defer src=\"cloud-auth-ui.js?v=20261206-8\"></script><script defer src=\"app.js?v=20261206-7\"></script></body></html>\n\\ No newline at end of file\ndiff --git a/sw.js b/sw.js\nindex b9c1ffa..53f2298 100644\n--- a/sw.js\n+++ b/sw.js\n@@ -1,4 +1,4 @@\n-const CACHE_NAME = \"renovation-portal-static-v11\";\n+const CACHE_NAME = \"renovation-portal-static-v12\";\n const STATIC_ASSETS = [\n   \"./\",\n   \"./index.html\",\n[main 995b733] Bust cached master submit guard assets\n 2 files changed, 2 insertions(+), 2 deletions(-)\n\n=== DEPLOYED COMMIT ===\n995b73362b924dabdf8647c8abbfc64c2787276d\nBust cached master submit guard assets\n\n=== STATUS ===\n## main...origin/main\n?? android/.gradle/\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   cbe87b9..995b733  main -> main\n",
+  "stdout": "## main...origin/main\n?? android/.gradle/\n[main 99bceea] Retry Pages deployment after duplicate artifact collision\n\n=== CURRENT COMMIT ===\n99bceea261005605cf3f431de72f9d3cb18b8b94\nRetry Pages deployment after duplicate artifact collision\n\n=== STATUS ===\n## main...origin/main\n?? android/.gradle/\n",
+  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   995b733..99bceea  main -> main\n",
   "error": null
 }
