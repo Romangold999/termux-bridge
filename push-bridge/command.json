@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-verify-old-apk-cert-and-aapt2-904",
   "sequence": 904,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
