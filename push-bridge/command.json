@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-confirm-installed-master-apk-version-930",
   "sequence": 930,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set +e\nprintf '=== PACKAGE MANAGER DETAILS ===\\n'; cmd package dump ru.romgold.renovationmaster 2>&1 | head -100\nprintf '\\n=== INSTALLED APK PATH AND FILE DETAILS ===\\n'; pm path ru.romgold.renovationmaster 2>&1; P=$(pm path ru.romgold.renovationmaster 2>/dev/null | head -1 | sed 's/^package://'); if [ -n \"$P\" ]; then ls -l \"$P\"; fi\nprintf '\\n=== PACKAGE VERSION FILTER ===\\n'; dumpsys package 2>/dev/null | grep -A24 -B2 'Package \\[ru.romgold.renovationmaster\\]' | head -40\n"
+  "command": "set +e\nprintf '=== PACKAGE MANAGER DETAILS ===\\n'; cmd package dump ru.romgold.renovationmaster 2>&1 | head -100\nprintf '\\n=== INSTALLED APK PATH AND FILE DETAILS ===\\n'; pm path ru.romgold.renovationmaster 2>&1; P=$(pm path ru.romgold.renovationmaster 2>/dev/null | head -1 | sed 's/^package://'); if [ -n \"$P\" ]; then ls -l \"$P\"; fi\nprintf '\\n=== PACKAGE VERSION FILTER ===\\n'; dumpsys package 2>/dev/null | grep -A24 -B2 'Package \\[ru.romgold.renovationmaster\\]' | head -40\n",
+  "completed_at": "2026-12-06T01:13:38.778861+00:00"
 }
