@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-trace-webview-reload-and-upload-913",
   "sequence": 913,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
