@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-inspect-source-encoding-958",
-  "sequence": 958,
-  "status": "acknowledged",
+  "id": "20261206-check-expense-change-state-959",
+  "sequence": 959,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== FILE HEAD ===\\n'\nhead -c 1200 cloud-auth-ui.js\nprintf '\\n\\n=== FILE TAIL AROUND WORK FINANCE ===\\n'\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml','const purchaseHtml','cloudExpenseForm']:\n i=s.find(marker)\n print('\\nMARKER',marker,'index',i)\n print(s[i:i+250] if i>=0 else '')\nPY\n",
-  "completed_at": "2026-12-06T02:23:10.090366+00:00"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== GIT STATE ===\\n'\ngit status --short --branch\ngit log -1 --oneline\nprintf '\\n=== CURRENT EXPENSE UI ===\\n'\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml','const body=shell(project.name','cloudExpenseForm','Расходы</h2>']:\n i=s.find(marker)\n print('\\nMARKER',marker,'at',i)\n if i>=0: print(s[max(0,i-300):i+1900])\nfor f in ['customer.js','index.html','app.js','sw.js','tests/smoke.js']:\n t=Path(f).read_text()\n print('\\nFILE',f,'len',len(t))\n for m in ['Дополнительные расходы','data-master-tab=\"finance\"','cloud-auth-ui.js?v=','renovation-portal-static-v','cloudWorkExpenseForm']:\n  if m in t: print('contains',m)\nPY\n"
 }
