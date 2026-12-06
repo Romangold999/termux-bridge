@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-options-live-data-probe-1128",
   "sequence": 1128,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
