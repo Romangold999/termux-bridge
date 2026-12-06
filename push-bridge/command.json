@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-options-api-probe-1134",
   "sequence": 1134,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
