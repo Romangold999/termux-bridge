@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-rebuild-and-copy-apk-029-to-downloads-921",
   "sequence": 921,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
