@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-moex-cert-chain-check-1038",
-  "sequence": 1038,
-  "status": "completed",
+  "id": "20261206-install-verified-moex-root-ca-1039",
+  "sequence": 1039,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 25,
-  "command": "echo '=== PROXY ENV ==='; env | grep -iE '(^|_)(http|https|all|no)_proxy=' || true; echo '=== OPENSSL CERT CHAIN ==='; timeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com -showcerts </dev/null 2>&1 | grep -E '^(depth=| [0-9]+ s:|   i:|subject=|issuer=|Verify return code:|verify error:)' | head -n 40; echo '=== CURL ENVIRONMENT ==='; curl -sS -I -L --max-time 10 https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04 2>&1 | tail -n 8",
-  "completed_at": "2026-12-06T18:07:32.663078+00:00"
+  "timeout_seconds": 60,
+  "command": "set -eu\nBASE=\"$HOME/.config/termux-push-bridge\"\nmkdir -p \"$BASE/certs\"\nCERT=\"$BASE/certs/russian_trusted_root_ca_pem.crt\"\nURL=\"https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt\"\necho \"DOWNLOAD_OFFICIAL_GOSUSLUGI_SOURCE\"\ncurl -fL --connect-timeout 10 --max-time 25 \"$URL\" -o \"$CERT\"\necho \"CERTIFICATE_DETAILS\"\nopenssl x509 -in \"$CERT\" -noout -subject -issuer -dates -fingerprint -sha256\nFP=\"$(openssl x509 -in \"$CERT\" -noout -fingerprint -sha256 | tr -d ':' | tr '[:lower:]' '[:upper:]' | sed 's/.*=//')\"\nEXPECTED=\"D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31\"\nif [ \"$FP\" != \"$EXPECTED\" ]; then echo \"FINGERPRINT_MISMATCH expected=$EXPECTED got=$FP\"; exit 21; fi\necho \"FINGERPRINT_VERIFIED\"\necho \"MOEX_CURL_TEST\"\ncurl --cacert \"$CERT\" -fLsS --connect-timeout 10 --max-time 20 \"https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&start=0&iss.meta=off\" -o \"$BASE/certs/moex-smoke.json\"\npython3 - <<'PY'\nimport json, os\np=os.path.expanduser(\"~/.config/termux-push-bridge/certs/moex-smoke.json\")\nd=json.load(open(p))\nprint(\"MOEX_JSON_OK keys=\",list(d)[:8])\nfor k,v in d.items():\n if isinstance(v,dict) and \"data\" in v:\n  print(\"BLOCK\",k,\"rows\",len(v[\"data\"]),\"columns\",len(v.get(\"columns\",[])))\nPY\necho \"ROOT_CERT_PATH=$CERT\"\n"
 }
