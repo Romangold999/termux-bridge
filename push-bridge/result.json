@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-options-coverage-dolthub-1118",
-  "sequence": 1118,
+  "id": "20261207-options-probe-small-1119",
+  "sequence": 1119,
   "status": "completed",
-  "started_at": "2026-12-06T21:53:34.204416+00:00",
-  "finished_at": "2026-12-06T21:55:06.294455+00:00",
+  "started_at": "2026-12-06T21:57:12.536110+00:00",
+  "finished_at": "2026-12-06T21:58:22.917354+00:00",
   "exit_code": 0,
-  "stdout": "COUNTS ERROR TimeoutError('The read operation timed out')\nLATEST ERROR TimeoutError('The read operation timed out')\n",
+  "stdout": "SCHEMA {\"query_execution_status\":\"Success\",\"query_execution_message\":\"\",\"repository_owner\":\"post-no-preference\",\"repository_name\":\"options\",\"commit_ref\":\"master\",\"sql_query\":\"SHOW COLUMNS FROM option_chain\",\"schema\":[{\"columnName\":\"Field\",\"columnType\":\"varchar(25000)\"},{\"columnName\":\"Type\",\"columnType\":\"varchar(25000)\"},{\"columnName\":\"Null\",\"columnType\":\"varchar(25000)\"},{\"columnName\":\"Key\",\"columnType\":\"varchar(25000)\"},{\"columnName\":\"Default\",\"columnType\":\"varchar(25000)\"},{\"columnName\":\"Extra\",\"columnType\":\"varchar(25000)\"}],\"rows\":[{\"Field\":\"date\",\"Type\":\"date\",\"Null\":\"NO\",\"Key\":\"PRI\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"act_symbol\",\"Type\":\"varchar(64)\",\"Null\":\"NO\",\"Key\":\"PRI\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"expiration\",\"Type\":\"date\",\"Null\":\"NO\",\"Key\":\"PRI\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"strike\",\"Type\":\"decimal(7,2)\",\"Null\":\"NO\",\"Key\":\"PRI\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"call_put\",\"Type\":\"varchar(64)\",\"Null\":\"NO\",\"Key\":\"PRI\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"bid\",\"Type\":\"decimal(7,2)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"ask\",\"Type\":\"decimal(7,2)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"vol\",\"Type\":\"decimal(5,4)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"delta\",\"Type\":\"decimal(5,4)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"gamma\",\"Type\":\"decimal(5,4)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"theta\",\"Type\":\"decimal(5,4)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"vega\",\"Type\":\"decimal(5,4)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"},{\"Field\":\"rho\",\"Type\":\"decimal(5,4)\",\"Null\":\"YES\",\"Key\":\"\",\"Default\":null,\"Extra\":\"\"}]}\nSHV ERROR TimeoutError The read operation timed out\nTIP ERROR TimeoutError The read operation timed out\nLQD ERROR TimeoutError The read operation timed out\n",
   "stderr": "",
   "error": null
 }
