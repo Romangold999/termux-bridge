@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-mxi-iss-minute-data-probe-1054",
   "sequence": 1054,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
