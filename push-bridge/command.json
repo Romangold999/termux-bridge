@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-moex-security-metadata-schema-1049",
   "sequence": 1049,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "python3 - <<'PY'\nimport os,ssl,json,urllib.request\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nfor sec in (\"RN350CL6\",\"RN300CV6\",\"SR210CX6\"):\n url=\"https://iss.moex.com/iss/securities/\"+sec+\".json?iss.meta=off\"\n with urllib.request.urlopen(url,context=ctx,timeout=20) as r:d=json.load(r)\n print(\"\\nSEC\",sec,\"BLOCKS\",list(d))\n for k,v in d.items():\n  if isinstance(v,dict) and \"columns\" in v:\n   print(\"BLOCK\",k,\"COLUMNS\",v[\"columns\"],\"ROWS\",v.get(\"data\",[])[:30])\nPY"
+  "command": "python3 - <<'PY'\nimport os,ssl,json,urllib.request\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nfor sec in (\"RN350CL6\",\"RN300CV6\",\"SR210CX6\"):\n url=\"https://iss.moex.com/iss/securities/\"+sec+\".json?iss.meta=off\"\n with urllib.request.urlopen(url,context=ctx,timeout=20) as r:d=json.load(r)\n print(\"\\nSEC\",sec,\"BLOCKS\",list(d))\n for k,v in d.items():\n  if isinstance(v,dict) and \"columns\" in v:\n   print(\"BLOCK\",k,\"COLUMNS\",v[\"columns\"],\"ROWS\",v.get(\"data\",[])[:30])\nPY",
+  "completed_at": "2026-12-06T18:16:06.633725+00:00"
 }
