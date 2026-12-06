@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-sma10-options-backtest-1130",
   "sequence": 1130,
-  "status": "timeout",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
