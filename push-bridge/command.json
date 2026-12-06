@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-apply-file-picker-fix-on-phone-918",
   "sequence": 918,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
