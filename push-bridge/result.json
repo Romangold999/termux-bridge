@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-current-option-chain-yahoo-1121",
-  "sequence": 1121,
+  "id": "20261207-onclickmedia-options-coverage-1122",
+  "sequence": 1122,
   "status": "completed",
-  "started_at": "2026-12-06T22:01:35.925520+00:00",
-  "finished_at": "2026-12-06T22:01:38.140101+00:00",
+  "started_at": "2026-12-06T22:03:59.938598+00:00",
+  "finished_at": "2026-12-06T22:04:03.984811+00:00",
   "exit_code": 0,
-  "stdout": "SHV ERROR HTTPError HTTP Error 401: Unauthorized\nTIP ERROR HTTPError HTTP Error 401: Unauthorized\nLQD ERROR HTTPError HTTP Error 401: Unauthorized\n",
+  "stdout": "SHV DATES 517 FIRST 2024-11-01 LAST 2026-12-04\nTIP DATES 640 FIRST 2013-01-02 LAST 2026-12-04\nLQD DATES 3481 FIRST 2013-01-02 LAST 2026-12-04\n",
   "stderr": "",
   "error": null
 }
