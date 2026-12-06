@@ -1,1 +1,11 @@
-{"version":1,"id":"20261206-tls-trust-diagnosis-1003","sequence":1003,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"echo '--- TLS PATHS ---' && python - <<'PY'\nimport ssl,sys\nprint('python',sys.version)\nprint('verify_paths',ssl.get_default_verify_paths())\ntry:\n import certifi; print('certifi',certifi.where())\nexcept Exception as e: print('certifi unavailable',repr(e))\nPY\necho '--- CERT FILES ---'\nfor f in \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" /etc/ssl/cert.pem /etc/ssl/certs/ca-certificates.crt; do [ -f \"$f\" ] && ls -l \"$f\"; done\necho '--- CURL VERIFY ---'\ncurl -I --max-time 15 https://iss.moex.com/iss/engines/futures/markets/forts/securities.json 2>&1 | head -n 12\ncurl -I --max-time 15 https://archives.spbexchange.ru/reports/ 2>&1 | head -n 12"}
+{
+  "version": 1,
+  "id": "20261206-tls-trust-diagnosis-1003",
+  "sequence": 1003,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "echo '--- TLS PATHS ---' && python - <<'PY'\nimport ssl,sys\nprint('python',sys.version)\nprint('verify_paths',ssl.get_default_verify_paths())\ntry:\n import certifi; print('certifi',certifi.where())\nexcept Exception as e: print('certifi unavailable',repr(e))\nPY\necho '--- CERT FILES ---'\nfor f in \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" /etc/ssl/cert.pem /etc/ssl/certs/ca-certificates.crt; do [ -f \"$f\" ] && ls -l \"$f\"; done\necho '--- CURL VERIFY ---'\ncurl -I --max-time 15 https://iss.moex.com/iss/engines/futures/markets/forts/securities.json 2>&1 | head -n 12\ncurl -I --max-time 15 https://archives.spbexchange.ru/reports/ 2>&1 | head -n 12",
+  "completed_at": "2026-12-06T16:11:06.880619+00:00"
+}
