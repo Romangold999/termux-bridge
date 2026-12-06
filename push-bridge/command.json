@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-diagnose-renovationmaster-crash-909",
-  "sequence": 909,
-  "status": "acknowledged",
+  "id": "20261206-identify-renovation-app-and-crash-logs-910",
+  "sequence": 910,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\nprintf '\\n=== PUSHBRIDGE STATUS ===\\n'\npushbridge status 2>&1\nprintf '\\n=== INSTALLED APP VERSION ===\\n'\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|codePath=' | head -20\nprintf '\\n=== RECENT APP CRASH / WEBVIEW LOGS ===\\n'\nlogcat -d -t 6000 -v time 2>/dev/null | grep -E -A 8 -B 3 'FATAL EXCEPTION|AndroidRuntime|Process: ru.romgold.renovationmaster|chromium.*(ERROR|WARN)|WebView.*(crash|render)|RenderProcessGone|OutOfMemoryError|SIGSEGV|Fatal signal' | tail -260\nprintf '\\n=== LOCAL BUILD WORKSPACE ===\\n'\nfor d in \"$HOME/renovation-apk-build-20261205\" \"$HOME/customer-renovation-portal\" \"$HOME/renovation-master\"; do if [ -d \"$d\" ]; then echo \"DIR=$d\"; ls -ld \"$d\"; [ -d \"$d/.git\" ] && git -C \"$d\" status --short --branch; fi; done\nprintf '\\n=== DOWNLOAD APK ===\\n'\nls -l \"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\" 2>&1\n",
-  "completed_at": "2026-12-06T00:37:27.867326+00:00"
+  "command": "set +e\nprintf '\\n=== INSTALLED THIRD-PARTY PACKAGES MATCHING APP ===\\n'\npm list packages -3 2>/dev/null | grep -iE 'renovation|romgold|master|customer' | head -80\nprintf '\\n=== PACKAGE METADATA FOR CANDIDATE ===\\n'\npm list packages -3 2>/dev/null | grep -iE 'renovation|romgold|master|customer' | while read p; do p=${p#package:}; echo \"--- $p\"; dumpsys package \"$p\" 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|codePath=' | head -10; done\nprintf '\\n=== APK MANIFEST METADATA ===\\n'\nAPK=\"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\"\nfor a in \"$PREFIX/bin/aapt\" \"$PREFIX/bin/aapt2\" \"$HOME/renovation-apk-build-20261205/android-sdk/build-tools/\"*/aapt; do if [ -x \"$a\" ]; then echo \"AAPT=$a\"; \"$a\" dump badging \"$APK\" 2>&1 | head -25; break; fi; done\nprintf '\\n=== RECENT GLOBAL CRASH LOGS ===\\n'\nlogcat -d -t 12000 -v time 2>/dev/null | grep -iE -A 10 -B 4 'FATAL EXCEPTION|Fatal signal|Process: .* (has died|crashed)|AndroidRuntime|OutOfMemoryError|chromium.*(ERROR|WARN)|RenderProcessGone|crash_dump|tombstoned|renovation|romgold' | tail -320\nprintf '\\n=== APP SOURCE PACKAGE CONFIG ===\\n'\ncd \"$HOME/renovation-apk-build-20261205\" 2>/dev/null && grep -R -nE 'applicationId|namespace|versionName|versionCode' app/build.gradle* android/app/build.gradle* 2>/dev/null | head -40\n"
 }
