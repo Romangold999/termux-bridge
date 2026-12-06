@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-pushbridge-verify-live-restart-1023",
   "sequence": 1023,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -eu\necho '=== STATUS ==='\npushbridge status\necho '=== PROCESSES ==='\nps -A -o pid,ppid,stat,etime,args | grep -E 'bridge.py|ssh .*proxy.tunnl.gg' | grep -v grep || true\necho '=== PATCH FILE ==='\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\nb=p.read_bytes();s=b.decode()\nprint('sha256',hashlib.sha256(b).hexdigest(),'bytes',len(b))\nprint('safe_send', 'HTTP response client disconnected:' in s)\nprint('lock_ownership', 'lock_owned_by_handler=True' in s)\nprint('backup_exists',(p.parent/'bridge.py.before-brokenpipe-20261206.bak').exists())\nj=Path.home()/'.config/termux-push-bridge/journal.json'\nx=json.loads(j.read_text())\nprint('journal_active',x.get('active'))\nprint('journal_last_sequence',x.get('last_sequence'))\nprint('last_items',x.get('items',[])[-4:])\nPY\necho '=== LOCAL HEALTH ==='\npython - <<'PY'\nimport urllib.request\nwith urllib.request.urlopen(\"http://127.0.0.1:18766/health\",timeout=5) as r: print(r.status,r.read().decode())\nPY\necho '=== RECENT LOG ==='\ntail -n 55 \"$HOME/.config/termux-push-bridge/bridge.log\""
+  "command": "set -eu\necho '=== STATUS ==='\npushbridge status\necho '=== PROCESSES ==='\nps -A -o pid,ppid,stat,etime,args | grep -E 'bridge.py|ssh .*proxy.tunnl.gg' | grep -v grep || true\necho '=== PATCH FILE ==='\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\np=Path.home()/'.local/share/termux-push-bridge/bridge.py'\nb=p.read_bytes();s=b.decode()\nprint('sha256',hashlib.sha256(b).hexdigest(),'bytes',len(b))\nprint('safe_send', 'HTTP response client disconnected:' in s)\nprint('lock_ownership', 'lock_owned_by_handler=True' in s)\nprint('backup_exists',(p.parent/'bridge.py.before-brokenpipe-20261206.bak').exists())\nj=Path.home()/'.config/termux-push-bridge/journal.json'\nx=json.loads(j.read_text())\nprint('journal_active',x.get('active'))\nprint('journal_last_sequence',x.get('last_sequence'))\nprint('last_items',x.get('items',[])[-4:])\nPY\necho '=== LOCAL HEALTH ==='\npython - <<'PY'\nimport urllib.request\nwith urllib.request.urlopen(\"http://127.0.0.1:18766/health\",timeout=5) as r: print(r.status,r.read().decode())\nPY\necho '=== RECENT LOG ==='\ntail -n 55 \"$HOME/.config/termux-push-bridge/bridge.log\"",
+  "completed_at": "2026-12-06T17:28:47.541561+00:00"
 }
