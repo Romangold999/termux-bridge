@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-build-renovation-master-028-902",
-  "sequence": 902,
-  "status": "acknowledged",
+  "id": "20261206-check-apk-signing-key-903",
+  "sequence": 903,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 900,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== BACKUP CURRENT WORKING SOURCE ==='\nBACKUP=\"$HOME/renovation-master-before-0.2.8-$(date +%Y%m%d-%H%M%S).tar.gz\"\ntar -czf \"$BACKUP\" cloud-auth-ui.js portal-cloud.js app.js index.html sw.js android/src/ru/romgold/renovationmaster/MainActivity.java android/build.gradle android/AndroidManifest.xml tests/smoke.js\necho \"BACKUP_CREATED=$BACKUP\"\necho '=== UPDATE FROM GITHUB MAIN ==='\ngit pull --ff-only origin main\necho '=== SOURCE SYNTAX CHECK ==='\nfor f in app.js cloud-auth-ui.js portal-cloud.js supabase-config.js sw.js customer.js; do node --check \"$f\"; done\necho 'JS_SYNTAX_OK'\necho '=== REGRESSION TESTS ==='\nnode tests/smoke.js\necho '=== GITHUB PAGES BUILD ==='\nbash scripts/build-pages.sh\necho '=== ANDROID APK BUILD ==='\ncd android\ngradle assembleDebug --no-daemon\nAPK=\"$PWD/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== APK METADATA ==='\naapt dump badging \"$APK\" | grep -E \"package:|application-label:|sdkVersion:|targetSdkVersion:\"\necho '=== APK FILE ==='\nls -lh \"$APK\"\nsha256sum \"$APK\"\necho '=== GIT STATE ==='\ncd \"$HOME/renovation-apk-build-20261205\"\ngit status --short\ngit log -1 --oneline\n",
-  "completed_at": "2026-12-06T00:23:57.917696+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\nOLD=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\necho '=== EXISTING PHONE APK ==='\nif test -s \"$OLD\"; then ls -lh \"$OLD\"; sha256sum \"$OLD\"; else echo OLD_APK_MISSING; fi\necho '=== SIGNING TOOLS ==='\ncommand -v apksigner || true\ncommand -v zipalign || true\ncommand -v keytool || true\nfind \"$HOME\" \"$PREFIX\" -type f -name apksigner 2>/dev/null | head -10\necho '=== LOCAL DEBUG KEYSTORE ==='\nif test -f \"$HOME/.android/debug.keystore\"; then\n ls -lh \"$HOME/.android/debug.keystore\"\n keytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'Alias name:|SHA1:|SHA256:|Valid from:'\nelse echo DEBUG_KEYSTORE_MISSING; fi\necho '=== OLD APK CERTIFICATE ==='\nif test -s \"$OLD\" && command -v apksigner >/dev/null 2>&1; then apksigner verify --print-certs \"$OLD\" 2>&1 | tail -20; fi\necho '=== INSTALLED PACKAGE ==='\npm path ru.romgold.renovationmaster 2>&1\ndumpsys package ru.romgold.renovationmaster 2>/dev/null | grep -E 'versionCode=|versionName=|signatures=' | head -10\n"
 }
