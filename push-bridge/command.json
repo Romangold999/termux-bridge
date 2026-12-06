@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-arbitrage-pb-check-969",
   "sequence": 969,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
