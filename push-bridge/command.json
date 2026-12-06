@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-current-option-chain-yahoo-1121",
-  "sequence": 1121,
-  "status": "acknowledged",
+  "id": "20261207-onclickmedia-options-coverage-1122",
+  "sequence": 1122,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 60,
-  "command": "python - <<'PY'\nimport urllib.request,json\nfor sym in ['SHV','TIP','LQD']:\n url='https://query1.finance.yahoo.com/v7/finance/options/'+sym\n req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n try:\n  with urllib.request.urlopen(req,timeout=12) as r: data=json.loads(r.read().decode())\n  res=data.get('optionChain',{}).get('result') or []\n  if not res: print(sym,'NO_CHAIN',data.get('optionChain',{}).get('error')); continue\n  x=res[0]; opts=x.get('options',[{}])[0]\n  print(sym,'expiries',len(x.get('expirationDates',[])),'calls',len(opts.get('calls',[])),'puts',len(opts.get('puts',[])),'first_expiry',opts.get('calls',[{}])[0].get('expiration') if opts.get('calls') else None)\n except Exception as e: print(sym,'ERROR',type(e).__name__,str(e))\nPY",
-  "completed_at": "2026-12-06T22:01:38.140101+00:00"
+  "timeout_seconds": 100,
+  "command": "python - <<'PY'\nimport urllib.request,json,urllib.parse\nbase='https://backtest.onclickmedia.com/'\nfor sym in ['SHV','TIP','LQD']:\n    q=urllib.parse.urlencode({'ticker':sym,'list':'date'})\n    req=urllib.request.Request(base+'?'+q,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})\n    try:\n        with urllib.request.urlopen(req,timeout=25) as r:\n            raw=r.read()\n        try:\n            data=json.loads(raw)\n            if isinstance(data,dict):\n                dates=data.get('dates') or data.get('data') or data\n            else: dates=data\n            if isinstance(dates,list):\n                print(sym,'DATES',len(dates),'FIRST',dates[0] if dates else None,'LAST',dates[-1] if dates else None)\n            else: print(sym,'RESPONSE',str(data)[:700])\n        except Exception:\n            print(sym,'NONJSON',raw[:500].decode('utf-8','replace'))\n    except Exception as e: print(sym,'ERROR',type(e).__name__,str(e))\nPY"
 }
