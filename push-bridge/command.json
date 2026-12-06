@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-tick-flat-analysis-1084",
   "sequence": 1084,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
