@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-source-encoding-958",
   "sequence": 958,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== FILE HEAD ===\\n'\nhead -c 1200 cloud-auth-ui.js\nprintf '\\n\\n=== FILE TAIL AROUND WORK FINANCE ===\\n'\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml','const purchaseHtml','cloudExpenseForm']:\n i=s.find(marker)\n print('\\nMARKER',marker,'index',i)\n print(s[i:i+250] if i>=0 else '')\nPY\n"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== FILE HEAD ===\\n'\nhead -c 1200 cloud-auth-ui.js\nprintf '\\n\\n=== FILE TAIL AROUND WORK FINANCE ===\\n'\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml','const purchaseHtml','cloudExpenseForm']:\n i=s.find(marker)\n print('\\nMARKER',marker,'index',i)\n print(s[i:i+250] if i>=0 else '')\nPY\n",
+  "completed_at": "2026-12-06T02:23:10.090366+00:00"
 }
