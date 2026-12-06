@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-trading-project-option-data-audit-1025",
   "sequence": 1025,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\ncd \"$HOME/money-engine\"\necho '=== PROJECT STATUS ==='\ngit status --short --branch\necho '=== RECENT COMMITS ==='\ngit log -6 --oneline\necho '=== DATA FILES ==='\nfind data -maxdepth 3 -type f \\( -iname '*option*' -o -iname '*spread*' -o -iname '*candidate*' \\) -printf '%p %s bytes\\n' | sort | tail -100\necho '=== OPTION HISTORY SAMPLE AND SCHEMA ==='\npython - <<'PY'\nfrom pathlib import Path\nimport csv,json\nfor p in sorted(Path('data/options_history').glob('*.csv')):\n print('\\\\nFILE',p,'bytes',p.stat().st_size)\n with p.open(encoding='utf-8-sig',newline='') as f:\n  rd=csv.DictReader(f); rows=[]\n  for i,r in enumerate(rd):\n   if i<3: rows.append(r)\n  print('FIELDS',rd.fieldnames)\n  for r in rows: print('SAMPLE',r)\nfor p in [Path('data/expanded_test/horizon_tradeability_results.json')]:\n if p.exists():\n  d=json.loads(p.read_text());print('\\\\nJSON',p,'type',type(d).__name__)\n  print(json.dumps(d,ensure_ascii=False)[:5000])\nPY\necho '=== SOURCE FILES ==='\nfind . -maxdepth 3 -type f | grep -Ei 'option|spread|backtest|tradeability' | sort | head -100"
+  "command": "set -eu\ncd \"$HOME/money-engine\"\necho '=== PROJECT STATUS ==='\ngit status --short --branch\necho '=== RECENT COMMITS ==='\ngit log -6 --oneline\necho '=== DATA FILES ==='\nfind data -maxdepth 3 -type f \\( -iname '*option*' -o -iname '*spread*' -o -iname '*candidate*' \\) -printf '%p %s bytes\\n' | sort | tail -100\necho '=== OPTION HISTORY SAMPLE AND SCHEMA ==='\npython - <<'PY'\nfrom pathlib import Path\nimport csv,json\nfor p in sorted(Path('data/options_history').glob('*.csv')):\n print('\\\\nFILE',p,'bytes',p.stat().st_size)\n with p.open(encoding='utf-8-sig',newline='') as f:\n  rd=csv.DictReader(f); rows=[]\n  for i,r in enumerate(rd):\n   if i<3: rows.append(r)\n  print('FIELDS',rd.fieldnames)\n  for r in rows: print('SAMPLE',r)\nfor p in [Path('data/expanded_test/horizon_tradeability_results.json')]:\n if p.exists():\n  d=json.loads(p.read_text());print('\\\\nJSON',p,'type',type(d).__name__)\n  print(json.dumps(d,ensure_ascii=False)[:5000])\nPY\necho '=== SOURCE FILES ==='\nfind . -maxdepth 3 -type f | grep -Ei 'option|spread|backtest|tradeability' | sort | head -100",
+  "completed_at": "2026-12-06T17:31:50.734732+00:00"
 }
