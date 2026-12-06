@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-range-midpoint-20k-binance-1099",
   "sequence": 1099,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 600,
