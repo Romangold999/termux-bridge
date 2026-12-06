@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-money-engine-tls-diagnostics-975",
   "sequence": 975,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 60,
-  "command": "set -e\necho '=== SSL DEFAULT PATHS ==='\npython - <<'PY'\nimport ssl\nprint(ssl.get_default_verify_paths())\nprint(\"verify mode:\", ssl.create_default_context().verify_mode)\nPY\necho '=== TERMUX CERT FILES ==='\nls -l \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" 2>/dev/null || true\necho '=== PROXY/SSL VARIABLE NAMES ONLY ==='\nenv | cut -d= -f1 | grep -iE 'proxy|ssl|cert|curl|requests' || true\necho '=== ISS TLS CERTIFICATE SUBJECT/ISSUER ==='\ntimeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates || true\necho '=== VERIFIED HTTPS REQUEST ==='\npython - <<'PY'\nimport urllib.request\nu='https://iss.moex.com/iss/'\ntry:\n    with urllib.request.urlopen(u,timeout=12) as r:\n        print(\"HTTP\",r.status,\"content-type\",r.headers.get(\"Content-Type\"))\n        print(r.read(160).decode(\"utf-8\",\"replace\"))\nexcept Exception as e:\n    print(type(e).__name__+':',e)\nPY\n"
+  "command": "set -e\necho '=== SSL DEFAULT PATHS ==='\npython - <<'PY'\nimport ssl\nprint(ssl.get_default_verify_paths())\nprint(\"verify mode:\", ssl.create_default_context().verify_mode)\nPY\necho '=== TERMUX CERT FILES ==='\nls -l \"$PREFIX/etc/tls/cert.pem\" \"$PREFIX/etc/tls/cert.pem\" 2>/dev/null || true\necho '=== PROXY/SSL VARIABLE NAMES ONLY ==='\nenv | cut -d= -f1 | grep -iE 'proxy|ssl|cert|curl|requests' || true\necho '=== ISS TLS CERTIFICATE SUBJECT/ISSUER ==='\ntimeout 12 openssl s_client -connect iss.moex.com:443 -servername iss.moex.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates || true\necho '=== VERIFIED HTTPS REQUEST ==='\npython - <<'PY'\nimport urllib.request\nu='https://iss.moex.com/iss/'\ntry:\n    with urllib.request.urlopen(u,timeout=12) as r:\n        print(\"HTTP\",r.status,\"content-type\",r.headers.get(\"Content-Type\"))\n        print(r.read(160).decode(\"utf-8\",\"replace\"))\nexcept Exception as e:\n    print(type(e).__name__+':',e)\nPY\n",
+  "completed_at": "2026-12-06T15:04:13.446266+00:00"
 }
