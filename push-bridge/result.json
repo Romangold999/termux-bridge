@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-trigger-clean-pages-deploy-940",
-  "sequence": 940,
+  "id": "20261206-trigger-pages-on-source-change-941",
+  "sequence": 941,
   "status": "completed",
-  "started_at": "2026-12-06T01:28:53.710476+00:00",
-  "finished_at": "2026-12-06T01:28:56.667185+00:00",
+  "started_at": "2026-12-06T01:29:23.792465+00:00",
+  "finished_at": "2026-12-06T01:29:26.846395+00:00",
   "exit_code": 0,
-  "stdout": "## main...origin/main\n?? android/.gradle/\n[main 99bceea] Retry Pages deployment after duplicate artifact collision\n\n=== CURRENT COMMIT ===\n99bceea261005605cf3f431de72f9d3cb18b8b94\nRetry Pages deployment after duplicate artifact collision\n\n=== STATUS ===\n## main...origin/main\n?? android/.gradle/\n",
-  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   995b733..99bceea  main -> main\n",
+  "stdout": "[main 3ddcf13] Trigger Pages deployment for cached submit guard\n 1 file changed, 1 insertion(+)\n\n=== CURRENT COMMIT ===\n3ddcf1301054d07164a94421ebcb377e7858afd0\nTrigger Pages deployment for cached submit guard\n\n=== STATUS ===\n## main...origin/main\n?? android/.gradle/\n",
+  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   99bceea..3ddcf13  main -> main\n",
   "error": null
 }
