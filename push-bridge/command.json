@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-compare-local-renovation-sources-901",
-  "sequence": 901,
-  "status": "acknowledged",
+  "id": "20261206-build-renovation-master-028-902",
+  "sequence": 902,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "cd \"$HOME/renovation-apk-build-20261205\" || exit 20\necho '=== LOCAL FILE VS GIT OBJECT ==='\nfor f in cloud-auth-ui.js portal-cloud.js app.js android/src/ru/romgold/renovationmaster/MainActivity.java; do\n echo \"--- $f\"; wc -c \"$f\"; git cat-file -s \"HEAD:$f\" 2>&1; git hash-object \"$f\"; git rev-parse \"HEAD:$f\" 2>&1\ndone\necho '=== GIT STATUS ==='\ngit status --porcelain=v2\necho '=== BRANCH / REMOTE ==='\ngit branch -vv\ngit remote -v | sed -E 's#(https?://)[^/@]+:[^/@]+@#\\1[masked]@#g'\necho '=== PROJECT BUILD SCRIPTS ==='\nfind android -maxdepth 3 -type f \\( -name 'build.gradle' -o -name 'settings.gradle' -o -name 'gradle.properties' \\) -print\necho '=== FINANCE / UPLOAD HANDLERS IN LOCAL FILE ==='\ngrep -nE 'getSession|onAuthStateChange|cloudReportForm|cloudPurchaseForm|workReceived|materialReceived|purchaseTotal' cloud-auth-ui.js | tail -40\n",
-  "completed_at": "2026-12-06T00:20:50.709429+00:00"
+  "timeout_seconds": 900,
+  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\necho '=== BACKUP CURRENT WORKING SOURCE ==='\nBACKUP=\"$HOME/renovation-master-before-0.2.8-$(date +%Y%m%d-%H%M%S).tar.gz\"\ntar -czf \"$BACKUP\" cloud-auth-ui.js portal-cloud.js app.js index.html sw.js android/src/ru/romgold/renovationmaster/MainActivity.java android/build.gradle android/AndroidManifest.xml tests/smoke.js\necho \"BACKUP_CREATED=$BACKUP\"\necho '=== UPDATE FROM GITHUB MAIN ==='\ngit pull --ff-only origin main\necho '=== SOURCE SYNTAX CHECK ==='\nfor f in app.js cloud-auth-ui.js portal-cloud.js supabase-config.js sw.js customer.js; do node --check \"$f\"; done\necho 'JS_SYNTAX_OK'\necho '=== REGRESSION TESTS ==='\nnode tests/smoke.js\necho '=== GITHUB PAGES BUILD ==='\nbash scripts/build-pages.sh\necho '=== ANDROID APK BUILD ==='\ncd android\ngradle assembleDebug --no-daemon\nAPK=\"$PWD/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== APK METADATA ==='\naapt dump badging \"$APK\" | grep -E \"package:|application-label:|sdkVersion:|targetSdkVersion:\"\necho '=== APK FILE ==='\nls -lh \"$APK\"\nsha256sum \"$APK\"\necho '=== GIT STATE ==='\ncd \"$HOME/renovation-apk-build-20261205\"\ngit status --short\ngit log -1 --oneline\n"
 }
