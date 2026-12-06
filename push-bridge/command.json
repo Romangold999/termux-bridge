@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "20261207-lqd-options-api-probe-1134",
-  "sequence": 1134,
-  "status": "acknowledged",
+  "id": "20261207-lqd-public-interface-inspect-1135",
+  "sequence": 1135,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,http.cookiejar,json,secrets\ncj=http.cookiejar.CookieJar(); op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))\nH={'User-Agent':'Mozilla/5.0','Accept':'application/json, text/plain, */*','Referer':'https://www.onclickmedia.com/options-chain/?ticker=LQD'}\nop.open(urllib.request.Request('https://www.onclickmedia.com/options-chain/?ticker=LQD',headers=H),timeout=20).read()\nbase='https://web2.onclickmedia.com'\npaths=['/quote/?ticker=LQD&date=2026-12-04&data=close&output=web','/chart/?ticker=LQD&data_only=close&output=web','/summery-stock-data/?ticker=LQD','/?ticker=LQD&date=2026-12-03&expiration=2026-12-31&data=bid+ask&output=web']\nfor path in paths:\n try:\n  u=base+path+('&' if '?' in path else '?')+'key='+secrets.token_hex(16)+'&id=HOPT'\n  r=op.open(urllib.request.Request(u,headers=H),timeout=20); b=r.read()\n  print('\\nPATH',path,'STATUS',r.status,'LEN',len(b))\n  try:\n   d=json.loads(b); print('SAMPLE',str(d)[:1800])\n  except: print('RAW',b[:1000])\n except Exception as e: print('\\nERR',path,repr(e))\n\nPY",
+  "command": "python - <<'PY'\nimport urllib.request,re,json\nurls=['https://www.onclickmedia.com/options-chain/?ticker=LQD','https://www.onclickmedia.com/']\nfor u in urls:\n print('\\\\nPAGE',u)\n try:\n  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36','Accept':'text/html,application/xhtml+xml'})\n  x=urllib.request.urlopen(req,timeout=25); b=x.read().decode('utf-8','replace')\n  print('STATUS',x.status,'LEN',len(b),'FINAL',x.geturl())\n  for label,pat in [('iframes',r'<iframe[^>]+>'),('scripts',r'<script[^>]+src=[^>]+>'),('api strings',r'[^\"\\\\']{0,100}(?:web2\\\\.onclickmedia|/chart/|/options-chain/|/quote/)[^\"\\\\']{0,180}')]:\n   hits=re.findall(pat,b,re.I)\n   print(label, '\\\\n'.join(hits[:25])[:10000])\n except Exception as e: print('ERROR',repr(e))\nPY",
   "completed_at": "2026-12-06T22:35:33.176474+00:00"
 }
