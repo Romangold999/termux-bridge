@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-finance-markup-952",
   "sequence": 952,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml=', \"const body=shell(project.name\", 'body.querySelector(\\'#cloudExpenseForm\\')', 'async function openCustomer']:\n i=s.find(marker)\n print('\\n===',marker,'AT',i,'===')\n if i>=0: print(s[max(0,i-250):i+1900])\nprint('\\n=== VERSION STRINGS ===')\nfor f in ['index.html','sw.js','tests/smoke.js']:\n t=Path(f).read_text()\n print('\\nFILE',f)\n for line in t.splitlines():\n  if 'cloud-auth-ui.js?v=' in line or 'CACHE_NAME' in line or 'finance' in line.lower() or 'expense' in line.lower(): print(line[:500])\nPY\n"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor marker in ['const workFinanceHtml=', \"const body=shell(project.name\", 'body.querySelector(\\'#cloudExpenseForm\\')', 'async function openCustomer']:\n i=s.find(marker)\n print('\\n===',marker,'AT',i,'===')\n if i>=0: print(s[max(0,i-250):i+1900])\nprint('\\n=== VERSION STRINGS ===')\nfor f in ['index.html','sw.js','tests/smoke.js']:\n t=Path(f).read_text()\n print('\\nFILE',f)\n for line in t.splitlines():\n  if 'cloud-auth-ui.js?v=' in line or 'CACHE_NAME' in line or 'finance' in line.lower() or 'expense' in line.lower(): print(line[:500])\nPY\n",
+  "completed_at": "2026-12-06T02:16:04.872834+00:00"
 }
