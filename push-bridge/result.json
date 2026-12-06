@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-fetch-option-contract-metadata-rosn-sber-1047",
-  "sequence": 1047,
+  "id": "20261206-check-option-metadata-download-1048",
+  "sequence": 1048,
   "status": "completed",
-  "started_at": "2026-12-06T18:14:35.776007+00:00",
-  "finished_at": "2026-12-06T18:15:22.596313+00:00",
+  "started_at": "2026-12-06T18:15:33.833167+00:00",
+  "finished_at": "2026-12-06T18:15:33.983022+00:00",
   "exit_code": 0,
-  "stdout": "CONTRACTS 967 Counter({'SBRF': 613, 'ROSN': 354})\nPROGRESS 100 / 967 ok 100 errors 0\nPROGRESS 200 / 967 ok 200 errors 0\nPROGRESS 300 / 967 ok 300 errors 0\nPROGRESS 400 / 967 ok 400 errors 0\nPROGRESS 500 / 967 ok 500 errors 0\nPROGRESS 600 / 967 ok 600 errors 0\nPROGRESS 700 / 967 ok 700 errors 0\nPROGRESS 800 / 967 ok 800 errors 0\nPROGRESS 900 / 967 ok 900 errors 0\nDONE rows 967 errors 0 fields ['DESCRIPTION', 'SECID', 'UNDERLYING'] file /data/data/com.termux/files/home/money-engine/data/options_history/option_contract_metadata_rosn_sber.csv\nSAMPLES [{\"SECID\": \"RN300CV6\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN300CV6\"}, {\"SECID\": \"RN320CV6\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN320CV6\"}, {\"SECID\": \"RN320CJ6C\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN320CJ6C\"}, {\"SECID\": \"RN320CJ6\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN320CJ6\"}, {\"SECID\": \"RN330CJ6\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN330CJ6\"}, {\"SECID\": \"RN340CJ6C\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN340CJ6C\"}, {\"SECID\": \"RN330CJ6C\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN330CJ6C\"}, {\"SECID\": \"RN330CV6B\", \"UNDERLYING\": \"ROSN\", \"DESCRIPTION\": \"RN330CV6B\"}]\nERRORS []\n",
+  "stdout": "JOURNAL 12-06T18:12:51.106131+00:00\"}, {\"id\": \"20261206-fetch-underlying-prices-and-option-metadata-1046\", \"sequence\": 1046, \"status\": \"completed\", \"finished_at\": \"2026-12-06T18:13:37.494235+00:00\"}, {\"id\": \"20261206-fetch-option-contract-metadata-rosn-sber-1047\", \"sequence\": 1047, \"status\": \"completed\", \"finished_at\": \"2026-12-06T18:15:22.596313+00:00\"}], \"active\": {\"id\": \"20261206-check-option-metadata-download-1048\", \"sequence\": 1048, \"status\": \"running\", \"started_at\": \"2026-12-06T18:15:33.833167+00:00\"}}\nMETADATA_FILE True 25538\nMETADATA_ROWS 967 FIELDS ['DESCRIPTION', 'SECID', 'UNDERLYING']\nSAMPLE [{\"DESCRIPTION\": \"RN300CV6\", \"SECID\": \"RN300CV6\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN320CV6\", \"SECID\": \"RN320CV6\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN320CJ6C\", \"SECID\": \"RN320CJ6C\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN320CJ6\", \"SECID\": \"RN320CJ6\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN330CJ6\", \"SECID\": \"RN330CJ6\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN340CJ6C\", \"SECID\": \"RN340CJ6C\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN330CJ6C\", \"SECID\": \"RN330CJ6C\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN330CV6B\", \"SECID\": \"RN330CV6B\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN340CJ6B\", \"SECID\": \"RN340CJ6B\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN320CV6B\", \"SECID\": \"RN320CV6B\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN330CJ6B\", \"SECID\": \"RN330CJ6B\", \"UNDERLYING\": \"ROSN\"}, {\"DESCRIPTION\": \"RN340CJ6\", \"SECID\": \"RN340CJ6\", \"UNDERLYING\": \"ROSN\"}]\n",
   "stderr": "",
   "error": null
 }
