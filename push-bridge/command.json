@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-publish-same-signature-apk-release-028-906",
-  "sequence": 906,
-  "status": "acknowledged",
+  "id": "20261206-copy-renovation-apk-to-phone-downloads-028-907",
+  "sequence": 907,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-apk-build-20261205\"\nAPK=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\ntest -s \"$APK\"\necho '=== FINAL APK METADATA ==='\naapt dump badging \"$APK\" | grep -E \"package:|application-label:|sdkVersion:|targetSdkVersion:\"\necho '=== VERIFY PHONE SIGNATURE ==='\n\"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$APK\" | grep -E 'Signer #1 certificate SHA-1 digest:|Signer #1 certificate SHA-256 digest:'\necho '=== CREATE GITHUB RELEASE ==='\nif gh release view v0.2.8 --repo Romangold999/customer-renovation-portal >/dev/null 2>&1; then\n  echo 'RELEASE_ALREADY_EXISTS'\n  gh release upload v0.2.8 \"$APK\" --clobber --repo Romangold999/customer-renovation-portal\nelse\n  gh release create v0.2.8 --target main --title \"Ремонт рядом — мастер 0.2.8\" --notes \"Исправлено восстановление сохранённой сессии мастера после перезапуска WebView и возврата из выбора файла. Добавлено сохранение состояния Android WebView. Улучшена обработка загрузки фотоотчётов и чеков. Финансовые счётчики и облачные данные сохранены. APK подписан тем же локальным debug-ключом, что и предыдущая сборка, для установки поверх неё.\" \"$APK\" --repo Romangold999/customer-renovation-portal\nfi\necho '=== RELEASE DETAILS ==='\ngh release view v0.2.8 --repo Romangold999/customer-renovation-portal --json url,tagName,assets\necho '=== APK HASH ==='\nsha256sum \"$APK\"\n",
-  "completed_at": "2026-12-06T00:28:40.985149+00:00"
+  "command": "set -e\nAPK_URL='https://github.com/Romangold999/customer-renovation-portal/releases/download/v0.2.8/RenovationMaster-debug.apk'\nEXPECTED='95ba01eb19c9edc3106a5fd25a31a1cd48b12b4aefb65c5b90a864c556f2ba22'\necho '=== CHECK ANDROID DOWNLOADS ACCESS ==='\nmkdir -p \"$HOME/storage/downloads\"\nDEST=\"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\"\ntest -d \"$HOME/storage/downloads\"\ntest -w \"$HOME/storage/downloads\"\necho \"DOWNLOADS=$HOME/storage/downloads\"\necho '=== DOWNLOAD APK TO PHONE ==='\ncurl -fL --retry 3 --connect-timeout 20 \"$APK_URL\" -o \"$DEST\"\necho '=== VERIFY FILE ==='\ntest -s \"$DEST\"\nACTUAL=\"$(sha256sum \"$DEST\" | awk '{print $1}')\"\necho \"EXPECTED_SHA256=$EXPECTED\"\necho \"ACTUAL_SHA256=$ACTUAL\"\ntest \"$ACTUAL\" = \"$EXPECTED\"\necho '=== APK METADATA ==='\naapt dump badging \"$DEST\" | grep -E \"package:|application-label:\"\necho '=== FINAL FILE IN DOWNLOADS ==='\nls -lh \"$DEST\"\necho \"SAVED_TO=$DEST\"\n"
 }
