@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-si-contract-history-probe-1072",
   "sequence": 1072,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nbase=\"https://iss.moex.com/iss/history/engines/futures/markets/forts/boards/rfud/securities/\"\nfor sec in [\"SiH6\",\"SiZ6\",\"SIH6\",\"SIZ6\",\"SiH5\",\"SiZ5\"]:\n try:\n  u=base+sec+\".json?from=2025-01-01&till=2026-12-05&limit=5&iss.meta=off\"\n  req=urllib.request.Request(u,headers={\"User-Agent\":\"Mozilla/5.0\"})\n  with urllib.request.urlopen(req,context=ctx,timeout=20) as r:d=json.load(r)\n  h=d.get(\"history\",{})\n  print(sec,\"OK\",\"rows\",len(h.get(\"data\",[])),\"cols\",h.get(\"columns\",[])[:15],\"sample\",h.get(\"data\",[])[:1])\n except Exception as e: print(sec,\"ERROR\",str(e)[:200])\nPY"
+  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser(\"~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt\"))\nbase=\"https://iss.moex.com/iss/history/engines/futures/markets/forts/boards/rfud/securities/\"\nfor sec in [\"SiH6\",\"SiZ6\",\"SIH6\",\"SIZ6\",\"SiH5\",\"SiZ5\"]:\n try:\n  u=base+sec+\".json?from=2025-01-01&till=2026-12-05&limit=5&iss.meta=off\"\n  req=urllib.request.Request(u,headers={\"User-Agent\":\"Mozilla/5.0\"})\n  with urllib.request.urlopen(req,context=ctx,timeout=20) as r:d=json.load(r)\n  h=d.get(\"history\",{})\n  print(sec,\"OK\",\"rows\",len(h.get(\"data\",[])),\"cols\",h.get(\"columns\",[])[:15],\"sample\",h.get(\"data\",[])[:1])\n except Exception as e: print(sec,\"ERROR\",str(e)[:200])\nPY",
+  "completed_at": "2026-12-06T19:26:35.414141+00:00"
 }
