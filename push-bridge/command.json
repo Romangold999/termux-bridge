@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-diagnostic-logs-1100",
-  "sequence": 1100,
-  "status": "acknowledged",
+  "id": "20261206-pushbridge-process-inspect-1101",
+  "sequence": 1101,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
-  "command": "printf '%s\\n' '=== PUSHBRIDGE STATUS ==='; pushbridge status 2>&1; printf '%s\\n' '=== PUSHBRIDGE LOGS (last 120 lines) ==='; pushbridge logs 2>&1 | tail -n 120",
-  "completed_at": "2026-12-06T20:56:32.292920+00:00"
+  "command": "printf '%s\\n' '=== LAUNCHER ==='; sed -n '1,240p' ~/.local/bin/pushbridge 2>&1; printf '%s\\n' '=== PROCESS MATCHES ==='; pgrep -af 'bridge.py|termux-push-bridge|pushbridge' 2>&1; printf '%s\\n' '=== PID FILE ==='; if [ -f ~/.config/termux-push-bridge/daemon.pid ]; then cat ~/.config/termux-push-bridge/daemon.pid; else echo MISSING; fi; printf '%s\\n' '=== PID PROCESS ==='; if [ -f ~/.config/termux-push-bridge/daemon.pid ]; then p=$(cat ~/.config/termux-push-bridge/daemon.pid); ps -p \"$p\" -o pid,ppid,stat,etime,args 2>&1; fi; printf '%s\\n' '=== LISTEN PORT ==='; (ss -ltnp 2>/dev/null | grep 18766 || true)"
 }
