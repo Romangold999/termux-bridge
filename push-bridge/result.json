@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-leadpocket-prototype-967",
-  "sequence": 967,
+  "id": "20261206-leadpocket-validate-968",
+  "sequence": 968,
   "status": "completed",
-  "started_at": "2026-12-06T13:30:54.311951+00:00",
-  "finished_at": "2026-12-06T13:30:54.808298+00:00",
+  "started_at": "2026-12-06T13:31:28.777657+00:00",
+  "finished_at": "2026-12-06T13:31:29.194311+00:00",
   "exit_code": 0,
-  "stdout": "=== CREATED ===\ntotal 16K\n-rw-------. 1 u0_a564 u0_a564 383 Dec  6 16:30 README.md\n-rw-------. 1 u0_a564 u0_a564 12K Dec  6 16:30 index.html\n=== CHECK HTML ===\nHTML smoke check passed; bytes=11972\n",
+  "stdout": "JavaScript syntax: OK\nHTML bytes: 11972\nFeatures: localStorage:true | data-edit:true | Экспорт CSV:true | Новая заявка:true\n",
   "stderr": "",
   "error": null
 }
