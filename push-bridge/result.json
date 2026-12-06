@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-pushbridge-add-github-api-retries-1033",
-  "sequence": 1033,
-  "status": "completed",
-  "started_at": "2026-12-06T17:53:25.834081+00:00",
-  "finished_at": "2026-12-06T17:53:26.073928+00:00",
-  "exit_code": 0,
-  "stdout": "PATCHED /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\nBACKUP /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py.pre-retry.bak\nRETRY_POLICY: 4 attempts, 25s each, backoff 1/2/4s; retry transient TLS/network errors and HTTP 408/429/5xx.\nSYNTAX_OK\n",
+  "id": "20261206-pushbridge-restart-with-api-retries-1034",
+  "sequence": 1034,
+  "status": "interrupted",
+  "started_at": "2026-12-06T17:54:33.651463+00:00",
+  "finished_at": "2026-12-06T17:59:50.644465+00:00",
+  "exit_code": 125,
+  "stdout": "",
   "stderr": "",
-  "error": null
+  "error": "Service restarted while command was running; command was NOT rerun."
 }
