@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-trading-project-locate-research-files-1026",
   "sequence": 1026,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
