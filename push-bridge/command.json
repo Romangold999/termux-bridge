@@ -1,1 +1,10 @@
-{"version":1,"id":"20261206-leadpocket-validate-968","sequence":968,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -e\ncd \"$HOME/leadpocket-demo\"\nnode -e \"console.log('LeadPocket prototype validated')\""}
+{
+  "version": 1,
+  "id": "20261206-arbitrage-pb-check-969",
+  "sequence": 969,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 90,
+  "command": "set -e\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status\nprintf '%s\\n' '=== DEVICE ==='\ndate -Iseconds\nuname -a\nprintf '%s\\n' '=== STORAGE ==='\ndf -h \"$HOME\" | tail -n 1"
+}
