@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-dolthub-lqd-direct-quotes-1141",
-  "sequence": 1141,
+  "id": "20261207-dolthub-lqd-date-probe-1142",
+  "sequence": 1142,
   "status": "completed",
-  "started_at": "2026-12-06T22:50:43.443010+00:00",
-  "finished_at": "2026-12-06T22:51:49.416592+00:00",
+  "started_at": "2026-12-06T22:55:39.351217+00:00",
+  "finished_at": "2026-12-06T22:55:43.761522+00:00",
   "exit_code": 0,
-  "stdout": "### recent_rows status= Error message= query error: context deadline exceeded\nschema= [{'columnName': 'date', 'columnType': 'date'}, {'columnName': 'expiration', 'columnType': 'date'}, {'columnName': 'strike', 'columnType': 'decimal(7,2)'}, {'columnName': 'call_put', 'columnType': 'varchar(64)'}, {'columnName': 'bid', 'columnType': 'decimal(7,2)'}, {'columnName': 'ask', 'columnType': 'decimal(7,2)'}, {'columnName': 'vol', 'columnType': 'decimal(5,4)'}]\nrows= []\n### single_day status= Success message= \nschema= [{'columnName': 'date', 'columnType': 'date'}, {'columnName': 'expiration', 'columnType': 'date'}, {'columnName': 'strike', 'columnType': 'decimal(7,2)'}, {'columnName': 'call_put', 'columnType': 'varchar(64)'}, {'columnName': 'bid', 'columnType': 'decimal(7,2)'}, {'columnName': 'ask', 'columnType': 'decimal(7,2)'}, {'columnName': 'vol', 'columnType': 'decimal(5,4)'}]\nrows= []\n",
+  "stdout": "### 2026-03-05 Success \n[]\n### 2025-12-04 Success \n[]\n### 2024-12-04 Success \n[]\n",
   "stderr": "",
   "error": null
 }
