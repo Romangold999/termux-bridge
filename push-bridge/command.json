@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-correct-apk-version-metadata-920",
   "sequence": 920,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\necho '=== ANDROID GRADLE VERSION CONFIG ==='\nsed -n '1,180p' \"$ROOT/android/build.gradle\"\necho '=== ALL VERSION DECLARATIONS ==='\ngrep -R -n -E 'versionCode|versionName|0\\.2\\.8|14' \"$ROOT/android\" --exclude-dir=build --exclude-dir=.gradle | head -80\n"
+  "command": "set -e\nROOT=\"$HOME/renovation-master-fix-0.2.9\"\necho '=== ANDROID GRADLE VERSION CONFIG ==='\nsed -n '1,180p' \"$ROOT/android/build.gradle\"\necho '=== ALL VERSION DECLARATIONS ==='\ngrep -R -n -E 'versionCode|versionName|0\\.2\\.8|14' \"$ROOT/android\" --exclude-dir=build --exclude-dir=.gradle | head -80\n",
+  "completed_at": "2026-12-06T00:54:46.596262+00:00"
 }
