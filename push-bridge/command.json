@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-trigger-pages-on-source-change-941",
   "sequence": 941,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('cloud-auth-ui.js')\ns=p.read_text()\nmarker='// Production marker: cloud submit guard deployed with cache version 20261206-8.\\n'\nif marker in s: raise SystemExit('Deployment marker already exists')\nanchor='const cloudSubmitGuardV1 = (() => {'\nif anchor not in s: raise SystemExit('Submit guard not found')\np.write_text(s.replace(anchor,marker+anchor,1))\nPY\nnode --check cloud-auth-ui.js\ngit diff --check\ngit add cloud-auth-ui.js\ngit commit -m \"Trigger Pages deployment for cached submit guard\"\ngit push origin main\nprintf '\\n=== CURRENT COMMIT ===\\n'; git log -1 --format='%H%n%s'\nprintf '\\n=== STATUS ===\\n'; git status --short --branch\n"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('cloud-auth-ui.js')\ns=p.read_text()\nmarker='// Production marker: cloud submit guard deployed with cache version 20261206-8.\\n'\nif marker in s: raise SystemExit('Deployment marker already exists')\nanchor='const cloudSubmitGuardV1 = (() => {'\nif anchor not in s: raise SystemExit('Submit guard not found')\np.write_text(s.replace(anchor,marker+anchor,1))\nPY\nnode --check cloud-auth-ui.js\ngit diff --check\ngit add cloud-auth-ui.js\ngit commit -m \"Trigger Pages deployment for cached submit guard\"\ngit push origin main\nprintf '\\n=== CURRENT COMMIT ===\\n'; git log -1 --format='%H%n%s'\nprintf '\\n=== STATUS ===\\n'; git status --short --branch\n",
+  "completed_at": "2026-12-06T01:29:26.846395+00:00"
 }
