@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-verify-moex-historical-session-1092",
   "sequence": 1092,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt'))\nbase='https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/'\ndef get(url):\n try:\n  q=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(q,context=ctx,timeout=25) as r:return json.load(r)\n except Exception as e:return {'ERROR':repr(e)}\nfor sym in ['SBER','GAZP']:\n for day in ['2026-12-04','2026-12-03','2026-12-02']:\n  u=base+sym+'/trades.json?date='+day+'&limit=5&iss.meta=off'\n  j=get(u)\n  if 'ERROR' in j: print(sym,day,j);continue\n  t=j.get('trades',{}); cols=t.get('columns',[]); rows=t.get('data',[])\n  print('HIST',sym,day,'columns',cols,'rows',rows[:5],'total',t.get('metadata'))\n # Current session metadata sanity check, no assumption that today's response is valid\n j=get(base+sym+'/trades.json?limit=3&iss.meta=off')\n t=j.get('trades',{});print('CURRENT_SAMPLE',sym,t.get('columns'),t.get('data'))\nPY"
+  "command": "python3 - <<'PY'\nimport urllib.request,ssl,json,os\nctx=ssl.create_default_context(cafile=os.path.expanduser('~/.config/termux-push-bridge/certs/russian_trusted_root_ca_pem.crt'))\nbase='https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/'\ndef get(url):\n try:\n  q=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})\n  with urllib.request.urlopen(q,context=ctx,timeout=25) as r:return json.load(r)\n except Exception as e:return {'ERROR':repr(e)}\nfor sym in ['SBER','GAZP']:\n for day in ['2026-12-04','2026-12-03','2026-12-02']:\n  u=base+sym+'/trades.json?date='+day+'&limit=5&iss.meta=off'\n  j=get(u)\n  if 'ERROR' in j: print(sym,day,j);continue\n  t=j.get('trades',{}); cols=t.get('columns',[]); rows=t.get('data',[])\n  print('HIST',sym,day,'columns',cols,'rows',rows[:5],'total',t.get('metadata'))\n # Current session metadata sanity check, no assumption that today's response is valid\n j=get(base+sym+'/trades.json?limit=3&iss.meta=off')\n t=j.get('trades',{});print('CURRENT_SAMPLE',sym,t.get('columns'),t.get('data'))\nPY",
+  "completed_at": "2026-12-06T20:16:50.867203+00:00"
 }
