@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-option-history-schema-and-candidates-1019",
   "sequence": 1019,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "cd \"$HOME/money-engine/data/certs\" && python - <<'PY'\nimport pathlib,csv,collections,ssl,json,urllib.request,urllib.parse\nbase=pathlib.Path('../options_history')\nfor name in ['Si_options_2026-10-01_2026-12-04.csv','ROSN_options_2026-10-01_2026-12-04.csv','SBRF_options_2026-10-01_2026-12-04.csv']:\n p=base/name\n with p.open(newline='') as f:\n  rd=csv.DictReader(f); rows=list(rd); cols=rd.fieldnames\n print('FILE',name,'cols',cols,'rows',len(rows))\n for r in rows[:3]: print('SAMPLE',r)\n print('CONTRACTS_TOP',collections.Counter(r.get('SECID') for r in rows).most_common(10))\n print('NUMTRADES_DIST',collections.Counter(r.get('NUMTRADES') for r in rows).most_common(8))\n print('VOLUME_TOP',sorted([(float(r.get('VOLUME') or 0),r.get('SECID'),r.get('TRADEDATE'),r.get('CLOSE')) for r in rows],reverse=True)[:8])\n# Inspect available files in relevant data folders\nfor d in [pathlib.Path('../calendar_spreads'),pathlib.Path('../options_history'),pathlib.Path('../')]:\n print('DIR',d,[(x.name,x.stat().st_size) for x in sorted(d.iterdir()) if x.is_file()][:60])\nPY"
+  "command": "cd \"$HOME/money-engine/data/certs\" && python - <<'PY'\nimport pathlib,csv,collections,ssl,json,urllib.request,urllib.parse\nbase=pathlib.Path('../options_history')\nfor name in ['Si_options_2026-10-01_2026-12-04.csv','ROSN_options_2026-10-01_2026-12-04.csv','SBRF_options_2026-10-01_2026-12-04.csv']:\n p=base/name\n with p.open(newline='') as f:\n  rd=csv.DictReader(f); rows=list(rd); cols=rd.fieldnames\n print('FILE',name,'cols',cols,'rows',len(rows))\n for r in rows[:3]: print('SAMPLE',r)\n print('CONTRACTS_TOP',collections.Counter(r.get('SECID') for r in rows).most_common(10))\n print('NUMTRADES_DIST',collections.Counter(r.get('NUMTRADES') for r in rows).most_common(8))\n print('VOLUME_TOP',sorted([(float(r.get('VOLUME') or 0),r.get('SECID'),r.get('TRADEDATE'),r.get('CLOSE')) for r in rows],reverse=True)[:8])\n# Inspect available files in relevant data folders\nfor d in [pathlib.Path('../calendar_spreads'),pathlib.Path('../options_history'),pathlib.Path('../')]:\n print('DIR',d,[(x.name,x.stat().st_size) for x in sorted(d.iterdir()) if x.is_file()][:60])\nPY",
+  "completed_at": "2026-12-06T17:21:00.699833+00:00"
 }
