@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-verify-old-apk-cert-and-aapt2-904",
   "sequence": 904,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\nOLD=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\necho '=== OLD LOCAL APK CERTIFICATE ==='\n\"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$OLD\" 2>&1 | tail -20\necho '=== LOCAL DEBUG KEY FINGERPRINT ==='\nkeytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'SHA1:|SHA256:'\necho '=== TERMUX AAPT2 AVAILABILITY ==='\ncommand -v aapt2 || true\nls -l \"$PREFIX/bin/aapt2\" \"$PREFIX/bin/aapt\" 2>/dev/null || true\npkg search aapt2 2>&1 | head -30\n"
+  "command": "set +e\ncd \"$HOME/renovation-apk-build-20261205\" || exit 20\nOLD=\"$PWD/android/build/outputs/apk/debug/RenovationMaster-debug.apk\"\necho '=== OLD LOCAL APK CERTIFICATE ==='\n\"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$OLD\" 2>&1 | tail -20\necho '=== LOCAL DEBUG KEY FINGERPRINT ==='\nkeytool -list -v -keystore \"$HOME/.android/debug.keystore\" -storepass android -alias androiddebugkey 2>&1 | grep -E 'SHA1:|SHA256:'\necho '=== TERMUX AAPT2 AVAILABILITY ==='\ncommand -v aapt2 || true\nls -l \"$PREFIX/bin/aapt2\" \"$PREFIX/bin/aapt\" 2>/dev/null || true\npkg search aapt2 2>&1 | head -30\n",
+  "completed_at": "2026-12-06T00:26:02.088520+00:00"
 }
