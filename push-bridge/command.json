@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-lqd-options-chain-sample-1129",
   "sequence": 1129,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
