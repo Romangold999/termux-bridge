@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-pushbridge-process-check-1032",
   "sequence": 1032,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 20,
-  "command": "echo '--- PUSHBRIDGE PROCESS ---'; ps -p 7673 -o pid=,args= || true; echo '--- MATCHING PROCESSES ---'; ps -A -o pid=,args= | grep '[t]ermux-push-bridge/bridge.py' || true; echo '--- LOCAL HEALTH ---'; curl -sS --max-time 3 http://127.0.0.1:18766/health || true; echo; echo '--- JOURNAL ---'; cat \"$HOME/.config/termux-push-bridge/journal.json\" 2>/dev/null || true; echo '--- LOG TAIL ---'; tail -n 60 \"$HOME/.config/termux-push-bridge/bridge.log\" 2>/dev/null || true"
+  "command": "echo '--- PUSHBRIDGE PROCESS ---'; ps -p 7673 -o pid=,args= || true; echo '--- MATCHING PROCESSES ---'; ps -A -o pid=,args= | grep '[t]ermux-push-bridge/bridge.py' || true; echo '--- LOCAL HEALTH ---'; curl -sS --max-time 3 http://127.0.0.1:18766/health || true; echo; echo '--- JOURNAL ---'; cat \"$HOME/.config/termux-push-bridge/journal.json\" 2>/dev/null || true; echo '--- LOG TAIL ---'; tail -n 60 \"$HOME/.config/termux-push-bridge/bridge.log\" 2>/dev/null || true",
+  "completed_at": "2026-12-06T17:51:51.808832+00:00"
 }
