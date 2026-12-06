@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-inspect-master-submit-handlers-931",
   "sequence": 931,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '=== PUSHBRIDGE STATUS ===\\n'; pushbridge status 2>&1\nprintf '\\n=== WORKTREE ===\\n'; cd \"$HOME/renovation-master-fix-0.2.9\" 2>&1 && { pwd; git status --short --branch; git log -1 --oneline; }\nprintf '\\n=== SOURCE FILES ===\\n'; find \"$HOME/renovation-master-fix-0.2.9\" -maxdepth 2 -type f \\( -name 'cloud-auth-ui.js' -o -name 'portal-cloud.js' -o -name 'index.html' \\) -print\nprintf '\\n=== SUBMIT HANDLERS ===\\n'; grep -n -E 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Report|Estimate|Stage|WorkTotal).*Form|onsubmit|addEventListener\\(.submit|PortalCloud\\.(create|add|upload|insert|save)' \"$HOME/renovation-master-fix-0.2.9/cloud-auth-ui.js\" \"$HOME/renovation-master-fix-0.2.9/portal-cloud.js\" 2>&1\n"
+  "command": "set +e\nprintf '=== PUSHBRIDGE STATUS ===\\n'; pushbridge status 2>&1\nprintf '\\n=== WORKTREE ===\\n'; cd \"$HOME/renovation-master-fix-0.2.9\" 2>&1 && { pwd; git status --short --branch; git log -1 --oneline; }\nprintf '\\n=== SOURCE FILES ===\\n'; find \"$HOME/renovation-master-fix-0.2.9\" -maxdepth 2 -type f \\( -name 'cloud-auth-ui.js' -o -name 'portal-cloud.js' -o -name 'index.html' \\) -print\nprintf '\\n=== SUBMIT HANDLERS ===\\n'; grep -n -E 'cloud(Purchase|Expense|WorkPayment|MaterialFunding|Report|Estimate|Stage|WorkTotal).*Form|onsubmit|addEventListener\\(.submit|PortalCloud\\.(create|add|upload|insert|save)' \"$HOME/renovation-master-fix-0.2.9/cloud-auth-ui.js\" \"$HOME/renovation-master-fix-0.2.9/portal-cloud.js\" 2>&1\n",
+  "completed_at": "2026-12-06T01:20:43.225690+00:00"
 }
