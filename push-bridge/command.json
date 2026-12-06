@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-compare-working-pre-finance-to-current-945",
   "sequence": 945,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nBASE=origin/fix/master-project-create-android-20261205\nHEAD=origin/main\nprintf '=== CHANGES IN MASTER UI ===\\n'\ngit diff --stat \"$BASE\" \"$HEAD\" -- cloud-auth-ui.js\ngit diff --unified=3 \"$BASE\" \"$HEAD\" -- cloud-auth-ui.js | sed -n '1,300p'\nprintf '\\n=== CHANGES IN CLOUD DATA LAYER ===\\n'\ngit diff --stat \"$BASE\" \"$HEAD\" -- portal-cloud.js\ngit diff --unified=3 \"$BASE\" \"$HEAD\" -- portal-cloud.js | sed -n '1,260p'\nprintf '\\n=== COMMITS THAT CHANGED THESE FILES AFTER BASE ===\\n'\ngit log --reverse --date=short --format='%h %ad %s' \"$BASE..$HEAD\" -- cloud-auth-ui.js portal-cloud.js\n"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nBASE=origin/fix/master-project-create-android-20261205\nHEAD=origin/main\nprintf '=== CHANGES IN MASTER UI ===\\n'\ngit diff --stat \"$BASE\" \"$HEAD\" -- cloud-auth-ui.js\ngit diff --unified=3 \"$BASE\" \"$HEAD\" -- cloud-auth-ui.js | sed -n '1,300p'\nprintf '\\n=== CHANGES IN CLOUD DATA LAYER ===\\n'\ngit diff --stat \"$BASE\" \"$HEAD\" -- portal-cloud.js\ngit diff --unified=3 \"$BASE\" \"$HEAD\" -- portal-cloud.js | sed -n '1,260p'\nprintf '\\n=== COMMITS THAT CHANGED THESE FILES AFTER BASE ===\\n'\ngit log --reverse --date=short --format='%h %ad %s' \"$BASE..$HEAD\" -- cloud-auth-ui.js portal-cloud.js\n",
+  "completed_at": "2026-12-06T01:43:07.037689+00:00"
 }
