@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-check-apk-signing-key-903",
   "sequence": 903,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
