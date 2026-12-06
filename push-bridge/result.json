@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-publish-source-fix-and-deploy-pages-922",
-  "sequence": 922,
+  "id": "20261206-configure-git-identity-and-push-source-923",
+  "sequence": 923,
   "status": "failed",
-  "started_at": "2026-12-06T00:57:00.585641+00:00",
-  "finished_at": "2026-12-06T00:57:01.222128+00:00",
-  "exit_code": 128,
-  "stdout": "SMOKE_TEST_OK\nprojects=2 stages=1 expenses=1 estimate_items=1 report_files=2 customer_access_code=6_digits\n M android/AndroidManifest.xml\n M android/build.gradle\n M android/src/ru/romgold/renovationmaster/MainActivity.java\n M cloud-auth-ui.js\n M index.html\n M sw.js\n M tests/smoke.js\n?? android/.gradle/\n android/AndroidManifest.xml                        |   4 +-\n android/build.gradle                               |   4 +-\n .../ru/romgold/renovationmaster/MainActivity.java  | 132 ++++++++++++++++++++-\n cloud-auth-ui.js                                   |  80 ++++++++++++-\n index.html                                         |   2 +-\n sw.js                                              |   2 +-\n tests/smoke.js                                     |   3 +\n 7 files changed, 214 insertions(+), 13 deletions(-)\n",
-  "stderr": "Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got 'u0_a564@localhost.(none)')\n",
+  "started_at": "2026-12-06T00:57:39.317530+00:00",
+  "finished_at": "2026-12-06T00:57:41.360319+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "bash: line 5: UID: readonly variable\n",
   "error": null
 }
