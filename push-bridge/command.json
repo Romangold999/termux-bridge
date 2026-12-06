@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-pushbridge-pid-permissions-1104",
   "sequence": 1104,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
