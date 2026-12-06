@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-moex-options-volat-smoke-test-1036",
-  "sequence": 1036,
-  "status": "failed",
+  "id": "20261206-moex-tls-diagnostics-1037",
+  "sequence": 1037,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 35,
-  "command": "python3 - <<'PY'\nimport json, urllib.request\nurl='https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&start=0&iss.meta=off'\nreq=urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'})\nwith urllib.request.urlopen(req, timeout=20) as r:\n    body=json.load(r)\n    print('HTTP_STATUS:', r.status)\nblock=body.get('volat', {})\ncols=block.get('columns', [])\nrows=block.get('data', [])\nprint('DATE: 2026-12-04')\nprint('ROWS:', len(rows))\nprint('COLUMNS:', ','.join(cols))\nfor row in rows[:3]: print('SAMPLE:', json.dumps(dict(zip(cols,row)), ensure_ascii=False))\nPY",
-  "completed_at": "2026-12-06T18:05:08.772719+00:00"
+  "timeout_seconds": 25,
+  "command": "python3 - <<'PY'\nimport ssl, sys, importlib.util, subprocess\nprint('PYTHON:', sys.version)\nprint('SSL:', ssl.OPENSSL_VERSION)\nprint('DEFAULT_VERIFY_PATHS:', ssl.get_default_verify_paths())\nspec=importlib.util.find_spec('certifi')\nprint('CERTIFI_INSTALLED:', bool(spec))\nif spec:\n import certifi; print('CERTIFI_CA:', certifi.where())\nurl='https://iss.moex.com/iss/history/engines/futures/markets/options/volat.json?date=2026-12-04&start=0&iss.meta=off'\nprint('CURL_TEST:')\np=subprocess.run(['curl','-I','-L','--max-time','12',url],capture_output=True,text=True)\nprint('CURL_EXIT:',p.returncode)\nprint((p.stdout+'\\n'+p.stderr)[-3500:])\nPY"
 }
