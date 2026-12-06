@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-add-safe-cloud-submit-guard-937",
-  "sequence": 937,
+  "id": "20261206-deploy-submit-guard-938",
+  "sequence": 938,
   "status": "completed",
-  "started_at": "2026-12-06T01:26:06.586021+00:00",
-  "finished_at": "2026-12-06T01:26:07.158022+00:00",
+  "started_at": "2026-12-06T01:26:53.853354+00:00",
+  "finished_at": "2026-12-06T01:26:56.982759+00:00",
   "exit_code": 0,
-  "stdout": "BACKUP /data/data/com.termux/files/home/cloud-auth-ui.js.pre-submit-guard.1796520366\nPATCHED cloud-auth-ui.js bytes 37180\n\n=== PATCH DIFF ===\ndiff --git a/cloud-auth-ui.js b/cloud-auth-ui.js\nindex 35adc68..9482d21 100644\n--- a/cloud-auth-ui.js\n+++ b/cloud-auth-ui.js\n@@ -3,6 +3,34 @@\n const pendingJoin = new URLSearchParams(window.location.search).get('join');\n if(pendingJoin){const customerUrl=new URL('customer.html',window.location.href);customerUrl.searchParams.set('join',pendingJoin);customerUrl.hash=window.location.hash;window.location.replace(customerUrl.href);return;}\n const $=s=>document.querySelector(s);\n+const cloudSubmitGuardV1 = (() => {\n+ document.addEventListener('submit', event => {\n+  const form=event.target;\n+  if(!form || !form.closest || !form.closest('#cloudWorkspace')) return;\n+  event.preventDefault();\n+  if(typeof form.onsubmit !== 'function') {\n+   let notice=document.getElementById('cloudSubmitGuardNotice');\n+   if(!notice) {\n+    notice=document.createElement('p');\n+    notice.id='cloudSubmitGuardNotice';\n+    notice.setAttribute('role','alert');\n+    notice.style.cssText='position:sticky;top:8px;z-index:9999;padding:12px;background:#fff0d8;color:#7a3d00;border:1px solid #e6a23c;border-radius:10px';\n+    const root=document.getElementById('cloudWorkspaceBody')||document.getElementById('cloudWorkspace');\n+    if(root) root.prepend(notice);\n+   }\n+   if(notice) notice.textContent='Ошибка интерфейса: обработчик формы «'+(form.id||'без ID')+'» не был подключён. Страница не будет перезагружена; данные не отправлены.';\n+   console.error('[Ремонт рядом] submit handler missing',form.id);\n+  }\n+ }, true);\n+ window.addEventListener('error', event => {\n+  console.error('[Ремонт рядом] uncaught UI error',event.message,event.filename,event.lineno,event.error);\n+ });\n+ window.addEventListener('unhandledrejection', event => {\n+  console.error('[Ремонт рядом] unhandled promise rejection',event.reason);\n+ });\n+ return true;\n+})();\n+\n const login=$('#login');\n if(!login||!window.PortalCloud)return;\n const panel=document.createElement('section');\n\n=== STATUS ===\n M cloud-auth-ui.js\n?? android/.gradle/\n",
-  "stderr": "",
+  "stdout": "[main cbe87b9] Guard cloud master forms against accidental page reload\n 1 file changed, 28 insertions(+)\n\n=== DEPLOYED COMMIT ===\ncbe87b98c00b21e8c3461978688a3f3d77f29ac4\nGuard cloud master forms against accidental page reload\n\n=== WORKTREE ===\n## main...origin/main\n?? android/.gradle/\n",
+  "stderr": "To https://github.com/Romangold999/customer-renovation-portal.git\n   633128d..cbe87b9  main -> main\n",
   "error": null
 }
