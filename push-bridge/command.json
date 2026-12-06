@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-options-liquidity-history-and-spread-csv-1016",
   "sequence": 1016,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
