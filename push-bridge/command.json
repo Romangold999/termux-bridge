@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-trigger-pages-on-source-change-941",
   "sequence": 941,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
