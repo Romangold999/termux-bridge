@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-inspect-expense-handler-956",
-  "sequence": 956,
-  "status": "acknowledged",
+  "id": "20261206-read-expense-handler-line-957",
+  "sequence": 957,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\nprintf '=== WORKTREE ===\\n'\ngit status --short\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\ni=s.index(\"cloudExpenseForm\")\nprint(repr(s[i-120:i+500]))\nprint('\\n=== EXPENSE SECTION MARKERS ===')\nfor m in ['Расходы</h2>','cloudExpenseForm','workFinanceHtml+purchaseHtml']:\n print(m,s.find(m))\nPY\n",
-  "completed_at": "2026-12-06T02:21:40.429823+00:00"
+  "command": "set -e\ncd \"$HOME/customer-renovation-portal\"\npython3 - <<'PY'\nfrom pathlib import Path\ns=Path('cloud-auth-ui.js').read_text()\nfor n,line in enumerate(s.splitlines(),1):\n if 'cloudExpenseForm' in line: print('LINE',n,repr(line))\nprint('workFinance insertion needle:', \"</form></section>';\\\\n\\\\n const purchaseHtml=\" in s)\nprint('body section heading:', s.find('Расходы</h2>'))\nPY\n"
 }
