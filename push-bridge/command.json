@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-scan-navigation-and-event-interference-944",
-  "sequence": 944,
-  "status": "acknowledged",
+  "id": "20261206-compare-working-pre-finance-to-current-945",
+  "sequence": 945,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nprintf '=== NAVIGATION / EVENT INTERFERENCE IN SOURCE ===\\n'\ngrep -RniE 'location\\\\.(reload|replace|assign|href)|window\\\\.location|history\\\\.(go|back|forward)|form\\\\.submit\\\\(|requestSubmit\\\\(|stopImmediatePropagation|stopPropagation|addEventListener\\\\(.submit|onsubmit' --include='*.js' --exclude='supabase.js' . | head -260 || true\nprintf '\\n=== INDEX SCRIPT ORDER / SW REGISTRATION ===\\n'\ngrep -nE '<script|serviceWorker|register\\(' index.html\nprintf '\\n=== SERVICE WORKER HASH / INDEX HASH ===\\n'\nsha256sum index.html cloud-auth-ui.js portal-cloud.js app.js sw.js\nprintf '\\n=== LIVE HASHES ===\\n'\nfor f in index.html cloud-auth-ui.js portal-cloud.js app.js sw.js; do curl -fsSL \"https://romangold999.github.io/customer-renovation-portal/$f?probe=944\" | sha256sum | sed \"s|-|$f (live)|\"; done\n",
-  "completed_at": "2026-12-06T01:41:50.291597+00:00"
+  "command": "set -e\ncd \"$HOME/renovation-master-fix-0.2.9\"\nBASE=origin/fix/master-project-create-android-20261205\nHEAD=origin/main\nprintf '=== CHANGES IN MASTER UI ===\\n'\ngit diff --stat \"$BASE\" \"$HEAD\" -- cloud-auth-ui.js\ngit diff --unified=3 \"$BASE\" \"$HEAD\" -- cloud-auth-ui.js | sed -n '1,300p'\nprintf '\\n=== CHANGES IN CLOUD DATA LAYER ===\\n'\ngit diff --stat \"$BASE\" \"$HEAD\" -- portal-cloud.js\ngit diff --unified=3 \"$BASE\" \"$HEAD\" -- portal-cloud.js | sed -n '1,260p'\nprintf '\\n=== COMMITS THAT CHANGED THESE FILES AFTER BASE ===\\n'\ngit log --reverse --date=short --format='%h %ad %s' \"$BASE..$HEAD\" -- cloud-auth-ui.js portal-cloud.js\n"
 }
