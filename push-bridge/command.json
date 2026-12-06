@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261206-si-quotes-cost-probe-1085",
   "sequence": 1085,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
