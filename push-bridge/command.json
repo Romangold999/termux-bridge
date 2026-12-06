@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-read-report-submit-and-session-handlers-912",
-  "sequence": 912,
-  "status": "acknowledged",
+  "id": "20261206-trace-webview-reload-and-upload-913",
+  "sequence": 913,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== REMOTE HEAD / LOCAL HEAD ===\\n'\ngit rev-parse HEAD; git rev-parse origin/main; git status --short --branch\nprintf '\\n=== CLOUD AUTH UI CURRENT MAIN ===\\n'\ngit show origin/main:cloud-auth-ui.js 2>/dev/null | nl -ba | sed -n '1,150p'\nprintf '\\n=== PORTAL CLOUD REPORT / AUTH METHODS CURRENT MAIN ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '1,285p'\nprintf '\\n=== ENTRY HTML SCRIPT ORDER ===\\n'\ngit show origin/main:index.html 2>/dev/null | grep -nE '<script|cloud-auth|portal-cloud|file|master'\nprintf '\\n=== ANDROID WEBVIEW FILE PICKER IMPLEMENTATION ===\\n'\nfind \"$HOME/renovation-apk-build-20261205\" -type f -name 'MainActivity.java' -print -exec sh -c 'nl -ba \"$1\" | sed -n \"1,260p\"' _ {} \\;\n",
-  "completed_at": "2026-12-06T00:40:20.377816+00:00"
+  "timeout_seconds": 150,
+  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== SESSION RESTORE END ===\\n'\ngit show origin/main:cloud-auth-ui.js 2>/dev/null | nl -ba | sed -n '139,190p'\nprintf '\\n=== REPORT STORAGE IMPLEMENTATION ===\\n'\ngit show origin/main:portal-cloud.js 2>/dev/null | nl -ba | sed -n '170,235p'\nprintf '\\n=== ANDROID ACTIVITY SOURCE PATHS ===\\n'\nfind \"$HOME/renovation-apk-build-20261205\" -type f \\( -name 'MainActivity.java' -o -name 'MainActivity.kt' \\) -print\nprintf '\\n=== FILE PICKER CALLBACK SOURCE ===\\n'\ngrep -R -n -E 'onShowFileChooser|onActivityResult|filePathCallback|FileChooserParams|onSaveInstanceState|onRestoreInstanceState|loadUrl\\(' \"$HOME/renovation-apk-build-20261205/android\" --include='*.java' --include='*.kt' 2>/dev/null | head -160\nprintf '\\n=== APK WRAPPER LOAD URL AND CACHE SETTINGS ===\\n'\ngrep -R -n -E 'github.io|setDomStorageEnabled|setDatabaseEnabled|setCacheMode|WebViewClient|onPageStarted|onCreate' \"$HOME/renovation-apk-build-20261205/android\" --include='*.java' --include='*.kt' 2>/dev/null | head -120\nprintf '\\n=== DEPLOYED FRONTEND SCRIPT HEADERS ===\\n'\nfor f in cloud-auth-ui.js portal-cloud.js; do echo \"--- $f\"; curl -Ls --max-time 15 \"https://romangold999.github.io/customer-renovation-portal/$f\" | grep -n -E 'restoreSavedMasterSession|cloudReportForm|Загружаем фотографии|onAuthStateChange' | head -15; done\n"
 }
