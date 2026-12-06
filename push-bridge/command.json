@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261206-identify-renovation-app-and-crash-logs-910",
-  "sequence": 910,
-  "status": "acknowledged",
+  "id": "20261206-inspect-file-picker-upload-flow-911",
+  "sequence": 911,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\nprintf '\\n=== INSTALLED THIRD-PARTY PACKAGES MATCHING APP ===\\n'\npm list packages -3 2>/dev/null | grep -iE 'renovation|romgold|master|customer' | head -80\nprintf '\\n=== PACKAGE METADATA FOR CANDIDATE ===\\n'\npm list packages -3 2>/dev/null | grep -iE 'renovation|romgold|master|customer' | while read p; do p=${p#package:}; echo \"--- $p\"; dumpsys package \"$p\" 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime|lastUpdateTime|codePath=' | head -10; done\nprintf '\\n=== APK MANIFEST METADATA ===\\n'\nAPK=\"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\"\nfor a in \"$PREFIX/bin/aapt\" \"$PREFIX/bin/aapt2\" \"$HOME/renovation-apk-build-20261205/android-sdk/build-tools/\"*/aapt; do if [ -x \"$a\" ]; then echo \"AAPT=$a\"; \"$a\" dump badging \"$APK\" 2>&1 | head -25; break; fi; done\nprintf '\\n=== RECENT GLOBAL CRASH LOGS ===\\n'\nlogcat -d -t 12000 -v time 2>/dev/null | grep -iE -A 10 -B 4 'FATAL EXCEPTION|Fatal signal|Process: .* (has died|crashed)|AndroidRuntime|OutOfMemoryError|chromium.*(ERROR|WARN)|RenderProcessGone|crash_dump|tombstoned|renovation|romgold' | tail -320\nprintf '\\n=== APP SOURCE PACKAGE CONFIG ===\\n'\ncd \"$HOME/renovation-apk-build-20261205\" 2>/dev/null && grep -R -nE 'applicationId|namespace|versionName|versionCode' app/build.gradle* android/app/build.gradle* 2>/dev/null | head -40\n",
-  "completed_at": "2026-12-06T00:38:10.935383+00:00"
+  "command": "set +e\ncd \"$HOME/customer-renovation-portal\" || exit 2\nprintf '\\n=== REMOTE / WORKTREE ===\\n'\ngit remote -v\ngit status --short --branch\nprintf '\\n=== FETCH CURRENT FRONTEND SOURCE ===\\n'\ngit fetch origin main 2>&1\nprintf '\\n=== AUTH / FILE INPUT / UPLOAD REFERENCES IN CURRENT MAIN ===\\n'\ngit grep -n -i -E 'getSession|onAuthStateChange|file.*change|change.*file|input.*file|type=.file|upload|add.*photo|add.*file|master.*login|signIn' origin/main -- '*.js' '*.html' '*.ts' 2>/dev/null | head -260\nprintf '\\n=== LOCAL CHANGES AROUND FILE AND AUTH FLOW ===\\n'\ngrep -R -n -i -E 'getSession|onAuthStateChange|type=.file|upload|master.*login|add.*photo|add.*file' --include='*.js' --include='*.html' --include='*.ts' . 2>/dev/null | head -200\nprintf '\\n=== CURRENT FRONTEND FILES ===\\n'\nfind . -maxdepth 2 -type f \\( -name '*.js' -o -name '*.html' \\) | head -80\n"
 }
