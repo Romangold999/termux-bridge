@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-onclickmedia-options-chain-route-1126",
   "sequence": 1126,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "python - <<'PY'\nimport urllib.request,re,json\nH={'User-Agent':'Mozilla/5.0','Referer':'https://www.onclickmedia.com/quote/?tab=options-chain&ticker=SHV'}\nfor t in ['SHV','TIP','LQD']:\n for path in ['/options-chain/','/straddle/','/options-quote/']:\n  u='https://www.onclickmedia.com'+path+'?ticker='+t\n  try:\n   r=urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=20); d=r.read().decode('utf8','replace')\n   title=re.findall(r'<title[^>]*>(.*?)</title>',d,re.I|re.S)\n   print('\\nURL',u,'STATUS',r.status,'TYPE',r.headers.get('Content-Type'),'LEN',len(d),'TITLE',title[:1])\n   print('TEXT',re.sub(r'<[^>]+>',' ',d)[:1100].replace('\\n',' '))\n   print('SCRIPTS',re.findall(r'<script[^>]+src=[\\\"\\']([^\\\"\\']+)',d,re.I)[:15])\n   print('BIDASK_HINTS',[(x,d.lower().find(x)) for x in ['bid','ask','expiration','strike','no options','no data']])\n  except Exception as e: print('ERROR',u,repr(e))\nPY"
+  "command": "python - <<'PY'\nimport urllib.request,re,json\nH={'User-Agent':'Mozilla/5.0','Referer':'https://www.onclickmedia.com/quote/?tab=options-chain&ticker=SHV'}\nfor t in ['SHV','TIP','LQD']:\n for path in ['/options-chain/','/straddle/','/options-quote/']:\n  u='https://www.onclickmedia.com'+path+'?ticker='+t\n  try:\n   r=urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=20); d=r.read().decode('utf8','replace')\n   title=re.findall(r'<title[^>]*>(.*?)</title>',d,re.I|re.S)\n   print('\\nURL',u,'STATUS',r.status,'TYPE',r.headers.get('Content-Type'),'LEN',len(d),'TITLE',title[:1])\n   print('TEXT',re.sub(r'<[^>]+>',' ',d)[:1100].replace('\\n',' '))\n   print('SCRIPTS',re.findall(r'<script[^>]+src=[\\\"\\']([^\\\"\\']+)',d,re.I)[:15])\n   print('BIDASK_HINTS',[(x,d.lower().find(x)) for x in ['bid','ask','expiration','strike','no options','no data']])\n  except Exception as e: print('ERROR',u,repr(e))\nPY",
+  "completed_at": "2026-12-06T22:09:40.509224+00:00"
 }
