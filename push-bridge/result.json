@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261206-links-downloads-970",
-  "sequence": 970,
+  "id": "20261206-trading-prototype-env-971",
+  "sequence": 971,
   "status": "completed",
-  "started_at": "2026-12-06T14:44:13.452943+00:00",
-  "finished_at": "2026-12-06T14:44:13.672878+00:00",
+  "started_at": "2026-12-06T15:00:52.448378+00:00",
+  "finished_at": "2026-12-06T15:00:53.491305+00:00",
   "exit_code": 0,
-  "stdout": "=== FILE CREATED ===\n-rw-rw----. 1 u0_a208 media_rw 240 Dec  6 17:44 /storage/emulated/0/Download/Полезные_сервисы_для_продажи.txt\n=== FILE CONTENT ===\nПолезные сервисы для продажи цифровых товаров\n\nДоброФайл\nhttps://dobrofile.ru/\n\nDigiSeller\nhttps://digiseller.com/?lang=ru-RU\n\nLAVA.TOP\nhttps://lava.top/ru\n\nВИО ВИО\nhttps://vio-vio.ru/\n",
-  "stderr": "",
+  "stdout": "=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 5763)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== SYSTEM ===\nLinux localhost 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 #1 SMP PREEMPT Wed Jan 31 05:53:52 UTC 2024 aarch64 Android\nPython 3.14.10\n=== PYTHON LIBRARIES ===\nrequests: no\npandas: no\nnumpy: yes\nwebsocket: no\npytest: no\n=== MOEX PUBLIC ISS CONNECTIVITY ===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys,json; d=json.load(sys.stdin); rows=d.get('securities',{}).get('data',[]); print('rows:',len(rows)); print('sample:',rows[:5])\n                       ~~~~~~~~~^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/__init__.py\", line 298, in load\n    return loads(fp.read(),\n        cls=cls, object_hook=object_hook,\n        parse_float=parse_float, parse_int=parse_int,\n        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/__init__.py\", line 352, in loads\n    return _default_decoder.decode(s)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n=== STORAGE ===\n/dev/block/dm-54 466G 371G   95G  80% /storage/emulated/0/Android/Obb\n",
+  "stderr": "curl: (60) SSL certificate OpenSSL verify result: self-signed certificate in certificate chain (19)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.\n",
   "error": null
 }
