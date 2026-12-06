@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261206-copy-renovation-apk-to-phone-downloads-028-907",
   "sequence": 907,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nAPK_URL='https://github.com/Romangold999/customer-renovation-portal/releases/download/v0.2.8/RenovationMaster-debug.apk'\nEXPECTED='95ba01eb19c9edc3106a5fd25a31a1cd48b12b4aefb65c5b90a864c556f2ba22'\necho '=== CHECK ANDROID DOWNLOADS ACCESS ==='\nmkdir -p \"$HOME/storage/downloads\"\nDEST=\"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\"\ntest -d \"$HOME/storage/downloads\"\ntest -w \"$HOME/storage/downloads\"\necho \"DOWNLOADS=$HOME/storage/downloads\"\necho '=== DOWNLOAD APK TO PHONE ==='\ncurl -fL --retry 3 --connect-timeout 20 \"$APK_URL\" -o \"$DEST\"\necho '=== VERIFY FILE ==='\ntest -s \"$DEST\"\nACTUAL=\"$(sha256sum \"$DEST\" | awk '{print $1}')\"\necho \"EXPECTED_SHA256=$EXPECTED\"\necho \"ACTUAL_SHA256=$ACTUAL\"\ntest \"$ACTUAL\" = \"$EXPECTED\"\necho '=== APK METADATA ==='\naapt dump badging \"$DEST\" | grep -E \"package:|application-label:\"\necho '=== FINAL FILE IN DOWNLOADS ==='\nls -lh \"$DEST\"\necho \"SAVED_TO=$DEST\"\n"
+  "command": "set -e\nAPK_URL='https://github.com/Romangold999/customer-renovation-portal/releases/download/v0.2.8/RenovationMaster-debug.apk'\nEXPECTED='95ba01eb19c9edc3106a5fd25a31a1cd48b12b4aefb65c5b90a864c556f2ba22'\necho '=== CHECK ANDROID DOWNLOADS ACCESS ==='\nmkdir -p \"$HOME/storage/downloads\"\nDEST=\"$HOME/storage/downloads/RenovationMaster-0.2.8.apk\"\ntest -d \"$HOME/storage/downloads\"\ntest -w \"$HOME/storage/downloads\"\necho \"DOWNLOADS=$HOME/storage/downloads\"\necho '=== DOWNLOAD APK TO PHONE ==='\ncurl -fL --retry 3 --connect-timeout 20 \"$APK_URL\" -o \"$DEST\"\necho '=== VERIFY FILE ==='\ntest -s \"$DEST\"\nACTUAL=\"$(sha256sum \"$DEST\" | awk '{print $1}')\"\necho \"EXPECTED_SHA256=$EXPECTED\"\necho \"ACTUAL_SHA256=$ACTUAL\"\ntest \"$ACTUAL\" = \"$EXPECTED\"\necho '=== APK METADATA ==='\naapt dump badging \"$DEST\" | grep -E \"package:|application-label:\"\necho '=== FINAL FILE IN DOWNLOADS ==='\nls -lh \"$DEST\"\necho \"SAVED_TO=$DEST\"\n",
+  "completed_at": "2026-12-06T00:31:31.701894+00:00"
 }
