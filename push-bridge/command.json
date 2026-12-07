@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-agent-loop-queue-safety-note-1168",
   "sequence": 1168,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
