@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-pushbridge-log-state-audit-1170",
   "sequence": 1170,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
