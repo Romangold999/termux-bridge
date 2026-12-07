@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-agent-loop-path-audit-1164",
-  "sequence": 1164,
-  "status": "acknowledged",
+  "id": "20261207-agent-loop-bootstrap-verify-1165",
+  "sequence": 1165,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\necho '=== AGENT SOURCE ==='\nsed -n '1,260p' \"$HOME/.local/share/termux-push-bridge/agent/agent_state.py\"\necho '=== PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== SHOW OUTPUT ==='\npushbridge-agent show\necho '=== STATE FILE CANDIDATES ==='\nfind \"$HOME/.config\" \"$HOME/.local/share/termux-push-bridge\" -maxdepth 4 -type f \\( -iname '*agent*' -o -iname '*task*' -o -iname '*progress*' \\) -printf '%p %s bytes\\\\n' 2>/dev/null | sort\necho 'PATH_AUDIT_DONE'",
-  "completed_at": "2026-12-07T03:40:54.795760+00:00"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка восстановления между диалогами\" --step \"Аудит локального состояния и постоянных инструкций\" --next \"После проверки WAITING_CHATGPT должен восстанавливаться из локального журнала; следующий чат читает show и продолжает\" --command-id \"20261207-agent-loop-bootstrap-verify-1165\" --sequence 1165 --completed 4 --total 5 > \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== STATE UPDATE ==='\ncat \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== MEMORY INSTRUCTIONS ==='\nsed -n '235,275p' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== ROLLBACK HASH CHECK ==='\n(cd \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207\" && sha256sum -c SHA256SUMS)\necho 'BOOTSTRAP_VERIFY_OK'"
 }
