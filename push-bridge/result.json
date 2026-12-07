@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-agent-loop-rollback-audit-1180",
-  "sequence": 1180,
+  "id": "20261208-personal-phone-connectivity-test-1181",
+  "sequence": 1181,
   "status": "completed",
-  "started_at": "2026-12-07T22:03:49.459906+00:00",
-  "finished_at": "2026-12-07T22:03:49.629125+00:00",
+  "started_at": "2026-12-07T23:15:50.523367+00:00",
+  "finished_at": "2026-12-07T23:15:50.643406+00:00",
   "exit_code": 0,
-  "stdout": "=== BACKUP ROLLBACK SCRIPT ===\n-rwx------. 1 u0_a564 u0_a564 623 Dec  7 06:28 /data/data/com.termux/files/home/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/rollback-agent-loop.sh\n#!/data/data/com.termux/files/usr/bin/bash\nset -eu\nAPP=\"$HOME/.local/share/termux-push-bridge\"\nBACKUP=\"$APP/backups/agent-loop-baseline-20261207\"\ntest -f \"$BACKUP/bridge.py\"\ntest -f \"$BACKUP/pushbridge\"\ncp -p \"$BACKUP/bridge.py\" \"$APP/bridge.py\"\ncp -p \"$BACKUP/pushbridge\" \"$HOME/.local/bin/pushbridge\"\nrm -f \"$HOME/.local/bin/pushbridge-agent\"\nrm -rf \"$APP/agent\"\nrm -f \"$HOME/.config/termux-push-bridge/agent_state.json\" \"$HOME/.config/termux-push-bridge/agent_state.json.tmp\"\necho \"ROLLBACK_OK: original bridge.py and pushbridge launcher restored; Agent Loop sidecar removed.\"\necho \"The running daemon was not stopped.\"\n=== ROLLBACK MANIFEST ===\n{\n  \"created\": \"2026-12-07\",\n  \"purpose\": \"Pre-Agent-Loop rollback checkpoint\",\n  \"files\": {\n    \"bridge.py\": {\n      \"bytes\": 15733,\n      \"sha256\": \"daa099d59be0c114e9e51f2b658aaf4eb97a43402d6cd278d4bf95ccc951ccd4\"\n    },\n    \"pushbridge\": {\n      \"bytes\": 1901,\n      \"sha256\": \"c4a980a02a44f51075961fdbea2b90afdc8734e76f75cf082925ec15937d4165\"\n    }\n  }\n}=== INSTALLED AGENT FILE METADATA ===\n-rwx------. 1 u0_a564 u0_a564 121 Dec  7 06:28 /data/data/com.termux/files/home/.local/bin/pushbridge-agent\n-rwx------. 1 u0_a564 u0_a564 4878 Dec  7 06:28 /data/data/com.termux/files/home/.local/share/termux-push-bridge/agent/agent_state.py\n-rw-------. 1 u0_a564 u0_a564 1231 Dec  7 06:28 /data/data/com.termux/files/home/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\n",
+  "stdout": "PUSHBRIDGE_TEST_OK\nWORKDIR=/data/data/com.termux/files/home\nUSER=u0_a564\nTIME=2026-12-08T02:15:50+03:00\n",
   "stderr": "",
   "error": null
 }
