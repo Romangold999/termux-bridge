@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-agent-loop-audit-1163",
-  "sequence": 1163,
-  "status": "acknowledged",
+  "id": "20261207-agent-loop-path-audit-1164",
+  "sequence": 1164,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\necho '=== AGENT HELP ==='\npushbridge-agent --help 2>&1 || true\necho '=== AGENT COMMAND HELP ==='\npushbridge-agent show --help 2>&1 || true\necho '=== LOCAL AGENT FILES ==='\nfind \"$HOME/.local/share/termux-push-bridge\" -maxdepth 3 -type f -printf '%P %s bytes\\\\n' | sort\necho '=== AGENT STATE (REDACTED SUMMARY) ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.local/share/termux-push-bridge/agent-state.json\")\nif not os.path.exists(p):\n  print(\"agent-state.json not found\")\nelse:\n  d=json.load(open(p))\n  print(json.dumps(d,ensure_ascii=False,indent=2)[:12000])\nPY\necho '=== MEMORY FILE ==='\np=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif test -f \"$p\"; then\n  echo \"MEMORY_EXISTS bytes=$(wc -c < \"$p\")\"\n  grep -n -i -E 'agent loop|итерацион|цикл|task manager|rollback' \"$p\" | tail -35 || true\nelse echo 'MEMORY_NOT_FOUND'; fi\necho '=== EXECUTABLE ==='\nls -l \"$HOME/.local/bin/pushbridge-agent\"\necho 'AUDIT_DONE'",
-  "completed_at": "2026-12-07T03:40:19.712423+00:00"
+  "command": "set -eu\necho '=== AGENT SOURCE ==='\nsed -n '1,260p' \"$HOME/.local/share/termux-push-bridge/agent/agent_state.py\"\necho '=== PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== SHOW OUTPUT ==='\npushbridge-agent show\necho '=== STATE FILE CANDIDATES ==='\nfind \"$HOME/.config\" \"$HOME/.local/share/termux-push-bridge\" -maxdepth 4 -type f \\( -iname '*agent*' -o -iname '*task*' -o -iname '*progress*' \\) -printf '%p %s bytes\\\\n' 2>/dev/null | sort\necho 'PATH_AUDIT_DONE'"
 }
