@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-agent-loop-doc-1161",
   "sequence": 1161,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
