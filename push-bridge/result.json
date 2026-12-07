@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-create-pushbridge-installer-ghcli-1145",
-  "sequence": 1145,
+  "id": "20261207-create-pushbridge-customer-pack-1146",
+  "sequence": 1146,
   "status": "completed",
-  "started_at": "2026-12-07T00:58:56.437023+00:00",
-  "finished_at": "2026-12-07T00:59:06.151361+00:00",
+  "started_at": "2026-12-07T01:58:32.669769+00:00",
+  "finished_at": "2026-12-07T01:58:32.929965+00:00",
   "exit_code": 0,
-  "stdout": "=== GITHUB CLI CHECK ===\ngh version 2.105.0\n=== AUTH STATUS ===\ngithub.com\n  ✓ Logged in to github.com account Romangold999 (/data/data/com.termux/files/home/.config/gh/hosts.yml)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Token scopes: 'gist', 'read:org', 'repo', 'user', 'workflow'\nAUTH_STATUS_EXIT=0\nAUTHENTICATED_LOGIN=Romangold999\n=== CREATE PUBLIC REPOSITORY ===\nhttps://github.com/Romangold999/pushbridge-installer\nCREATE_EXIT=0\n=== VERIFY REPOSITORY ===\n{\"default_branch\":\"main\",\"description\":\"One-command Android Termux installer for Pushbridge; separate installer project.\",\"full_name\":\"Romangold999/pushbridge-installer\",\"html_url\":\"https://github.com/Romangold999/pushbridge-installer\",\"private\":false}\nVERIFY_EXIT=0\n",
+  "stdout": "=== CREATED FILES ===\ntotal 24\n-rw-------. 1 u0_a564 u0_a564 16934 Dec  7 04:58 CHATGPT_PROMPT.md\n-rw-------. 1 u0_a564 u0_a564  1737 Dec  7 04:58 START.txt\n=== FILE SIZES ===\n 1737 /data/data/com.termux/files/home/Pushbridge-Start/START.txt\n16934 /data/data/com.termux/files/home/Pushbridge-Start/CHATGPT_PROMPT.md\n18671 total\n",
   "stderr": "",
   "error": null
 }
