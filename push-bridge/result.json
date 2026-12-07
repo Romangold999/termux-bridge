@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-create-pushbridge-customer-pack-1146",
-  "sequence": 1146,
+  "id": "20261207-move-pushbridge-downloads-1147",
+  "sequence": 1147,
   "status": "completed",
-  "started_at": "2026-12-07T01:58:32.669769+00:00",
-  "finished_at": "2026-12-07T01:58:32.929965+00:00",
+  "started_at": "2026-12-07T02:02:02.053092+00:00",
+  "finished_at": "2026-12-07T02:02:02.426004+00:00",
   "exit_code": 0,
-  "stdout": "=== CREATED FILES ===\ntotal 24\n-rw-------. 1 u0_a564 u0_a564 16934 Dec  7 04:58 CHATGPT_PROMPT.md\n-rw-------. 1 u0_a564 u0_a564  1737 Dec  7 04:58 START.txt\n=== FILE SIZES ===\n 1737 /data/data/com.termux/files/home/Pushbridge-Start/START.txt\n16934 /data/data/com.termux/files/home/Pushbridge-Start/CHATGPT_PROMPT.md\n18671 total\n",
+  "stdout": "MOVED_TO=/data/data/com.termux/files/home/storage/downloads/Pushbridge-Start\ntotal 28\n-rw-rw----. 1 u0_a208 media_rw 23697 Dec  7 05:02 CHATGPT_PROMPT.md\n-rw-rw----. 1 u0_a208 media_rw  1737 Dec  7 04:58 START.txt\n 1737 /data/data/com.termux/files/home/storage/downloads/Pushbridge-Start/START.txt\n23697 /data/data/com.termux/files/home/storage/downloads/Pushbridge-Start/CHATGPT_PROMPT.md\n25434 total\n",
   "stderr": "",
   "error": null
 }
