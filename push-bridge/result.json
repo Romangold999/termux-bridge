@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-agent-loop-final-check-1162",
-  "sequence": 1162,
+  "id": "20261207-agent-loop-audit-1163",
+  "sequence": 1163,
   "status": "completed",
-  "started_at": "2026-12-07T03:31:26.198457+00:00",
-  "finished_at": "2026-12-07T03:31:27.142650+00:00",
+  "started_at": "2026-12-07T03:40:18.775046+00:00",
+  "finished_at": "2026-12-07T03:40:19.712423+00:00",
   "exit_code": 0,
-  "stdout": "{\n  \"task_id\": \"pushbridge-agent-loop-v1\",\n  \"effective_status\": \"COMPLETED\",\n  \"progress\": {\n    \"completed\": 4,\n    \"total\": 4\n  },\n  \"next_action\": \"Для новой задачи создать новую запись через pushbridge-agent init --force.\",\n  \"journal_last_sequence\": 1161,\n  \"matched_journal_item\": null\n}\n=== BACKUP ===\n/data/data/com.termux/files/home/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/bridge.py: OK\n/data/data/com.termux/files/home/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/pushbridge: OK\n=== SERVICE ===\nPush bridge: RUNNING (PID 22158)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\nFINAL_CHECK_OK\n",
+  "stdout": "=== AGENT HELP ===\nusage: agent_state.py [-h] {show,init,update} ...\n\nLocal Pushbridge Agent Loop state; does not modify the bridge daemon.\n\npositional arguments:\n  {show,init,update}\n\noptions:\n  -h, --help          show this help message and exit\n=== AGENT COMMAND HELP ===\nusage: agent_state.py show [-h]\n\noptions:\n  -h, --help  show this help message and exit\n=== LOCAL AGENT FILES ===\nbridge.py 15733 bytes\\nbridge.py.backup-20261127-autoreconnect 14415 bytes\\n__pycache__/bridge.cpython-314.pyc 38897 bytes\\nbridge.py.backup-20261127-url-file 14655 bytes\\nbridge.py.before-brokenpipe-20261206.bak 14747 bytes\\nbridge.py.pre-retry.bak 15142 bytes\\nbackups/agent-loop-baseline-20261207/bridge.py 15733 bytes\\nbackups/agent-loop-baseline-20261207/pushbridge 1901 bytes\\nbackups/agent-loop-baseline-20261207/SHA256SUMS 357 bytes\\nbackups/agent-loop-baseline-20261207/ROLLBACK.json 359 bytes\\nbackups/agent-loop-baseline-20261207/rollback-agent-loop.sh 623 bytes\\nagent/agent_state.py 4878 bytes\\nagent/AGENT_LOOP_PROTOCOL.md 1231 bytes\\nagent/__pycache__/agent_state.cpython-314.pyc 10417 bytes\\n\n=== AGENT STATE (REDACTED SUMMARY) ===\nagent-state.json not found\n=== MEMORY FILE ===\nMEMORY_EXISTS bytes=33001\n38:Общий цикл:\n248:## Agent Loop: локальное состояние и откат (07.12.2026)\n257:- Sidecar не будит ChatGPT сам по себе и не обходит лимиты ChatGPT; он сохраняет состояние и позволяет восстановить цикл в новом чате.\n258:- Контрольная точка исходной рабочей версии: ~/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/ (bridge.py, pushbridge, SHA256SUMS, ROLLBACK.json).\n259:- Проверенный сценарий отката: bash ~/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/rollback-agent-loop.sh. Он восстанавливает исходные bridge.py и pushbridge, удаляет sidecar и локальное состояние Agent Loop, не останавливая работающий daemon. Откат протестирован в изолированной временной HOME-среде.\n=== EXECUTABLE ===\n-rwx------. 1 u0_a564 u0_a564 121 Dec  7 06:28 /data/data/com.termux/files/home/.local/bin/pushbridge-agent\nAUDIT_DONE\n",
   "stderr": "",
   "error": null
 }
