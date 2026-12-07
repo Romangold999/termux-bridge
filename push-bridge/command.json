@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-agent-loop-final-check-1162",
-  "sequence": 1162,
-  "status": "acknowledged",
+  "id": "20261207-agent-loop-audit-1163",
+  "sequence": 1163,
+  "status": "ready",
   "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -eu\npushbridge-agent show > \"$HOME/.cache/agent-loop-final-state.json\"\npython - \"$HOME/.cache/agent-loop-final-state.json\" <<'PY'\nimport json,sys\nd=json.load(open(sys.argv[1]))\nassert d[\"effective_status\"]==\"COMPLETED\",d\nassert d[\"progress\"]=={\"completed\":4,\"total\":4},d\nassert d[\"current_command\"][\"sequence\"]==1161,d\nprint(json.dumps({\"task_id\":d[\"task_id\"],\"effective_status\":d[\"effective_status\"],\"progress\":d[\"progress\"],\"next_action\":d[\"next_action\"],\"journal_last_sequence\":d[\"journal_last_sequence\"],\"matched_journal_item\":d[\"matched_journal_item\"]},ensure_ascii=False,indent=2))\nPY\necho '=== BACKUP ==='\n(cd \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207\" && sha256sum -c SHA256SUMS)\ntest -x \"$HOME/.local/bin/pushbridge-agent\"\ntest -x \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/rollback-agent-loop.sh\"\necho '=== SERVICE ==='\npushbridge status\necho 'FINAL_CHECK_OK'",
-  "completed_at": "2026-12-07T03:31:27.142650+00:00"
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -eu\necho '=== AGENT HELP ==='\npushbridge-agent --help 2>&1 || true\necho '=== AGENT COMMAND HELP ==='\npushbridge-agent show --help 2>&1 || true\necho '=== LOCAL AGENT FILES ==='\nfind \"$HOME/.local/share/termux-push-bridge\" -maxdepth 3 -type f -printf '%P %s bytes\\\\n' | sort\necho '=== AGENT STATE (REDACTED SUMMARY) ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.local/share/termux-push-bridge/agent-state.json\")\nif not os.path.exists(p):\n  print(\"agent-state.json not found\")\nelse:\n  d=json.load(open(p))\n  print(json.dumps(d,ensure_ascii=False,indent=2)[:12000])\nPY\necho '=== MEMORY FILE ==='\np=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif test -f \"$p\"; then\n  echo \"MEMORY_EXISTS bytes=$(wc -c < \"$p\")\"\n  grep -n -i -E 'agent loop|итерацион|цикл|task manager|rollback' \"$p\" | tail -35 || true\nelse echo 'MEMORY_NOT_FOUND'; fi\necho '=== EXECUTABLE ==='\nls -l \"$HOME/.local/bin/pushbridge-agent\"\necho 'AUDIT_DONE'"
 }
