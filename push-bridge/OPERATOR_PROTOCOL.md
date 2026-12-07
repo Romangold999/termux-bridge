@@ -2,6 +2,24 @@
 
 This checklist applies to the event-driven daemon in branch `push-bridge`. Follow it for every dispatch.
 
+## GitHub CLI available on the owner's phone
+
+The owner's Unihertz Tank 2 Termux environment has a separately verified GitHub CLI installation:
+- `gh version 2.105.0`;
+- `gh auth status` confirmed an active login as `Romangold999`;
+- reported scopes: `gist`, `read:org`, `repo`, `user`, `workflow`;
+- a real `gh repo create` command succeeded and the created repository was verified with `gh api`.
+
+This means GitHub work is not limited to the operations exposed by the ChatGPT GitHub connector. When the connector cannot perform a requested GitHub operation, ChatGPT should consider running the authenticated `gh` CLI through this PushBridge and verify its result. Do not default to TinyFish for GitHub tasks.
+
+Safety and scope:
+- The authenticated CLI belongs to the owner's phone/account only; it is not a customer installer credential.
+- Scopes and repository permissions are finite; never describe this as unrestricted access.
+- Never reveal, print, copy into chat, or commit the stored token. Do not run `gh auth login/logout` or change credentials/scopes without explicit user authorization.
+- Do not expose credentials in command JSON, result JSON, logs or documentation.
+- Before relying on the session in a later conversation, check `gh auth status` through PushBridge. Do not assume the login can never expire.
+- See [docs/GITHUB_CLI_ON_DEVICE.md](../docs/GITHUB_CLI_ON_DEVICE.md) for the full capability note and decision rule.
+
 ## Transport contract
 
 - The phone-side receiver is the running `pushbridge` daemon. Do not restart, reinstall or reconfigure it unless diagnostics show a reason.
