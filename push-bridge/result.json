@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-loop-test-cycle1-1151",
-  "sequence": 1151,
+  "id": "20261207-loop-test-cycle2-1152",
+  "sequence": 1152,
   "status": "completed",
-  "started_at": "2026-12-07T03:06:20.698989+00:00",
-  "finished_at": "2026-12-07T03:06:20.846172+00:00",
+  "started_at": "2026-12-07T03:06:57.163852+00:00",
+  "finished_at": "2026-12-07T03:06:57.334677+00:00",
   "exit_code": 0,
-  "stdout": "CYCLE1_CREATED\nDIR=/data/data/com.termux/files/home/.cache/pushbridge-loop-test-20261207\nPushbridge iterative-loop test\ngoal=produce and verify a three-stage artifact\nstage=1\nstatus=seed-created\nstage1=created\nartifact=report.txt\nnext=independent-inspection\n",
+  "stdout": "CYCLE2_REVIEWED\nsha256=03bc3bbc19cc5abd0091fe22044a506f973e8a76abf0e45d8e9091aab8b63263\nstage1=created\nartifact=report.txt\nnext=independent-inspection\n\nreview=independent-inspection\nsha256=03bc3bbc19cc5abd0091fe22044a506f973e8a76abf0e45d8e9091aab8b63263\nreview_result=content_matches_cycle1\ngap=final_completion_not_yet_proven\n",
   "stderr": "",
   "error": null
 }
