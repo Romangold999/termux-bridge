@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-log-readme-memory-1149",
-  "sequence": 1149,
-  "status": "acknowledged",
+  "id": "20261207-add-owner-profile-1150",
+  "sequence": 1150,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nFILE=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntest -s \"$FILE\"\ncat >> \"$FILE\" <<'LOG_EOF'\n\n### 2026-12-07 — ссылка на локальную память добавлена в README Pushbridge\n- В корневой README.md репозитория `Romangold999/termux-bridge`, ветка `push-bridge`, добавлен раздел «Локальная долгосрочная память владельца».\n- README объясняет расположение `Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md`, назначение журнала и правило пополнять его после существенных работ.\n- Отдельно указано, что файл остаётся локальной личной памятью и не коммитится в GitHub, не входит в установщик покупателей и не должен содержать секреты.\n- Проверка: повторное чтение README через GitHub Connector подтвердило наличие нового раздела. Commit: `038b6067219ae1392d90c1bae03c2a7700611a50`.\nLOG_EOF\necho \"APPENDED_OK\"\ntail -n 8 \"$FILE\"\nwc -c \"$FILE\"\n",
-  "completed_at": "2026-12-07T02:11:39.637937+00:00"
+  "command": "set -eu\nFILE=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntest -s \"$FILE\"\ncat >> \"$FILE\" <<'PROFILE_EOF'\n\n## 13. Владелец проекта\n\n- Имя: Роман.\n- Локация: Россия (указано самим владельцем; конкретный город/регион не уточнён).\n- Использовать имя «Роман» в технических заметках и контексте проекта, но не публиковать эти сведения в публичных репозиториях и материалах для покупателей без отдельного разрешения.\nPROFILE_EOF\necho \"PROFILE_ADDED\"\ntail -n 7 \"$FILE\"\nwc -c \"$FILE\"\n"
 }
