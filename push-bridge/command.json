@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-loop-test-cycle2-1152",
   "sequence": 1152,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nD=\"$HOME/.cache/pushbridge-loop-test-20261207\"\ntest -s \"$D/report.txt\"\ntest -s \"$D/progress.txt\"\ngrep -Fxq 'stage=1' \"$D/report.txt\"\ngrep -Fxq 'status=seed-created' \"$D/report.txt\"\nHASH=$(sha256sum \"$D/report.txt\" | awk '{print $1}')\nprintf '\\nreview=independent-inspection\\nsha256=%s\\nreview_result=content_matches_cycle1\\ngap=final_completion_not_yet_proven\\n' \"$HASH\" >> \"$D/progress.txt\"\nprintf 'CYCLE2_REVIEWED\\nsha256=%s\\n' \"$HASH\"\ncat \"$D/progress.txt\"\n"
+  "command": "set -eu\nD=\"$HOME/.cache/pushbridge-loop-test-20261207\"\ntest -s \"$D/report.txt\"\ntest -s \"$D/progress.txt\"\ngrep -Fxq 'stage=1' \"$D/report.txt\"\ngrep -Fxq 'status=seed-created' \"$D/report.txt\"\nHASH=$(sha256sum \"$D/report.txt\" | awk '{print $1}')\nprintf '\\nreview=independent-inspection\\nsha256=%s\\nreview_result=content_matches_cycle1\\ngap=final_completion_not_yet_proven\\n' \"$HASH\" >> \"$D/progress.txt\"\nprintf 'CYCLE2_REVIEWED\\nsha256=%s\\n' \"$HASH\"\ncat \"$D/progress.txt\"\n",
+  "completed_at": "2026-12-07T03:06:57.334677+00:00"
 }
