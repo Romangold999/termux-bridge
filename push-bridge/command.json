@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-pushbridge-log-count-verify-1178",
   "sequence": 1178,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 30,
