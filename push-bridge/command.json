@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-create-pushbridge-memory-1148",
   "sequence": 1148,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
