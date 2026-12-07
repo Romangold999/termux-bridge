@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-loop-test-cycle2-1152",
-  "sequence": 1152,
-  "status": "acknowledged",
+  "id": "20261207-loop-test-cycle3-1153",
+  "sequence": 1153,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nD=\"$HOME/.cache/pushbridge-loop-test-20261207\"\ntest -s \"$D/report.txt\"\ntest -s \"$D/progress.txt\"\ngrep -Fxq 'stage=1' \"$D/report.txt\"\ngrep -Fxq 'status=seed-created' \"$D/report.txt\"\nHASH=$(sha256sum \"$D/report.txt\" | awk '{print $1}')\nprintf '\\nreview=independent-inspection\\nsha256=%s\\nreview_result=content_matches_cycle1\\ngap=final_completion_not_yet_proven\\n' \"$HASH\" >> \"$D/progress.txt\"\nprintf 'CYCLE2_REVIEWED\\nsha256=%s\\n' \"$HASH\"\ncat \"$D/progress.txt\"\n",
-  "completed_at": "2026-12-07T03:06:57.334677+00:00"
+  "command": "set -eu\nD=\"$HOME/.cache/pushbridge-loop-test-20261207\"\nEXPECTED=$(awk -F= '/^sha256=/{print $2; exit}' \"$D/progress.txt\")\nACTUAL=$(sha256sum \"$D/report.txt\" | awk '{print $1}')\ntest -n \"$EXPECTED\"\ntest \"$EXPECTED\" = \"$ACTUAL\"\ngrep -Fxq 'stage=1' \"$D/report.txt\"\ngrep -Fxq 'status=seed-created' \"$D/report.txt\"\nprintf '%s\\n' 'stage=3' 'status=verified-complete' 'verification=sha256-and-content-checks-passed' \"sha256=$ACTUAL\" > \"$D/final-verification.txt\"\ncat \"$D/final-verification.txt\"\ntest \"$(grep -c '^status=verified-complete$' \"$D/final-verification.txt\")\" -eq 1\nprintf 'CYCLE3_FINAL_VERIFIED\\n'\nsha256sum \"$D/report.txt\" \"$D/progress.txt\" \"$D/final-verification.txt\"\n"
 }
