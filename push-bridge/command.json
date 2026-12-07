@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-add-owner-profile-1150",
-  "sequence": 1150,
-  "status": "acknowledged",
+  "id": "20261207-loop-test-cycle1-1151",
+  "sequence": 1151,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\nFILE=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntest -s \"$FILE\"\ncat >> \"$FILE\" <<'PROFILE_EOF'\n\n## 13. Владелец проекта\n\n- Имя: Роман.\n- Локация: Россия (указано самим владельцем; конкретный город/регион не уточнён).\n- Использовать имя «Роман» в технических заметках и контексте проекта, но не публиковать эти сведения в публичных репозиториях и материалах для покупателей без отдельного разрешения.\nPROFILE_EOF\necho \"PROFILE_ADDED\"\ntail -n 7 \"$FILE\"\nwc -c \"$FILE\"\n",
-  "completed_at": "2026-12-07T02:14:07.882757+00:00"
+  "command": "set -eu\nD=\"$HOME/.cache/pushbridge-loop-test-20261207\"\nmkdir -p \"$D\"\nprintf '%s\\n' 'Pushbridge iterative-loop test' 'goal=produce and verify a three-stage artifact' 'stage=1' 'status=seed-created' > \"$D/report.txt\"\nprintf '%s\\n' 'stage1=created' 'artifact=report.txt' 'next=independent-inspection' > \"$D/progress.txt\"\nprintf 'CYCLE1_CREATED\\n'\nprintf 'DIR=%s\\n' \"$D\"\ncat \"$D/report.txt\"\ncat \"$D/progress.txt\"\n"
 }
