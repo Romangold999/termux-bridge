@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-add-owner-profile-1150",
   "sequence": 1150,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
