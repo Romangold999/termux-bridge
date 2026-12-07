@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-agent-preflight-1154",
   "sequence": 1154,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== LOCAL CORE FILES ==='\nfor f in \"$HOME/.local/share/termux-push-bridge/bridge.py\" \"$HOME/.local/bin/pushbridge\" \"$HOME/.config/termux-push-bridge/config.json\" \"$HOME/.config/termux-push-bridge/journal.json\" \"$HOME/.config/termux-push-bridge/bridge.log\"; do\n  if [ -f \"$f\" ]; then ls -l \"$f\"; else echo \"MISSING $f\"; fi\ndone\necho '=== LOCAL JOURNAL (SECRETS OMITTED) ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\ntry:\n d=json.load(open(p))\n print(json.dumps({\"last_sequence\":d.get(\"last_sequence\"),\"active\":d.get(\"active\"),\"items\":d.get(\"items\",[])[-5:]},ensure_ascii=False,indent=2))\nexcept Exception as e: print(type(e).__name__,str(e))\nPY\necho '=== RUNTIME ==='\npython --version\ncommand -v git && git --version\necho '=== END ==='"
+  "command": "set +e\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== LOCAL CORE FILES ==='\nfor f in \"$HOME/.local/share/termux-push-bridge/bridge.py\" \"$HOME/.local/bin/pushbridge\" \"$HOME/.config/termux-push-bridge/config.json\" \"$HOME/.config/termux-push-bridge/journal.json\" \"$HOME/.config/termux-push-bridge/bridge.log\"; do\n  if [ -f \"$f\" ]; then ls -l \"$f\"; else echo \"MISSING $f\"; fi\ndone\necho '=== LOCAL JOURNAL (SECRETS OMITTED) ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\ntry:\n d=json.load(open(p))\n print(json.dumps({\"last_sequence\":d.get(\"last_sequence\"),\"active\":d.get(\"active\"),\"items\":d.get(\"items\",[])[-5:]},ensure_ascii=False,indent=2))\nexcept Exception as e: print(type(e).__name__,str(e))\nPY\necho '=== RUNTIME ==='\npython --version\ncommand -v git && git --version\necho '=== END ==='",
+  "completed_at": "2026-12-07T03:14:00.810104+00:00"
 }
