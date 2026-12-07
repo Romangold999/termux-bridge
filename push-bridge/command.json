@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-agent-loop-bootstrap-verify-1165",
   "sequence": 1165,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
