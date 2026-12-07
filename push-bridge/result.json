@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-agent-preflight-1154",
-  "sequence": 1154,
+  "id": "20261207-agent-state-check-1155",
+  "sequence": 1155,
   "status": "completed",
-  "started_at": "2026-12-07T03:14:00.042091+00:00",
-  "finished_at": "2026-12-07T03:14:00.810104+00:00",
+  "started_at": "2026-12-07T03:14:28.070839+00:00",
+  "finished_at": "2026-12-07T03:14:28.478642+00:00",
   "exit_code": 0,
-  "stdout": "=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 22158)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== LOCAL CORE FILES ===\n-rwx------. 1 u0_a564 u0_a564 15733 Dec  6 20:53 /data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py\n-rwx------. 1 u0_a564 u0_a564 1901 Nov 27 04:46 /data/data/com.termux/files/home/.local/bin/pushbridge\n-rw-------. 1 u0_a564 u0_a564 421 Dec  7 02:50 /data/data/com.termux/files/home/.config/termux-push-bridge/config.json\n-rw-------. 1 u0_a564 u0_a564 17961 Dec  7 06:14 /data/data/com.termux/files/home/.config/termux-push-bridge/journal.json\n-rw-------. 1 u0_a564 u0_a564 1893628 Dec  7 06:14 /data/data/com.termux/files/home/.config/termux-push-bridge/bridge.log\n=== LOCAL JOURNAL (SECRETS OMITTED) ===\n{\n  \"last_sequence\": 1153,\n  \"active\": {\n    \"id\": \"20261207-agent-preflight-1154\",\n    \"sequence\": 1154,\n    \"status\": \"running\",\n    \"started_at\": \"2026-12-07T03:14:00.042091+00:00\"\n  },\n  \"items\": [\n    {\n      \"id\": \"20261207-log-readme-memory-1149\",\n      \"sequence\": 1149,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T02:11:39.637937+00:00\"\n    },\n    {\n      \"id\": \"20261207-add-owner-profile-1150\",\n      \"sequence\": 1150,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T02:14:07.882757+00:00\"\n    },\n    {\n      \"id\": \"20261207-loop-test-cycle1-1151\",\n      \"sequence\": 1151,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T03:06:20.846172+00:00\"\n    },\n    {\n      \"id\": \"20261207-loop-test-cycle2-1152\",\n      \"sequence\": 1152,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T03:06:57.334677+00:00\"\n    },\n    {\n      \"id\": \"20261207-loop-test-cycle3-1153\",\n      \"sequence\": 1153,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T03:07:41.652710+00:00\"\n    }\n  ]\n}\n=== RUNTIME ===\nPython 3.14.10\n/data/data/com.termux/files/usr/bin/git\ngit version 2.56.1\n=== END ===\n",
+  "stdout": "=== JOURNAL FINAL STATE ===\n{\n  \"last_sequence\": 1154,\n  \"active\": {\n    \"id\": \"20261207-agent-state-check-1155\",\n    \"sequence\": 1155,\n    \"status\": \"running\",\n    \"started_at\": \"2026-12-07T03:14:28.070839+00:00\"\n  },\n  \"last_item\": [\n    {\n      \"id\": \"20261207-agent-preflight-1154\",\n      \"sequence\": 1154,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T03:14:00.810104+00:00\"\n    }\n  ]\n}\n=== BRIDGE APP DIRECTORY ===\n__pycache__/bridge.cpython-314.pyc 38897 bytes\nbridge.py 15733 bytes\nbridge.py.backup-20261127-autoreconnect 14415 bytes\nbridge.py.backup-20261127-url-file 14655 bytes\nbridge.py.before-brokenpipe-20261206.bak 14747 bytes\nbridge.py.pre-retry.bak 15142 bytes\n=== CONFIG FIELD NAMES ONLY ===\nbranch\nhmac_secret\nknown_hosts\nrepo\nssh_key\nssh_pid\ntunnel_url\nversion\n=== RECENT ERROR SUMMARY ===\n=== END ===\n",
   "stderr": "",
   "error": null
 }
