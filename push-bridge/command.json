@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-pushbridge-launcher-inspection-1174",
   "sequence": 1174,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка способа запуска демона\" --step \"Проверить перенаправление stdout/stderr и безопасный вариант исправления\" --next \"Создать резервную копию и исправить источник двойной записи\" --command-id \"20261207-pushbridge-launcher-inspection-1174\" --sequence 1174\necho \"=== LAUNCHER ===\"\nsed -n '1,240p' \"$HOME/.local/bin/pushbridge\"\necho \"=== PROCESS TREE ===\"\npid=\"$(cat \"$HOME/.config/termux-push-bridge/daemon.pid\")\"\nppid=\"$(awk '/^PPid:/{print $2}' \"/proc/$pid/status\")\"\nps -p \"$pid\",\"$ppid\" -o pid=,ppid=,etime=,args=\necho \"=== OTHER LOG WRITERS ===\"\ngrep -R -nE 'bridge\\.log|nohup|>>.*LOG|>>.*log|2>&1' \"$HOME/.local/bin\" \"$HOME/.local/share/termux-push-bridge\" --include='*.sh' --include='pushbridge' --include='*.py' 2>/dev/null | head -n 120 || true\necho \"=== LAUNCHER INSPECTION COMPLETE ===\""
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка способа запуска демона\" --step \"Проверить перенаправление stdout/stderr и безопасный вариант исправления\" --next \"Создать резервную копию и исправить источник двойной записи\" --command-id \"20261207-pushbridge-launcher-inspection-1174\" --sequence 1174\necho \"=== LAUNCHER ===\"\nsed -n '1,240p' \"$HOME/.local/bin/pushbridge\"\necho \"=== PROCESS TREE ===\"\npid=\"$(cat \"$HOME/.config/termux-push-bridge/daemon.pid\")\"\nppid=\"$(awk '/^PPid:/{print $2}' \"/proc/$pid/status\")\"\nps -p \"$pid\",\"$ppid\" -o pid=,ppid=,etime=,args=\necho \"=== OTHER LOG WRITERS ===\"\ngrep -R -nE 'bridge\\.log|nohup|>>.*LOG|>>.*log|2>&1' \"$HOME/.local/bin\" \"$HOME/.local/share/termux-push-bridge\" --include='*.sh' --include='pushbridge' --include='*.py' 2>/dev/null | head -n 120 || true\necho \"=== LAUNCHER INSPECTION COMPLETE ===\"",
+  "completed_at": "2026-12-07T03:59:30.644873+00:00"
 }
