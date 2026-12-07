@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-pushbridge-log-count-verify-1178",
-  "sequence": 1178,
-  "status": "acknowledged",
+  "id": "20261208-agent-loop-device-audit-1179",
+  "sequence": 1179,
+  "status": "ready",
   "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 30,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка количества записей в bridge.log\" --step \"Подсчёт стартового и финального события команды 1177\" --next \"Если оба события встречаются ровно один раз, зафиксировать исправление; иначе изучить повторную запись\" --command-id \"20261207-pushbridge-log-count-verify-1178\" --sequence 1178\npython - <<'PY'\nfrom pathlib import Path\np=Path.home()/\".config/termux-push-bridge/bridge.log\"\nlines=p.read_text(errors=\"replace\").splitlines()\nchecks={\n \"start\":sum(\"Executing #1177 20261207-pushbridge-single-log-test-1177\" in x for x in lines),\n \"finish\":sum(\"Finished 20261207-pushbridge-single-log-test-1177 status=completed exit=0\" in x for x in lines),\n}\nprint(\"LOG_COUNTS\",checks)\nif checks!={\"start\":1,\"finish\":1}:\n raise SystemExit(\"LOG_SINGLE_WRITE_TEST_FAILED\")\nprint(\"LOG_SINGLE_WRITE_TEST_PASSED\")\nPY",
-  "completed_at": "2026-12-07T04:14:01.983422+00:00"
+  "approval": "not_required",
+  "timeout_seconds": 60,
+  "command": "set -eu\necho '=== COMMANDS ==='\nfor x in pushbridge pushbridge-agent rollback-agent-loop; do\n  if command -v \"$x\" >/dev/null 2>&1; then echo \"$x: $(command -v \"$x\")\"; else echo \"$x: NOT_FOUND\"; fi\ndone\necho '=== AGENT FILES ==='\nfind \"$HOME/.local/share\" \"$HOME/.local/bin\" \"$HOME/.config\" -maxdepth 4 -type f \\( -iname '*agent*loop*' -o -iname '*agent*' -o -iname '*rollback*' \\) -print 2>/dev/null | sort\necho '=== AGENT STATE ==='\nif command -v pushbridge-agent >/dev/null 2>&1; then pushbridge-agent show; else echo 'pushbridge-agent unavailable'; fi\necho '=== ROLLBACK SCRIPT CONTENT (NO EXECUTION) ==='\nRB=\"$(command -v rollback-agent-loop 2>/dev/null || true)\"\nif [ -n \"$RB\" ] && [ -f \"$RB\" ]; then sed -n '1,220p' \"$RB\"; else echo 'rollback script not installed'; fi\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\n"
 }
