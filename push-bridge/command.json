@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-loop-test-cycle1-1151",
   "sequence": 1151,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
