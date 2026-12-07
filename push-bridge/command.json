@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-agent-loop-finalize-1167",
   "sequence": 1167,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
