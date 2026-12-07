@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261207-agent-state-check-1155",
-  "sequence": 1155,
+  "id": "20261207-agent-loop-backup-1156",
+  "sequence": 1156,
   "status": "completed",
-  "started_at": "2026-12-07T03:14:28.070839+00:00",
-  "finished_at": "2026-12-07T03:14:28.478642+00:00",
+  "started_at": "2026-12-07T03:26:29.874643+00:00",
+  "finished_at": "2026-12-07T03:26:31.948167+00:00",
   "exit_code": 0,
-  "stdout": "=== JOURNAL FINAL STATE ===\n{\n  \"last_sequence\": 1154,\n  \"active\": {\n    \"id\": \"20261207-agent-state-check-1155\",\n    \"sequence\": 1155,\n    \"status\": \"running\",\n    \"started_at\": \"2026-12-07T03:14:28.070839+00:00\"\n  },\n  \"last_item\": [\n    {\n      \"id\": \"20261207-agent-preflight-1154\",\n      \"sequence\": 1154,\n      \"status\": \"completed\",\n      \"finished_at\": \"2026-12-07T03:14:00.810104+00:00\"\n    }\n  ]\n}\n=== BRIDGE APP DIRECTORY ===\n__pycache__/bridge.cpython-314.pyc 38897 bytes\nbridge.py 15733 bytes\nbridge.py.backup-20261127-autoreconnect 14415 bytes\nbridge.py.backup-20261127-url-file 14655 bytes\nbridge.py.before-brokenpipe-20261206.bak 14747 bytes\nbridge.py.pre-retry.bak 15142 bytes\n=== CONFIG FIELD NAMES ONLY ===\nbranch\nhmac_secret\nknown_hosts\nrepo\nssh_key\nssh_pid\ntunnel_url\nversion\n=== RECENT ERROR SUMMARY ===\n=== END ===\n",
+  "stdout": "{\n  \"created\": \"2026-12-07\",\n  \"purpose\": \"Pre-Agent-Loop rollback checkpoint\",\n  \"files\": {\n    \"bridge.py\": {\n      \"bytes\": 15733,\n      \"sha256\": \"daa099d59be0c114e9e51f2b658aaf4eb97a43402d6cd278d4bf95ccc951ccd4\"\n    },\n    \"pushbridge\": {\n      \"bytes\": 1901,\n      \"sha256\": \"c4a980a02a44f51075961fdbea2b90afdc8734e76f75cf082925ec15937d4165\"\n    }\n  }\n}\n=== PUSHBRIDGE STATUS ===\nPush bridge: RUNNING (PID 22158)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== GITHUB REPO VISIBILITY ===\n{\"default_branch\":\"main\",\"private\":false}\n=== CHECKPOINT ===\ntotal 28\n-rw-------. 1 u0_a564 u0_a564   359 Dec  7 06:26 ROLLBACK.json\n-rw-------. 1 u0_a564 u0_a564   357 Dec  7 06:26 SHA256SUMS\n-rwx------. 1 u0_a564 u0_a564 15733 Dec  6 20:53 bridge.py\n-rwx------. 1 u0_a564 u0_a564  1901 Nov 27 04:46 pushbridge\nBACKUP_OK\n",
   "stderr": "",
   "error": null
 }
