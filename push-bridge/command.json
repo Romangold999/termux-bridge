@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-agent-loop-waiting-chatgpt-test-1166",
   "sequence": 1166,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
