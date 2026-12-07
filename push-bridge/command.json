@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-pushbridge-readonly-healthcheck-1169",
   "sequence": 1169,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
