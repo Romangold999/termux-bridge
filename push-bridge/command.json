@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-agent-loop-backup-1156",
   "sequence": 1156,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
