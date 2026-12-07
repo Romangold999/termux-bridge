@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261207-agent-loop-bootstrap-verify-1165",
   "sequence": 1165,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка восстановления между диалогами\" --step \"Аудит локального состояния и постоянных инструкций\" --next \"После проверки WAITING_CHATGPT должен восстанавливаться из локального журнала; следующий чат читает show и продолжает\" --command-id \"20261207-agent-loop-bootstrap-verify-1165\" --sequence 1165 --completed 4 --total 5 > \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== STATE UPDATE ==='\ncat \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== MEMORY INSTRUCTIONS ==='\nsed -n '235,275p' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== ROLLBACK HASH CHECK ==='\n(cd \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207\" && sha256sum -c SHA256SUMS)\necho 'BOOTSTRAP_VERIFY_OK'"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка восстановления между диалогами\" --step \"Аудит локального состояния и постоянных инструкций\" --next \"После проверки WAITING_CHATGPT должен восстанавливаться из локального журнала; следующий чат читает show и продолжает\" --command-id \"20261207-agent-loop-bootstrap-verify-1165\" --sequence 1165 --completed 4 --total 5 > \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== STATE UPDATE ==='\ncat \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== MEMORY INSTRUCTIONS ==='\nsed -n '235,275p' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== ROLLBACK HASH CHECK ==='\n(cd \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207\" && sha256sum -c SHA256SUMS)\necho 'BOOTSTRAP_VERIFY_OK'",
+  "completed_at": "2026-12-07T03:41:59.011291+00:00"
 }
