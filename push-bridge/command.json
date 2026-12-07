@@ -2,7 +2,7 @@
   "version": 1,
   "id": "20261207-pushbridge-agent-loop-test-finalize-1172",
   "sequence": 1172,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
