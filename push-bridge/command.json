@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261207-agent-loop-bootstrap-verify-1165",
-  "sequence": 1165,
-  "status": "acknowledged",
+  "id": "20261207-agent-loop-waiting-chatgpt-test-1166",
+  "sequence": 1166,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка восстановления между диалогами\" --step \"Аудит локального состояния и постоянных инструкций\" --next \"После проверки WAITING_CHATGPT должен восстанавливаться из локального журнала; следующий чат читает show и продолжает\" --command-id \"20261207-agent-loop-bootstrap-verify-1165\" --sequence 1165 --completed 4 --total 5 > \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== STATE UPDATE ==='\ncat \"$HOME/.cache/agent-loop-bootstrap-1165.json\"\necho '=== MEMORY INSTRUCTIONS ==='\nsed -n '235,275p' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== ROLLBACK HASH CHECK ==='\n(cd \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207\" && sha256sum -c SHA256SUMS)\necho 'BOOTSTRAP_VERIFY_OK'",
-  "completed_at": "2026-12-07T03:41:59.011291+00:00"
+  "command": "set -eu\npushbridge-agent show > \"$HOME/.cache/agent-loop-resume-test-1166.json\"\npython - \"$HOME/.cache/agent-loop-resume-test-1166.json\" <<'PY'\nimport json,sys,os,stat\np=sys.argv[1]; d=json.load(open(p))\nassert d[\"effective_status\"]==\"WAITING_CHATGPT\",d\nm=d.get(\"matched_journal_item\") or {}\nassert m.get(\"sequence\")==1165 and m.get(\"status\")==\"completed\",d\nstate=d[\"state_file\"]\nmode=stat.S_IMODE(os.stat(state).st_mode)\nassert mode==0o600,oct(mode)\nprint(json.dumps({\"task_id\":d[\"task_id\"],\"effective_status\":d[\"effective_status\"],\"matched_sequence\":m.get(\"sequence\"),\"matched_status\":m.get(\"status\"),\"next_action\":d[\"next_action\"],\"state_permissions\":oct(mode)},ensure_ascii=False,indent=2))\nPY\npushbridge status\necho 'CROSS_CHAT_RESUME_TEST_OK'"
 }
