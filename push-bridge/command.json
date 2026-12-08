@@ -2,7 +2,7 @@
   "version": 1,
   "id": "flashlight-preflight-1239",
   "sequence": 1239,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
