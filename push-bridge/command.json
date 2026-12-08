@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-sshd-process-inspection-1237",
   "sequence": 1237,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
