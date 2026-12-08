@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "infinix-tunnel-backup-audit-1223",
-  "sequence": 1223,
-  "status": "completed",
+  "id": "infinix-current-tunnel-probe-1224",
+  "sequence": 1224,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'set -eu; B=\"$HOME/.config/pushbridge\"; D=\"$HOME/.local/share/pushbridge\"; T=\"$B/backup-20261208-0139\"; mkdir -p \"$T\"; cp -p \"$B\"/* \"$T\"/ 2>/dev/null || true; cp -p \"$D/bridge.py\" \"$T/bridge.py\"; cp -p \"$D/agent_loop.py\" \"$T/agent_loop.py\" 2>/dev/null || true; cp -p \"$D/maintenance.py\" \"$T/maintenance.py\" 2>/dev/null || true; echo ===BACKUP===; ls -la \"$T\"; echo ===PROCESSES===; ps -A -o pid,args | grep -E \"bridge.py|ssh.*proxy.tunnl.gg\" | grep -v grep; echo ===TUNNEL_CONFIG_REDACTED===; grep -nE \"proxy.tunnl.gg|StrictHostKeyChecking|ServerAlive|ExitOnForwardFailure|ConnectTimeout|Keepalive|PORT=|tunnel_url\" \"$D/bridge.py\" | head -n 50; echo ===SSH_VERSION===; ssh -V 2>&1; echo ===DNS===; getent ahostsv4 proxy.tunnl.gg 2>&1 | head -n 5 || true; echo ===LOG_TAIL===; tail -n 25 \"$B/bridge.log\"'",
-  "completed_at": "2026-12-08T01:39:35.606991+00:00"
+  "timeout_seconds": 45,
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'B=\"$HOME/.config/pushbridge\"; D=\"$HOME/.local/share/pushbridge\"; echo ===CURRENT_URL===; cat \"$HOME/.local/share/pushbridge/tunnel-url.txt\" 2>/dev/null || true; echo ===CONFIG_KEYS_ONLY===; python -c \"import json,os; p=os.path.expanduser(\\\"~/.config/pushbridge/config.json\\\"); d=json.load(open(p)); print(sorted(d.keys())); print({k:v for k,v in d.items() if not any(w in k.lower() for w in [\\\"token\\\",\\\"secret\\\",\\\"key\\\",\\\"auth\\\",\\\"password\\\"])})\"; echo ===PUBLIC_PROBE===; U=\"$(python -c \"import json,os; print(json.load(open(os.path.expanduser(\\\"~/.config/pushbridge/config.json\\\"))).get(\\\"tunnel_url\\\",\\\"\\\"))\")\"; echo \"$U\"; curl -sS -m 12 -i \"$U/health\" 2>&1 | head -n 25; echo ===DNS_PYTHON===; python -c \"import socket; print(socket.getaddrinfo(\\\"proxy.tunnl.gg\\\",22,type=socket.SOCK_STREAM))\" 2>&1 | head -n 10; echo ===RECENT_LOG===; tail -n 18 \"$B/bridge.log\"'"
 }
