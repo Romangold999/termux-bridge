@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261208-check-infinix-103-1209",
-  "sequence": 1209,
-  "status": "completed",
+  "id": "20261208-diagnose-infinix-lan-1210",
+  "sequence": 1210,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set +e\nprintf '%s\\n' '=== TARGET === 192.168.0.103:8022'\ntimeout 5 bash -c '</dev/tcp/192.168.0.103/8022' >/dev/null 2>&1; echo \"TCP_8022_RC=$?\"\nprintf '%s\\n' '=== SSH BANNER / HOST KEY ==='\nssh-keyscan -T 5 -p 8022 192.168.0.103 2>&1 | head -8\nprintf '%s\\n' '=== ROUTER REACHABILITY ==='\nping -c 1 -W 2 192.168.0.1 2>&1 | tail -2\n",
-  "completed_at": "2026-12-08T00:47:10.608314+00:00"
+  "command": "set +e\nprintf '%s\\n' '=== FIRST PHONE WIFI ==='\ntermux-wifi-connectioninfo 2>&1 | head -c 1200; echo\nprintf '%s\\n' '=== PING INFINIX .103 ==='\nping -c 2 -W 2 192.168.0.103 2>&1 | tail -5\nprintf '%s\\n' '=== TCP PORT 8022 ==='\ntimeout 4 bash -c '</dev/tcp/192.168.0.103/8022' >/dev/null 2>&1; echo \"PORT_8022_RC=$?\"\nprintf '%s\\n' '=== TCP PORT 22 ==='\ntimeout 4 bash -c '</dev/tcp/192.168.0.103/22' >/dev/null 2>&1; echo \"PORT_22_RC=$?\"\nprintf '%s\\n' '=== ROUTER ==='\nping -c 1 -W 2 192.168.0.1 2>&1 | tail -2\n"
 }
