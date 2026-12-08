@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261208-infinix-ssh-retest-1218",
-  "sequence": 1218,
-  "status": "completed",
+  "id": "20261208-infinix-pushbridge-audit-1219",
+  "sequence": 1219,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "command": "set +e\necho '=== PING ==='\nping -c 1 -W 2 192.168.0.106 2>&1\necho \"PING_RC=$?\"\necho '=== TCP 8022 ==='\nnc -nvz -w 5 192.168.0.106 8022 2>&1\necho \"NC_RC=$?\"\necho '=== SSH HOST KEY ==='\nssh-keyscan -T 5 -p 8022 -t ed25519 192.168.0.106 2>&1\necho \"KEYSCAN_RC=$?\"\necho '=== SSH AUTH ==='\ntimeout 12 ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'printf \"REMOTE_TERMUX_OK\\\\n\"; id; printf \"HOME=%s\\\\n\" \"$HOME\"; date -Iseconds' 2>&1\necho \"SSH_RC=$?\"",
-  "completed_at": "2026-12-08T01:33:38.360221+00:00"
+  "timeout_seconds": 60,
+  "command": "set +e\nssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=5 u0_a299@192.168.0.106 'bash -s' <<'REMOTE'\nset +e\necho '=== DEVICE ==='\nuname -a\nprintf 'HOME=%s\\nPREFIX=%s\\n' \"$HOME\" \"$PREFIX\"\necho '=== PUSHBRIDGE COMMAND ==='\ncommand -v pushbridge 2>&1\npushbridge status 2>&1\necho \"PUSHBRIDGE_STATUS_RC=$?\"\necho '=== RUNNING PROCESSES (sanitized) ==='\nps -A -o pid,comm,args 2>/dev/null | grep -i '[p]ushbridge' | sed -E 's/(token|secret|password|authorization)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' | cut -c1-240\necho '=== LISTENING TCP PORTS ==='\nss -ltn 2>/dev/null || netstat -ltn 2>/dev/null\necho '=== LIKELY INSTALL LOCATIONS ==='\nfind \"$HOME\" -maxdepth 3 \\( -iname '*pushbridge*' -o -iname '*push-bridge*' \\) -print 2>/dev/null | head -60\necho '=== RECENT PUSHBRIDGE LOG FILES ==='\nfind \"$HOME\" -maxdepth 4 -type f \\( -iname '*pushbridge*.log' -o -iname '*bridge*.log' -o -path '*/logs/*' \\) -printf '%T@ %p\\n' 2>/dev/null | sort -nr | head -15\nREMOTE\necho \"REMOTE_SSH_RC=$?\""
 }
