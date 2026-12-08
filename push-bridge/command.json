@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-banner-memory-verify-1233",
   "sequence": 1233,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка SSH-баннера и локальной памяти телефона Давида\" --step \"Проверить SSH-баннер и перечитать добавленный раздел памяти\" --next \"Уточнить, отвечает ли sshd на handshake; подтвердить запись памяти\" --command-id david-banner-memory-verify-1233 --sequence 1233\necho '=== SSH BANNER ==='\nssh-keyscan -T 5 -p 8022 192.168.0.106 2>&1 | head -n 8\necho '=== MEMORY VERIFICATION ==='\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'\ngrep -n -A 12 '^## Телефон Давида — SSH' \"$MEM\"\necho \"MEMORY_BYTES=$(wc -c < \"$MEM\")\""
+  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка SSH-баннера и локальной памяти телефона Давида\" --step \"Проверить SSH-баннер и перечитать добавленный раздел памяти\" --next \"Уточнить, отвечает ли sshd на handshake; подтвердить запись памяти\" --command-id david-banner-memory-verify-1233 --sequence 1233\necho '=== SSH BANNER ==='\nssh-keyscan -T 5 -p 8022 192.168.0.106 2>&1 | head -n 8\necho '=== MEMORY VERIFICATION ==='\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'\ngrep -n -A 12 '^## Телефон Давида — SSH' \"$MEM\"\necho \"MEMORY_BYTES=$(wc -c < \"$MEM\")\"",
+  "completed_at": "2026-12-08T02:06:21.724554+00:00"
 }
