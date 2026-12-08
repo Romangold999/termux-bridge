@@ -2,9 +2,10 @@
   "version": 1,
   "id": "pushbridge-read-owner-memory-1255",
   "sequence": 1255,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -eu\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\""
+  "command": "set -eu\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"",
+  "completed_at": "2026-12-08T19:44:14.611593+00:00"
 }
