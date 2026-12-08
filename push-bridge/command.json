@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "agent-loop-eval-1248",
-  "sequence": 1248,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -eu; d=\"$HOME/.cache/pushbridge-loop\"; mkdir -p \"$d\"; cat > \"$d/incoming-1248.txt\" <<'PROMPT'\nEVAL-1248. You are being evaluated for instruction following. Return exactly one JSON object, no Markdown, with exactly these keys: status, answer, format_check. The user asks: Name three planets in the Solar System. In answer, list exactly three planet names separated by commas. Set format_check to the number 3. Do not add any other keys or text.\nPROMPT\nprintf '%s\\n' '=== PROMPT_FOR_CHATGPT ==='; cat \"$d/incoming-1248.txt\"; printf '%s\\n' '=== DEVICE_ACK ===' 'STATUS=RECEIVED' 'PROMPT_ID=1248'",
-  "completed_at": "2026-12-08T19:20:26.874931+00:00"
-}
+{"version":1,"id":"agent-loop-read-memory-1249","sequence":1249,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":60,"command":"set -eu; f=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; if [ ! -f \"$f\" ]; then f=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; fi; printf 'MEMORY_FILE=%s\\n' \"$f\"; if [ -f \"$f\" ]; then cat \"$f\"; else echo 'ERROR: memory file not found at documented paths'; find \"$HOME/storage\" /storage/emulated/0/Download -maxdepth 4 -type f -name 'ПАМЯТЬ_PUSHBRIDGE.md' 2>/dev/null | head -20; fi"}
