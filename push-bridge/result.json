@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-infinix-pushbridge-audit-1219",
-  "sequence": 1219,
+  "id": "20261208-infinix-pushbridge-audit-1220",
+  "sequence": 1220,
   "status": "completed",
-  "started_at": "2026-12-08T01:34:40.115247+00:00",
-  "finished_at": "2026-12-08T01:34:40.327063+00:00",
+  "started_at": "2026-12-08T01:35:27.071260+00:00",
+  "finished_at": "2026-12-08T01:35:27.900692+00:00",
   "exit_code": 0,
-  "stdout": "REMOTE_SSH_RC=255\n",
-  "stderr": "No ED25519 host key is known for [192.168.0.106]:8022 and you have requested strict checking.\nHost key verification failed.\n",
+  "stdout": "=== DEVICE ===\nLinux localhost 5.10.237-android12-9-00014-gf82f7360927e-ab14119954 #1 SMP PREEMPT Wed Sep 17 09:13:52 UTC 2025 aarch64 Android\nHOME=/data/data/com.termux/files/home\nPREFIX=/data/data/com.termux/files/usr\n=== PUSHBRIDGE COMMAND ===\n/data/data/com.termux/files/usr/bin/pushbridge\nPushBridge: RUNNING (PID 10016)\nRepository: veselinaarut-lang/pushbridge\nTunnel URL: https://onyx-tiger-6f2d5caf.tunnl.gg\nPUSHBRIDGE_STATUS_RC=0\n=== RUNNING PROCESSES ===\n 3266 ssh             ssh -n -T -i /data/data/com.termux/files/home/.ssh/pushbridge_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/data/data/com.termux/files/home/.config/pushbridge/known_hosts -o StrictHostKeyChecking=yes -o ServerAl\n10016 python          python /data/data/com.termux/files/home/.local/share/pushbridge/bridge.py\n=== LISTENING TCP PORTS ===\nState Recv-Q Send-Q Local Address:Port Peer Address:Port\n=== LIKELY INSTALL LOCATIONS ===\n/data/data/com.termux/files/home/.local/share/pushbridge\n/data/data/com.termux/files/home/.local/share/pushbridge-repair-backups\n/data/data/com.termux/files/home/.ssh/pushbridge_ed25519\n/data/data/com.termux/files/home/.ssh/pushbridge_ed25519.pub\n/data/data/com.termux/files/home/.config/pushbridge\n=== RECENT LOG FILES ===\n1796693584.1729754730 /data/data/com.termux/files/home/.config/pushbridge/bridge.log\nREMOTE_SSH_RC=0\n",
+  "stderr": "Warning: Permanently added '[192.168.0.106]:8022' (ED25519) to the list of known hosts.\n",
   "error": null
 }
