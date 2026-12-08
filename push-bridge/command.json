@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261208-primary-network-inspect-1204",
   "sequence": 1204,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set +e\nprintf '%s\\n' '=== NETWORK PROPERTIES ==='\ngetprop | grep -Ei 'dhcp|wlan|wifi|ipaddress|gateway|dns' | head -80\nprintf '%s\\n' '=== INTERFACES ==='\nls /sys/class/net 2>&1\nprintf '%s\\n' '=== ROUTE FILE ==='\ncat /proc/net/route 2>&1 | head -20\nprintf '%s\\n' '=== TARGET CHECK ==='\ntimeout 5 bash -c '</dev/tcp/192.168.0.103/8022' 2>&1; echo \"rc=$?\"\n"
+  "command": "set +e\nprintf '%s\\n' '=== NETWORK PROPERTIES ==='\ngetprop | grep -Ei 'dhcp|wlan|wifi|ipaddress|gateway|dns' | head -80\nprintf '%s\\n' '=== INTERFACES ==='\nls /sys/class/net 2>&1\nprintf '%s\\n' '=== ROUTE FILE ==='\ncat /proc/net/route 2>&1 | head -20\nprintf '%s\\n' '=== TARGET CHECK ==='\ntimeout 5 bash -c '</dev/tcp/192.168.0.103/8022' 2>&1; echo \"rc=$?\"\n",
+  "completed_at": "2026-12-08T00:38:09.527294+00:00"
 }
