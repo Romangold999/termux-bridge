@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-diagnose-infinix-lan-1210",
-  "sequence": 1210,
+  "id": "20261208-check-infinix-ssh-1211",
+  "sequence": 1211,
   "status": "completed",
-  "started_at": "2026-12-08T00:47:42.528671+00:00",
-  "finished_at": "2026-12-08T00:47:50.678785+00:00",
+  "started_at": "2026-12-08T00:49:49.766686+00:00",
+  "finished_at": "2026-12-08T00:49:56.477604+00:00",
   "exit_code": 0,
-  "stdout": "=== FIRST PHONE WIFI ===\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5200,\n  \"ip\": \"192.168.0.102\",\n  \"link_speed_mbps\": 390,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -66,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\n\n=== PING INFINIX .103 ===\nFrom 192.168.0.102: icmp_seq=2 Destination Host Unreachable\n\n--- 192.168.0.103 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1013ms\npipe 2\n=== TCP PORT 8022 ===\nPORT_8022_RC=1\n=== TCP PORT 22 ===\nPORT_22_RC=1\n=== ROUTER ===\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 3.991/3.991/3.991/0.000 ms\n",
+  "stdout": "=== SSH BANNER AT 192.168.0.103:8022 ===\nKEYSCAN_PIPE_RC=1\n=== DIRECT TCP CHECK ===\nNcat: Version 7.993 ( https://nmap.org/ncat )\nNcat: No route to host.\nNC_RC=1\n=== LOCAL ROUTE TEST ===\n--- 192.168.0.103 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n",
   "stderr": "",
   "error": null
 }
