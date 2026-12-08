@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "infinix-persistent-access-audit-1226",
-  "sequence": 1226,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 45,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'echo ===DEVICE===; getprop ro.product.model; getprop ro.build.version.release; echo ===TERMUX_PACKAGES===; pm list packages | grep -E \"com.termux($|:)\" ; echo ===DOZE_WHITELIST===; dumpsys deviceidle whitelist | grep -i termux || true; echo ===APP_OPS===; cmd appops get com.termux RUN_IN_BACKGROUND 2>&1; cmd appops get com.termux WAKE_LOCK 2>&1; echo ===WAKELOCK_TOOL===; command -v termux-wake-lock || true; echo ===BOOT_SCRIPTS===; ls -la \"$HOME/.termux/boot\" 2>&1; echo ===SSHD_BOOT_REFERENCES===; grep -Ril \"sshd\\|pushbridge\" \"$HOME/.termux/boot\" 2>/dev/null | head -n 20; echo ===WIFI_POLICY===; settings get global wifi_sleep_policy 2>&1; echo ===POWER===; dumpsys power | grep -E \"mWakefulness=|Display Power: state=|mIsPowered=\" | head -n 12'",
-  "completed_at": "2026-12-08T01:44:06.523491+00:00"
-}
+{"version":1,"id":"infinix-background-wakelock-1227","sequence":1227,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":45,"command":"ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'echo ===WAKELOCK_START===; termux-wake-lock 2>&1; echo WAKELOCK_EXIT:$?; echo ===DOZE_ADD_ATTEMPT===; cmd deviceidle whitelist +com.termux 2>&1; echo DOZE_EXIT:$?; echo ===DOZE_CHECK===; cmd deviceidle whitelist 2>&1 | grep -i termux || true; echo ===SSH_STILL_OK===; echo connected'"}
