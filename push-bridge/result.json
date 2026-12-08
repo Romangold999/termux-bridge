@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-scan-lan-ssh-1207",
-  "sequence": 1207,
+  "id": "20261208-identify-ssh-host-1208",
+  "sequence": 1208,
   "status": "completed",
-  "started_at": "2026-12-08T00:41:21.432432+00:00",
-  "finished_at": "2026-12-08T00:41:23.267842+00:00",
+  "started_at": "2026-12-08T00:41:53.869991+00:00",
+  "finished_at": "2026-12-08T00:41:54.620050+00:00",
   "exit_code": 0,
-  "stdout": "192.168.0.106 OPEN\n",
+  "stdout": "=== SSH HOST KEY ===\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDnJOwSrW6VsB8ABUN4V6Has6C15JMGZahO8jpI1uVEeuW2/9z8oTqZPQ3LArlfhAvGcD+wwgGyNrYOjR8J3CpjsXTVQwyYHUL7hAVpcrXY+5AB7RZMe0EdFmXZGoIHFLPVmcZlTsBYH0tsUogO83IaGN8WnFGNYr+9FFHL+Pi8cPLzPKYel11GXaSbG1WxZecfyrgceEi529+GkYQW8600mTi5skqxJhHXvJKJ7sFx5DqapL4z/5JYxb1uT3l6SFyre79BYyADqZYeAxazyNiLgCgxXGHaAF2pRsd0q5/TaU+DL10y3wUW5SdwWxxdvOF7jy7KVtP0h/vpI6RpOWqPXjXfp0mSjRr9OnudWhs8FeZutF2BZ1ZibWA8f6kMk+h6neYgQbFSX2u7WEM2KhrVOJqUQl11ANhOXm8WmDgpeueXaK51zmjCgCBfyZ+gkj1YY38SdqmNO3VNIfABjMoNVz6GfOObe477SHCEqrOpl83l0BsHQ8S5FhT46jaeo78=\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBN5bKye60jPZ4wW7pM0TTAvP7EfrJDumgV5g/rBLkBciZk8TSKqykvAGr0NpgVqGUKwORLc/vsIZqKYQjAvkW+M=\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n=== SSH AUTH PROBE ===\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the ED25519 key sent by the remote host is\nSHA256:ukzQUJCJP+GQMRqFjxKza0R9ngs446b7fixPt/fr24Y.\nPlease contact your system administrator.\nAdd correct host key in /data/data/com.termux/files/home/.ssh/known_hosts to get rid of this message.\nOffending ECDSA key in /data/data/com.termux/files/home/.ssh/known_hosts:3\nHost key for [192.168.0.106]:8022 has changed and you have requested strict checking.\nHost key verification failed.\nssh_rc=255\n",
   "stderr": "",
   "error": null
 }
