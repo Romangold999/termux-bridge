@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "david-memory-foreground-result-1235",
-  "sequence": 1235,
-  "status": "acknowledged",
+  "id": "david-ssh-background-retest-1236",
+  "sequence": 1236,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Фиксация результатов SSH телефона Давида\" --step \"Записать подтверждённый успешный SSH при открытом Termux в локальную память\" --next \"Повторить SSH после сворачивания Termux и сравнить результат\" --command-id david-memory-foreground-result-1235 --sequence 1235\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'\nif ! grep -q 'SSH_EXIT=0 при открытом Termux' \"$MEM\"; then\ncat >> \"$MEM\" <<'EOF'\n\n### Дополнительная проверка SSH (08.12.2026)\n\n- После того как пользователь открыл Termux на телефоне Давида и оставил его на экране, с Tank 2 повторно проверили соединение: TCP 192.168.0.106:8022 доступен, SSH-аутентификация по существующему ключу прошла, удалённая команда `echo DAVID_SSH_OK; date; id` выполнилась, `SSH_EXIT=0`.\n- Это подтверждает, что IP, порт, пользователь, ключи и базовая конфигурация sshd правильные. Ранее при свёрнутом Termux TCP-порт иногда принимал соединение, но SSH banner exchange зависал; отдельный ssh-keyscan также не получил баннер.\n- Рабочая гипотеза: в фоне Android/XOS приостанавливает/замораживает процесс sshd или его обработку соединений. Это пока не доказано окончательно. Следующая проверка: попросить пользователя снова свернуть Termux/заблокировать экран, затем с Tank 2 повторить TCP и SSH без ручного открытия приложения.\n- Не менять ключи, порт или конфигурацию SSH без новых доказательств. Не настраивать автозапуск: пользователь его не просил. Сохранить включённый termux-wake-lock и настройку батареи «Без ограничений».\nEOF\necho MEMORY_UPDATE_ADDED\nelse\necho MEMORY_UPDATE_ALREADY_PRESENT\nfi\ngrep -n -A 5 'SSH_EXIT=0 при открытом Termux' \"$MEM\"\necho \"MEMORY_BYTES=$(wc -c < \"$MEM\")\"",
-  "completed_at": "2026-12-08T02:10:20.112649+00:00"
+  "timeout_seconds": 90,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка SSH телефона Давида после сворачивания Termux\" --step \"Проверить сеть, SSH handshake и выполнить удалённую команду\" --next \"Сравнить с успешным foreground тестом; определить влияние фонового режима\" --command-id david-ssh-background-retest-1236 --sequence 1236\necho '=== TIME ==='; date\necho '=== TCP 8022 ==='; nc -vz -w 4 192.168.0.106 8022 2>&1 || true\necho '=== SSH BANNER ==='; timeout 8 ssh-keyscan -T 6 -p 8022 192.168.0.106 2>&1 | head -n 8\necho '=== SSH COMMAND ==='\ntimeout 15 ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -o ServerAliveInterval=3 -o ServerAliveCountMax=1 u0_a299@192.168.0.106 'echo DAVID_SSH_BACKGROUND_OK; date; id; ps -A | grep -E \"[s]shd\" || true'\necho \"SSH_EXIT=$?\"\necho '=== LOCAL MEMORY DAVID NOTES ==='\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'; grep -n -A 18 '^## Телефон Давида — SSH' \"$MEM\" | tail -n 24"
 }
