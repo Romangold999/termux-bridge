@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261208-check-infinix-103-1209",
   "sequence": 1209,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set +e\nprintf '%s\\n' '=== TARGET === 192.168.0.103:8022'\ntimeout 5 bash -c '</dev/tcp/192.168.0.103/8022' >/dev/null 2>&1; echo \"TCP_8022_RC=$?\"\nprintf '%s\\n' '=== SSH BANNER / HOST KEY ==='\nssh-keyscan -T 5 -p 8022 192.168.0.103 2>&1 | head -8\nprintf '%s\\n' '=== ROUTER REACHABILITY ==='\nping -c 1 -W 2 192.168.0.1 2>&1 | tail -2\n"
+  "command": "set +e\nprintf '%s\\n' '=== TARGET === 192.168.0.103:8022'\ntimeout 5 bash -c '</dev/tcp/192.168.0.103/8022' >/dev/null 2>&1; echo \"TCP_8022_RC=$?\"\nprintf '%s\\n' '=== SSH BANNER / HOST KEY ==='\nssh-keyscan -T 5 -p 8022 192.168.0.103 2>&1 | head -8\nprintf '%s\\n' '=== ROUTER REACHABILITY ==='\nping -c 1 -W 2 192.168.0.1 2>&1 | tail -2\n",
+  "completed_at": "2026-12-08T00:47:10.608314+00:00"
 }
