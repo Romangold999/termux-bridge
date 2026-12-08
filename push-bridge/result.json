@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-prepare-infinix-ssh-1202",
-  "sequence": 1202,
+  "id": "20261208-diagnose-first-phone-lan-1203",
+  "sequence": 1203,
   "status": "completed",
-  "started_at": "2026-12-08T00:36:17.142716+00:00",
-  "finished_at": "2026-12-08T00:36:19.603940+00:00",
+  "started_at": "2026-12-08T00:36:58.201547+00:00",
+  "finished_at": "2026-12-08T00:37:00.630584+00:00",
   "exit_code": 0,
-  "stdout": "SSH_CLIENT=/data/data/com.termux/files/usr/bin/ssh\nLAN_PORT=unreachable\nPUBLIC_KEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIApSScRDJXqNUsCOO6Qx79tyu8dND9I6z7A/VTTFlf2c tank2-to-honor-termux\n",
+  "stdout": "WLAN_IP=\nWLAN_GW=\nROUTES\nCannot bind netlink socket: Permission denied\nPING_SECOND=1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\nTCP_8022=bash: connect: No route to host\nbash: line 1: /dev/tcp/192.168.0.103/8022: No route to host\n rc=1\n",
   "stderr": "",
   "error": null
 }
