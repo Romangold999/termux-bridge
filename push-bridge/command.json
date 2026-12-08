@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261208-scan-lan-ssh-1207",
   "sequence": 1207,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 45,
-  "command": "python - <<'PY'\nimport socket, concurrent.futures\nips=[f'192.168.0.{i}' for i in range(1,255) if i not in (102,)]\ndef probe(ip):\n s=socket.socket(); s.settimeout(.35)\n try:\n  s.connect((ip,8022)); return ip,'OPEN'\n except OSError as e:\n  if 'refused' in str(e).lower(): return ip,'HOST_REACHABLE_PORT_CLOSED'\n  return None\n finally: s.close()\nwith concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:\n for x in ex.map(probe,ips):\n  if x: print(*x)\nPY\n"
+  "command": "python - <<'PY'\nimport socket, concurrent.futures\nips=[f'192.168.0.{i}' for i in range(1,255) if i not in (102,)]\ndef probe(ip):\n s=socket.socket(); s.settimeout(.35)\n try:\n  s.connect((ip,8022)); return ip,'OPEN'\n except OSError as e:\n  if 'refused' in str(e).lower(): return ip,'HOST_REACHABLE_PORT_CLOSED'\n  return None\n finally: s.close()\nwith concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:\n for x in ex.map(probe,ips):\n  if x: print(*x)\nPY\n",
+  "completed_at": "2026-12-08T00:41:23.267842+00:00"
 }
