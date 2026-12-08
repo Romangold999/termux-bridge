@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-network-probe-1231",
   "sequence": 1231,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика телефона Давида после сворачивания\" --step \"Проверить сеть и прочитать локальную память\" --next \"Определить, виден ли телефон в LAN и что сохранено о подключении\" --command-id david-network-probe-1231 --sequence 1231\necho '=== DAVID NETWORK ==='\ndate\necho '-- ping --'\nping -c 2 -W 2 192.168.0.106 2>&1 || true\necho '-- tcp 8022 --'\nnc -vz -w 4 192.168.0.106 8022 2>&1 || true\necho '-- neighbor --'\nip neigh show 192.168.0.106 2>&1 || true\necho '-- route --'\nip route get 192.168.0.106 2>&1 || true\necho '=== LOCAL MEMORY ==='\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'\nif [ -f \"$MEM\" ]; then\n  echo \"MEMORY_FOUND bytes=$(wc -c < \"$MEM\") lines=$(wc -l < \"$MEM\")\"\n  tail -n 100 \"$MEM\"\nelse\n  echo \"MEMORY_NOT_FOUND\"\nfi"
+  "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика телефона Давида после сворачивания\" --step \"Проверить сеть и прочитать локальную память\" --next \"Определить, виден ли телефон в LAN и что сохранено о подключении\" --command-id david-network-probe-1231 --sequence 1231\necho '=== DAVID NETWORK ==='\ndate\necho '-- ping --'\nping -c 2 -W 2 192.168.0.106 2>&1 || true\necho '-- tcp 8022 --'\nnc -vz -w 4 192.168.0.106 8022 2>&1 || true\necho '-- neighbor --'\nip neigh show 192.168.0.106 2>&1 || true\necho '-- route --'\nip route get 192.168.0.106 2>&1 || true\necho '=== LOCAL MEMORY ==='\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'\nif [ -f \"$MEM\" ]; then\n  echo \"MEMORY_FOUND bytes=$(wc -c < \"$MEM\") lines=$(wc -l < \"$MEM\")\"\n  tail -n 100 \"$MEM\"\nelse\n  echo \"MEMORY_NOT_FOUND\"\nfi",
+  "completed_at": "2026-12-08T02:04:13.511292+00:00"
 }
