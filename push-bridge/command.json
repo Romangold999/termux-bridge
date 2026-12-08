@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "agent-loop-inbox-outbox-roundtrip-1251",
-  "sequence": 1251,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -eu; base=\"$HOME/.cache/pushbridge-loop\"; mkdir -p \"$base/inbox\" \"$base/outbox\"; in=\"$base/inbox/message-1251.txt\"; out=\"$base/outbox/result-1251.txt\"; printf '%s\\n' 'ROUNDTRIP TEST 1251: ChatGPT message reached Termux inbox. Return a transport receipt.' > \"$in\"; IFS= read -r line < \"$in\"; printf 'STATUS=RECEIVED\\nSEQUENCE=1251\\nINBOX_BYTES=%s\\nMESSAGE=%s\\nNOTE=Termux transport receipt only; not an LLM-generated answer.\\n' \"$(wc -c < \"$in\" | tr -d ' ')\" \"$line\" > \"$out\"; printf '%s\\n' '=== INBOX ==='; cat \"$in\"; printf '%s\\n' '=== OUTBOX ==='; cat \"$out\"; printf '%s\\n' '=== FILES ==='; ls -l \"$in\" \"$out\"",
-  "completed_at": "2026-12-08T19:27:01.973589+00:00"
-}
+{"version":1,"id":"agent-loop-inbox-outbox-roundtrip-1251","sequence":1251,"status":"acknowledged","operation":"shell","approval":"not_required","timeout_seconds":60,"command":"set -eu; base=\"$HOME/.cache/pushbridge-loop\"; mkdir -p \"$base/inbox\" \"$base/outbox\"; in=\"$base/inbox/message-1251.txt\"; out=\"$base/outbox/result-1251.txt\"; printf '%s\\n' 'ROUNDTRIP TEST 1251: ChatGPT message reached Termux inbox. Return a transport receipt.' > \"$in\"; IFS= read -r line < \"$in\"; printf 'STATUS=RECEIVED\\nSEQUENCE=1251\\nINBOX_BYTES=%s\\nMESSAGE=%s\\nNOTE=Termux transport receipt only; not an LLM-generated answer.\\n' \"$(wc -c < \"$in\" | tr -d ' ')\" \"$line\" > \"$out\"; printf '%s\\n' '=== INBOX ==='; cat \"$in\"; printf '%s\\n' '=== OUTBOX ==='; cat \"$out\"; printf '%s\\n' '=== FILES ==='; ls -l \"$in\" \"$out\"","completed_at":"2026-12-08T19:27:01.973589+00:00"}
