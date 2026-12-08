@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-tunnel-live-diagnostics-1256",
   "sequence": 1256,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set -u\nredact(){ sed -E 's#https://[^ /]+tunnl\\.gg#[TUNNEL_URL_REDACTED]#g; s/(authorization|token|secret|password)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig; s/Bearer [A-Za-z0-9._-]+/Bearer [REDACTED]/g'; }\nprintf '\\n=== PUSHBRIDGE STATUS ===\\n'\npushbridge status 2>&1 | redact || true\nprintf '\\n=== LOCAL HEALTH ===\\n'\ncurl -sS --connect-timeout 5 --max-time 12 -o /tmp/pb-local-health.txt -w 'LOCAL_HTTP=%{http_code} CONNECT=%{time_connect}s TOTAL=%{time_total}s\\n' http://127.0.0.1:18766/health 2>&1 || true\ncat /tmp/pb-local-health.txt 2>/dev/null | redact || true\nprintf '\\n=== PUBLIC TUNNEL HEALTH ===\\n'\ncurl -sS --connect-timeout 8 --max-time 18 -o /tmp/pb-public-health.txt -w 'TUNNEL_HTTP=%{http_code} CONNECT=%{time_connect}s TOTAL=%{time_total}s REMOTE_IP=%{remote_ip}\\n' 'https://fresh-valley-b07ff48b.tunnl.gg/health' 2>&1 || true\ncat /tmp/pb-public-health.txt 2>/dev/null | redact || true\nprintf '\\n=== DAEMON PROCESS ===\\n'\npgrep -af 'termux-push-bridge|bridge.py' 2>&1 | redact || true\nprintf '\\n=== RECENT BRIDGE LOG (last 60 lines) ===\\n'\ntail -n 60 \"$HOME/.config/termux-push-bridge/bridge.log\" 2>&1 | redact || true",
-  "completed_at": "2026-12-08T19:45:57.198347+00:00"
+  "completed_at": "2026-12-08T19:45:57.198347+00:00",
+  "acknowledged_at": "2026-12-08T19:46:05Z"
 }
