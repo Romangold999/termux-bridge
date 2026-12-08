@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-ssh-foreground-retest-1234",
   "sequence": 1234,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
