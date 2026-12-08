@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-infinix-ssh-auth-1214",
-  "sequence": 1214,
+  "id": "20261208-infinix-ssh-recheck-1215",
+  "sequence": 1215,
   "status": "completed",
-  "started_at": "2026-12-08T01:21:04.821915+00:00",
-  "finished_at": "2026-12-08T01:21:10.030103+00:00",
+  "started_at": "2026-12-08T01:22:26.271266+00:00",
+  "finished_at": "2026-12-08T01:22:27.275639+00:00",
   "exit_code": 0,
-  "stdout": "=== SSH AUTHENTICATION TEST ===\nSSH_EXIT_CODE=255\n",
-  "stderr": "Connection timed out during banner exchange\nConnection to 192.168.0.106 port 8022 timed out\n",
+  "stdout": "=== NETWORK ===\nPING 192.168.0.106 (192.168.0.106) 56(84) bytes of data.\n64 bytes from 192.168.0.106: icmp_seq=1 ttl=64 time=27.5 ms\n\n--- 192.168.0.106 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 27.534/27.534/27.534/0.000 ms\nPING_EXIT=0\n=== TCP 8022 ===\nNC_EXIT=0\n=== SSH BANNER ===\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDnJOwSrW6VsB8ABUN4V6Has6C15JMGZahO8jpI1uVEeuW2/9z8oTqZPQ3LArlfhAvGcD+wwgGyNrYOjR8J3CpjsXTVQwyYHUL7hAVpcrXY+5AB7RZMe0EdFmXZGoIHFLPVmcZlTsBYH0tsUogO83IaGN8WnFGNYr+9FFHL+Pi8cPLzPKYel11GXaSbG1WxZecfyrgceEi529+GkYQW8600mTi5skqxJhHXvJKJ7sFx5DqapL4z/5JYxb1uT3l6SFyre79BYyADqZYeAxazyNiLgCgxXGHaAF2pRsd0q5/TaU+DL10y3wUW5SdwWxxdvOF7jy7KVtP0h/vpI6RpOWqPXjXfp0mSjRr9OnudWhs8FeZutF2BZ1ZibWA8f6kMk+h6neYgQbFSX2u7WEM2KhrVOJqUQl11ANhOXm8WmDgpeueXaK51zmjCgCBfyZ+gkj1YY38SdqmNO3VNIfABjMoNVz6GfOObe477SHCEqrOpl83l0BsHQ8S5FhT46jaeo78=\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBN5bKye60jPZ4wW7pM0TTAvP7EfrJDumgV5g/rBLkBciZk8TSKqykvAGr0NpgVqGUKwORLc/vsIZqKYQjAvkW+M=\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPY7Vdob3LmOTc4QnxRVCqL/Y1mM66nKtHhEhaQBW1+o\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\nKEYSCAN_PIPE_EXIT=0\n=== AUTH RETRY ===\ndebug1: SSH2_MSG_KEX_ECDH_REPLY received\ndebug1: Server host key: ssh-ed25519 SHA256:ukzQUJCJP+GQMRqFjxKza0R9ngs446b7fixPt/fr24Y\ndebug1: load_hostkeys: fopen /data/data/com.termux/files/home/.ssh/known_hosts2: No such file or directory\ndebug1: load_hostkeys: fopen /data/data/com.termux/files/usr/etc/ssh/ssh_known_hosts: No such file or directory\ndebug1: load_hostkeys: fopen /data/data/com.termux/files/usr/etc/ssh/ssh_known_hosts2: No such file or directory\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the ED25519 key sent by the remote host is\nSHA256:ukzQUJCJP+GQMRqFjxKza0R9ngs446b7fixPt/fr24Y.\nPlease contact your system administrator.\nAdd correct host key in /data/data/com.termux/files/home/.ssh/known_hosts to get rid of this message.\nOffending ECDSA key in /data/data/com.termux/files/home/.ssh/known_hosts:3\nHost key for [192.168.0.106]:8022 has changed and you have requested strict checking.\nHost key verification failed.\nSSH_PIPE_EXIT=255\n",
+  "stderr": "Ncat: Version 7.993 ( https://nmap.org/ncat )\nNcat: Connected to 192.168.0.106:8022.\nNcat: 0 bytes sent, 0 bytes received in 0.06 seconds.\n",
   "error": null
 }
