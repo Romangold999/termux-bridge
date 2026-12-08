@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-lan-route-probe-1206",
-  "sequence": 1206,
+  "id": "20261208-scan-lan-ssh-1207",
+  "sequence": 1207,
   "status": "completed",
-  "started_at": "2026-12-08T00:40:28.673754+00:00",
-  "finished_at": "2026-12-08T00:40:36.503884+00:00",
+  "started_at": "2026-12-08T00:41:21.432432+00:00",
+  "finished_at": "2026-12-08T00:41:23.267842+00:00",
   "exit_code": 0,
-  "stdout": "=== WIFI ===\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5200,\n  \"ip\": \"192.168.0.102\",\n  \"link_speed_mbps\": 390,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -65,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\n=== ROUTE COMMANDS ===\n/data/data/com.termux/files/usr/bin/ip\nCannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n=== GATEWAY PROBES ===\nHOST=192.168.0.1\n--- 192.168.0.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 1.913/1.913/1.913/0.000 ms\nHOST=192.168.0.254\n--- 192.168.0.254 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\nHOST=192.168.0.103\n--- 192.168.0.103 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n=== TCP PROBES ===\nPORT=8022\nbash: connect: No route to host\nbash: line 1: /dev/tcp/192.168.0.103/8022: No route to host\nrc=1\nPORT=22\nbash: connect: No route to host\nbash: line 1: /dev/tcp/192.168.0.103/22: No route to host\nrc=1\n=== VPN PROPERTIES ===\n",
+  "stdout": "192.168.0.106 OPEN\n",
   "stderr": "",
   "error": null
 }
