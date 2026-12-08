@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "david-banner-memory-verify-1233",
-  "sequence": 1233,
-  "status": "acknowledged",
+  "id": "david-ssh-foreground-retest-1234",
+  "sequence": 1234,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка SSH-баннера и локальной памяти телефона Давида\" --step \"Проверить SSH-баннер и перечитать добавленный раздел памяти\" --next \"Уточнить, отвечает ли sshd на handshake; подтвердить запись памяти\" --command-id david-banner-memory-verify-1233 --sequence 1233\necho '=== SSH BANNER ==='\nssh-keyscan -T 5 -p 8022 192.168.0.106 2>&1 | head -n 8\necho '=== MEMORY VERIFICATION ==='\nMEM='/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md'\ngrep -n -A 12 '^## Телефон Давида — SSH' \"$MEM\"\necho \"MEMORY_BYTES=$(wc -c < \"$MEM\")\"",
-  "completed_at": "2026-12-08T02:06:21.724554+00:00"
+  "command": "pushbridge-agent update --status RUNNING --stage \"Повторная проверка SSH телефона Давида\" --step \"Проверить SSH после открытия Termux на экране\" --next \"Сравнить результат с фоновым режимом\" --command-id david-ssh-foreground-retest-1234 --sequence 1234\necho '=== TCP ==='\nnc -vz -w 4 192.168.0.106 8022 2>&1 || true\necho '=== SSH ==='\nssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 u0_a299@192.168.0.106 'echo DAVID_SSH_OK; date; id'\necho \"SSH_EXIT=$?\""
 }
