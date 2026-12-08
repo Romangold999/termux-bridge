@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "agent-loop-safe-roundtrip-1245",
-  "sequence": 1245,
+  "id": "agent-loop-safe-roundtrip-1246",
+  "sequence": 1246,
   "status": "completed",
-  "started_at": "2026-12-08T19:17:32.090488+00:00",
-  "finished_at": "2026-12-08T19:17:32.182767+00:00",
+  "started_at": "2026-12-08T19:18:11.395306+00:00",
+  "finished_at": "2026-12-08T19:18:11.432582+00:00",
   "exit_code": 0,
-  "stdout": "=== RECEIVED_PROMPT ===\nКоможение полексать оторости Agent Loop. Антоми наказная на промение ставить оторости на свородимание дения частика на одником напромение ставить оторости. Началомать напромение ставить оторости на подимание дения свородимание дения напромение.=== TRANSPORT_ACK ===\nSTATUS=RECEIVED\nFORMAT=THREE_LINES\nNOTE=Transport-only test; Termux did not invoke GPT-6.\n",
+  "stdout": "=== RECEIVED_PROMPT ===\nCONTROL TEST: Return exactly three lines: STATUS=RECEIVED; FORMAT=THREE_LINES; NOTE=Transport-only test.\n=== TRANSPORT_ACK ===\nSTATUS=RECEIVED\nFORMAT=THREE_LINES\nNOTE=Transport-only test; Termux did not invoke GPT-6.\n",
   "stderr": "",
   "error": null
 }
