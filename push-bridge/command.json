@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "infinix-health-check-1222",
-  "sequence": 1222,
-  "status": "completed",
+  "id": "infinix-tunnel-backup-audit-1223",
+  "sequence": 1223,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'echo ===STATUS===; pushbridge status; echo ===LOCAL_HEALTH===; curl -sS -m 5 -i http://127.0.0.1:18766/health; echo; echo ===PUBLIC_HEALTH===; curl -sS -m 10 -i https://gentle-elm-9db7e608.tunnl.gg/health; echo; echo ===RECENT_LOG===; tail -n 12 ~/.config/pushbridge/bridge.log'",
-  "completed_at": "2026-12-08T01:38:13.525806+00:00"
+  "command": "ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'set -eu; B=\"$HOME/.config/pushbridge\"; D=\"$HOME/.local/share/pushbridge\"; T=\"$B/backup-20261208-0139\"; mkdir -p \"$T\"; cp -p \"$B\"/* \"$T\"/ 2>/dev/null || true; cp -p \"$D/bridge.py\" \"$T/bridge.py\"; cp -p \"$D/agent_loop.py\" \"$T/agent_loop.py\" 2>/dev/null || true; cp -p \"$D/maintenance.py\" \"$T/maintenance.py\" 2>/dev/null || true; echo ===BACKUP===; ls -la \"$T\"; echo ===PROCESSES===; ps -A -o pid,args | grep -E \"bridge.py|ssh.*proxy.tunnl.gg\" | grep -v grep; echo ===TUNNEL_CONFIG_REDACTED===; grep -nE \"proxy.tunnl.gg|StrictHostKeyChecking|ServerAlive|ExitOnForwardFailure|ConnectTimeout|Keepalive|PORT=|tunnel_url\" \"$D/bridge.py\" | head -n 50; echo ===SSH_VERSION===; ssh -V 2>&1; echo ===DNS===; getent ahostsv4 proxy.tunnl.gg 2>&1 | head -n 5 || true; echo ===LOG_TAIL===; tail -n 25 \"$B/bridge.log\"'"
 }
