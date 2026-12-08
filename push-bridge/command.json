@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-ssh-background-1230",
   "sequence": 1230,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
