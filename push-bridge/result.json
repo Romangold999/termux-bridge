@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-infinix-ssh-diagnostic-1217",
-  "sequence": 1217,
+  "id": "20261208-infinix-ssh-retest-1218",
+  "sequence": 1218,
   "status": "completed",
-  "started_at": "2026-12-08T01:31:59.239645+00:00",
-  "finished_at": "2026-12-08T01:32:09.411007+00:00",
+  "started_at": "2026-12-08T01:33:37.498798+00:00",
+  "finished_at": "2026-12-08T01:33:38.360221+00:00",
   "exit_code": 0,
-  "stdout": "=== SSH DIRECTORY ===\ntotal 36\ndrwx------.  2 u0_a564 u0_a564 3452 Dec  8 04:30 .\ndrwx------. 59 u0_a564 u0_a564 8192 Dec  7 05:02 ..\n-rw-------.  1 u0_a564 u0_a564    0 Nov 10 00:31 authorized_keys\n-rw-------.  1 u0_a564 u0_a564  411 Nov 28 00:03 id_ed25519\n-rw-r--r--.  1 u0_a564 u0_a564  103 Nov 28 00:03 id_ed25519.pub\n-rw-------.  1 u0_a564 u0_a564   95 Dec  8 04:30 known_hosts\n-rw-------.  1 u0_a564 u0_a564  953 Dec  5 00:10 known_hosts.old\n-rw-------.  1 u0_a564 u0_a564  411 Nov 27 04:46 termux-push-bridge_ed25519\n-rw-r--r--.  1 u0_a564 u0_a564   99 Nov 27 04:46 termux-push-bridge_ed25519.pub\n\n=== REMOVE OLD HOST ENTRY ===\nHost [192.168.0.106]:8022 not found in /data/data/com.termux/files/home/.ssh/known_hosts\nREMOVE_RC=0\n\n=== KEYSCAN ===\nKEYSCAN_RC=1\n\n=== SSH KEY FILE ===\n-rw-------. 1 u0_a564 u0_a564 411 Nov 28 00:03 /data/data/com.termux/files/home/.ssh/id_ed25519\n-rw-r--r--. 1 u0_a564 u0_a564 103 Nov 28 00:03 /data/data/com.termux/files/home/.ssh/id_ed25519.pub\n\n=== AUTH TEST (expected host fingerprint already verified separately) ===\nConnection timed out during banner exchange\nConnection to 192.168.0.106 port 8022 timed out\nSSH_RC=255\n",
+  "stdout": "=== PING ===\nPING 192.168.0.106 (192.168.0.106) 56(84) bytes of data.\n64 bytes from 192.168.0.106: icmp_seq=1 ttl=64 time=4.27 ms\n\n--- 192.168.0.106 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 4.277/4.277/4.277/0.000 ms\nPING_RC=0\n=== TCP 8022 ===\nNcat: Version 7.993 ( https://nmap.org/ncat )\nNcat: Connected to 192.168.0.106:8022.\nNcat: 0 bytes sent, 0 bytes received in 0.04 seconds.\nNC_RC=0\n=== SSH HOST KEY ===\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPY7Vdob3LmOTc4QnxRVCqL/Y1mM66nKtHhEhaQBW1+o\nKEYSCAN_RC=0\n=== SSH AUTH ===\nWarning: Permanently added '[192.168.0.106]:8022' (ED25519) to the list of known hosts.\nREMOTE_TERMUX_OK\nuid=10299(u0_a299) gid=10299(u0_a299) groups=10299(u0_a299),3003(inet),9997(everybody),20299(u0_a299_cache),50299(all_a299) context=u:r:untrusted_app_27:s0:c43,c257,c512,c768\nHOME=/data/data/com.termux/files/home\n2026-12-08T04:33:37+03:00\nSSH_RC=0\n",
   "stderr": "",
   "error": null
 }
