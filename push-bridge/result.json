@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-prepare-infinix-ssh-key-1213",
-  "sequence": 1213,
+  "id": "20261208-infinix-ssh-auth-1214",
+  "sequence": 1214,
   "status": "completed",
-  "started_at": "2026-12-08T01:19:19.083582+00:00",
-  "finished_at": "2026-12-08T01:19:19.211188+00:00",
+  "started_at": "2026-12-08T01:21:04.821915+00:00",
+  "finished_at": "2026-12-08T01:21:10.030103+00:00",
   "exit_code": 0,
-  "stdout": "=== PUBLIC KEY (copy to second phone) ===\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIApSScRDJXqNUsCOO6Qx79tyu8dND9I6z7A/VTTFlf2c tank2-to-honor-termux\n=== FINGERPRINT ===\n256 SHA256:kuqE814lGsbpP7lJ7oVP+fR/SLA2P9Imlp4IdqmyQ9w tank2-to-honor-termux (ED25519)\n",
-  "stderr": "",
+  "stdout": "=== SSH AUTHENTICATION TEST ===\nSSH_EXIT_CODE=255\n",
+  "stderr": "Connection timed out during banner exchange\nConnection to 192.168.0.106 port 8022 timed out\n",
   "error": null
 }
