@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "flashlight-preflight-1239",
-  "sequence": 1239,
-  "status": "acknowledged",
+  "id": "tank2-flashlight-on-1240",
+  "sequence": 1240,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "echo '=== OWNER MEMORY ==='; cat '/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md' 2>/dev/null || cat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" 2>/dev/null || true; echo '=== DEVICE ==='; getprop ro.product.model; getprop ro.build.version.release; echo '=== TERMUX API ==='; command -v termux-torch || true; dpkg -l 2>/dev/null | grep -E 'termux-api|termux:api' || true; echo '=== TORCH SERVICE ==='; termux-torch --help 2>&1 | head -n 20 || true; echo '=== PUSHBRIDGE ==='; pushbridge status 2>&1 | head -n 30",
-  "completed_at": "2026-12-08T08:57:16.064250+00:00"
+  "timeout_seconds": 45,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика на основном Tank 2\" --step \"Вызвать Termux:API termux-torch on\" --next \"Проверить результат команды и подтвердить включение\" --command-id tank2-flashlight-on-1240 --sequence 1240; termux-torch on && sleep 1 && echo \"TANK2_TORCH_ON_COMMAND_OK\""
 }
