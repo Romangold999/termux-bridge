@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-infinix-ssh-retest-1218",
-  "sequence": 1218,
+  "id": "20261208-infinix-pushbridge-audit-1219",
+  "sequence": 1219,
   "status": "completed",
-  "started_at": "2026-12-08T01:33:37.498798+00:00",
-  "finished_at": "2026-12-08T01:33:38.360221+00:00",
+  "started_at": "2026-12-08T01:34:40.115247+00:00",
+  "finished_at": "2026-12-08T01:34:40.327063+00:00",
   "exit_code": 0,
-  "stdout": "=== PING ===\nPING 192.168.0.106 (192.168.0.106) 56(84) bytes of data.\n64 bytes from 192.168.0.106: icmp_seq=1 ttl=64 time=4.27 ms\n\n--- 192.168.0.106 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 4.277/4.277/4.277/0.000 ms\nPING_RC=0\n=== TCP 8022 ===\nNcat: Version 7.993 ( https://nmap.org/ncat )\nNcat: Connected to 192.168.0.106:8022.\nNcat: 0 bytes sent, 0 bytes received in 0.04 seconds.\nNC_RC=0\n=== SSH HOST KEY ===\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPY7Vdob3LmOTc4QnxRVCqL/Y1mM66nKtHhEhaQBW1+o\nKEYSCAN_RC=0\n=== SSH AUTH ===\nWarning: Permanently added '[192.168.0.106]:8022' (ED25519) to the list of known hosts.\nREMOTE_TERMUX_OK\nuid=10299(u0_a299) gid=10299(u0_a299) groups=10299(u0_a299),3003(inet),9997(everybody),20299(u0_a299_cache),50299(all_a299) context=u:r:untrusted_app_27:s0:c43,c257,c512,c768\nHOME=/data/data/com.termux/files/home\n2026-12-08T04:33:37+03:00\nSSH_RC=0\n",
-  "stderr": "",
+  "stdout": "REMOTE_SSH_RC=255\n",
+  "stderr": "No ED25519 host key is known for [192.168.0.106]:8022 and you have requested strict checking.\nHost key verification failed.\n",
   "error": null
 }
