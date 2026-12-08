@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-infinix-ssh-auth-1216",
-  "sequence": 1216,
-  "status": "failed",
-  "started_at": "2026-12-08T01:30:46.319094+00:00",
-  "finished_at": "2026-12-08T01:30:51.438540+00:00",
-  "exit_code": 1,
-  "stdout": "",
+  "id": "20261208-infinix-ssh-diagnostic-1217",
+  "sequence": 1217,
+  "status": "completed",
+  "started_at": "2026-12-08T01:31:59.239645+00:00",
+  "finished_at": "2026-12-08T01:32:09.411007+00:00",
+  "exit_code": 0,
+  "stdout": "=== SSH DIRECTORY ===\ntotal 36\ndrwx------.  2 u0_a564 u0_a564 3452 Dec  8 04:30 .\ndrwx------. 59 u0_a564 u0_a564 8192 Dec  7 05:02 ..\n-rw-------.  1 u0_a564 u0_a564    0 Nov 10 00:31 authorized_keys\n-rw-------.  1 u0_a564 u0_a564  411 Nov 28 00:03 id_ed25519\n-rw-r--r--.  1 u0_a564 u0_a564  103 Nov 28 00:03 id_ed25519.pub\n-rw-------.  1 u0_a564 u0_a564   95 Dec  8 04:30 known_hosts\n-rw-------.  1 u0_a564 u0_a564  953 Dec  5 00:10 known_hosts.old\n-rw-------.  1 u0_a564 u0_a564  411 Nov 27 04:46 termux-push-bridge_ed25519\n-rw-r--r--.  1 u0_a564 u0_a564   99 Nov 27 04:46 termux-push-bridge_ed25519.pub\n\n=== REMOVE OLD HOST ENTRY ===\nHost [192.168.0.106]:8022 not found in /data/data/com.termux/files/home/.ssh/known_hosts\nREMOVE_RC=0\n\n=== KEYSCAN ===\nKEYSCAN_RC=1\n\n=== SSH KEY FILE ===\n-rw-------. 1 u0_a564 u0_a564 411 Nov 28 00:03 /data/data/com.termux/files/home/.ssh/id_ed25519\n-rw-r--r--. 1 u0_a564 u0_a564 103 Nov 28 00:03 /data/data/com.termux/files/home/.ssh/id_ed25519.pub\n\n=== AUTH TEST (expected host fingerprint already verified separately) ===\nConnection timed out during banner exchange\nConnection to 192.168.0.106 port 8022 timed out\nSSH_RC=255\n",
   "stderr": "",
   "error": null
 }
