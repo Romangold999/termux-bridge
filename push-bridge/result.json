@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "infinix-background-wakelock-1227",
-  "sequence": 1227,
+  "id": "locate-pushbridge-memory-1228",
+  "sequence": 1228,
   "status": "completed",
-  "started_at": "2026-12-08T01:48:29.182960+00:00",
-  "finished_at": "2026-12-08T01:48:31.219437+00:00",
+  "started_at": "2026-12-08T01:51:27.742347+00:00",
+  "finished_at": "2026-12-08T01:51:29.108404+00:00",
   "exit_code": 0,
-  "stdout": "===WAKELOCK_START===\nWAKELOCK_EXIT:0\n===DOZE_ADD_ATTEMPT===\n\nException occurred while executing 'whitelist':\njava.lang.SecurityException: Neither user 10299 nor current process has android.permission.DEVICE_POWER.\n\tat android.app.ContextImpl.enforce(ContextImpl.java:2560)\n\tat android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2588)\n\tat com.android.server.DeviceIdleController.onShellCommand(DeviceIdleController.java:4989)\n\tat com.android.server.DeviceIdleController$Shell.onCommand(DeviceIdleController.java:4748)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.DeviceIdleController$BinderService.onShellCommand(DeviceIdleController.java:2282)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.os.IDeviceIdleController$Stub.onTransact(IDeviceIdleController.java:492)\n\tat android.os.Binder.execTransactInternal(Binder.java:1348)\n\tat android.os.Binder.execTransact(Binder.java:1275)\nDOZE_EXIT:255\n===DOZE_CHECK===\n===SSH_STILL_OK===\nconnected\n",
-  "stderr": "Warning: Permanently added '[192.168.0.106]:8022' (ED25519) to the list of known hosts.\n",
+  "stdout": "===HOME===\n/data/data/com.termux/files/home\n===DOWNLOADS===\nlrwxrwxrwx. 1 u0_a564 u0_a564 28 Nov 24 22:58 /data/data/com.termux/files/home/storage/downloads -> /storage/emulated/0/Download\n===MEMORY_MATCHES===\n",
+  "stderr": "",
   "error": null
 }
