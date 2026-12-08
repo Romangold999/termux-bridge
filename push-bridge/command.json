@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "inspect-owner-memory-1229",
-  "sequence": 1229,
-  "status": "acknowledged",
+  "id": "david-ssh-background-1230",
+  "sequence": 1230,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "P='/storage/emulated/0/Download/Память пушбридже'; F=\"$P/ПАМЯТЬ_PUSHBRIDGE.md\"; echo ===MEMORY_DIR===; ls -la \"$P\" 2>&1; echo ===MEMORY_FILE===; if [ -f \"$F\" ]; then ls -l \"$F\"; echo ===TAIL===; tail -n 100 \"$F\"; else echo NOT_FOUND:$F; fi; echo ===STORAGE_PERMISSIONS===; ls -ld /storage/emulated/0/Download \"$P\" 2>&1",
-  "completed_at": "2026-12-08T01:53:43.323281+00:00"
+  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка SSH телефона Давида в фоне\" --step \"Проверить SSH после сворачивания Termux\" --next \"Прочитать результат SSH и оценить доступность\" --command-id david-ssh-background-1230 --sequence 1230; ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 u0_a299@192.168.0.106 'echo DAVID_SSH_OK; date; id'"
 }
