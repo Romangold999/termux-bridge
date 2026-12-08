@@ -2,9 +2,10 @@
   "version": 1,
   "id": "20261208-infinix-ssh-recheck-1215",
   "sequence": 1215,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "set +e\nprintf '%s\\n' '=== NETWORK ==='\nping -c 1 -W 2 192.168.0.106; echo PING_EXIT=$?\nprintf '%s\\n' '=== TCP 8022 ==='\ntimeout 5 nc -nvz 192.168.0.106 8022; echo NC_EXIT=$?\nprintf '%s\\n' '=== SSH BANNER ==='\ntimeout 7 ssh-keyscan -T 5 -p 8022 192.168.0.106 2>&1 | head -8; echo KEYSCAN_PIPE_EXIT=${PIPESTATUS[0]}\nprintf '%s\\n' '=== AUTH RETRY ==='\ntimeout 10 ssh -vv -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 u0_a299@192.168.0.106 'echo REMOTE_TERMUX_OK; id' 2>&1 | tail -18; echo SSH_PIPE_EXIT=${PIPESTATUS[0]}\n"
+  "command": "set +e\nprintf '%s\\n' '=== NETWORK ==='\nping -c 1 -W 2 192.168.0.106; echo PING_EXIT=$?\nprintf '%s\\n' '=== TCP 8022 ==='\ntimeout 5 nc -nvz 192.168.0.106 8022; echo NC_EXIT=$?\nprintf '%s\\n' '=== SSH BANNER ==='\ntimeout 7 ssh-keyscan -T 5 -p 8022 192.168.0.106 2>&1 | head -8; echo KEYSCAN_PIPE_EXIT=${PIPESTATUS[0]}\nprintf '%s\\n' '=== AUTH RETRY ==='\ntimeout 10 ssh -vv -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 u0_a299@192.168.0.106 'echo REMOTE_TERMUX_OK; id' 2>&1 | tail -18; echo SSH_PIPE_EXIT=${PIPESTATUS[0]}\n",
+  "completed_at": "2026-12-08T01:22:27.275639+00:00"
 }
