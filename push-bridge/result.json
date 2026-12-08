@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-check-infinix-ssh-106",
-  "sequence": 1212,
+  "id": "20261208-prepare-infinix-ssh-key-1213",
+  "sequence": 1213,
   "status": "completed",
-  "started_at": "2026-12-08T01:18:41.984031+00:00",
-  "finished_at": "2026-12-08T01:18:42.717942+00:00",
+  "started_at": "2026-12-08T01:19:19.083582+00:00",
+  "finished_at": "2026-12-08T01:19:19.211188+00:00",
   "exit_code": 0,
-  "stdout": "=== SSH BANNER AT 192.168.0.106:8022 ===\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDnJOwSrW6VsB8ABUN4V6Has6C15JMGZahO8jpI1uVEeuW2/9z8oTqZPQ3LArlfhAvGcD+wwgGyNrYOjR8J3CpjsXTVQwyYHUL7hAVpcrXY+5AB7RZMe0EdFmXZGoIHFLPVmcZlTsBYH0tsUogO83IaGN8WnFGNYr+9FFHL+Pi8cPLzPKYel11GXaSbG1WxZecfyrgceEi529+GkYQW8600mTi5skqxJhHXvJKJ7sFx5DqapL4z/5JYxb1uT3l6SFyre79BYyADqZYeAxazyNiLgCgxXGHaAF2pRsd0q5/TaU+DL10y3wUW5SdwWxxdvOF7jy7KVtP0h/vpI6RpOWqPXjXfp0mSjRr9OnudWhs8FeZutF2BZ1ZibWA8f6kMk+h6neYgQbFSX2u7WEM2KhrVOJqUQl11ANhOXm8WmDgpeueXaK51zmjCgCBfyZ+gkj1YY38SdqmNO3VNIfABjMoNVz6GfOObe477SHCEqrOpl83l0BsHQ8S5FhT46jaeo78=\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\n[192.168.0.106]:8022 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBN5bKye60jPZ4wW7pM0TTAvP7EfrJDumgV5g/rBLkBciZk8TSKqykvAGr0NpgVqGUKwORLc/vsIZqKYQjAvkW+M=\n# 192.168.0.106:8022 SSH-2.0-OpenSSH_10.6\nKEYSCAN_PIPE_RC=0\n=== DIRECT TCP CHECK ===\nNcat: Version 7.993 ( https://nmap.org/ncat )\nNcat: Connected to 192.168.0.106:8022.\nNcat: 0 bytes sent, 0 bytes received in 0.05 seconds.\nNC_RC=0\n=== ROUTE TEST ===\n--- 192.168.0.106 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 5.230/5.230/5.230/0.000 ms\n",
+  "stdout": "=== PUBLIC KEY (copy to second phone) ===\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIApSScRDJXqNUsCOO6Qx79tyu8dND9I6z7A/VTTFlf2c tank2-to-honor-termux\n=== FINGERPRINT ===\n256 SHA256:kuqE814lGsbpP7lJ7oVP+fR/SLA2P9Imlp4IdqmyQ9w tank2-to-honor-termux (ED25519)\n",
   "stderr": "",
   "error": null
 }
