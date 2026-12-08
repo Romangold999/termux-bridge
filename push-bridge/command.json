@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "locate-pushbridge-memory-1228",
-  "sequence": 1228,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 40,
-  "command": "echo ===HOME===; printf '%s\\n' \"$HOME\"; echo ===DOWNLOADS===; ls -la \"$HOME/storage/downloads\" 2>&1 | head -n 80; echo ===MEMORY_MATCHES===; find \"$HOME/storage/downloads\" \"$HOME\" -maxdepth 5 \\( -iname '*память*пуш*' -o -iname '*pushbridge*memory*' -o -iname 'PUSHBRIDGE_SKILL.md' \\) -print 2>/dev/null | head -n 100",
-  "completed_at": "2026-12-08T01:51:29.108404+00:00"
-}
+{"version":1,"id":"inspect-owner-memory-1229","sequence":1229,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":60,"command":"P='/storage/emulated/0/Download/Память пушбридже'; F=\"$P/ПАМЯТЬ_PUSHBRIDGE.md\"; echo ===MEMORY_DIR===; ls -la \"$P\" 2>&1; echo ===MEMORY_FILE===; if [ -f \"$F\" ]; then ls -l \"$F\"; echo ===TAIL===; tail -n 100 \"$F\"; else echo NOT_FOUND:$F; fi; echo ===STORAGE_PERMISSIONS===; ls -ld /storage/emulated/0/Download \"$P\" 2>&1"}
