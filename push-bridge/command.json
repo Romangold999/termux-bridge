@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "20261208-infinix-ssh-diagnostic-1217",
-  "sequence": 1217,
-  "status": "completed",
+  "id": "20261208-infinix-ssh-retest-1218",
+  "sequence": 1218,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "echo '=== SSH DIRECTORY ==='\nls -la \"$HOME/.ssh\" 2>&1\nprintf '\\n=== REMOVE OLD HOST ENTRY ===\\n'\nssh-keygen -R '[192.168.0.106]:8022' 2>&1; echo \"REMOVE_RC=$?\"\nprintf '\\n=== KEYSCAN ===\\n'\nssh-keyscan -T 5 -p 8022 -t ed25519 192.168.0.106 2>&1; echo \"KEYSCAN_RC=$?\"\nprintf '\\n=== SSH KEY FILE ===\\n'\nls -l \"$HOME/.ssh/id_ed25519\" \"$HOME/.ssh/id_ed25519.pub\" 2>&1\nprintf '\\n=== AUTH TEST (expected host fingerprint already verified separately) ===\\n'\ntimeout 12 ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'printf \"REMOTE_TERMUX_OK\\\\n\"; id; printf \"HOME=%s\\\\n\" \"$HOME\"; uname -a; date -Iseconds' 2>&1\nprintf 'SSH_RC=%s\\n' \"$?\"",
-  "completed_at": "2026-12-08T01:32:09.411007+00:00"
+  "command": "set +e\necho '=== PING ==='\nping -c 1 -W 2 192.168.0.106 2>&1\necho \"PING_RC=$?\"\necho '=== TCP 8022 ==='\nnc -nvz -w 5 192.168.0.106 8022 2>&1\necho \"NC_RC=$?\"\necho '=== SSH HOST KEY ==='\nssh-keyscan -T 5 -p 8022 -t ed25519 192.168.0.106 2>&1\necho \"KEYSCAN_RC=$?\"\necho '=== SSH AUTH ==='\ntimeout 12 ssh -i \"$HOME/.ssh/id_ed25519\" -p 8022 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 u0_a299@192.168.0.106 'printf \"REMOTE_TERMUX_OK\\\\n\"; id; printf \"HOME=%s\\\\n\" \"$HOME\"; date -Iseconds' 2>&1\necho \"SSH_RC=$?\""
 }
