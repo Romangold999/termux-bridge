@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "20261208-primary-network-inspect-1204",
-  "sequence": 1204,
-  "status": "completed",
-  "started_at": "2026-12-08T00:38:07.004171+00:00",
-  "finished_at": "2026-12-08T00:38:09.527294+00:00",
-  "exit_code": 0,
-  "stdout": "=== NETWORK PROPERTIES ===\n[init.svc.mdnsd]: [running]\n[init.svc.mdnsd_netbpfload]: [stopped]\n[init.svc.wificond]: [running]\n[init.svc.wlan_assistant]: [running]\n[mediatek.wlan.ctia]: [0]\n[persist.log.tag.PowerHalWifiMonitor]: [I]\n[persist.vendor.connsys.wifi_fw_ver]: [231117172901000]\n[persist.vendor.viwifi_support]: [1]\n[ro.build.wifi.ssid]: [TANK2]\n[ro.build.wifip2pDN]: [TANK2]\n[ro.mediatek.wlan.p2p]: [1]\n[ro.mediatek.wlan.wsc]: [1]\n[ro.telephony.iwlan_operation_mode]: [AP-assisted]\n[ro.vendor.connsys.dedicated.log.port]: [bt,wifi,gps,mcu]\n[ro.vendor.mtk_tb_wifi_3g_mode]: [0]\n[ro.vendor.wifi.sap.concurrent.iface]: [ap1]\n[ro.vendor.wifi.sap.interface]: [ap0]\n[ro.vendor.wlan.standalone.log]: [y]\n[ro.wifi.channels]: [TANK2]\n[sys.wifitracing.started]: [1]\n[vendor.wlan.driver.version]: [1_0_1]\n[vendor.wlan.firmware.version]: [t-neptune-main-soc2_2-2118-MOET_SOC2_2_E1_MT6631_ASIC_MINIROM-20231117172901]\n=== INTERFACES ===\nls: cannot open directory '/sys/class/net': Permission denied\n=== ROUTE FILE ===\ncat: /proc/net/route: Permission denied\n=== TARGET CHECK ===\nbash: connect: No route to host\nbash: line 1: /dev/tcp/192.168.0.103/8022: No route to host\nrc=1\n",
+  "id": "20261208-primary-wifi-verify-1205",
+  "sequence": 1205,
+  "status": "failed",
+  "started_at": "2026-12-08T00:39:26.691089+00:00",
+  "finished_at": "2026-12-08T00:39:30.633363+00:00",
+  "exit_code": 1,
+  "stdout": "=== WIFI INFO ===\n{\n  \"bssid\": \"02:00:00:00:00:00\",\n  \"frequency_mhz\": 5200,\n  \"ip\": \"192.168.0.102\",\n  \"link_speed_mbps\": 390,\n  \"mac_address\": \"02:00:00:00:00:00\",\n  \"network_id\": -1,\n  \"rssi\": -64,\n  \"ssid\": \"<unknown ssid>\",\n  \"ssid_hidden\": false,\n  \"supplicant_state\": \"COMPLETED\"\n}\n=== IP ADDRESSES ===\n=== ROUTE ===\ncat: /proc/net/route: Permission denied\n=== TARGET TCP ===\nbash: connect: No route to host\nbash: line 1: /dev/tcp/192.168.0.103/8022: No route to host\ntcp_rc=1\n=== NEIGHBORS ===\ncat: /proc/net/arp: Permission denied\n",
   "stderr": "",
   "error": null
 }
