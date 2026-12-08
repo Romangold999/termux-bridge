@@ -2,9 +2,10 @@
   "version": 1,
   "id": "tank2-flashlight-on-1240",
   "sequence": 1240,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 45,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика на основном Tank 2\" --step \"Вызвать Termux:API termux-torch on\" --next \"Проверить результат команды и подтвердить включение\" --command-id tank2-flashlight-on-1240 --sequence 1240; termux-torch on && sleep 1 && echo \"TANK2_TORCH_ON_COMMAND_OK\""
+  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика на основном Tank 2\" --step \"Вызвать Termux:API termux-torch on\" --next \"Проверить результат команды и подтвердить включение\" --command-id tank2-flashlight-on-1240 --sequence 1240; termux-torch on && sleep 1 && echo \"TANK2_TORCH_ON_COMMAND_OK\"",
+  "completed_at": "2026-12-08T08:58:10.359071+00:00"
 }
