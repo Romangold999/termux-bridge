@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-remote-sshd-inspection-1238",
   "sequence": 1238,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
