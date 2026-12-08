@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "agent-loop-pass-1243",
-  "sequence": 1243,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Первый безопасный проход Agent Loop\" --step \"Сверить завершение предыдущей команды и состояние sidecar\" --next \"Подготовить адаптер повторного вызова модели; не менять daemon и память\" --command-id agent-loop-pass-1243 --sequence 1243 && echo '=== VERIFIED_STATE ===' && pushbridge-agent show && echo '=== PUSHBRIDGE_HEALTH ===' && curl -fsS http://127.0.0.1:18766/health",
-  "completed_at": "2026-12-08T19:09:03.823412+00:00"
-}
+{"version":1,"id":"agent-loop-discover-inbox-1244","sequence":1244,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":90,"command":"echo '=== AGENT_HELP ==='; pushbridge-agent --help 2>&1 | head -100; echo '=== HOME_EXCHANGE_DIRS ==='; find \"$HOME\" -maxdepth 4 -type d \\( -iname '*inbox*' -o -iname '*outbox*' -o -iname '*read*' -o -iname '*message*' -o -iname '*agent*loop*' \\) -print 2>/dev/null | head -100; echo '=== PUSHBRIDGE_STATUS ==='; pushbridge status 2>&1 | head -60"}
