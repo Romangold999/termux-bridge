@@ -1,1 +1,11 @@
-{"version":1,"id":"agent-loop-safe-roundtrip-1246","sequence":1246,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":60,"command":"set -eu; d=\"$HOME/.cache/pushbridge-loop\"; mkdir -p \"$d\"; printf '%s\\n' 'CONTROL TEST: Return exactly three lines: STATUS=RECEIVED; FORMAT=THREE_LINES; NOTE=Transport-only test.' > \"$d/incoming-1246.txt\"; printf '%s\\n' '=== RECEIVED_PROMPT ==='; cat \"$d/incoming-1246.txt\"; printf '%s\\n' '=== TRANSPORT_ACK ===' 'STATUS=RECEIVED' 'FORMAT=THREE_LINES' 'NOTE=Transport-only test; Termux did not invoke GPT-6.'"}
+{
+  "version": 1,
+  "id": "agent-loop-safe-roundtrip-1246",
+  "sequence": 1246,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "not_required",
+  "timeout_seconds": 60,
+  "command": "set -eu; d=\"$HOME/.cache/pushbridge-loop\"; mkdir -p \"$d\"; printf '%s\\n' 'CONTROL TEST: Return exactly three lines: STATUS=RECEIVED; FORMAT=THREE_LINES; NOTE=Transport-only test.' > \"$d/incoming-1246.txt\"; printf '%s\\n' '=== RECEIVED_PROMPT ==='; cat \"$d/incoming-1246.txt\"; printf '%s\\n' '=== TRANSPORT_ACK ===' 'STATUS=RECEIVED' 'FORMAT=THREE_LINES' 'NOTE=Transport-only test; Termux did not invoke GPT-6.'",
+  "completed_at": "2026-12-08T19:18:11.432582+00:00"
+}
