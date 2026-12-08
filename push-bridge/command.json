@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "read-pushbridge-memory-1241",
-  "sequence": 1241,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "set +e; found=0; for p in \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"/storage/emulated/0/Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; do if [ -f \"$p\" ]; then printf '\\n=== MEMORY_FILE: %s ===\\n' \"$p\"; cat \"$p\"; found=1; break; fi; done; if [ \"$found\" -eq 0 ]; then echo MEMORY_FILE_NOT_FOUND_IN_STANDARD_DOWNLOAD_PATHS; fi; echo; echo '=== PUSHBRIDGE_STATUS ==='; pushbridge status 2>&1; echo '=== HEALTH ==='; curl -fsS --max-time 8 http://127.0.0.1:18766/health 2>&1; echo",
-  "completed_at": "2026-12-08T19:05:11.189065+00:00"
-}
+{"version":1,"id":"read-pushbridge-memory-1241","sequence":1241,"status":"acknowledged","operation":"shell","approval":"not_required","timeout_seconds":90,"command":"set +e; found=0; for p in \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"/storage/emulated/0/Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; do if [ -f \"$p\" ]; then printf '\\n=== MEMORY_FILE: %s ===\\n' \"$p\"; cat \"$p\"; found=1; break; fi; done; if [ \"$found\" -eq 0 ]; then echo MEMORY_FILE_NOT_FOUND_IN_STANDARD_DOWNLOAD_PATHS; fi; echo; echo '=== PUSHBRIDGE_STATUS ==='; pushbridge status 2>&1; echo '=== HEALTH ==='; curl -fsS --max-time 8 http://127.0.0.1:18766/health 2>&1; echo","completed_at":"2026-12-08T19:05:11.189065+00:00"}
