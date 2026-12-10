@@ -2,9 +2,10 @@
   "version": 1,
   "id": "pushbridge-loop-fix-inspect-1271",
   "sequence": 1271,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Исправление Agent Loop: аудит инструкций и памяти\" --step \"Прочитать локальную память и проверить интерфейс Agent Loop, не меняя файлы\" --next \"Сформировать согласованные правки README, операторского протокола и локальной памяти; затем проверить их\" --command-id \"pushbridge-loop-fix-inspect-1271\" --sequence 1271\necho \"=== PUSHBRIDGE STATUS ===\"\npushbridge status\necho \"=== AGENT LOOP SHOW ===\"\npushbridge-agent show\necho \"=== AGENT LOOP HELP ===\"\npushbridge-agent --help 2>&1 | head -100 || true\necho \"=== MEMORY FILE ===\"\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then\n  echo \"MEMORY_PATH=$MEM\"\n  wc -l -c \"$MEM\"\n  cat \"$MEM\"\nelse\n  echo \"MEMORY_NOT_FOUND=$MEM\"\n  find \"$HOME/storage/downloads\" -maxdepth 3 -type f -iname '*ПАМЯТЬ*PUSHBRIDGE*.md' -print 2>/dev/null | head -30\nfi\necho \"=== LOOP RELATED FILES ===\"\nfind \"$HOME/.local/share\" \"$HOME/.config\" -maxdepth 5 -type f \\( -iname '*agent*loop*' -o -iname '*pushbridge*' \\) -print 2>/dev/null | head -100"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Исправление Agent Loop: аудит инструкций и памяти\" --step \"Прочитать локальную память и проверить интерфейс Agent Loop, не меняя файлы\" --next \"Сформировать согласованные правки README, операторского протокола и локальной памяти; затем проверить их\" --command-id \"pushbridge-loop-fix-inspect-1271\" --sequence 1271\necho \"=== PUSHBRIDGE STATUS ===\"\npushbridge status\necho \"=== AGENT LOOP SHOW ===\"\npushbridge-agent show\necho \"=== AGENT LOOP HELP ===\"\npushbridge-agent --help 2>&1 | head -100 || true\necho \"=== MEMORY FILE ===\"\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then\n  echo \"MEMORY_PATH=$MEM\"\n  wc -l -c \"$MEM\"\n  cat \"$MEM\"\nelse\n  echo \"MEMORY_NOT_FOUND=$MEM\"\n  find \"$HOME/storage/downloads\" -maxdepth 3 -type f -iname '*ПАМЯТЬ*PUSHBRIDGE*.md' -print 2>/dev/null | head -30\nfi\necho \"=== LOOP RELATED FILES ===\"\nfind \"$HOME/.local/share\" \"$HOME/.config\" -maxdepth 5 -type f \\( -iname '*agent*loop*' -o -iname '*pushbridge*' \\) -print 2>/dev/null | head -100",
+  "completed_at": "2026-12-10T01:32:06.077450+00:00"
 }
