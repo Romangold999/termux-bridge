@@ -2,10 +2,11 @@
   "version": 1,
   "id": "crypto-backtest-archives-check-1259",
   "sequence": 1259,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка полноты архивов Binance\" --step \"Проверка наличия месячных и дневных ZIP для всех трёх пар\" --next \"Скачать доступные архивы, нормализовать временные метки и проверить непрерывность свечей\" --command-id \"crypto-backtest-archives-check-1259\" --sequence 1259\nprintf '%s\\n' '=== AGENT LOOP ==='\npushbridge-agent show\nprintf '%s\\n' '=== BINANCE ARCHIVE AVAILABILITY ==='\npython - <<'PY'\nimport urllib.request\nsymbols=[\"BTCUSDT\",\"ETHUSDT\",\"SOLUSDT\"]\ntests=[\n (\"monthly-2025-12\",lambda s:f\"https://data.binance.vision/data/spot/monthly/klines/{s}/15m/{s}-15m-2025-12.zip\"),\n (\"monthly-2026-11\",lambda s:f\"https://data.binance.vision/data/spot/monthly/klines/{s}/15m/{s}-15m-2026-11.zip\"),\n (\"daily-2026-12-09\",lambda s:f\"https://data.binance.vision/data/spot/daily/klines/{s}/15m/{s}-15m-2026-12-09.zip\"),\n]\nfor label,make in tests:\n for symbol in symbols:\n  url=make(symbol)\n  req=urllib.request.Request(url,method=\"HEAD\",headers={\"User-Agent\":\"Pushbridge-Backtest/1.0\"})\n  try:\n   with urllib.request.urlopen(req,timeout=20) as r:\n    print(label,symbol,r.status,r.headers.get(\"Content-Length\"))\n  except Exception as e:\n   print(label,symbol,type(e).__name__,str(e)[:180])\nPY\n",
-  "completed_at": "2026-12-10T01:08:58.584571+00:00"
+  "completed_at": "2026-12-10T01:08:58.584571+00:00",
+  "acknowledged_at": "2026-12-10T01:09:00Z"
 }
