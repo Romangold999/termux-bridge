@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-symbolic-audit-v5-1313",
   "sequence": 1313,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
