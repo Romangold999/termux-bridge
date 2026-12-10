@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-backtest-audit-timecheck-1270",
-  "sequence": 1270,
-  "status": "acknowledged",
+  "id": "pushbridge-loop-fix-inspect-1271",
+  "sequence": 1271,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Цикл бэктеста: проверка временных меток аудита 1m\" --step \"Проверить смысл entry_time, индексы входных свечей и логику 1m-аудита; подтвердить, что проверены именно минуты после фактического триггера\" --next \"Исправить аудит, если обнаружена ошибка временного окна; затем подтвердить хронологию входа/выхода\" --command-id \"crypto-backtest-audit-timecheck-1270\" --sequence 1270\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nimport csv,json\nfrom pathlib import Path\np=Path(\".\")\ntr=list(csv.DictReader(open(\"trades_v2.csv\",newline=\"\",encoding=\"utf-8\")))\nprint(\"TRADE_FIELDS\",list(tr[0]) if tr else [])\nfor x in tr[:8]:\n print(\"TRADE\",json.dumps({k:x.get(k) for k in [\"symbol\",\"side\",\"entry_time\",\"exit_time\",\"entry\",\"stop\",\"target\",\"exit_price\",\"exit_reason\"]},ensure_ascii=False))\na=json.loads(Path(\"entrybar_1m_audit.json\").read_text())\nfor x in a[:8]: print(\"AUDIT\",json.dumps(x,ensure_ascii=False))\nsrc=Path(\"backtest_v2.py\").read_text()\nfor fn in [\"def run_one\",\"def process_open_position\",\"def main\"]:\n i=src.find(fn)\n if i>=0: print(\"\\nSOURCE\",fn,\"\\n\",src[i:i+5000])\nPY",
-  "completed_at": "2026-12-10T01:29:46.172490+00:00"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Исправление Agent Loop: аудит инструкций и памяти\" --step \"Прочитать локальную память и проверить интерфейс Agent Loop, не меняя файлы\" --next \"Сформировать согласованные правки README, операторского протокола и локальной памяти; затем проверить их\" --command-id \"pushbridge-loop-fix-inspect-1271\" --sequence 1271\necho \"=== PUSHBRIDGE STATUS ===\"\npushbridge status\necho \"=== AGENT LOOP SHOW ===\"\npushbridge-agent show\necho \"=== AGENT LOOP HELP ===\"\npushbridge-agent --help 2>&1 | head -100 || true\necho \"=== MEMORY FILE ===\"\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then\n  echo \"MEMORY_PATH=$MEM\"\n  wc -l -c \"$MEM\"\n  cat \"$MEM\"\nelse\n  echo \"MEMORY_NOT_FOUND=$MEM\"\n  find \"$HOME/storage/downloads\" -maxdepth 3 -type f -iname '*ПАМЯТЬ*PUSHBRIDGE*.md' -print 2>/dev/null | head -30\nfi\necho \"=== LOOP RELATED FILES ===\"\nfind \"$HOME/.local/share\" \"$HOME/.config\" -maxdepth 5 -type f \\( -iname '*agent*loop*' -o -iname '*pushbridge*' \\) -print 2>/dev/null | head -100"
 }
