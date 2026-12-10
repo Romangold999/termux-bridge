@@ -86,3 +86,8 @@ For every user-authorized task that needs the owner's Android/Termux, phone file
 
 Read the root README, this operator protocol, local AGENT_LOOP_PROTOCOL.md and the phone-local ПАМЯТЬ_PUSHBRIDGE.md before device work. Then run pushbridge-agent show, compare its task/checkpoint with local journal.json and the current GitHub command/result files, and resume from the last verified step. Do not reset the task with init --force merely because a new chat started.
 
+## Observed duplicate dispatch after result commit (2026-12-10)
+
+The daemon's commit that writes `push-bridge/result.json` can itself trigger the push workflow while the matching `command.json` still says `ready`. The secondary workflow may POST the same command and receive HTTP 409 `command_in_progress`. This was observed for command 1274: the primary result matched its ID/sequence and completed with exit_code 0; the secondary result-commit run failed only because the daemon correctly rejected the duplicate while the primary command was active; the ACK workflow then completed successfully.
+
+Treat this specific secondary 409 as a duplicate event only when the primary command/result are verified by exact ID and sequence and the queue is then acknowledged. Do not retry the command. If the primary result is missing, mismatched, or non-terminal, diagnose normally. Keep strict one-command-at-a-time serialization. This note documents the observed behavior; it does not change the daemon or workflow.
