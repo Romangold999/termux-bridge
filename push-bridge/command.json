@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-ml-research-source-detail-1288",
   "sequence": 1288,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
