@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-hidden-reversal-v3-verify-rounding-1283",
   "sequence": 1283,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
