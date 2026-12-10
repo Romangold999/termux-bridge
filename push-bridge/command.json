@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-ml-research-source-detail-1288",
   "sequence": 1288,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Детализация признаков и исполнения\" --step \"Прочитать точные формулы стратегии и движка, сверить временные метки, комиссию и тип рынка\" --next \"Создать независимый ML-эксперимент с causal features, chronological folds и неизменяемым holdout\" --command-id \"crypto-ml-research-source-detail-1288\" --sequence 1288\ncd \"$HOME/crypto-backtest\"\nprintf '\\n=== MANIFEST ===\\n'; cat manifest.json\nprintf '\\n=== STRATEGY RULES ===\\n'; sed -n '1,120p' СТРАТЕГИЯ_СКРЫТЫЙ_РАЗВОРОТ.txt\nprintf '\\n=== BACKTEST V3 START ===\\n'; sed -n '1,230p' backtest_v3.py\nprintf '\\n=== BACKTEST V3 EXIT / FEES ===\\n'; grep -n -E 'FEE|SLIPP|fee|slippage|def run_one|def load_symbol|def metrics|exit_time|entry_time' backtest_v3.py | head -100\nprintf '\\n=== MEMORY AND LOOP PROTOCOL RELEVANT RULES ===\\n'; grep -n -A24 -B5 -E 'Обязательный режим ChatGPT|mandatory wait-and-continue|долгосрочная память|Agent Loop' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\" | tail -160"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Детализация признаков и исполнения\" --step \"Прочитать точные формулы стратегии и движка, сверить временные метки, комиссию и тип рынка\" --next \"Создать независимый ML-эксперимент с causal features, chronological folds и неизменяемым holdout\" --command-id \"crypto-ml-research-source-detail-1288\" --sequence 1288\ncd \"$HOME/crypto-backtest\"\nprintf '\\n=== MANIFEST ===\\n'; cat manifest.json\nprintf '\\n=== STRATEGY RULES ===\\n'; sed -n '1,120p' СТРАТЕГИЯ_СКРЫТЫЙ_РАЗВОРОТ.txt\nprintf '\\n=== BACKTEST V3 START ===\\n'; sed -n '1,230p' backtest_v3.py\nprintf '\\n=== BACKTEST V3 EXIT / FEES ===\\n'; grep -n -E 'FEE|SLIPP|fee|slippage|def run_one|def load_symbol|def metrics|exit_time|entry_time' backtest_v3.py | head -100\nprintf '\\n=== MEMORY AND LOOP PROTOCOL RELEVANT RULES ===\\n'; grep -n -A24 -B5 -E 'Обязательный режим ChatGPT|mandatory wait-and-continue|долгосрочная память|Agent Loop' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\" | tail -160",
+  "completed_at": "2026-12-10T02:03:03.956517+00:00"
 }
