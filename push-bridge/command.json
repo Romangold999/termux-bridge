@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-symbolic-sumprofit-v6-1319",
   "sequence": 1319,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 1800,
