@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-backtest-v2-audit-1268",
   "sequence": 1268,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
