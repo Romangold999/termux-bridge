@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-symbolic-event-sim-v41-fix-1310",
   "sequence": 1310,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 1800,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"GP v4.1: исправление подключения событийного симулятора\" --step \"Подключить собственный генератор кандидатов в модуль v4 и повторить walk-forward с учётом времени входа/выхода\" --next \"Проверить event-time метрики и полные stress-сигналы\" --command-id \"crypto-symbolic-event-sim-v41-fix-1310\" --sequence 1310\ncd \"$HOME/crypto-backtest\"\ngrep -q 'v4.candidates_for=candidates_for' symbolic_regression_v41.py || sed -i '/v4.OUT=/i v4.candidates_for=candidates_for' symbolic_regression_v41.py\npython -m py_compile symbolic_regression_v41.py\nset +e\npython -u symbolic_regression_v41.py > symbolic_research_v41.log 2>&1\nrc=$?\nset -e\necho \"PYTHON_EXIT=$rc\"\ntail -n 140 symbolic_research_v41.log\nif [ -f symbolic_research_v41/summary_v4.json ]; then echo '=== SUMMARY_V41 ==='; cat symbolic_research_v41/summary_v4.json; fi\necho '=== PRESERVED PRIOR ==='\nsha256sum symbolic_regression_v3.py symbolic_regression_v4.py symbolic_research_v4/summary_v4.json\nexit \"$rc\"\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"GP v4.1: исправление подключения событийного симулятора\" --step \"Подключить собственный генератор кандидатов в модуль v4 и повторить walk-forward с учётом времени входа/выхода\" --next \"Проверить event-time метрики и полные stress-сигналы\" --command-id \"crypto-symbolic-event-sim-v41-fix-1310\" --sequence 1310\ncd \"$HOME/crypto-backtest\"\ngrep -q 'v4.candidates_for=candidates_for' symbolic_regression_v41.py || sed -i '/v4.OUT=/i v4.candidates_for=candidates_for' symbolic_regression_v41.py\npython -m py_compile symbolic_regression_v41.py\nset +e\npython -u symbolic_regression_v41.py > symbolic_research_v41.log 2>&1\nrc=$?\nset -e\necho \"PYTHON_EXIT=$rc\"\ntail -n 140 symbolic_research_v41.log\nif [ -f symbolic_research_v41/summary_v4.json ]; then echo '=== SUMMARY_V41 ==='; cat symbolic_research_v41/summary_v4.json; fi\necho '=== PRESERVED PRIOR ==='\nsha256sum symbolic_regression_v3.py symbolic_regression_v4.py symbolic_research_v4/summary_v4.json\nexit \"$rc\"\n",
+  "completed_at": "2026-12-10T10:36:05.688668+00:00"
 }
