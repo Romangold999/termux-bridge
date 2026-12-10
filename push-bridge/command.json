@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-symbolic-audit-1302",
-  "sequence": 1302,
-  "status": "acknowledged",
+  "id": "crypto-symbolic-diagnose-1303",
+  "sequence": 1303,
+  "status": "ready",
   "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Аудит символьного поиска v3 и локальной памяти\" --step \"Прочитать локальную память Pushbridge, состояние агента и исходники GP v3 без изменения файлов\" --next \"Найти причину вырождения GP к vol16/vol64 и спроектировать исправленный эксперимент\" --command-id \"crypto-symbolic-audit-1302\" --sequence 1302\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\nfor f in \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"$HOME/storage/downloads/память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; do\n  if [ -f \"$f\" ]; then echo \"FOUND:$f\"; tail -n 100 \"$f\"; break; fi\ndone\necho '=== AGENT STATE ==='\npushbridge-agent show 2>&1 | tail -n 100 || true\necho '=== SYMBOLIC PROJECT FILES ==='\nfind \"$HOME/crypto-backtest\" -maxdepth 4 -type f \\( -iname '*symbolic*' -o -iname '*gp*' -o -iname '*research*v3*' \\) -printf '%p %s bytes\\n' 2>/dev/null | sort | head -n 100\necho '=== RESEARCH V3 SOURCE PREVIEW ==='\nfor f in \"$HOME/crypto-backtest/symbolic_research_v3.py\" \"$HOME/crypto-backtest/symbolic_gp_v3.py\" \"$HOME/crypto-backtest/ml_strategy_v1.py\"; do\n  if [ -f \"$f\" ]; then echo \"SOURCE:$f\"; sed -n '1,260p' \"$f\"; fi\ndone\n",
-  "completed_at": "2026-12-10T10:01:54.245979+00:00"
+  "approval": "not_required",
+  "timeout_seconds": 600,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Диагностика вырождения символьной регрессии v3\" --step \"Проверить генетический поиск, fitness, селекцию, кроссовер, мутации, пороги и торговую симуляцию; только чтение\" --next \"Исправить методологические дефекты GP и подготовить контролируемый новый эксперимент\" --command-id \"crypto-symbolic-diagnose-1303\" --sequence 1303\ncd \"$HOME/crypto-backtest\"\necho '=== SYMBOLIC REGRESSION V3 SOURCE ==='\nnl -ba symbolic_regression_v3.py | sed -n '1,620p'\necho '=== REPORT FILES ==='\nfind symbolic_research_v3 -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort\necho '=== REPORT JSON HEADERS ==='\nfor f in symbolic_research_v3/summary_v3.json symbolic_research_v3/H*/report.json; do\n if [ -f \"$f\" ]; then echo \"FILE:$f\"; python - \"$f\" <<'PY'\nimport json,sys\nx=json.load(open(sys.argv[1]))\nfor k in ('horizon_bars','horizon_minutes','formula','nodes','validation_net_fitness','threshold_quantile','split_train_end','split_validation_end','holdout_status','costs_primary','costs_stress','funding_rates_included','validation_baselines','holdout_metrics_primary_exploratory','holdout_metrics_stress_exploratory','generations'):\n if k in x: print(k, json.dumps(x[k],ensure_ascii=False))\nPY\n fi\ndone\necho '=== ENGINE FILE HASH ==='\nsha256sum symbolic_regression_v3.py\n"
 }
