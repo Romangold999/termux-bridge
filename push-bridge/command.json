@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-ml-strategy-build-v1-1289",
-  "sequence": 1289,
-  "status": "acknowledged",
+  "id": "crypto-symbolic-preflight-1290",
+  "sequence": 1290,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Подтверждение завершённой команды 1289\" --step \"Подтвердить точный результат и перейти к символьной регрессии\" --next \"Проверить ACK workflow, затем прочитать локальную память и проверить экспериментальные файлы\" --command-id \"crypto-ml-strategy-build-v1-1289\" --sequence 1289"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Восстановление контекста и подготовка символьной регрессии\" --step \"Прочитать локальную память и протокол Agent Loop, проверить очередь, данные и зависимости; логистическую v1 не запускать как основную модель\" --next \"Создать независимый GP-движок символьной регрессии, протестировать на синтетике, затем провести walk-forward исследование\" --command-id \"crypto-symbolic-preflight-1290\" --sequence 1290\necho '=== AGENT STATE ==='\npushbridge-agent show || true\necho '=== LOCAL MEMORY ==='\nfor p in \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; do if [ -f \"$p\" ]; then echo \"FOUND:$p\"; sed -n '1,240p' \"$p\"; break; fi; done\necho '=== LOOP PROTOCOL ==='\nfind \"$HOME\" -maxdepth 5 -name AGENT_LOOP_PROTOCOL.md -print 2>/dev/null | head -5 | while read p; do echo \"FILE:$p\"; sed -n '1,220p' \"$p\"; done\necho '=== PROJECT INVENTORY ==='\ncd \"$HOME/crypto-backtest\"\npwd\nls -lah\necho '=== DATA ==='\nls -lah data\n[ -f data/manifest.json ] && cat data/manifest.json || true\necho '=== PYTHON ==='\npython --version\npython - <<'PY'\nimport sys\nprint(\"numpy\",__import__(\"numpy\").__version__)\nfor x in (\"deap\",\"gplearn\",\"sympy\",\"scipy\",\"pandas\",\"sklearn\"):\n try:\n  m=__import__(x); print(x,getattr(m,\"__version__\",\"available\"))\n except Exception as e: print(x,\"NOT_AVAILABLE\",type(e).__name__)\nPY\necho '=== FILE STATUS ==='\ngit status --short 2>/dev/null || true\nsha256sum backtest_v3.py summary_v3.json trades_v3.csv ml_strategy_v1.py\n"
 }
