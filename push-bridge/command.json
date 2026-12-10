@@ -2,10 +2,9 @@
   "version": 1,
   "id": "crypto-symbolic-research-v2-1295",
   "sequence": 1295,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 1800,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Эволюция v2 по чистой доходности после комиссий\" --step \"Провести поиск формулы на train и выбрать её только по validation; пороги рассчитаны из train; затем exploratory проверка ранее раскрытого holdout с ограниченным 5% notional\" --next \"Сравнить формулу с ret1/ret4/trend16/vol16 baselines и оценить устойчивость; при отсутствии преимущества расширить историческую выборку и режимы\" --command-id \"crypto-symbolic-research-v2-1295\" --sequence 1295\ncd \"$HOME/crypto-backtest\"\nmkdir -p symbolic_research_v2\nset +e\npython -u symbolic_regression_v2.py > symbolic_research_v2/run_v2.log 2>&1\nrc=$?\nset -e\necho \"PYTHON_EXIT=$rc\"\ntail -80 symbolic_research_v2/run_v2.log\nif [ -f symbolic_research_v2/report_v2.json ]; then echo '=== REPORT ==='; cat symbolic_research_v2/report_v2.json; fi\nif [ -f symbolic_research_v2/holdout_trades_v2.csv ]; then echo '=== TRADE COUNTS ==='; wc -l symbolic_research_v2/holdout_trades_v2.csv; head -8 symbolic_research_v2/holdout_trades_v2.csv; fi\necho '=== PRESERVED FILE HASHES ==='\nsha256sum backtest_v3.py summary_v3.json trades_v3.csv ml_strategy_v1.py symbolic_regression_v1.py symbolic_regression_v2.py\nexit $rc\n",
-  "completed_at": "2026-12-10T02:22:42.115749+00:00"
+  "timeout_seconds": 300,
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Переход к поиску нескольких горизонтов\" --step \"V2 завершён: лучший GP abs(trend64) имеет отрицательную validation fitness -0.0265; baseline ret1/ret4/trend16/vol16 тоже отрицательны; exposed holdout -6.19%, PF 0.509, DD 7.02%. Не считать стратегией\" --next \"Расширить признаки и сравнить горизонты 1h/4h/8h; использовать прошлый holdout только exploratory, затем подготовить новый период для финального теста\" --command-id \"crypto-symbolic-research-v2-1295\" --sequence 1295"
 }
