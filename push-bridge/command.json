@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-symbolic-v41-error-inspect-1309",
-  "sequence": 1309,
-  "status": "acknowledged",
+  "id": "crypto-symbolic-event-sim-v41-fix-1310",
+  "sequence": 1310,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 300,
-  "command": "set -uo pipefail\npushbridge-agent update --status RUNNING --stage \"Диагностика GP v4.1\" --step \"Прочитать traceback и проверить синтаксис event-time симулятора\" --next \"Исправить только выявленную ошибку и повторить запуск\" --command-id \"crypto-symbolic-v41-error-inspect-1309\" --sequence 1309\ncd \"$HOME/crypto-backtest\"\necho '=== V4.1 LOG ==='\nif [ -f symbolic_research_v41.log ]; then tail -n 160 symbolic_research_v41.log; else echo NO_LOG; fi\necho '=== SCRIPT CHECK ==='\npython -m py_compile symbolic_regression_v41.py 2>&1; echo \"COMPILE_RC=$?\"\necho '=== SCRIPT HEAD ==='\nnl -ba symbolic_regression_v41.py | sed -n '1,240p'\necho '=== OUTPUT FILES ==='\nfind symbolic_research_v41 -maxdepth 2 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort\n",
-  "completed_at": "2026-12-10T10:26:14.033536+00:00"
+  "timeout_seconds": 1800,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"GP v4.1: исправление подключения событийного симулятора\" --step \"Подключить собственный генератор кандидатов в модуль v4 и повторить walk-forward с учётом времени входа/выхода\" --next \"Проверить event-time метрики и полные stress-сигналы\" --command-id \"crypto-symbolic-event-sim-v41-fix-1310\" --sequence 1310\ncd \"$HOME/crypto-backtest\"\ngrep -q 'v4.candidates_for=candidates_for' symbolic_regression_v41.py || sed -i '/v4.OUT=/i v4.candidates_for=candidates_for' symbolic_regression_v41.py\npython -m py_compile symbolic_regression_v41.py\nset +e\npython -u symbolic_regression_v41.py > symbolic_research_v41.log 2>&1\nrc=$?\nset -e\necho \"PYTHON_EXIT=$rc\"\ntail -n 140 symbolic_research_v41.log\nif [ -f symbolic_research_v41/summary_v4.json ]; then echo '=== SUMMARY_V41 ==='; cat symbolic_research_v41/summary_v4.json; fi\necho '=== PRESERVED PRIOR ==='\nsha256sum symbolic_regression_v3.py symbolic_regression_v4.py symbolic_research_v4/summary_v4.json\nexit \"$rc\"\n"
 }
