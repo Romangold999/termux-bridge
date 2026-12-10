@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "sharp-tv-full-hardware-audit-1348",
-  "sequence": 1348,
-  "status": "error",
-  "started_at": "2026-12-10T18:38:05.349713+00:00",
-  "finished_at": "2026-12-10T18:38:18.450979+00:00",
-  "exit_code": 1,
+  "id": "sharp-tv-hardware-audit-safeutf8-1349",
+  "sequence": 1349,
+  "status": "failed",
+  "started_at": "2026-12-10T18:39:20.869397+00:00",
+  "finished_at": "2026-12-10T18:39:21.111482+00:00",
+  "exit_code": -13,
   "stdout": "",
-  "stderr": "",
-  "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd0 in position 49826: invalid continuation byte"
+  "stderr": "bash: line 2: iconv: command not found\nbash: line 2: iconv: command not found\n",
+  "error": null
 }
