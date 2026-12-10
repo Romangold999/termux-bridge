@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-symbolic-source-review-1304",
   "sequence": 1304,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Разбор математики и селекции GP v3\" --step \"Извлечь исходник эволюционного алгоритма и симулятора для точечной переработки\" --next \"Разработать GP v4 с направленным score, защитой от схлопывания и честным walk-forward\" --command-id \"crypto-symbolic-source-review-1304\" --sequence 1304\ncd \"$HOME/crypto-backtest\"\nnl -ba symbolic_regression_v3.py | sed -n '1,395p'\necho '=== SUMMARY REPORT ==='\ncat symbolic_research_v3/summary_v3.json\necho '=== MEMORY LAST RESEARCH NOTES ==='\ntail -n 180 \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Разбор математики и селекции GP v3\" --step \"Извлечь исходник эволюционного алгоритма и симулятора для точечной переработки\" --next \"Разработать GP v4 с направленным score, защитой от схлопывания и честным walk-forward\" --command-id \"crypto-symbolic-source-review-1304\" --sequence 1304\ncd \"$HOME/crypto-backtest\"\nnl -ba symbolic_regression_v3.py | sed -n '1,395p'\necho '=== SUMMARY REPORT ==='\ncat symbolic_research_v3/summary_v3.json\necho '=== MEMORY LAST RESEARCH NOTES ==='\ntail -n 180 \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\n",
+  "completed_at": "2026-12-10T10:04:03.094875+00:00"
 }
