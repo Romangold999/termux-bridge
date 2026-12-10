@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-hidden-reversal-v3-verify-final-1284",
-  "sequence": 1284,
-  "status": "acknowledged",
+  "id": "crypto-ml-research-preflight-1285",
+  "sequence": 1285,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Финальная проверка журнала v3\" --step \"Исправить последнюю проверку округления портфельной сводки и повторно пройти весь аудит без повторной загрузки данных\" --next \"Сохранить проверенный отчёт и перейти к чувствительности параметров\" --command-id \"crypto-hidden-reversal-v3-verify-final-1284\" --sequence 1284\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\np=Path('verify_backtest_v3.py'); s=p.read_text(encoding='utf-8')\nold=\"assert near(net_pnl,summary['combined_portfolio']['net_pnl_usdt'])\"\nnew=\"assert abs(net_pnl-summary['combined_portfolio']['net_pnl_usdt'])<=0.0002\\nassert abs(fees-summary['combined_portfolio']['fees_usdt'])<=0.0002\"\nif old not in s: raise SystemExit('portfolio rounding assertion not found')\np.write_text(s.replace(old,new,1),encoding='utf-8')\nprint('PATCHED portfolio rounding tolerance')\nPY\npython -m py_compile verify_backtest_v3.py\npython verify_backtest_v3.py",
-  "completed_at": "2026-12-10T01:55:17.006136+00:00"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Подготовка обучаемой стратегии без заглядывания в будущее\" --step \"Прочитать локальную память и протокол Agent Loop, проверить состояние проекта и исходных данных; ничего не менять\" --next \"Спроектировать walk-forward ML эксперимент с изолированным тестовым периодом\" --command-id \"crypto-ml-research-preflight-1285\" --sequence 1285\nprintf '\\n=== LOCAL PUSHBRIDGE MEMORY ===\\n'\nsed -n '1,240p' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n=== LOCAL AGENT LOOP PROTOCOL ===\\n'\nsed -n '1,240p' \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n=== AGENT STATE ===\\n'\npushbridge-agent show\nprintf '\\n=== BRIDGE STATUS ===\\n'\npushbridge status\nprintf '\\n=== CRYPTO PROJECT FILES ===\\n'\ncd \"$HOME/crypto-backtest\"\nfind . -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort\nprintf '\\n=== DATA MANIFEST ===\\n'\ncat data/manifest.json\nprintf '\\n=== STRATEGY SCRIPT HEAD ===\\n'\nsed -n '1,260p' backtest_v3.py\nprintf '\\n=== SUMMARY / VERIFICATION ===\\n'\ncat summary_v3.json\ncat verification_v3.json\nprintf '\\n=== TRADE CSV HEADER AND ROWS ===\\n'\nhead -8 trades_v3.csv"
 }
