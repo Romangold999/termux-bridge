@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-ml-research-preflight-1285",
   "sequence": 1285,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
