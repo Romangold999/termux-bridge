@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-ml-research-preflight-1285",
-  "sequence": 1285,
-  "status": "acknowledged",
+  "id": "crypto-ml-research-inspect-1286",
+  "sequence": 1286,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Подготовка обучаемой стратегии без заглядывания в будущее\" --step \"Прочитать локальную память и протокол Agent Loop, проверить состояние проекта и исходных данных; ничего не менять\" --next \"Спроектировать walk-forward ML эксперимент с изолированным тестовым периодом\" --command-id \"crypto-ml-research-preflight-1285\" --sequence 1285\nprintf '\\n=== LOCAL PUSHBRIDGE MEMORY ===\\n'\nsed -n '1,240p' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n=== LOCAL AGENT LOOP PROTOCOL ===\\n'\nsed -n '1,240p' \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n=== AGENT STATE ===\\n'\npushbridge-agent show\nprintf '\\n=== BRIDGE STATUS ===\\n'\npushbridge status\nprintf '\\n=== CRYPTO PROJECT FILES ===\\n'\ncd \"$HOME/crypto-backtest\"\nfind . -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort\nprintf '\\n=== DATA MANIFEST ===\\n'\ncat data/manifest.json\nprintf '\\n=== STRATEGY SCRIPT HEAD ===\\n'\nsed -n '1,260p' backtest_v3.py\nprintf '\\n=== SUMMARY / VERIFICATION ===\\n'\ncat summary_v3.json\ncat verification_v3.json\nprintf '\\n=== TRADE CSV HEADER AND ROWS ===\\n'\nhead -8 trades_v3.csv",
-  "completed_at": "2026-12-10T02:00:27.114478+00:00"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Изучение правил и данных для ML-эксперимента\" --step \"Прочитать актуальные локальные инструкции и исходники бэктеста; проверить доступные признаки, формулы, даты и целостность данных\" --next \"Разработать leakage-safe walk-forward протокол и baseline модели\" --command-id \"crypto-ml-research-inspect-1286\" --sequence 1286\nprintf '\\n=== LOCAL MEMORY LAST 180 LINES ===\\n'\ntail -180 \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n=== LOCAL LOOP PROTOCOL ===\\n'\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n=== AGENT SHOW ===\\n'\npushbridge-agent show\nprintf '\\n=== DATA MANIFEST ===\\n'\ncd \"$HOME/crypto-backtest\"\ncat manifest.json\nprintf '\\n=== BACKTEST V3 ===\\n'\nsed -n '1,360p' backtest_v3.py\nprintf '\\n=== TRADE CSV ===\\n'\nhead -12 trades_v3.csv\nprintf '\\n=== SUMMARY V3 ===\\n'\ncat summary_v3.json\nprintf '\\n=== VERIFY REPORT ===\\n'\ncat verification_v3.json\nprintf '\\n=== STRATEGY DESCRIPTION HEADINGS ===\\n'\ngrep -nE '^#{1,4} |^[0-9]+\\.' СТРАТЕГИЯ_СКРЫТЫЙ_РАЗВОРОТ.txt | head -80"
 }
