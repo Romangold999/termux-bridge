@@ -223,7 +223,7 @@ def set_workflow_url(url):
   if current.strip()==normalized:
    log("Tunnel URL file already matches the active tunnel.")
    return
-  api("PUT",f"/repos/{REPO}/contents/push-bridge/tunnel-url.txt",{"message":"Synchronize active PushBridge tunnel URL","content":base64.b64encode((normalized+"\\n").encode()).decode(),"sha":sha,"branch":BRANCH})
+  api("PUT",f"/repos/{REPO}/contents/push-bridge/tunnel-url.txt",{"message":"Synchronize active PushBridge tunnel URL","content":base64.b64encode((normalized+"\n").encode()).decode(),"sha":sha,"branch":BRANCH})
   log("Tunnel URL file synchronized with active tunnel.")
  except Exception as e:log("Tunnel URL synchronization failed: "+str(e)[:700])
 def tunnel_loop():
