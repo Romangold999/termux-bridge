@@ -223,7 +223,7 @@ def publish_tunnel_url(url):
   if current.strip()==normalized:
    log("Tunnel URL file already current.")
    return
-  api("PUT",f"/repos/{REPO}/contents/push-bridge/tunnel-url.txt",{"message":"Sync active PushBridge tunnel URL","content":base64.b64encode((normalized+"\\n").encode()).decode(),"sha":sha,"branch":BRANCH})
+  api("PUT",f"/repos/{REPO}/contents/push-bridge/tunnel-url.txt",{"message":"Sync active PushBridge tunnel URL","content":base64.b64encode((normalized+"\n").encode()).decode(),"sha":sha,"branch":BRANCH})
   log("Active tunnel URL published to push-bridge/tunnel-url.txt.")
  except Exception as e:log("Tunnel URL sync failed: "+str(e)[:700])
 def tunnel_loop():
