@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-profit-objective-design-1318",
   "sequence": 1318,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проектирование максимизации суммарной прибыли\" --step \"Проверить event-time симулятор, состав строк сделок и train/validation split перед заменой fitness на сумму чистого PnL\" --next \"Создать v6: максимизировать суммарную чистую прибыль на внутренних временных фолдах и проверить OOS отдельно\" --command-id \"crypto-profit-objective-design-1318\" --sequence 1318\ncd \"$HOME/crypto-backtest\"\necho '=== SIMULATOR ==='\ngrep -n '^def simulate' symbolic_regression_v41.py\nsed -n '1,190p' symbolic_regression_v41.py\necho '=== V4 MAIN / SPLITS ==='\nsed -n '1,260p' symbolic_regression_v4.py\necho '=== PUSHBRIDGE README + MEMORY LOCATIONS ==='\nfind \"$HOME\" -maxdepth 5 -type f \\( -name README.md -o -name AGENT_LOOP_PROTOCOL.md -o -name ПАМЯТЬ_PUSHBRIDGE.md \\) 2>/dev/null | grep -E 'termux-bridge|Память пушбридже|AGENT_LOOP' | head -30\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проектирование максимизации суммарной прибыли\" --step \"Проверить event-time симулятор, состав строк сделок и train/validation split перед заменой fitness на сумму чистого PnL\" --next \"Создать v6: максимизировать суммарную чистую прибыль на внутренних временных фолдах и проверить OOS отдельно\" --command-id \"crypto-profit-objective-design-1318\" --sequence 1318\ncd \"$HOME/crypto-backtest\"\necho '=== SIMULATOR ==='\ngrep -n '^def simulate' symbolic_regression_v41.py\nsed -n '1,190p' symbolic_regression_v41.py\necho '=== V4 MAIN / SPLITS ==='\nsed -n '1,260p' symbolic_regression_v4.py\necho '=== PUSHBRIDGE README + MEMORY LOCATIONS ==='\nfind \"$HOME\" -maxdepth 5 -type f \\( -name README.md -o -name AGENT_LOOP_PROTOCOL.md -o -name ПАМЯТЬ_PUSHBRIDGE.md \\) 2>/dev/null | grep -E 'termux-bridge|Память пушбридже|AGENT_LOOP' | head -30\n",
+  "completed_at": "2026-12-10T11:22:42.258195+00:00"
 }
