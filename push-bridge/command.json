@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-backtest-run-1258",
   "sequence": 1258,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Подготовка бэктеста\" --step \"Проверка состояния Agent Loop, свободного места и доступа к публичным данным Binance\" --next \"Если источники доступны, скачать и проверить исторические 15m свечи BTCUSDT, ETHUSDT, SOLUSDT\" --command-id \"crypto-backtest-run-1258\" --sequence 1258\nprintf '%s\\n' '=== AGENT LOOP ==='\npushbridge-agent show\nprintf '%s\\n' '=== PYTHON ==='\npython --version\nprintf '%s\\n' '=== STORAGE ==='\ndf -h \"$HOME\"\nprintf '%s\\n' '=== BINANCE CONNECTIVITY ==='\npython - <<'PY'\nimport urllib.request\nurls = [\n \"https://api.binance.com/api/v3/ping\",\n \"https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2025-12.zip\",\n]\nfor url in urls:\n    req = urllib.request.Request(url, method=\"HEAD\", headers={\"User-Agent\":\"Pushbridge-Backtest/1.0\"})\n    try:\n        with urllib.request.urlopen(req, timeout=15) as r:\n            print(r.status, r.headers.get(\"Content-Length\"), r.headers.get(\"Last-Modified\"), url)\n    except Exception as e:\n        print(type(e).__name__, str(e)[:300], url)\nPY\n"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Подготовка бэктеста\" --step \"Проверка состояния Agent Loop, свободного места и доступа к публичным данным Binance\" --next \"Если источники доступны, скачать и проверить исторические 15m свечи BTCUSDT, ETHUSDT, SOLUSDT\" --command-id \"crypto-backtest-run-1258\" --sequence 1258\nprintf '%s\\n' '=== AGENT LOOP ==='\npushbridge-agent show\nprintf '%s\\n' '=== PYTHON ==='\npython --version\nprintf '%s\\n' '=== STORAGE ==='\ndf -h \"$HOME\"\nprintf '%s\\n' '=== BINANCE CONNECTIVITY ==='\npython - <<'PY'\nimport urllib.request\nurls = [\n \"https://api.binance.com/api/v3/ping\",\n \"https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2025-12.zip\",\n]\nfor url in urls:\n    req = urllib.request.Request(url, method=\"HEAD\", headers={\"User-Agent\":\"Pushbridge-Backtest/1.0\"})\n    try:\n        with urllib.request.urlopen(req, timeout=15) as r:\n            print(r.status, r.headers.get(\"Content-Length\"), r.headers.get(\"Last-Modified\"), url)\n    except Exception as e:\n        print(type(e).__name__, str(e)[:300], url)\nPY\n",
+  "completed_at": "2026-12-10T01:07:29.825939+00:00"
 }
