@@ -215,15 +215,17 @@ class H(http.server.BaseHTTPRequestHandler):
     busy.release();lock_owned_by_handler=False
    log("Rejected event: "+str(e)[:700]);send(self,400,{"error":str(e)[:700]})
 def set_workflow_url(url):
+ # The workflow reads its endpoint from tunnel-url.txt, so keep that file
+ # synchronized. Updating the workflow YAML does not change the endpoint.
  try:
-  s,sha=getfile(WORKFLOW,BRANCH)
-  if "https://PENDING-TUNNEL-URL" not in s:
-   if url in s:return
-   log("Workflow URL already set; check manually if tunnel URL changed.");return
-  s=s.replace("https://PENDING-TUNNEL-URL",url.rstrip("/"))
-  api("PUT",f"/repos/{REPO}/contents/{WORKFLOW}",{"message":"Configure stable push tunnel URL","content":base64.b64encode(s.encode()).decode(),"sha":sha,"branch":BRANCH})
-  log("Workflow URL configured.")
- except Exception as e:log("Workflow URL update failed: "+str(e)[:700])
+  normalized=url.rstrip("/")
+  current,sha=getfile("push-bridge/tunnel-url.txt",BRANCH)
+  if current.strip()==normalized:
+   log("Tunnel URL file already matches the active tunnel.")
+   return
+  api("PUT",f"/repos/{REPO}/contents/push-bridge/tunnel-url.txt",{"message":"Synchronize active PushBridge tunnel URL","content":base64.b64encode((normalized+"\\n").encode()).decode(),"sha":sha,"branch":BRANCH})
+  log("Tunnel URL file synchronized with active tunnel.")
+ except Exception as e:log("Tunnel URL synchronization failed: "+str(e)[:700])
 def tunnel_loop():
  global tunnel_proc
  key=cfg["ssh_key"];kh=cfg["known_hosts"]
@@ -242,8 +244,10 @@ def tunnel_loop():
      if x.get("event")=="tunnel":
       url=x.get("url","")
       if not url.startswith("https://") or not url.endswith(".tunnl.gg"):log("Unexpected tunnel URL");continue
-      changed=cfg.get("tunnel_url")!=url;cfg["tunnel_url"]=url;writej(CONFIG,cfg);log("Tunnel URL "+url)
-      if changed:set_workflow_url(url)
+      cfg["tunnel_url"]=url;writej(CONFIG,cfg);log("Tunnel URL "+url)
+      # Check on every tunnel announcement; the file update is idempotent.
+      # This also repairs a stale GitHub URL after a daemon restart.
+      set_workflow_url(url)
      elif x.get("event")=="request":log("Request "+str(x.get("method"))+" "+str(x.get("path"))+" => "+str(x.get("status")))
      elif x.get("event")=="notice":log("tunnl notice "+json.dumps(x)[:500])
      else:log("tunnl "+line[:500])
