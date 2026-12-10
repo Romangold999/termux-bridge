@@ -56,3 +56,33 @@ Safety and scope:
 - GitHub command/result files are not end-to-end encrypted. Treat them as readable by repository readers.
 - Before deleting data, changing security settings, deploying or performing another consequential action, obtain explicit user approval.
 - Do not launch an installed Android/TV app automatically unless the user asked to open it. Do not modify a protected launcher.
+
+## Mandatory Agent Loop continuation (ChatGPT operator rule)
+
+For every user-authorized task that needs the owner's Android/Termux, phone files, code execution, diagnostics or a multi-step device workflow, use PushBridge + Agent Loop by default whenever the bridge and tools are available. Do not invoke PushBridge artificially for ordinary explanatory questions or work that does not need the phone.
+
+**A slow command is not a reason to end the active ChatGPT turn.** While the turn and tools remain available, keep checking for the exact result, analyse it, choose the next step and continue. Never stop after HTTP 202 or after merely announcing that a command is waiting. Do not ask the user to say “continue” after every intermediate command.
+
+### Required wait-and-continue loop
+
+1. Before dispatch, update pushbridge-agent with stage, current step, next action, command ID and sequence.
+2. Publish exactly one ready command. Never overwrite a ready command or resend an uncertain non-idempotent command.
+3. Wait for the matching GitHub Actions dispatch run and inspect its job/logs. HTTP 202 means accepted only.
+4. Re-read result.json with cache busting. If ID/sequence do not match or status is not terminal, keep waiting and checking; do not treat an old result as current.
+5. For a matching terminal result, inspect status, exit_code, stdout, stderr, error and expected artifacts.
+6. Re-read command.json and acknowledge only the exact completed command.
+7. Wait until the ACK commit's own Actions run is completed with conclusion=success. Do not publish the next ready command before that confirmation.
+8. Analyse the result, update the checkpoint and immediately select the next safe step. Repeat until success criteria are verified, an actual blocker is diagnosed, user approval is required, or a genuine platform/turn limit prevents continuation.
+
+### Waiting policy
+
+- Do not use a single unbounded polling/tool call. Use successive bounded tool checks while preserving the same active task and checkpoint.
+- Avoid noisy two-second polling; use progressively spaced checks where the available tools permit. Every check must be tied to the exact run ID, command ID and sequence.
+- RUNNING: wait; NEED_RECOVERY: diagnose before any retry; WAITING_APPROVAL: ask only for the specific approval; WAITING_CHATGPT: analyse and continue; COMPLETED: verify success criteria and close.
+- If the active ChatGPT turn genuinely cannot continue because of a platform/tool limit, persist goal, acceptance criteria, stage, last verified ID/sequence, queue state and next action. Explain the exact outstanding state; do not describe an accepted command as completed.
+- Never claim that PushBridge can wake ChatGPT or start a new model turn after the response ends. It persists state and executes commands already delivered; a new user turn is still needed for model continuation.
+
+### New-chat bootstrap
+
+Read the root README, this operator protocol, local AGENT_LOOP_PROTOCOL.md and the phone-local ПАМЯТЬ_PUSHBRIDGE.md before device work. Then run pushbridge-agent show, compare its task/checkpoint with local journal.json and the current GitHub command/result files, and resume from the last verified step. Do not reset the task with init --force merely because a new chat started.
+
