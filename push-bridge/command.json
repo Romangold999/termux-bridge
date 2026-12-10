@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-symbolic-archive-format-1297",
-  "sequence": 1297,
-  "status": "acknowledged",
+  "id": "crypto-symbolic-data-3y-fix-1298",
+  "sequence": 1298,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Нормализация Binance timestamp подтверждена\" --step \"Подтверждено: до 2024-12 архивы в миллисекундах (13 цифр), с 2025-01 — в микросекундах (16 цифр). Пробел вызван фильтром ms без деления на 1000; исходные CSV не изменялись\" --next \"Исправить загрузчик: raw timestamp >1e14 делить на 1000; повторно собрать BTC ETH SOL и проверить ровно 105216 непрерывных свечей на актив\" --command-id \"crypto-symbolic-archive-format-1297\" --sequence 1297"
+  "timeout_seconds": 1800,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Повторная сборка трёхлетней истории с ms/us нормализацией\" --step \"Патчить downloader для Binance timestamp: 13-digit ms оставить, 16-digit us делить на 1000; повторно загрузить 24 месячных архива и объединить с исходным годом\" --next \"Подтвердить по BTC ETH SOL ровно 105216 непрерывных свечей без дубликатов; затем построить multi-horizon GP v3\" --command-id \"crypto-symbolic-data-3y-fix-1298\" --sequence 1298\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\np=Path(\"download_3y.py\")\ns=p.read_text()\nold='ts=int(rec[0])\\n                            if START<=ts<END:'\nnew='raw_ts=int(rec[0])\\n                            ts=raw_ts//1000 if raw_ts>10**14 else raw_ts\\n                            if START<=ts<END:'\nassert s.count(old)==1, \"expected timestamp parse statement not found exactly once\"\np.write_text(s.replace(old,new))\nprint(\"PATCHED timestamp normalization\")\nPY\npython -m py_compile download_3y.py\npython -u download_3y.py\necho '=== MANIFEST ==='\ncat data_3y/manifest_3y.json\necho '=== SOURCE PRESERVATION ==='\nsha256sum data/BTCUSDT_15m.csv data/ETHUSDT_15m.csv data/SOLUSDT_15m.csv\necho '=== DATA SIZES ==='\nls -lh data_3y\n"
 }
