@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-symbolic-rolling365-v7-1323",
   "sequence": 1323,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 1800,
