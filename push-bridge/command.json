@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-symbolic-event-sim-v41-fix-1310",
   "sequence": 1310,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 1800,
