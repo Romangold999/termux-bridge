@@ -2,10 +2,11 @@
   "version": 1,
   "id": "crypto-backtest-pushbridge-preflight-1257",
   "sequence": 1257,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -eu\nprintf '%s\\n' '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 | sed -E 's#https://[^ ]+#(tunnel URL hidden)#g'\nprintf '%s\\n' '=== HEALTH ==='\ncurl -fsS --connect-timeout 5 --max-time 12 http://127.0.0.1:18766/health\nprintf '\\n%s\\n' '=== OWNER MEMORY ==='\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ ! -f \"$MEM\" ]; then\n  printf 'MEMORY_NOT_FOUND=%s\\n' \"$MEM\"\n  exit 4\nfi\nprintf 'MEMORY_BYTES='\nwc -c < \"$MEM\"\nprintf 'MEMORY_LINES='\nwc -l < \"$MEM\"\ncat \"$MEM\"\n",
-  "completed_at": "2026-12-10T01:06:19.410525+00:00"
+  "completed_at": "2026-12-10T01:06:19.410525+00:00",
+  "acknowledged_at": "2026-12-10T01:06:30Z"
 }
