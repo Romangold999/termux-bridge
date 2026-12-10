@@ -2,10 +2,9 @@
   "version": 1,
   "id": "crypto-symbolic-archive-format-1297",
   "sequence": 1297,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка формата Binance архивов 2025 года\" --step \"Проверить первые и последние строки zip-архивов BTCUSDT 2024-12, 2025-01, 2025-06, 2025-11; определить timestamp unit и формат csv, не менять исходные данные\" --next \"Исправить нормализацию timestamp в загрузчике и повторить строгую проверку непрерывности 3-летнего набора\" --command-id \"crypto-symbolic-archive-format-1297\" --sequence 1297\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nimport urllib.request,zipfile,io,csv\nfrom datetime import datetime,timezone\nfor ym in (\"2024-12\",\"2025-01\",\"2025-06\",\"2025-11\"):\n    url=f\"https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-{ym}.zip\"\n    req=urllib.request.Request(url,headers={\"User-Agent\":\"Mozilla/5.0\"})\n    with urllib.request.urlopen(req,timeout=45) as r: blob=r.read()\n    with zipfile.ZipFile(io.BytesIO(blob)) as z:\n        with z.open(z.namelist()[0]) as raw:\n            rd=csv.reader(io.TextIOWrapper(raw,encoding=\"utf-8-sig\"))\n            first=next(rd); last=first; count=1\n            for row in rd:\n                if row: last=row; count+=1\n    def date(v):\n        try:\n            n=int(v)\n            if n>10**14:n//=1000\n            return datetime.fromtimestamp(n/1000,tz=timezone.utc).isoformat()\n        except Exception as e:return str(e)\n    print(\"ARCHIVE\",ym,\"bytes\",len(blob),\"count\",count,\"first\",first[:9],\"first_digits\",len(first[0]),\"first_date\",date(first[0]),\"last\",last[:9],\"last_digits\",len(last[0]),\"last_date\",date(last[0]))\nPY\necho '=== EXISTING PARTIAL OUTPUT ==='\nls -lh data_3y 2>/dev/null || true\n",
-  "completed_at": "2026-12-10T02:25:30.496710+00:00"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Нормализация Binance timestamp подтверждена\" --step \"Подтверждено: до 2024-12 архивы в миллисекундах (13 цифр), с 2025-01 — в микросекундах (16 цифр). Пробел вызван фильтром ms без деления на 1000; исходные CSV не изменялись\" --next \"Исправить загрузчик: raw timestamp >1e14 делить на 1000; повторно собрать BTC ETH SOL и проверить ровно 105216 непрерывных свечей на актив\" --command-id \"crypto-symbolic-archive-format-1297\" --sequence 1297"
 }
