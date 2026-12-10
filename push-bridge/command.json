@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-backtest-entrybar-audit-1269",
   "sequence": 1269,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
