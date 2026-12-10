@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-symbolic-fixed-cost-audit-1325",
   "sequence": 1325,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проверка честности стресс-теста: фиксированный набор сигналов\" --step \"Изучить simulate и candidates_for; пересчитать одни и те же входы/выходы при 1x, 2x, 3x без повторной фильтрации сигналов\" --next \"Исправить протокол оценки и пересчитать OOS для всех горизонтов\" --command-id \"crypto-symbolic-fixed-cost-audit-1325\" --sequence 1325\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nimport inspect, symbolic_regression_v41 as m\nprint(\"=== SIMULATE ===\")\nprint(inspect.getsource(m.simulate))\nprint(\"=== CANDIDATES ===\")\nprint(inspect.getsource(m.candidates_for))\nprint(\"=== COST CONSTANTS ===\")\nfor x in (\"FEE\",\"SLIP\",\"COST\",\"EDGE_MULT\"): print(x,getattr(m,x,None))\nPY\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проверка честности стресс-теста: фиксированный набор сигналов\" --step \"Изучить simulate и candidates_for; пересчитать одни и те же входы/выходы при 1x, 2x, 3x без повторной фильтрации сигналов\" --next \"Исправить протокол оценки и пересчитать OOS для всех горизонтов\" --command-id \"crypto-symbolic-fixed-cost-audit-1325\" --sequence 1325\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nimport inspect, symbolic_regression_v41 as m\nprint(\"=== SIMULATE ===\")\nprint(inspect.getsource(m.simulate))\nprint(\"=== CANDIDATES ===\")\nprint(inspect.getsource(m.candidates_for))\nprint(\"=== COST CONSTANTS ===\")\nfor x in (\"FEE\",\"SLIP\",\"COST\",\"EDGE_MULT\"): print(x,getattr(m,x,None))\nPY\n",
+  "completed_at": "2026-12-10T12:22:59.079390+00:00"
 }
