@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-hidden-reversal-backtest-v3-1280",
   "sequence": 1280,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
