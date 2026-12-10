@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-symbolic-engine-v1-1291",
-  "sequence": 1291,
-  "status": "acknowledged",
+  "id": "crypto-symbolic-research-v1-1292",
+  "sequence": 1292,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка движка символьной регрессии завершена\" --step \"Скрипт GP создан, компиляция и синтетическое восстановление зависимости прошли; исторические исходники не менялись\" --next \"Запустить первое обучение на исторических данных: train/validation и закрытый последний holdout\" --command-id \"crypto-symbolic-engine-v1-1291\" --sequence 1291"
+  "timeout_seconds": 1800,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Первое исследование символьной регрессии на BTC ETH SOL\" --step \"Обучить GP только на первых 70% временной истории, выбрать формулу по следующему 15% validation, зафиксировать порог по validation и один раз проверить последние 15% locked holdout\" --next \"Разобрать формулу и holdout-метрики, проверить частоту сделок и устойчивость; при необходимости диагностировать ошибки, не подгоняя закрытый holdout\" --command-id \"crypto-symbolic-research-v1-1292\" --sequence 1292\ncd \"$HOME/crypto-backtest\"\npython -u symbolic_regression_v1.py 2>&1 | tee symbolic_research_v1/run_v1.log\necho '=== REPORT ==='\ncat symbolic_research_v1/report_v1.json\necho '=== TRADES ==='\nwc -l symbolic_research_v1/holdout_trades.csv\nhead -8 symbolic_research_v1/holdout_trades.csv\necho '=== PRESERVED FILE HASHES ==='\nsha256sum backtest_v3.py summary_v3.json trades_v3.csv ml_strategy_v1.py symbolic_regression_v1.py\n"
 }
