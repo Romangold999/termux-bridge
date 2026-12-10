@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-symbolic-research-v3-1301",
   "sequence": 1301,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 1800,
