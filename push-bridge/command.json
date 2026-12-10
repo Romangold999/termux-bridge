@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "maxbot-local-project-netlify-check-1329",
-  "sequence": 1329,
-  "status": "failed",
+  "id": "maxbot-netlify-cli-protocol-check-1330",
+  "sequence": 1330,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\necho '=== OWNER MEMORY (correct shared-storage path) ==='\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then sed -n '1,300p' \"$MEM\"; else echo \"MISSING $MEM\"; fi\necho '=== LOOP PROTOCOL FILE SEARCH ==='\nfind \"$HOME\" -maxdepth 6 -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*LOOP*PROTOCOL*.md' \\) 2>/dev/null | head -n 50\necho '=== PROJECT REPO ==='\ncd \"$HOME/smeta-pro\"\nprintf 'PWD='; pwd\nprintf 'BRANCH='; git branch --show-current\nprintf 'REMOTE='; git remote get-url origin 2>/dev/null || true\ngit status --short\necho '=== PROJECT FILES ==='\nfind max-bot -maxdepth 4 -type f 2>/dev/null | sort | head -n 120\necho '=== NETLIFY CLI ==='\nif command -v netlify >/dev/null 2>&1; then netlify --version; netlify status 2>&1 | sed -E 's/(token|secret|key)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' | head -n 80; else echo 'NETLIFY_CLI_NOT_INSTALLED'; fi\necho '=== MAX BOT LOCAL CONFIG FILE NAMES ONLY ==='\nfind \"$HOME/smeta-pro\" -maxdepth 4 -type f \\( -name '.env' -o -name '.env.*' -o -iname '*netlify*' \\) -printf '%P\\n' 2>/dev/null | sort | head -n 80\n",
-  "completed_at": "2026-12-10T14:49:50.334172+00:00"
+  "command": "set -uo pipefail\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\nP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nif [ -f \"$P\" ]; then sed -n '1,260p' \"$P\"; else echo \"MISSING $P\"; fi\necho '=== MEMORY TAIL (latest rules and project notes) ==='\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntail -n 180 \"$MEM\"\necho '=== LOCAL GIT BRANCHES ==='\ncd \"$HOME/smeta-pro\" || exit 0\ngit branch -a 2>&1 | head -n 100\necho '=== LOCAL REPO TREE ROOT ==='\nls -la | head -n 100\necho '=== NETLIFY CLI AVAILABILITY ==='\nif command -v netlify >/dev/null 2>&1; then\n  netlify --version 2>&1\n  echo '=== NETLIFY STATUS ==='\n  netlify status 2>&1 | head -n 100\nelse echo 'NETLIFY_CLI_NOT_INSTALLED'; fi\necho '=== NETLIFY AUTH ENV PRESENCE ONLY ==='\nfor n in NETLIFY_AUTH_TOKEN NETLIFY_SITE_ID; do if printenv \"$n\" >/dev/null 2>&1; then echo \"$n=SET\"; else echo \"$n=NOT_SET\"; fi; done\necho '=== PROJECT REMOTE BRANCH EXISTENCE (local refs only) ==='\ngit show-ref --verify refs/remotes/origin/remontmaster-max-bot 2>/dev/null || echo 'NO_LOCAL_REMOTE_REF_remontmaster-max-bot'\necho '=== LOCAL PROJECT NETLIFY CONFIG ==='\nif [ -f netlify.toml ]; then sed -n '1,120p' netlify.toml; else echo 'NO_NETLIFY_TOML_ON_CURRENT_LOCAL_BRANCH'; fi\nif [ -d max-bot ]; then find max-bot -maxdepth 3 -type f | sort | head -n 100; else echo 'NO_MAX_BOT_DIR_ON_CURRENT_LOCAL_BRANCH'; fi\n"
 }
