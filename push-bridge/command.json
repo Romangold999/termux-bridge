@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "maxbot-pushbridge-preflight-1328",
-  "sequence": 1328,
-  "status": "completed",
+  "id": "maxbot-local-project-netlify-check-1329",
+  "sequence": 1329,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\necho '=== PUSHBRIDGE AGENT ==='\npushbridge-agent show\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== LOCAL HEALTH ==='\ncurl -sS --max-time 15 -i https://fresh-valley-b07ff48b.tunnl.gg/health | head -n 20\necho '=== LOCAL LOOP PROTOCOL ==='\nfor f in \"$HOME/AGENT_LOOP_PROTOCOL.md\" \"$HOME/.config/termux-push-bridge/AGENT_LOOP_PROTOCOL.md\" \"$HOME/.local/share/termux-push-bridge/AGENT_LOOP_PROTOCOL.md\" \"$HOME/storage/shared/Downloads/Память пушбридже/AGENT_LOOP_PROTOCOL.md\"; do\n  if [ -f \"$f\" ]; then echo \"--- $f\"; sed -n '1,240p' \"$f\"; fi\ndone\necho '=== OWNER MEMORY ==='\nMEM=\"$HOME/storage/shared/Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then sed -n '1,260p' \"$MEM\"; else echo \"MEMORY_FILE_NOT_FOUND=$MEM\"; find \"$HOME/storage/shared/Download\"* -maxdepth 3 -iname '*ПАМЯТЬ*PUSHBRIDGE*.md' -o -iname 'AGENT_LOOP_PROTOCOL.md' 2>/dev/null | head -n 30; fi\necho '=== MAX PROJECT DISCOVERY (names only) ==='\nfind \"$HOME\" -maxdepth 4 -type d \\( -iname '*smeta*pro*' -o -iname '*remont*master*' -o -iname '*max*bot*' \\) 2>/dev/null | head -n 50\necho '=== MAX ENVIRONMENT PRESENCE ONLY ==='\nfor n in MAX_BOT_TOKEN MAX_BOT_USERNAME MAX_WEBHOOK_SECRET MAX_WEBHOOK_URL MAX_API_CA_PEM; do if printenv \"$n\" >/dev/null 2>&1; then echo \"$n=SET\"; else echo \"$n=NOT_SET\"; fi; done\necho '=== GH AUTH (no token output) ==='\ngh auth status 2>&1 | sed -E 's/(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)/[REDACTED]/g' | head -n 20\n",
-  "completed_at": "2026-12-10T14:48:54.215493+00:00"
+  "command": "set -euo pipefail\necho '=== OWNER MEMORY (correct shared-storage path) ==='\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then sed -n '1,300p' \"$MEM\"; else echo \"MISSING $MEM\"; fi\necho '=== LOOP PROTOCOL FILE SEARCH ==='\nfind \"$HOME\" -maxdepth 6 -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*LOOP*PROTOCOL*.md' \\) 2>/dev/null | head -n 50\necho '=== PROJECT REPO ==='\ncd \"$HOME/smeta-pro\"\nprintf 'PWD='; pwd\nprintf 'BRANCH='; git branch --show-current\nprintf 'REMOTE='; git remote get-url origin 2>/dev/null || true\ngit status --short\necho '=== PROJECT FILES ==='\nfind max-bot -maxdepth 4 -type f 2>/dev/null | sort | head -n 120\necho '=== NETLIFY CLI ==='\nif command -v netlify >/dev/null 2>&1; then netlify --version; netlify status 2>&1 | sed -E 's/(token|secret|key)([=: ]+)[^ ]+/\\1\\2[REDACTED]/Ig' | head -n 80; else echo 'NETLIFY_CLI_NOT_INSTALLED'; fi\necho '=== MAX BOT LOCAL CONFIG FILE NAMES ONLY ==='\nfind \"$HOME/smeta-pro\" -maxdepth 4 -type f \\( -name '.env' -o -name '.env.*' -o -iname '*netlify*' \\) -printf '%P\\n' 2>/dev/null | sort | head -n 80\n"
 }
