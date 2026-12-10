@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-hidden-reversal-source-inspection-1277",
   "sequence": 1277,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Аудит реализации минутного входа\" --step \"Прочитать стратегию, код симулятора v2 и отчёты 1m-аудита; определить конкретный дефект до правки\" --next \"Сформулировать минимальную корректировку и независимые проверки\" --command-id \"crypto-hidden-reversal-source-inspection-1277\" --sequence 1277\ncd \"$HOME/crypto-backtest\"\necho '=== STRATEGY RULES ==='\ncat 'СТРАТЕГИЯ_СКРЫТЫЙ_РАЗВОРОТ.txt'\necho '=== AUDIT REPORT ==='\ncat audit_report.json\necho '=== ENTRYBAR 1M AUDIT ==='\ncat entrybar_1m_audit.json\necho '=== V2 SOURCE (numbered) ==='\nnl -ba backtest_v2.py | sed -n '1,420p'\necho '=== MANIFEST ==='\ncat manifest.json\necho '=== V2 SUMMARY ==='\ncat summary_v2.json"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Аудит реализации минутного входа\" --step \"Прочитать стратегию, код симулятора v2 и отчёты 1m-аудита; определить конкретный дефект до правки\" --next \"Сформулировать минимальную корректировку и независимые проверки\" --command-id \"crypto-hidden-reversal-source-inspection-1277\" --sequence 1277\ncd \"$HOME/crypto-backtest\"\necho '=== STRATEGY RULES ==='\ncat 'СТРАТЕГИЯ_СКРЫТЫЙ_РАЗВОРОТ.txt'\necho '=== AUDIT REPORT ==='\ncat audit_report.json\necho '=== ENTRYBAR 1M AUDIT ==='\ncat entrybar_1m_audit.json\necho '=== V2 SOURCE (numbered) ==='\nnl -ba backtest_v2.py | sed -n '1,420p'\necho '=== MANIFEST ==='\ncat manifest.json\necho '=== V2 SUMMARY ==='\ncat summary_v2.json",
+  "completed_at": "2026-12-10T01:44:23.293083+00:00"
 }
