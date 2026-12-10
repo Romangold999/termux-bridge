@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-hidden-reversal-resume-audit-1276",
   "sequence": 1276,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Возобновление теста стратегии Скрытый разворот\" --step \"Сверить память и протокол, изучить файлы бэктеста и причину дефекта минутного аудита без изменения данных\" --next \"По результатам аудита подготовить минимальное исправление и повторный тест\" --command-id \"crypto-hidden-reversal-resume-audit-1276\" --sequence 1276\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== MEMORY RELEVANT ==='\ngrep -n -i -A5 -B3 'Agent Loop\\|Скрытый разворот\\|crypto-backtest\\|бэктест' \"$MEM\" | tail -n 180 || true\necho '=== LOCAL LOOP PROTOCOL ==='\ncat \"$PROTO\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== BACKTEST TREE ==='\nfind \"$HOME/crypto-backtest\" -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort\necho '=== PYTHON SOURCES ==='\nfind \"$HOME/crypto-backtest\" -maxdepth 3 -type f \\( -name '*.py' -o -name '*.json' -o -name '*.md' \\) -print"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Возобновление теста стратегии Скрытый разворот\" --step \"Сверить память и протокол, изучить файлы бэктеста и причину дефекта минутного аудита без изменения данных\" --next \"По результатам аудита подготовить минимальное исправление и повторный тест\" --command-id \"crypto-hidden-reversal-resume-audit-1276\" --sequence 1276\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== MEMORY RELEVANT ==='\ngrep -n -i -A5 -B3 'Agent Loop\\|Скрытый разворот\\|crypto-backtest\\|бэктест' \"$MEM\" | tail -n 180 || true\necho '=== LOCAL LOOP PROTOCOL ==='\ncat \"$PROTO\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== BACKTEST TREE ==='\nfind \"$HOME/crypto-backtest\" -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort\necho '=== PYTHON SOURCES ==='\nfind \"$HOME/crypto-backtest\" -maxdepth 3 -type f \\( -name '*.py' -o -name '*.json' -o -name '*.md' \\) -print",
+  "completed_at": "2026-12-10T01:43:19.094988+00:00"
 }
