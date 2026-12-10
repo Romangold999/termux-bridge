@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-adb-connect-attempt-1343",
-  "sequence": 1343,
-  "status": "completed",
+  "id": "sharp-tv-identity-adb-key-audit-1344",
+  "sequence": 1344,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set +e\nID=\"sharp-tv-adb-connect-attempt-1343\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== REQUIRED AGENT LOOP PROTOCOL ==='\ncat \"$PROTO\" 2>&1 | head -n 240\necho '=== TRY SAVED SHARP ADB ENDPOINTS ==='\ntimeout 12 adb connect 192.168.0.104:5555 2>&1\ntimeout 12 adb connect 192.168.0.103:5555 2>&1\necho '=== DEVICES AFTER CONNECT ==='\ntimeout 15 adb devices -l 2>&1\necho '=== TERMUX WIFI INFO ==='\nif command -v termux-wifi-connectioninfo >/dev/null 2>&1; then termux-wifi-connectioninfo 2>&1; else echo 'termux-wifi-connectioninfo unavailable'; fi\necho '=== NETWORK SCAN TOOL AVAILABILITY ==='\ncommand -v nmap || true\ncommand -v nc || true\necho '=== CURRENT PUSHBRIDGE HEALTH ==='\ncurl -fsS --max-time 8 http://127.0.0.1:18766/health; echo\npushbridge-agent update --status WAITING_CHATGPT --stage \"Sharp TV: проверка сохранённых ADB адресов\" --step \"Проверены два исторических адреса Sharp через adb connect; зафиксирован список подключённых устройств и Wi-Fi параметры.\" --next \"Если ADB подключился — проверить свойства телевизора; если нет — найти текущий IP в той же сети.\" --command-id \"$ID\" --sequence 1343\n",
-  "completed_at": "2026-12-10T18:26:08.355377+00:00"
+  "command": "set +e\nID=\"sharp-tv-identity-adb-key-audit-1344\"\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\npushbridge-agent update --status RUNNING --stage \"Sharp: восстановление прежней авторизации ADB\" --step \"Сверить локальную память, прошлые адреса, текущий ADB host key и сеть; не запрашивать повторную авторизацию на ТВ.\" --next \"Определить точный IP/порт телевизора и причину unauthorized, сохранив существующие ключи.\" --command-id \"$ID\" --sequence 1344\necho '=== SAVED MEMORY: SHARP ==='\ngrep -in -C 5 -E 'Sharp|AQUOS|ADB|телевизор|192\\.168\\.0\\.(102|104|113)' \"$MEM\" 2>/dev/null | tail -n 240\necho '=== ADB KEY FILE METADATA ==='\nls -la \"$HOME/.android\" 2>&1\nfor f in \"$HOME/.android/adbkey\" \"$HOME/.android/adbkey.pub\"; do if [ -f \"$f\" ]; then sha256sum \"$f\"; fi; done\necho '=== ADB SERVER VERSION / DEVICES ==='\nadb version 2>&1 | head -n 8\nadb devices -l 2>&1\necho '=== ROUTER SUBNET SCAN: COMMON ADB PORTS ==='\ntimeout 55 nmap -n -T3 -p 5555,5556,37000-37200,6466,37171 --open 192.168.0.0/24 2>&1 | tail -n 180\necho '=== PUSHBRIDGE HEALTH ==='\ncurl -fsS --max-time 8 http://127.0.0.1:18766/health; echo\npushbridge-agent update --status WAITING_CHATGPT --stage \"Sharp: аудит старой ADB-авторизации завершён\" --step \"Сверены локальные заметки, ключ ADB и найденные сетевые порты; никаких ключей не удаляли и разрешения на ТВ не сбрасывали.\" --next \"По результатам восстановить подключение прежним ключом или уточнить достоверный endpoint.\" --command-id \"$ID\" --sequence 1344\n"
 }
