@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-symbolic-sumprofit-audit-1321",
   "sequence": 1321,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
