@@ -2,9 +2,10 @@
   "version": 1,
   "id": "crypto-crosssection-feature-inspect-1315",
   "sequence": 1315,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Подготовка кросс-секционного GP поиска\" --step \"Проверить список признаков и синхронизацию свечей трёх активов\" --next \"Создать cross-sectional long-short эксперимент с walk-forward\" --command-id \"crypto-crosssection-feature-inspect-1315\" --sequence 1315\ncd \"$HOME/crypto-backtest\"\npython -c 'import symbolic_regression_v3 as g, json; g.H=32; b=g.make_data(); print(\"FEATURES\",json.dumps(getattr(g,\"FEATURES\",getattr(g,\"FEATURE_NAMES\",[])),ensure_ascii=False)); [print(\"BLOCK\",x[\"symbol\"],len(x[\"ts\"]),x[\"X\"].shape,int(x[\"ts\"][0]),int(x[\"ts\"][-1]),x[\"a\"].shape) for x in b]'\ngrep -nE 'FEATURE|def make_data|def features|def build_features|def load_data' symbolic_regression_v3.py | head -80\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Подготовка кросс-секционного GP поиска\" --step \"Проверить список признаков и синхронизацию свечей трёх активов\" --next \"Создать cross-sectional long-short эксперимент с walk-forward\" --command-id \"crypto-crosssection-feature-inspect-1315\" --sequence 1315\ncd \"$HOME/crypto-backtest\"\npython -c 'import symbolic_regression_v3 as g, json; g.H=32; b=g.make_data(); print(\"FEATURES\",json.dumps(getattr(g,\"FEATURES\",getattr(g,\"FEATURE_NAMES\",[])),ensure_ascii=False)); [print(\"BLOCK\",x[\"symbol\"],len(x[\"ts\"]),x[\"X\"].shape,int(x[\"ts\"][0]),int(x[\"ts\"][-1]),x[\"a\"].shape) for x in b]'\ngrep -nE 'FEATURE|def make_data|def features|def build_features|def load_data' symbolic_regression_v3.py | head -80\n",
+  "completed_at": "2026-12-10T11:01:06.367882+00:00"
 }
