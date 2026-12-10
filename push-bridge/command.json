@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-backtest-audit-fix-1264",
-  "sequence": 1264,
-  "status": "acknowledged",
+  "id": "crypto-backtest-loop-diagnose-1265",
+  "sequence": 1265,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка формул бэктеста\" --step \"Проверить исходный скрипт, формат sensitivity.csv, метрики сделок и фильтр R:R; исправить только расчёт аудита\" --next \"Пересчитать сводки по отдельным сделкам и проверить варианты входа\" --command-id \"crypto-backtest-audit-fix-1264\" --sequence 1264\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\nimport csv, json, inspect\nimport backtest as bt\nroot=Path.home()/\"crypto-backtest\"\nprint(\"BACKTEST_SOURCE_BEGIN\")\nprint(inspect.getsource(bt.metrics))\nprint(inspect.getsource(bt.run_one))\nprint(\"BACKTEST_SOURCE_END\")\nfor name in [\"sensitivity.csv\",\"trades_baseline.csv\"]:\n p=root/name\n print(\"FILE\",name,\"bytes\",p.stat().st_size)\n with p.open(encoding=\"utf-8\",newline=\"\") as f:\n  rd=csv.DictReader(f); print(\"FIELDS\",rd.fieldnames)\n  for i,row in zip(range(5),rd): print(\"ROW\",json.dumps(row,ensure_ascii=False))\nprint(\"SENSITIVITY_COUNTS\")\nwith (root/\"sensitivity.csv\").open(encoding=\"utf-8\",newline=\"\") as f:\n rows=list(csv.DictReader(f))\nfrom collections import Counter\nprint(Counter((r[\"factor\"],r[\"stop_buffer_atr\"],r[\"fee_each_side\"]) for r in rows))\nprint(\"BASELINE_PER_SYMBOL\")\ntr=list(csv.DictReader((root/\"trades_baseline.csv\").open(encoding=\"utf-8\",newline=\"\")))\nfor s in bt.SYMBOLS:\n q=[x for x in tr if x[\"symbol\"]==s]\n print(s,len(q),sum(float(x[\"net_pnl_usdt\"]) for x in q),sum(float(x[\"net_R\"]) for x in q),sum(float(x[\"net_pnl_usdt\"])>0 for x in q))\nprint(\"RR_FILTER_SIGNATURE\",inspect.signature(bt.run_one))\nPY\n",
-  "completed_at": "2026-12-10T01:20:25.101875+00:00",
-  "acknowledged_at": "2026-12-10T01:20:49Z"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Цикл бэктеста: аудит исполнения входа\" --step \"Проверить участок генерации отчётов и R:R фильтр; подготовить безопасную правку свечи входа\" --next \"Исправить обработку входной свечи, пересчитать baseline и sensitivity без дублей\" --command-id \"crypto-backtest-loop-diagnose-1265\" --sequence 1265\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\nimport inspect, backtest as bt\np=Path(\"backtest.py\")\nlines=p.read_text(encoding=\"utf-8\").splitlines()\nprint(\"SOURCE_LINES\",len(lines))\nfor i,line in enumerate(lines,1):\n    if i>=1 and (i<=100 or i>=max(1,len(lines)-180)):\n        print(f\"{i:04d}: {line}\")\nprint(\"RR_FILTER_PROBE\")\nrows_by={}\nfor sym in bt.SYMBOLS:\n    rows_by[sym]=bt.load_data(sym)\n    for rr in (True,False):\n        trades,summary=bt.run_one(sym,rows_by[sym],factor=1.5,stop_buffer=0.1,fee=0.001,rr_filter=rr)\n        print(sym,\"rr_filter\",rr,\"trades\",len(trades),\"pnl\",round(sum(t[\"net_pnl_usdt\"] for t in trades),4))\nprint(\"OUTPUT_FILES\")\nfor p in sorted(Path(\".\").glob(\"*.csv\")):\n    print(p.name,p.stat().st_size)\nPY\n"
 }
