@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-symbolic-data-3y-fix-1298",
-  "sequence": 1298,
-  "status": "acknowledged",
+  "id": "crypto-symbolic-data-3y-final-1299",
+  "sequence": 1299,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Дозагрузка последнего неполного месяца\" --step \"Нормализация ms/us исправлена: BTC теперь 104352/105216, остался только непрерывный пробел 2025-12-01..2025-12-09 (864 свечи). Причина — downloader исключал архив 2025-12, а локальный годовой файл начинается 10 декабря\" --next \"Включить архив 2025-12 для всех трёх символов, повторить сборку и подтвердить непрерывные 105216 свечей\" --command-id \"crypto-symbolic-data-3y-fix-1298\" --sequence 1298"
+  "timeout_seconds": 1800,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Дозагрузка архива декабря 2025 и финальная сборка 3y\" --step \"Включить 2025-12 в месяцы архивов; повторно скачать и объединить историю, проверить каждую монету на 105216 строк и шаг ровно 900000 мс\" --next \"После успешной проверки создать v3 GP: дополнительные индикаторы, горизонты 4h/8h/16h, cost sensitivity и walk-forward на 3 годах\" --command-id \"crypto-symbolic-data-3y-final-1299\" --sequence 1299\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\np=Path(\"download_3y.py\")\ns=p.read_text()\nold='while (y,m)<(2025,12):'\nnew='while (y,m)<(2026,1):'\nassert s.count(old)==1\np.write_text(s.replace(old,new))\nprint(\"PATCHED archive months\",25)\nPY\npython -m py_compile download_3y.py\npython -u download_3y.py\necho '=== MANIFEST ==='\ncat data_3y/manifest_3y.json\necho '=== SOURCE PRESERVATION ==='\nsha256sum data/BTCUSDT_15m.csv data/ETHUSDT_15m.csv data/SOLUSDT_15m.csv\necho '=== DATA SIZES ==='\nls -lh data_3y\n"
 }
