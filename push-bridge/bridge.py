@@ -214,16 +214,18 @@ class H(http.server.BaseHTTPRequestHandler):
    if lock_owned_by_handler:
     busy.release();lock_owned_by_handler=False
    log("Rejected event: "+str(e)[:700]);send(self,400,{"error":str(e)[:700]})
-def set_workflow_url(url):
+def publish_tunnel_url(url):
  try:
-  s,sha=getfile(WORKFLOW,BRANCH)
-  if "https://PENDING-TUNNEL-URL" not in s:
-   if url in s:return
-   log("Workflow URL already set; check manually if tunnel URL changed.");return
-  s=s.replace("https://PENDING-TUNNEL-URL",url.rstrip("/"))
-  api("PUT",f"/repos/{REPO}/contents/{WORKFLOW}",{"message":"Configure stable push tunnel URL","content":base64.b64encode(s.encode()).decode(),"sha":sha,"branch":BRANCH})
-  log("Workflow URL configured.")
- except Exception as e:log("Workflow URL update failed: "+str(e)[:700])
+  normalized=url.rstrip("/")
+  if not normalized.startswith("https://") or not normalized.endswith(".tunnl.gg"):
+   raise ValueError("Refusing to publish invalid tunnel URL.")
+  current,sha=getfile("push-bridge/tunnel-url.txt",BRANCH)
+  if current.strip()==normalized:
+   log("Tunnel URL file already current.")
+   return
+  api("PUT",f"/repos/{REPO}/contents/push-bridge/tunnel-url.txt",{"message":"Sync active PushBridge tunnel URL","content":base64.b64encode((normalized+"\\n").encode()).decode(),"sha":sha,"branch":BRANCH})
+  log("Active tunnel URL published to push-bridge/tunnel-url.txt.")
+ except Exception as e:log("Tunnel URL sync failed: "+str(e)[:700])
 def tunnel_loop():
  global tunnel_proc
  key=cfg["ssh_key"];kh=cfg["known_hosts"]
@@ -243,7 +245,7 @@ def tunnel_loop():
       url=x.get("url","")
       if not url.startswith("https://") or not url.endswith(".tunnl.gg"):log("Unexpected tunnel URL");continue
       changed=cfg.get("tunnel_url")!=url;cfg["tunnel_url"]=url;writej(CONFIG,cfg);log("Tunnel URL "+url)
-      if changed:set_workflow_url(url)
+      publish_tunnel_url(url)
      elif x.get("event")=="request":log("Request "+str(x.get("method"))+" "+str(x.get("path"))+" => "+str(x.get("status")))
      elif x.get("event")=="notice":log("tunnl notice "+json.dumps(x)[:500])
      else:log("tunnl "+line[:500])
