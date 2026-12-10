@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "crypto-backtest-loop-diagnose-1265",
-  "sequence": 1265,
-  "status": "acknowledged",
+  "id": "crypto-backtest-loop-diagnose-1266",
+  "sequence": 1266,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Цикл бэктеста: аудит исполнения входа\" --step \"Проверить участок генерации отчётов и R:R фильтр; подготовить безопасную правку свечи входа\" --next \"Исправить обработку входной свечи, пересчитать baseline и sensitivity без дублей\" --command-id \"crypto-backtest-loop-diagnose-1265\" --sequence 1265\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\nimport inspect, backtest as bt\np=Path(\"backtest.py\")\nlines=p.read_text(encoding=\"utf-8\").splitlines()\nprint(\"SOURCE_LINES\",len(lines))\nfor i,line in enumerate(lines,1):\n    if i>=1 and (i<=100 or i>=max(1,len(lines)-180)):\n        print(f\"{i:04d}: {line}\")\nprint(\"RR_FILTER_PROBE\")\nrows_by={}\nfor sym in bt.SYMBOLS:\n    rows_by[sym]=bt.load_data(sym)\n    for rr in (True,False):\n        trades,summary=bt.run_one(sym,rows_by[sym],factor=1.5,stop_buffer=0.1,fee=0.001,rr_filter=rr)\n        print(sym,\"rr_filter\",rr,\"trades\",len(trades),\"pnl\",round(sum(t[\"net_pnl_usdt\"] for t in trades),4))\nprint(\"OUTPUT_FILES\")\nfor p in sorted(Path(\".\").glob(\"*.csv\")):\n    print(p.name,p.stat().st_size)\nPY\n",
-  "completed_at": "2026-12-10T01:22:10.485627+00:00",
-  "acknowledged_at": "2026-12-10T01:22:30Z"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Цикл бэктеста: диагностика фильтра и исполнения\" --step \"Проверить RR-фильтр и дубли чувствительности корректной функцией загрузки\" --next \"Внести минимальную правку входной свечи и разделить серии чувствительности; повторить тест\" --command-id \"crypto-backtest-loop-diagnose-1266\" --sequence 1266\ncd \"$HOME/crypto-backtest\"\npython - <<'PY'\nfrom pathlib import Path\nimport csv, inspect\nimport backtest as bt\nprint(\"FUNCTIONS\", [x for x in dir(bt) if \"load\" in x.lower()])\nprint(\"LOAD_SYMBOL\", inspect.signature(bt.load_symbol))\nfor sym in bt.SYMBOLS:\n    rows=bt.load_symbol(sym)\n    for rr in (True,False):\n        tr,info=bt.run_one(sym,rows,factor=1.5,stop_buffer=0.1,fee=0.001,rr_filter=rr)\n        print(\"RR_PROBE\",sym,rr,len(tr),round(sum(t[\"net_pnl_usdt\"] for t in tr),4),sum(t[\"net_R\"]>0 for t in tr))\nwith open(\"sensitivity.csv\",newline=\"\",encoding=\"utf-8\") as f:\n    rows=list(csv.DictReader(f))\nfrom collections import Counter\ncnt=Counter((x[\"factor\"],x[\"stop_buffer_atr\"],x[\"fee_each_side\"]) for x in rows)\nprint(\"SENS_DUPES\",[(k,v) for k,v in cnt.items() if v>3])\nprint(\"SENS_TOTAL\",len(rows),\"EXPECTED\",len(bt.SYMBOLS)*(9+3))\nsrc=inspect.getsource(bt.run_one)\nfor token in (\"def process_open_position\",\"process_open_position(i+2)\",\"def close_position\",\"rr_filter and reward\"):\n    print(\"SOURCE_HAS\",token,token in src)\nprint(\"ROOT\",Path.cwd())\nPY"
 }
