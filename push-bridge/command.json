@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-loop-fix-source-audit-1272",
-  "sequence": 1272,
-  "status": "acknowledged",
+  "id": "pushbridge-loop-memory-preflight-1273",
+  "sequence": 1273,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 300,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Исправление Agent Loop: аудит реализации sidecar\" --step \"Проверить локальный протокол, код CLI, журнал и поведение WAITING_CHATGPT/NEED_RECOVERY\" --next \"Исправить только документированные правила и memory bootstrap; решить, требуется ли минимальная правка sidecar\" --command-id \"pushbridge-loop-fix-source-audit-1272\" --sequence 1272\nBASE=\"$HOME/.local/share/termux-push-bridge/agent\"\necho \"=== AGENT LOOP PROTOCOL ===\"\ncat \"$BASE/AGENT_LOOP_PROTOCOL.md\"\necho \"=== AGENT STATE SOURCE ===\"\nsed -n '1,280p' \"$BASE/agent_state.py\"\necho \"=== JOURNAL SUMMARY ===\"\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\nprint(\"JOURNAL_PATH\",p)\ntry:\n d=json.load(open(p))\n print(json.dumps(d,ensure_ascii=False,indent=2)[-14000:])\nexcept Exception as e: print(type(e).__name__,e)\nPY\necho \"=== CURRENT AGENT SHOW ===\"\npushbridge-agent show\necho \"=== COMMAND/RESULT STATE ===\"\npython - <<'PY'\nimport json,urllib.request\nfor n in (\"command\",\"result\"):\n u=\"https://raw.githubusercontent.com/Romangold999/termux-bridge/push-bridge/push-bridge/\"+n+\".json?ts=1272\"\n try:\n  x=json.load(urllib.request.urlopen(u,timeout=15))\n  print(n,{k:x.get(k) for k in (\"id\",\"sequence\",\"status\",\"exit_code\",\"finished_at\")})\n except Exception as e: print(n,type(e).__name__,e)\nPY",
-  "completed_at": "2026-12-10T01:33:02.287274+00:00"
+  "timeout_seconds": 180,
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Фиксация Agent Loop в локальной памяти телефона\" --step \"Проверить текущую память и локальный протокол перед аккуратным дополнением\" --next \"Добавить согласованное правило цикла без перезаписи существующей памяти и проверить запись\" --command-id \"pushbridge-loop-memory-preflight-1273\" --sequence 1273\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== MEMORY FILE ==='\nif [ -f \"$MEM\" ]; then ls -l \"$MEM\"; echo '--- LAST 100 LINES ---'; tail -n 100 \"$MEM\"; else echo \"MISSING: $MEM\"; fi\necho '=== LOCAL LOOP PROTOCOL ==='\nif [ -f \"$PROTO\" ]; then ls -l \"$PROTO\"; cat \"$PROTO\"; else echo \"MISSING: $PROTO\"; fi\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== BRIDGE STATUS ==='\npushbridge status"
 }
