@@ -2,7 +2,7 @@
   "version": 1,
   "id": "crypto-crosssection-feature-inspect-1315",
   "sequence": 1315,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
