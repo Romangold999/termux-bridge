@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-tv-full-live-inventory-1355",
   "sequence": 1355,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 165,
