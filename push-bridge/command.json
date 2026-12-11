@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-tv-inventory-memory-finalize-1357",
   "sequence": 1357,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
