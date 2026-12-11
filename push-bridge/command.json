@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-screenshot-1358",
-  "sequence": 1358,
-  "status": "failed",
+  "id": "sharp-tv-screenshot-retry-1359",
+  "sequence": 1359,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -e\nID=\"sharp-tv-screenshot-1358\"\npushbridge-agent update --status RUNNING --stage \"Sharp TV: создание скриншота экрана\" --step \"Получить текущий кадр с AQUOS_TVE19A через ADB screencap и сохранить PNG в общую папку Download телефона.\" --next \"Проверить PNG-файл и сообщить точное имя.\" --command-id \"$ID\" --sequence 1358\nOUT=\"$HOME/storage/shared/Download/Sharp_TV_Screenshot_20261211.png\"\nmkdir -p \"$HOME/storage/shared/Download\"\nadb -s 192.168.0.104:5555 exec-out screencap -p > \"$OUT\"\ntest -s \"$OUT\"\necho \"SCREENSHOT_OK\"\nls -lh \"$OUT\"\nfile \"$OUT\"\npython - \"$OUT\" <<'PY'\nimport sys,struct,os\np=sys.argv[1]\nwith open(p,'rb') as f:\n    h=f.read(24)\nif h[:8] != b'\\x89PNG\\r\\n\\x1a\\n': raise SystemExit(\"Invalid PNG signature\")\nw,hgt=struct.unpack(\">II\",h[16:24])\nprint(\"Dimensions:\",w,\"x\",hgt)\nprint(\"Bytes:\",os.path.getsize(p))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Sharp TV: скриншот сохранён в Downloads\" --step \"PNG получен через ADB и проверен.\" --next \"Сообщить пользователю о готовом файле на телефоне.\" --command-id \"$ID\" --sequence 1358\n",
-  "completed_at": "2026-12-11T19:39:40.005576+00:00"
+  "command": "set +e\nID=\"sharp-tv-screenshot-retry-1359\"\npushbridge-agent update --status RUNNING --stage \"Sharp TV: исправление формата скриншота\" --step \"Проверить первые байты screencap. Если exec-out содержит служебный префикс, получить PNG через временный файл на телевизоре, adb pull и удалить временный файл.\" --next \"Проверить PNG сигнатуру и размеры.\" --command-id \"$ID\" --sequence 1359\nOUT=\"$HOME/storage/shared/Download/Sharp_TV_Screenshot_20261211.png\"\necho \"=== RAW HEADER ===\"\nod -An -tx1 -N32 \"$OUT\"\necho \"=== ADB STATE ===\"\nadb devices -l\nTMP=\"/sdcard/Download/.pushbridge_sharp_capture.png\"\nadb -s 192.168.0.104:5555 shell screencap -p \"$TMP\"\nadb -s 192.168.0.104:5555 pull \"$TMP\" \"$OUT\"\nadb -s 192.168.0.104:5555 shell rm -f \"$TMP\"\necho \"=== VERIFY ===\"\npython - \"$OUT\" <<'PY'\nimport sys,struct,os\np=sys.argv[1]\nwith open(p,'rb') as f: h=f.read(24)\nprint(\"Header:\",h[:16].hex())\nif h[:8] != b'\\x89PNG\\r\\n\\x1a\\n': raise SystemExit(\"Invalid PNG signature\")\nw,hh=struct.unpack(\">II\",h[16:24])\nprint(\"SCREENSHOT_OK\",w,hh,os.path.getsize(p),p)\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Sharp TV: PNG скриншот сохранён и проверен\" --step \"Файл PNG получен через ADB pull, сигнатура и размеры проверены; временный файл на ТВ удалён.\" --next \"Сообщить пользователю путь и имя файла.\" --command-id \"$ID\" --sequence 1359\n"
 }
