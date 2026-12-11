@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-tv-live-inventory-preflight-1353",
   "sequence": 1353,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\nID=\"sharp-tv-live-inventory-preflight-1353\"\npushbridge-agent update --status RUNNING --stage \"Sharp TV: preflight локальной памяти, ADB и текущего состояния\" --step \"Прочитать локальный AGENT_LOOP_PROTOCOL.md и ПАМЯТЬ_PUSHBRIDGE.md; проверить состояние PushBridge и сохранённое ADB-подключение.\" --next \"Выполнить read-only инвентаризацию приложений, процессов, CPU, RAM, накопителя, сети и системных служб.\" --command-id \"$ID\" --sequence 1353\necho \"===== AGENT LOOP PROTOCOL =====\"\ncat \"$HOME/storage/shared/Download/Память пушбридже/AGENT_LOOP_PROTOCOL.md\"\necho \"===== PUSHBRIDGE OWNER MEMORY =====\"\ncat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho \"===== AGENT STATE =====\"\npushbridge-agent show\necho \"===== PUSHBRIDGE STATUS =====\"\npushbridge status\necho \"===== ADB DEVICES =====\"\nadb devices -l\n"
+  "command": "set +e\nID=\"sharp-tv-live-inventory-preflight-1353\"\npushbridge-agent update --status RUNNING --stage \"Sharp TV: preflight локальной памяти, ADB и текущего состояния\" --step \"Прочитать локальный AGENT_LOOP_PROTOCOL.md и ПАМЯТЬ_PUSHBRIDGE.md; проверить состояние PushBridge и сохранённое ADB-подключение.\" --next \"Выполнить read-only инвентаризацию приложений, процессов, CPU, RAM, накопителя, сети и системных служб.\" --command-id \"$ID\" --sequence 1353\necho \"===== AGENT LOOP PROTOCOL =====\"\ncat \"$HOME/storage/shared/Download/Память пушбридже/AGENT_LOOP_PROTOCOL.md\"\necho \"===== PUSHBRIDGE OWNER MEMORY =====\"\ncat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho \"===== AGENT STATE =====\"\npushbridge-agent show\necho \"===== PUSHBRIDGE STATUS =====\"\npushbridge status\necho \"===== ADB DEVICES =====\"\nadb devices -l\n",
+  "completed_at": "2026-12-11T19:33:52.348021+00:00"
 }
