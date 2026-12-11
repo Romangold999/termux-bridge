@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-tv-adb-reconnect-1354",
   "sequence": 1354,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\nID=\"sharp-tv-adb-reconnect-1354\"\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB-соединения\" --step \"Проверить сохранённый адрес 192.168.0.104:5555 и восстановить ADB transport без изменения настроек телевизора.\" --next \"Если ADB авторизован, выполнить полный read-only сбор приложений и текущей нагрузки.\" --command-id \"$ID\" --sequence 1354\necho \"=== ADB CONNECT ===\"\nadb connect 192.168.0.104:5555\necho \"=== ADB DEVICES ===\"\nadb devices -l\necho \"=== TV IDENTITY TEST ===\"\nadb -s 192.168.0.104:5555 get-state\nadb -s 192.168.0.104:5555 shell 'echo SHARP_ADB_OK; getprop ro.product.model; getprop ro.build.version.release; cat /proc/uptime'\necho \"=== PUSHBRIDGE HEALTH ===\"\ncurl -fsS --max-time 4 http://127.0.0.1:18766/health; echo\n"
+  "command": "set +e\nID=\"sharp-tv-adb-reconnect-1354\"\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB-соединения\" --step \"Проверить сохранённый адрес 192.168.0.104:5555 и восстановить ADB transport без изменения настроек телевизора.\" --next \"Если ADB авторизован, выполнить полный read-only сбор приложений и текущей нагрузки.\" --command-id \"$ID\" --sequence 1354\necho \"=== ADB CONNECT ===\"\nadb connect 192.168.0.104:5555\necho \"=== ADB DEVICES ===\"\nadb devices -l\necho \"=== TV IDENTITY TEST ===\"\nadb -s 192.168.0.104:5555 get-state\nadb -s 192.168.0.104:5555 shell 'echo SHARP_ADB_OK; getprop ro.product.model; getprop ro.build.version.release; cat /proc/uptime'\necho \"=== PUSHBRIDGE HEALTH ===\"\ncurl -fsS --max-time 4 http://127.0.0.1:18766/health; echo\n",
+  "completed_at": "2026-12-11T19:34:38.165579+00:00"
 }
