@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-air-remote-library-research-1499",
-  "sequence": 1499,
-  "status": "acknowledged",
+  "id": "sharp-air-remote-jitpack-build-1500",
+  "sequence": 1500,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 240,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: проверка ADB-библиотеки и Android API' --step 'Проверить библиотеку, завершение исходника и локальные правила работы' --next 'Выбрать доступную реализацию без несуществующей зависимости' --command-id sharp-air-remote-library-research-1499 --sequence 1499\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\nfind \"$HOME/storage/downloads/Память пушбридже\" -maxdepth 2 -type f -printf '%p %s bytes\\n' 2>/dev/null\nfor f in \"$HOME/storage/downloads/Память пушбридже/AGENT_LOOP_PROTOCOL.md\" \"$HOME/storage/downloads/Память пушбридже/PUSHBRIDGE_SKILL.md\"; do\n [ ! -f \"$f\" ] || { echo \"--- $f\"; sed -n '1,220p' \"$f\"; }\ndone\necho '=== MAIN ACTIVITY REMAINDER ==='\nsed -n '281,620p' \"$HOME/projects/SharpAirRemote/app/src/main/kotlin/ru/roman/sharpairremote/MainActivity.kt\"\necho '=== MANIFEST ==='\ncat \"$HOME/projects/SharpAirRemote/app/src/main/AndroidManifest.xml\"\necho '=== GRADLE AND SDK ==='\njava -version 2>&1\ngradle --version | head -15\necho '=== MAVEN SEARCH ENDPOINTS ==='\nfor u in 'https://repo.maven.apache.org/maven2/io/github/rhythmcache/adb-kt/maven-metadata.xml' 'https://jitpack.io/io/github/rhythmcache/adb-kt/1.0.0/adb-kt-1.0.0.pom' 'https://jitpack.io/com/github/rhythmcache/adb-kt/1.0.0/adb-kt-1.0.0.pom'; do echo \"URL=$u\"; curl -L -sS -o /dev/null -w '%{http_code}\\n' --max-time 12 \"$u\"; done\necho '=== DONE ==='",
-  "completed_at": "2026-12-12T23:50:48.909616+00:00"
+  "timeout_seconds": 900,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: проверка JitPack и повторная сборка' --step 'Проверить POM/артефакт ADB и подключить корректный репозиторий' --next 'Собрать APK, исправить ошибки компиляции и проверить артефакт' --command-id sharp-air-remote-jitpack-build-1500 --sequence 1500\ncd \"$HOME/projects/SharpAirRemote\" || exit 20\necho '=== JITPACK POM CANDIDATES ==='\nfor p in 'io/github/rhythmcache/adb-kt/1.0.0/adb-kt-1.0.0.pom' 'com/github/rhythmcache/adb-kt/1.0.0/adb-kt-1.0.0.pom'; do echo \"--- $p\"; curl -L -sS --max-time 20 \"https://jitpack.io/$p\" | head -60; done\necho '=== PROJECT SOURCE SIZE ==='\nwc -l app/src/main/kotlin/ru/roman/sharpairremote/MainActivity.kt\necho '=== PATCH SETTINGS REPOSITORY ==='\npython - <<'PY'\nfrom pathlib import Path\np=Path('settings.gradle.kts')\ns=p.read_text()\nif 'maven(\"https://jitpack.io\")' not in s:\n    s=s.replace('google(); mavenCentral(); gradlePluginPortal()', 'google(); mavenCentral(); gradlePluginPortal(); maven(\"https://jitpack.io\")')\n    s=s.replace('google(); mavenCentral() } }', 'google(); mavenCentral(); maven(\"https://jitpack.io\") } }')\np.write_text(s)\nprint(s)\nPY\necho '=== BUILD ==='\ngradle --no-daemon assembleDebug --stacktrace\nRC=$?\necho \"BUILD_EXIT=$RC\"\nfind app/build/outputs -type f -maxdepth 5 -printf '%p %s bytes\\n' 2>/dev/null || true\nexit \"$RC\""
 }
