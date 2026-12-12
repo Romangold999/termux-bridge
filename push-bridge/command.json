@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-winrm-client-preflight-1394",
   "sequence": 1394,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
