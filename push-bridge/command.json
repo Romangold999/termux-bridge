@@ -2,10 +2,11 @@
   "version": 1,
   "id": "windows-laptop-agent-runtime-preflight-1385",
   "sequence": 1385,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка временного канала управления Windows\" --step \"Читаю обязательный локальный Agent Loop протокол и уточняю актуальный LAN IP телефона, доступность порта и остатки прежнего временного сервера.\" --next \"Развернуть временный HTTP command-polling endpoint с одноразовым секретом и PowerShell-клиентом для текущего elevated-сеанса.\" --command-id \"windows-laptop-agent-runtime-preflight-1385\" --sequence 1385\nP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT LOOP PROTOCOL ==='\nsed -n '1,260p' \"$P\"\necho '=== AGENT STATE ==='\npushbridge-agent show | head -100\necho '=== CURRENT PHONE LAN ==='\nip -4 route get 1.1.1.1 2>/dev/null | head -2\nip -4 -o addr show scope global\necho '=== PORT CANDIDATES ==='\npython - <<'PY'\nimport socket\nfor p in (8765,8766,8767,8770,8780,8899,18767):\n s=socket.socket()\n try: s.bind(('0.0.0.0',p)); print(p,'FREE')\n except OSError: print(p,'BUSY')\n finally: s.close()\nPY\necho '=== TEMP SERVER PROCESS CHECK ==='\nps -A -o pid,args 2>/dev/null | grep -E 'dism-report-server|http.server 876|laptop-share' | grep -v grep || true\necho '=== TRANSFER SKILL LINES ==='\nsed -n '405,425p' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\n",
-  "completed_at": "2026-12-12T16:43:44.987151+00:00"
+  "completed_at": "2026-12-12T16:43:44.987151+00:00",
+  "acknowledged_at": "2026-12-12T16:44:04.220Z"
 }
