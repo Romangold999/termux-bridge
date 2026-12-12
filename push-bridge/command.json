@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-language-indicator-explorer-refresh-1455",
   "sequence": 1455,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 75,
