@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-project-scaffold-1493",
   "sequence": 1493,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
