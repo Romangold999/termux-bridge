@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-ssh-key-preflight-1397",
-  "sequence": 1397,
-  "status": "acknowledged",
+  "id": "windows-laptop-create-dedicated-ssh-key-1398",
+  "sequence": 1398,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Переход на SSH-ключ для ноутбука Windows\" --step \"Читаю обязательную локальную память, протокол Agent Loop и состояние Pushbridge; затем проверю SSH-клиент/ключи на телефоне.\" --next \"Определить безопасный одноразовый шаг для разрешения SSH-ключа на Windows без ввода пароля при каждом подключении.\" --command-id \"windows-laptop-ssh-key-preflight-1397\" --sequence 1397\necho '=== PUSHBRIDGE AGENT SHOW ==='\npushbridge-agent show\necho '=== OWNER MEMORY ==='\ncat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== LOCAL JOURNAL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/journal.json\" 2>/dev/null || true\necho '=== SSH CLIENT AND KEYS ==='\ncommand -v ssh; command -v ssh-keygen\nls -la \"$HOME/.ssh\" 2>/dev/null || true\n",
-  "completed_at": "2026-12-12T17:17:33.642843+00:00"
+  "timeout_seconds": 90,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Создание отдельного SSH-ключа для Windows\" --step \"Создаю отдельную пару Ed25519 в Termux; существующие ключи не трогаю. Проверяю доступность TCP/22 ноутбука.\" --next \"Передать только открытый ключ для однократной установки OpenSSH Server на Windows.\" --command-id \"windows-laptop-create-dedicated-ssh-key-1398\" --sequence 1398\nmkdir -p \"$HOME/.ssh\"\nchmod 700 \"$HOME/.ssh\"\nif [ ! -f \"$HOME/.ssh/windows_laptop_ed25519\" ]; then ssh-keygen -q -t ed25519 -N '' -f \"$HOME/.ssh/windows_laptop_ed25519\" -C \"tank2-to-windows-laptop\"; fi\necho '=== PUBLIC KEY (SAFE TO INSTALL ON WINDOWS) ==='\ncat \"$HOME/.ssh/windows_laptop_ed25519.pub\"\necho '=== KEY FINGERPRINT ==='\nssh-keygen -lf \"$HOME/.ssh/windows_laptop_ed25519.pub\"\necho '=== SSH CLIENT ==='\nssh -V 2>&1\necho '=== WINDOWS TCP 22 ==='\npython - <<'PY'\nimport socket\ns=socket.socket(); s.settimeout(3)\ntry:\n s.connect((\"192.168.0.101\",22)); print(\"TCP 22 OPEN\")\nexcept Exception as e: print(\"TCP 22 NOT OPEN:\",type(e).__name__,str(e))\nfinally: s.close()\nPY\n"
 }
