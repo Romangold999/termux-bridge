@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-setup-script-audit-1429",
   "sequence": 1429,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
