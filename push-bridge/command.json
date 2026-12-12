@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-laptop-agent-script-audit-1389",
   "sequence": 1389,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Аудит PowerShell-агента перед первой командой Windows\" --step \"Проверяю точный текст работающего клиентского скрипта, корректность пути PowerShell и содержимое навыка LAN-передачи. На ноутбук команды пока не отправляю.\" --next \"Если клиент корректен — выполнить read-only проверку Windows; если есть ошибка — исправить временный скрипт и перезапустить только агент.\" --command-id \"windows-laptop-agent-script-audit-1389\" --sequence 1389\nD=\"$HOME/.cache/pushbridge-laptop-share\"\necho '=== START-AGENT SCRIPT ==='\nsed -n '1,240p' \"$D/start-agent.ps1\"\necho '=== TRANSFER SKILL ==='\nsed -n '405,455p' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT SHOW ==='\npushbridge-agent show | head -80\necho '=== JOURNAL TAIL ==='\nfind \"$HOME\" -maxdepth 6 -type f -name journal.json -print 2>/dev/null | head -5\n"
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Аудит PowerShell-агента перед первой командой Windows\" --step \"Проверяю точный текст работающего клиентского скрипта, корректность пути PowerShell и содержимое навыка LAN-передачи. На ноутбук команды пока не отправляю.\" --next \"Если клиент корректен — выполнить read-only проверку Windows; если есть ошибка — исправить временный скрипт и перезапустить только агент.\" --command-id \"windows-laptop-agent-script-audit-1389\" --sequence 1389\nD=\"$HOME/.cache/pushbridge-laptop-share\"\necho '=== START-AGENT SCRIPT ==='\nsed -n '1,240p' \"$D/start-agent.ps1\"\necho '=== TRANSFER SKILL ==='\nsed -n '405,455p' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT SHOW ==='\npushbridge-agent show | head -80\necho '=== JOURNAL TAIL ==='\nfind \"$HOME\" -maxdepth 6 -type f -name journal.json -print 2>/dev/null | head -5\n",
+  "completed_at": "2026-12-12T16:51:14.324361+00:00"
 }
