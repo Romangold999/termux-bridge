@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-ssh-bootstrap-live-check-1403",
   "sequence": 1403,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
