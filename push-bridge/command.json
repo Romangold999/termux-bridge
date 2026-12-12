@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-laptop-windows-ports-1367",
-  "sequence": 1367,
-  "status": "acknowledged",
+  "id": "pushbridge-laptop-rdp-client-1368",
+  "sequence": 1368,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка каналов доступа Windows\" --step \"Проверяю несколько стандартных портов Windows для выбора способа чтения системных сведений.\" --next \"Если найден доступный штатный канал — получить полную read-only инвентаризацию.\" --command-id \"pushbridge-laptop-windows-ports-1367\" --sequence 1367 >/dev/null 2>&1\nnmap -Pn -n -p 135,139,445,3389,5985,5986,47001 192.168.0.101 2>&1\n",
-  "completed_at": "2026-12-12T16:07:53.829799+00:00"
+  "timeout_seconds": 120,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка RDP-клиента на телефоне\" --step \"Проверяю, можно ли открыть графическую RDP-сессию с Android без установки и изменений.\" --next \"Если клиент уже доступен — проверить подключение; если нет — сообщить, что мешает прямому входу.\" --command-id \"pushbridge-laptop-rdp-client-1368\" --sequence 1368 >/dev/null 2>&1\necho '=== FREERDP EXECUTABLES ==='\nfor x in xfreerdp xfreerdp3 wlfreerdp rdesktop remmina; do command -v \"$x\" 2>/dev/null || true; done\necho '=== X11 ENVIRONMENT ==='\nprintf 'DISPLAY=%s\\n' \"$DISPLAY\"\ncommand -v termux-x11 2>/dev/null || true\necho '=== INSTALLED ANDROID REMOTE APPS ==='\npm list packages 2>/dev/null | grep -Ei 'rdp|remote|anydesk|teamviewer|rustdesk' | head -n 40\necho '=== FREERDP PACKAGE CANDIDATES ==='\npkg search freerdp 2>&1 | head -n 40\n"
 }
