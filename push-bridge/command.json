@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-agent-fix-client-1390",
   "sequence": 1390,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
