@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-air-remote-bootstrap-1490",
-  "sequence": 1490,
-  "status": "acknowledged",
+  "id": "sharp-air-remote-phone-build-audit-1491",
+  "sequence": 1491,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\nprintf '\\n===== PUSHBRIDGE STATUS =====\\n'; pushbridge status\nprintf '\\n===== HEALTH =====\\n'; curl -fsS --max-time 10 http://127.0.0.1:18766/health; echo\nprintf '\\n===== AGENT HELP =====\\n'; pushbridge-agent --help 2>&1 | head -100\nprintf '\\n===== AGENT STATE =====\\n'; pushbridge-agent show 2>&1 | head -200\nprintf '\\n===== LOCAL MEMORY =====\\n'; cat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" 2>&1 | tail -260\nprintf '\\n===== AGENT LOOP PROTOCOL =====\\n'; cat \"$HOME/storage/shared/Download/Память пушбридже/AGENT_LOOP_PROTOCOL.md\" 2>&1 | tail -220\nprintf '\\n===== PHONE / BUILD TOOLS =====\\n'; printf 'HOME=%s\\n' \"$HOME\"; uname -a; getprop ro.build.version.release 2>/dev/null; command -v java; java -version 2>&1 | head -3; command -v gradle; command -v sdkmanager; command -v aapt; command -v apksigner; command -v d8; command -v kotlinc; command -v python3; command -v git",
-  "completed_at": "2026-12-12T23:31:31.057389+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: аудит Android SDK, сборочной среды и Sharp TV' --step 'Проверить локальные инструкции, текущую очередь, Android SDK/Gradle, сенсоры и доступность TV' --next 'Выбрать совместимый транспорт и создать отдельный Android-проект без изменения Pushbridge' --command-id sharp-air-remote-phone-build-audit-1491 --sequence 1491\nprintf '\\n===== AGENT LOOP PROTOCOL =====\\n'; cat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\" 2>&1 | tail -180\nprintf '\\n===== SHARP MEMORY SECTIONS =====\\n'; grep -n -i -A28 -B3 'Sharp AQUOS\\|Sharp TV\\|AQUOS_TVE19A' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" 2>&1 | tail -240\nprintf '\\n===== PATHS / SDK =====\\n'; printf 'ANDROID_HOME=%s ANDROID_SDK_ROOT=%s\\n' \"$ANDROID_HOME\" \"$ANDROID_SDK_ROOT\"; ls -la \"$HOME/android-sdk\" 2>&1 | head -40; ls -la \"$HOME/android-sdk/platforms\" 2>&1; ls -la \"$HOME/android-sdk/build-tools\" 2>&1; ls -la \"$HOME/android-sdk/cmdline-tools\" 2>&1\nprintf '\\n===== GRADLE =====\\n'; gradle --version 2>&1 | head -24\nprintf '\\n===== SDK COMPONENTS =====\\n'; \"$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager\" --list_installed 2>&1 | tail -100\nprintf '\\n===== ANDROID DEVICES / ADB =====\\n'; command -v adb; adb devices -l 2>&1; printf '\\n===== PHONE SENSORS =====\\n'; command -v termux-sensor; termux-sensor -l 2>&1 | head -100\nprintf '\\n===== DOWNLOAD FOLDERS =====\\n'; ls -ld /storage/emulated/0/Download /storage/emulated/0/Downloads \"$HOME/storage/shared/Download\" \"$HOME/storage/shared/Downloads\" 2>&1\nprintf '\\n===== GIT / PYTHON =====\\n'; git --version; python3 --version"
 }
