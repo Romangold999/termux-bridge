@@ -2,11 +2,10 @@
   "version": 1,
   "id": "pushbridge-read-memory-safe-python-1381",
   "sequence": 1381,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Безопасное чтение локальной памяти и состояния Pushbridge\" --step \"Весь вывод выполнять Python-декодированием с errors=replace; исключить необязательные внешние утилиты.\" --next \"После проверки локальной памяти добавить и проверить навык временной передачи скриптов и ответов между устройствами.\" --command-id \"pushbridge-read-memory-safe-python-1381\" --sequence 1381\npython3 - <<'PY'\nfrom pathlib import Path\nimport subprocess, urllib.request\ndef show(title, data, limit=7000):\n print(\"\\n=== \"+title+\" ===\")\n if isinstance(data,bytes): data=data.decode(\"utf-8\",errors=\"replace\")\n print(data[-limit:])\nbase=Path.home()\nmems=[base/\"storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\",base/\"storage/shared/Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"]\nfor p in mems:\n if p.exists():\n  print(\"MEMORY_PATH=\"+str(p))\n  show(\"LOCAL MEMORY TAIL\",p.read_bytes(),9000)\n  break\nelse: print(\"MEMORY_FILE_NOT_FOUND\")\nfor p in base.rglob(\"AGENT_LOOP_PROTOCOL.md\"):\n show(\"AGENT LOOP PROTOCOL \"+str(p),p.read_bytes(),6000); break\nfor args,title in [([\"pushbridge-agent\",\"show\"],\"AGENT SHOW\"),([\"pushbridge\",\"status\"],\"PUSHBRIDGE STATUS\")]:\n try:\n  z=subprocess.run(args,capture_output=True,timeout=10)\n  show(title,z.stdout+b\"\\n\"+z.stderr,5000)\n except Exception as e: print(title,repr(e))\nfor p in [base/\".config/termux-push-bridge/journal.json\",base/\".config/termux-push-bridge/agent_state.json\"]:\n if p.exists(): show(\"STATE \"+str(p),p.read_bytes(),5000)\ntry:\n with urllib.request.urlopen(\"http://127.0.0.1:18766/health\",timeout=5) as r: print(\"HEALTH\",r.status,r.read(500).decode(\"utf-8\",\"replace\"))\nexcept Exception as e: print(\"HEALTH_ERROR\",repr(e))\nPY",
-  "created_at": "2026-12-12T16:35:50Z",
-  "completed_at": "2026-12-12T16:36:10.041338+00:00"
+  "command": "set -e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Локальная память, Agent Loop protocol, журнал и Pushbridge проверены\" --step \"Память находится в Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md; Agent Loop protocol прочитан; pushbridge-agent show и journal сверены; daemon PID 22472, health HTTP 200.\" --next \"Добавить в конец локальной памяти инструкцию переиспользуемого временного HTTP-сервера для передачи файлов/скриптов и получения ответов с соседнего устройства.\" --command-id \"pushbridge-read-memory-safe-python-1381\" --sequence 1381",
+  "completed_at": "2026-12-12T16:36:20Z"
 }
