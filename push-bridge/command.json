@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-gradle-build-1496",
   "sequence": 1496,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
