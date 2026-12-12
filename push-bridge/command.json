@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-laptop-ssh-auth-admin-1413",
   "sequence": 1413,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 40,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Проверка SSH-ключа под правильной учётной записью Windows admin\" --step \"TCP 22 доступен; предыдущий отказ был при попытке входа под неверным Android-именем u0_a564. Проверяю локальную учётную запись Windows admin.\" --next \"Если ключ не принят, получить OpenSSH Operational log и точную причину отказа.\" --command-id \"windows-laptop-ssh-auth-admin-1413\" --sequence 1413\nKEY=\"$HOME/.ssh/windows_laptop_ed25519\"\necho '===== SSH ADMIN LOGIN ====='\ntimeout 12 ssh -vv -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -i \"$KEY\" 'admin@192.168.0.101' 'whoami' 2>&1 | tail -n 45\necho \"SSH_EXIT ${PIPESTATUS[0]}\"\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Проверка SSH-ключа под правильной учётной записью Windows admin\" --step \"TCP 22 доступен; предыдущий отказ был при попытке входа под неверным Android-именем u0_a564. Проверяю локальную учётную запись Windows admin.\" --next \"Если ключ не принят, получить OpenSSH Operational log и точную причину отказа.\" --command-id \"windows-laptop-ssh-auth-admin-1413\" --sequence 1413\nKEY=\"$HOME/.ssh/windows_laptop_ed25519\"\necho '===== SSH ADMIN LOGIN ====='\ntimeout 12 ssh -vv -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -i \"$KEY\" 'admin@192.168.0.101' 'whoami' 2>&1 | tail -n 45\necho \"SSH_EXIT ${PIPESTATUS[0]}\"\n",
+  "completed_at": "2026-12-12T18:11:43.629242+00:00"
 }
