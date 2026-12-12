@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-language-indicator-readonly-1451",
   "sequence": 1451,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 75,
