@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-ssh-diagnostic-1472",
-  "sequence": 1472,
-  "status": "completed",
+  "id": "windows-laptop-powershell-probe-1473",
+  "sequence": 1473,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 35,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Diagnose Windows SSH reachability before hardware readback\" --step \"Run a bounded SSH whoami probe and decode diagnostics as UTF-8 and CP866; do not alter laptop or SSH settings.\" --next \"If reachable, rerun a smaller hardware query; if not, report the exact connection blocker.\" --command-id windows-laptop-ssh-diagnostic-1472 --sequence 1472 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nimport subprocess\nfor args in [\n ['ssh','-T','-vvv','-o','BatchMode=yes','-o','ConnectTimeout=7','-o','IdentitiesOnly=yes','windows-laptop','whoami'],\n]:\n try:\n  r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=12)\n  print('EXIT='+str(r.returncode))\n  print('STDOUT_UTF8='+r.stdout.decode('utf-8',errors='replace'))\n  print('STDERR_UTF8='+r.stderr.decode('utf-8',errors='replace')[-6000:])\n  print('STDERR_CP866='+r.stderr.decode('cp866',errors='replace')[-6000:])\n except Exception as e: print('EXCEPTION='+repr(e))\nPY",
-  "completed_at": "2026-12-12T19:57:44.833673+00:00"
+  "timeout_seconds": 40,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Verify PowerShell remote command channel\" --step \"Use a tiny encoded PowerShell probe over the confirmed SSH session to isolate the earlier inventory failure.\" --next \"If PowerShell probe succeeds, collect inventory in smaller independent queries.\" --command-id windows-laptop-powershell-probe-1473 --sequence 1473 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nimport subprocess,base64\nfor label,script in [('ENCODED','[Console]::WriteLine(\"POWERSHELL_ENCODED_OK\"); $PSVersionTable.PSVersion.ToString()'),('INLINE','Write-Output POWERSHELL_INLINE_OK')]:\n if label=='ENCODED':\n  b=base64.b64encode(script.encode('utf-16le')).decode()\n  remote='powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand '+b\n else: remote='powershell.exe -NoLogo -NoProfile -NonInteractive -Command \"'+script+'\"'\n r=subprocess.run(['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=7','-o','IdentitiesOnly=yes','windows-laptop',remote],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\n print(label+'_EXIT='+str(r.returncode))\n print(label+'_OUT='+r.stdout.decode('utf-8',errors='replace'))\n print(label+'_ERR_UTF8='+r.stderr.decode('utf-8',errors='replace')[:1200])\n print(label+'_ERR_CP866='+r.stderr.decode('cp866',errors='replace')[:1200])\nPY"
 }
