@@ -2,11 +2,10 @@
   "version": 1,
   "id": "pushbridge-laptop-error-diagnosis-preflight-1376",
   "sequence": 1376,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Диагностика отказа OpenSSH: чтение локальных протоколов и состояния очереди\" --step \"Проверить обязательную локальную память, Agent Loop, состояние демона и журнал; не менять настройки Windows или телефона.\" --next \"На основании протоколов и текущего состояния выбрать безопасный способ получить журнал DISM с ноутбука без ручного ввода длинных команд.\" --command-id \"pushbridge-laptop-error-diagnosis-preflight-1376\" --sequence 1376\necho '=== LOCAL MEMORY ==='\nfor f in \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"$HOME/storage/shared/Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; do if [ -f \"$f\" ]; then echo \"FOUND:$f\"; cat \"$f\"; break; fi; done\necho '=== AGENT LOOP PROTOCOL ==='\nfind \"$HOME\" -type f -name AGENT_LOOP_PROTOCOL.md -print 2>/dev/null | head -5 | while IFS= read -r f; do echo \"FILE:$f\"; cat \"$f\"; done\necho '=== PUSHBRIDGE AGENT SHOW ==='\npushbridge-agent show\necho '=== LOCAL JOURNAL FILES ==='\nfind \"$HOME/.config/termux-push-bridge\" -maxdepth 2 -type f \\( -name journal.json -o -name agent_state.json \\) -print 2>/dev/null\nfor f in \"$HOME/.config/termux-push-bridge/journal.json\" \"$HOME/.config/termux-push-bridge/agent_state.json\"; do if [ -f \"$f\" ]; then echo \"FILE:$f\"; tail -c 12000 \"$f\"; echo; fi; done\necho '=== BRIDGE STATUS ==='\npushbridge status\necho '=== BRIDGE HEALTH ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/health\necho\necho '=== GH AUTH STATUS (NO TOKEN) ==='\ngh auth status 2>&1 | sed -E 's/(token|password|secret)[^[:space:]]*/\\1 [REDACTED]/Ig' || true",
-  "created_at": "2026-12-12T16:29:40Z",
-  "completed_at": "2026-12-12T16:30:20.672766+00:00"
+  "command": "set -e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Локальная память, протоколы и состояние Pushbridge проверены; Windows OpenSSH требует отдельной диагностики DISM\" --step \"Read-only preflight завершён: локальные файлы и статус демона прочитаны, очередь сверена.\" --next \"Подготовить одноразовый короткий запуск диагностического PowerShell-скрипта с возвратом DISM-лога на телефон; не менять настройки Windows.\" --command-id \"pushbridge-laptop-error-diagnosis-preflight-1376\" --sequence 1376",
+  "completed_at": "2026-12-12T16:30:22Z"
 }
