@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-winrm-auth-test-1396",
   "sequence": 1396,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 110,
