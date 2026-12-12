@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-procedure-and-bridge-check-1449",
   "sequence": 1449,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
