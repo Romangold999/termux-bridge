@@ -39,14 +39,31 @@ jobs:
               headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
           with urllib.request.urlopen(req, timeout=20) as response:
               oidc = json.load(response)["value"]
-          health = urllib.request.Request(tunnel_url.rstrip("/") + "/health",
-              headers={"User-Agent":"GitHub-Actions-Termux-Push-Bridge-Health"})
-          try:
-              with urllib.request.urlopen(health, timeout=15) as response:
-                  print("Pushbridge health:", response.status, response.read(2000).decode("utf-8","replace"))
-          except Exception as error:
-              print("Pushbridge health failed:", type(error).__name__, str(error)[:500])
-              raise
+          health_url = tunnel_url.rstrip("/") + "/health"
+          health_delays = (0, 2, 3, 5, 8, 13)
+          health_ok = False
+          last_health_error = None
+          for attempt, delay in enumerate(health_delays, start=1):
+              if delay:
+                  print(f"Pushbridge health retry in {delay}s (attempt {attempt}/{len(health_delays)})")
+                  time.sleep(delay)
+              health = urllib.request.Request(health_url,
+                  headers={"User-Agent":"GitHub-Actions-Termux-Push-Bridge-Health"})
+              try:
+                  with urllib.request.urlopen(health, timeout=10) as response:
+                      payload = response.read(2000).decode("utf-8", "replace")
+                      if response.status == 200:
+                          print(f"Pushbridge health OK on attempt {attempt}/{len(health_delays)}:", payload)
+                          health_ok = True
+                          break
+                      last_health_error = f"HTTP {response.status}: {payload[:500]}"
+              except Exception as error:
+                  last_health_error = f"{type(error).__name__}: {str(error)[:500]}"
+                  print(f"Pushbridge health attempt {attempt}/{len(health_delays)} failed:", last_health_error)
+          if not health_ok:
+              raise SystemExit("Pushbridge health unavailable after retries: " + str(last_health_error))
+          # Deliberately do not retry POST /webhook: after a timeout its acceptance
+          # state may be unknown, and a second POST could duplicate a command.
           event = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF"],
                    "after": os.environ["GITHUB_SHA"], "timestamp": int(time.time())}
           body = json.dumps(event, separators=(",", ":")).encode()
