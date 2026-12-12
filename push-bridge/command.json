@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-ssh-reusable-skill-preflight-1427",
-  "sequence": 1427,
-  "status": "acknowledged",
+  "id": "windows-ssh-reusable-skill-locate-1428",
+  "sequence": 1428,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Изучение локальной памяти и протокола перед добавлением навыка Windows SSH\" --step \"Читаю текущую память, Agent Loop, состояние агента и журнал; проверяю точные пути и существующие правила.\" --next \"Добавить универсальный повторно используемый алгоритм подключения другого Windows-ноутбука, сохранить ошибки и проверенные решения.\" --command-id \"windows-ssh-reusable-skill-preflight-1427\" --sequence 1427\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nLOOP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho \"=== MEMORY FILE ===\"\ntest -f \"$MEM\" && ls -l \"$MEM\"\necho \"=== MEMORY WINDOWS/SSH SECTIONS ===\"\ngrep -n -i -E 'Windows 11 laptop|Windows SSH|ноутбук|OpenSSH|sshd|SSH ControlMaster|windows-ssh' \"$MEM\" | tail -100 || true\necho \"=== MEMORY TAIL ===\"\ntail -120 \"$MEM\"\necho \"=== AGENT LOOP PROTOCOL ===\"\nif [ -f \"$LOOP\" ]; then cat \"$LOOP\"; else echo \"MISSING:$LOOP\"; fi\necho \"=== AGENT SHOW ===\"\npushbridge-agent show\necho \"=== JOURNAL TAIL ===\"\nJ=\"$HOME/.local/share/termux-push-bridge/agent/journal.json\"\nif [ -f \"$J\" ]; then tail -c 12000 \"$J\"; else echo \"MISSING:$J\"; fi\n",
-  "completed_at": "2026-12-12T18:36:35.445740+00:00"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Уточнение расположения Agent Loop и существующей записи о Windows SSH\" --step \"Проверяю точные файлы состояния, существующие Windows-разделы памяти и способ безопасного добавления новой инструкции.\" --next \"Записать отдельный универсальный playbook, не затирая текущую память.\" --command-id \"windows-ssh-reusable-skill-locate-1428\" --sequence 1428\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho \"=== EXISTING WINDOWS MEMORY ===\"\ngrep -n -i -A45 -B3 -E 'Windows 11 laptop|Windows SSH|Подтверждённый Windows host' \"$MEM\" | tail -160 || true\necho \"=== FIND AGENT LOOP AND JOURNAL ===\"\nfind \"$HOME/.local/share\" \"$HOME/.config\" -type f \\( -name 'AGENT_LOOP_PROTOCOL.md' -o -name 'journal.json' -o -name 'agent_state.json' \\) -print 2>/dev/null | head -80\necho \"=== AGENT SHOW ===\"\npushbridge-agent show\necho \"=== MEMORY ENDING ===\"\ntail -18 \"$MEM\"\n"
 }
