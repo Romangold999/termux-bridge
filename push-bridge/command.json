@@ -2,11 +2,10 @@
   "version": 1,
   "id": "pushbridge-laptop-dism-server-fix-1378",
   "sequence": 1378,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Исправление временного приёмника DISM-отчёта\" --step \"Заменить одноразовый HTTP-сервер на обработчик, который принимает GET скрипта и затем POST отчёта; проверить GET, не меняя Windows.\" --next \"После успешной проверки дать одну короткую PowerShell-команду.\" --command-id \"pushbridge-laptop-dism-server-fix-1378\" --sequence 1378\ncat > \"$HOME/.cache/pushbridge-laptop-share/dism-report-server.py\" <<'PY'\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom pathlib import Path\nimport threading, time\nBASE=Path.home()/\".cache/pushbridge-laptop-share\"\nSCRIPT=BASE/\"dism-diagnostic.ps1\"\nREPORT=BASE/\"dism-diagnostic-report.txt\"\nDONE=threading.Event()\nclass H(BaseHTTPRequestHandler):\n def log_message(self,*a): pass\n def do_GET(self):\n  if self.path!=\"/diag.ps1\":\n   self.send_error(404); return\n  data=SCRIPT.read_bytes()\n  self.send_response(200); self.send_header(\"Content-Type\",\"text/plain; charset=utf-8\"); self.send_header(\"Content-Length\",str(len(data))); self.end_headers(); self.wfile.write(data)\n def do_POST(self):\n  if self.path!=\"/report\":\n   self.send_error(404); return\n  data=self.rfile.read(int(self.headers.get(\"Content-Length\",\"0\")))\n  REPORT.write_bytes(data)\n  self.send_response(200); self.end_headers(); self.wfile.write(b\"OK\")\n  DONE.set()\nserver=HTTPServer((\"0.0.0.0\",8766),H)\nserver.timeout=1\ndeadline=time.monotonic()+900\nwhile not DONE.is_set() and time.monotonic()<deadline:\n server.handle_request()\nserver.server_close()\nPY\nrm -f \"$HOME/.cache/pushbridge-laptop-share/dism-diagnostic-report.txt\"\nnohup python3 \"$HOME/.cache/pushbridge-laptop-share/dism-report-server.py\" >/dev/null 2>&1 </dev/null &\necho $! > \"$HOME/.cache/pushbridge-laptop-share/dism-report-server.pid\"\nsleep 1\necho '=== GET CHECK ==='\ncurl -sS --max-time 5 http://127.0.0.1:8766/diag.ps1 -o /dev/null -w 'HTTP %{http_code} bytes=%{size_download}\\n'\necho '=== SERVER PROCESS ==='\nkill -0 \"$(cat \"$HOME/.cache/pushbridge-laptop-share/dism-report-server.pid\")\" && echo RUNNING\n",
-  "created_at": "2026-12-12T16:32:45Z",
-  "completed_at": "2026-12-12T16:32:59.491327+00:00"
+  "command": "set -e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Временный сервер диагностики проверен: GET 200, процесс работает\" --step \"PowerShell-скрипт и приёмник отчёта готовы; проверка скачивания прошла успешно.\" --next \"Попросить пользователя выполнить одну короткую команду в административном PowerShell; затем забрать отчёт с телефона.\" --command-id \"pushbridge-laptop-dism-server-fix-1378\" --sequence 1378",
+  "completed_at": "2026-12-12T16:33:05Z"
 }
