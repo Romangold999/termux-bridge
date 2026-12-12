@@ -2,9 +2,10 @@
   "version": 1,
   "id": "pushbridge-tunnel-log-audit-1438",
   "sequence": 1438,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Анализ логов туннеля Pushbridge\" --step \"Читаю последние записи bridge.log и вывод pushbridge logs, чтобы выяснить, почему внешний адрес кратковременно отдавал 404.\" --next \"Установить причину обрыва/404; не менять настройки без доказательств.\" --command-id pushbridge-tunnel-log-audit-1438 --sequence 1438\necho \"===== PUSHBRIDGE LOGS COMMAND =====\"\npushbridge logs 2>&1 | tail -120\necho \"===== BRIDGE LOG TAIL =====\"\ntail -120 ~/.config/termux-push-bridge/bridge.log 2>&1\necho \"===== SAFE CONFIG SUMMARY =====\"\npython - <<'PY'\nimport json\nfrom pathlib import Path\np=Path.home()/\".config/termux-push-bridge/config.json\"\ntry:\n d=json.loads(p.read_text())\n for k,v in d.items():\n  if any(s in k.lower() for s in (\"token\",\"secret\",\"key\",\"password\",\"credential\",\"cert\")): print(k,\"=<redacted>\")\n  else: print(k,repr(v)[:500])\nexcept Exception as e: print(\"CONFIG_READ_ERROR\",repr(e))\nPY\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Анализ логов туннеля Pushbridge\" --step \"Читаю последние записи bridge.log и вывод pushbridge logs, чтобы выяснить, почему внешний адрес кратковременно отдавал 404.\" --next \"Установить причину обрыва/404; не менять настройки без доказательств.\" --command-id pushbridge-tunnel-log-audit-1438 --sequence 1438\necho \"===== PUSHBRIDGE LOGS COMMAND =====\"\npushbridge logs 2>&1 | tail -120\necho \"===== BRIDGE LOG TAIL =====\"\ntail -120 ~/.config/termux-push-bridge/bridge.log 2>&1\necho \"===== SAFE CONFIG SUMMARY =====\"\npython - <<'PY'\nimport json\nfrom pathlib import Path\np=Path.home()/\".config/termux-push-bridge/config.json\"\ntry:\n d=json.loads(p.read_text())\n for k,v in d.items():\n  if any(s in k.lower() for s in (\"token\",\"secret\",\"key\",\"password\",\"credential\",\"cert\")): print(k,\"=<redacted>\")\n  else: print(k,repr(v)[:500])\nexcept Exception as e: print(\"CONFIG_READ_ERROR\",repr(e))\nPY\n",
+  "completed_at": "2026-12-12T19:00:05.980270+00:00"
 }
