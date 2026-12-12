@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-sshd-service-autostart-verify-1433",
   "sequence": 1433,
-  "status": "error",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
