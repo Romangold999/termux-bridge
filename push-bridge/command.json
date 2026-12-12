@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-ssh-auth-admin-1413",
   "sequence": 1413,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 40,
