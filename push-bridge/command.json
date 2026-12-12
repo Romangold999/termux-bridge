@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-laptop-checkpoint-1369",
-  "sequence": 1369,
-  "status": "acknowledged",
+  "id": "pushbridge-laptop-transfer-preflight-1370",
+  "sequence": 1370,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "MEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ncat >> \"$MEM\" <<'EOF'\n\n## 2026-12-12 — Windows 11 ноутбук 192.168.0.101: сетевой аудит через Pushbridge\n- Телефон и ноутбук доступны в одной локальной сети; Nmap подтвердил, что хост 192.168.0.101 доступен.\n- TCP 3389 открыт; служба определяется как Microsoft Terminal Services (RDP).\n- TCP 135, 139, 445, 5985, 5986 и 47001 отвечают filtered; прямые RPC/SMB/WinRM-каналы сейчас недоступны с телефона.\n- На Android не обнаружены xfreerdp, xfreerdp3, wlfreerdp, rdesktop или remmina; переменная DISPLAY пуста, Termux X11 не найден.\n- На Android обнаружено приложение TeamViewer, но наличие клиента на телефоне не доказывает наличие/настройку TeamViewer Host на ноутбуке.\n- RDP-скрипт Nmap rdp-enum-encryption завершился внутренней ошибкой самого скрипта; это не отменяет факт открытого TCP 3389.\n- Для полноценной инвентаризации Windows нужен RDP-клиент и вход с учётной записью Windows. Пароли в GitHub/чат не передавать.\n- Изменений Windows, брандмауэра, Pushbridge daemon или туннеля не производилось.\nEOF\npushbridge-agent update --status PAUSED --stage \"Ожидание RDP-клиента для входа в Windows\" --step \"RDP 3389 открыт; остальные проверенные каналы Windows фильтруются; RDP-клиента на Android нет.\" --next \"После появления RDP-клиента пользователь вводит учётные данные непосредственно в приложении; затем выполнить полную read-only инвентаризацию Windows.\" --command-id \"pushbridge-laptop-checkpoint-1369\" --sequence 1369\necho '=== MEMORY APPEND VERIFIED ==='\ntail -n 12 \"$MEM\"\necho '=== AGENT CHECKPOINT ==='\npushbridge-agent show\n",
-  "completed_at": "2026-12-12T16:10:12.562711+00:00"
+  "timeout_seconds": 180,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка передачи PowerShell-команды на ноутбук\" --step \"Проверка локальной памяти, протокола и сетевого адреса телефона; Windows пока не изменяется.\" --next \"Выбрать безопасный способ передать короткий загрузчик на ноутбук без входа в ChatGPT и без VPN.\" --command-id \"pushbridge-laptop-transfer-preflight-1370\" --sequence 1370\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== LOCAL MEMORY ==='\nMEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then cat \"$MEM\"; else echo \"MEMORY_NOT_FOUND:$MEM\"; fi\necho '=== AGENT LOOP PROTOCOL LOCATIONS ==='\nfind \"$HOME\" /storage/emulated/0/Download -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -20\necho '=== PHONE LAN ADDRESSES ==='\nip -4 -o addr show scope global\necho '=== LAN ROUTES ==='\nip route"
 }
