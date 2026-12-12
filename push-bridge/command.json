@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-active-session-check-1465",
   "sequence": 1465,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 75,
