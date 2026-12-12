@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-verify-ssh-bootstrap-report-1400",
-  "sequence": 1400,
-  "status": "acknowledged",
+  "id": "windows-laptop-ssh-port-and-report-recheck-1401",
+  "sequence": 1401,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "set -e\necho '=== PUSHBRIDGE AGENT SHOW ==='\npushbridge-agent show\necho '=== OWNER MEMORY ==='\ncat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== LOCAL JOURNAL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/journal.json\" 2>/dev/null || true\necho '=== WINDOWS SSH BOOTSTRAP REPORT ==='\ncat \"$HOME/.cache/pushbridge-laptop-share/ssh-setup-1399/report.json\" 2>/dev/null || echo 'NO_REPORT_FILE'\necho\necho '=== TEMP SERVER PROCESS ==='\npid=$(cat \"$HOME/.cache/pushbridge-laptop-share/ssh-setup-1399/server.pid\" 2>/dev/null || true)\nif [ -n \"$pid\" ] && kill -0 \"$pid\" 2>/dev/null; then echo \"SERVER_RUNNING pid=$pid\"; else echo \"SERVER_NOT_RUNNING\"; fi\n",
-  "completed_at": "2026-12-12T17:27:00.704552+00:00"
+  "timeout_seconds": 60,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Проверка фактического запуска OpenSSH на ноутбуке\" --step \"Повторно проверяю отчёт и сетевую доступность TCP/22 и WinRM/5985 с телефона; Windows не изменяю.\" --next \"Сообщить точно, выполнился ли установщик, и выбрать минимальный следующий шаг.\" --command-id \"windows-laptop-ssh-port-and-report-recheck-1401\" --sequence 1401\npython - <<'PY'\nfrom pathlib import Path\nimport socket, json, os\nbase=Path.home()/'.cache/pushbridge-laptop-share/ssh-setup-1399'\np=base/'report.json'\nprint('REPORT_EXISTS='+str(p.exists()))\nif p.exists():\n print('REPORT='+p.read_text(errors='replace'))\npidfile=base/'server.pid'\npid=pidfile.read_text().strip() if pidfile.exists() else ''\nalive=False\nif pid:\n try: os.kill(int(pid),0); alive=True\n except OSError: pass\nprint('TEMP_SERVER_RUNNING='+str(alive)+' PID='+pid)\nfor port in (22,5985,3389):\n s=socket.socket(); s.settimeout(3)\n try: s.connect(('192.168.0.101',port)); print(f'TCP_{port}=OPEN')\n except Exception as e: print(f'TCP_{port}=CLOSED_OR_FILTERED ({type(e).__name__})')\n finally: s.close()\nPY\n"
 }
