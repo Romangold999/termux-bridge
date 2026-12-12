@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "windows-laptop-powershell-probe-1473",
-  "sequence": 1473,
+  "id": "windows-full-hardware-inventory-final-1474",
+  "sequence": 1474,
   "status": "completed",
-  "started_at": "2026-12-12T19:58:30.905337+00:00",
-  "finished_at": "2026-12-12T19:58:32.459598+00:00",
+  "started_at": "2026-12-12T19:59:36.599678+00:00",
+  "finished_at": "2026-12-12T19:59:37.304355+00:00",
   "exit_code": 0,
-  "stdout": "ENCODED_EXIT=0\nENCODED_OUT=POWERSHELL_ENCODED_OK\n5.1.26100.2161\n\nENCODED_ERR_UTF8=\nENCODED_ERR_CP866=\nINLINE_EXIT=0\nINLINE_OUT=POWERSHELL_INLINE_OK\n\nINLINE_ERR_UTF8=\nINLINE_ERR_CP866=\n",
+  "stdout": "SSH_EXIT=1\n\nSSH_ERR_UTF8=���誮� ������� ��������� ��ப�.\n\n",
   "stderr": "",
   "error": null
 }
