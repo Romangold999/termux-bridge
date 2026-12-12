@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-screenshot-interactive-trigger-1466",
   "sequence": 1466,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 210,
