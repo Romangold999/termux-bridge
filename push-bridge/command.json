@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-ssh-port-and-report-recheck-1401",
-  "sequence": 1401,
-  "status": "acknowledged",
+  "id": "windows-laptop-stop-temporary-bootstrap-server-1402",
+  "sequence": 1402,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Проверка фактического запуска OpenSSH на ноутбуке\" --step \"Повторно проверяю отчёт и сетевую доступность TCP/22 и WinRM/5985 с телефона; Windows не изменяю.\" --next \"Сообщить точно, выполнился ли установщик, и выбрать минимальный следующий шаг.\" --command-id \"windows-laptop-ssh-port-and-report-recheck-1401\" --sequence 1401\npython - <<'PY'\nfrom pathlib import Path\nimport socket, json, os\nbase=Path.home()/'.cache/pushbridge-laptop-share/ssh-setup-1399'\np=base/'report.json'\nprint('REPORT_EXISTS='+str(p.exists()))\nif p.exists():\n print('REPORT='+p.read_text(errors='replace'))\npidfile=base/'server.pid'\npid=pidfile.read_text().strip() if pidfile.exists() else ''\nalive=False\nif pid:\n try: os.kill(int(pid),0); alive=True\n except OSError: pass\nprint('TEMP_SERVER_RUNNING='+str(alive)+' PID='+pid)\nfor port in (22,5985,3389):\n s=socket.socket(); s.settimeout(3)\n try: s.connect(('192.168.0.101',port)); print(f'TCP_{port}=OPEN')\n except Exception as e: print(f'TCP_{port}=CLOSED_OR_FILTERED ({type(e).__name__})')\n finally: s.close()\nPY\n",
-  "completed_at": "2026-12-12T17:27:48.788814+00:00"
+  "timeout_seconds": 30,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Остановка временного сервера установки SSH\" --step \"Отчёт Windows не поступил и TCP/22 закрыт; останавливаю только временный HTTP-приёмник на телефоне. Pushbridge daemon не трогаю.\" --next \"Сообщить результат проверки; при необходимости подготовить повторный короткий запуск с диагностикой ошибок.\" --command-id \"windows-laptop-stop-temporary-bootstrap-server-1402\" --sequence 1402\npython - <<'PY'\nfrom pathlib import Path\nimport os, signal\np=Path.home()/'.cache/pushbridge-laptop-share/ssh-setup-1399/server.pid'\npid=p.read_text().strip() if p.exists() else ''\nif pid:\n try:\n  os.kill(int(pid),signal.SIGTERM)\n  print('TEMP_SERVER_STOPPED pid='+pid)\n except ProcessLookupError:\n  print('TEMP_SERVER_ALREADY_STOPPED pid='+pid)\nelse: print('NO_TEMP_SERVER_PID')\nPY\n"
 }
