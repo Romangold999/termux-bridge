@@ -2,9 +2,10 @@
   "version": 1,
   "id": "pushbridge-local-memory-preflight-1448",
   "sequence": 1448,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Pushbridge recovery: read mandatory local instructions\" --step \"Read owner Pushbridge memory and Agent Loop protocol after terminal timeout 1447; do not touch daemon or Windows settings.\" --next \"Use the local instructions to design a short read-only Windows SSH inspection.\" --command-id pushbridge-local-memory-preflight-1448 --sequence 1448 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nfrom pathlib import Path\npaths = [\n Path.home()/'storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md',\n Path.home()/'.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md'\n]\nfor p in paths:\n print(\"\\n===== FILE: \" + str(p) + \" =====\")\n try:\n  s=p.read_text(encoding=\"utf-8\", errors=\"replace\")\n  print(s[:12000])\n  if len(s)>12000: print(\"\\n[TRUNCATED; total chars=%d]\"%len(s))\n except Exception as e: print(\"READ_ERROR:\",repr(e))\nPY"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Pushbridge recovery: read mandatory local instructions\" --step \"Read owner Pushbridge memory and Agent Loop protocol after terminal timeout 1447; do not touch daemon or Windows settings.\" --next \"Use the local instructions to design a short read-only Windows SSH inspection.\" --command-id pushbridge-local-memory-preflight-1448 --sequence 1448 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nfrom pathlib import Path\npaths = [\n Path.home()/'storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md',\n Path.home()/'.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md'\n]\nfor p in paths:\n print(\"\\n===== FILE: \" + str(p) + \" =====\")\n try:\n  s=p.read_text(encoding=\"utf-8\", errors=\"replace\")\n  print(s[:12000])\n  if len(s)>12000: print(\"\\n[TRUNCATED; total chars=%d]\"%len(s))\n except Exception as e: print(\"READ_ERROR:\",repr(e))\nPY",
+  "completed_at": "2026-12-12T19:27:49.614995+00:00"
 }
