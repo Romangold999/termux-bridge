@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-transport-audit-checkpoint-1443",
-  "sequence": 1443,
-  "status": "acknowledged",
+  "id": "windows-language-panel-restore-1444",
+  "sequence": 1444,
+  "status": "ready",
   "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Pushbridge transport audit completed\" --step \"Read-only audit complete: daemon RUNNING, local and public health HTTP 200, OIDC accepted, webhook dispatch succeeded, SSH to Windows authenticated. One transient webhook 502 was followed by successful delivery.\" --next \"Resume user task; do not restart or reconfigure Pushbridge without new evidence.\" --command-id pushbridge-transport-audit-checkpoint-1443 --sequence 1443\npushbridge-agent show\npushbridge status\n",
-  "completed_at": "2026-12-12T19:09:23.224408+00:00",
-  "acknowledged_at": "2026-12-12T19:09:39.785Z"
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Включение языкового индикатора Windows\" --step \"Восстанавливаю локальный контекст Pushbridge и проверяю Windows по SSH; затем применю минимальные изменения индикатора РУС/ENG.\" --next \"Проверить список раскладок и состояние ShowInputIndicator, включить индикатор, затем проверить.\" --command-id windows-language-panel-restore-1444 --sequence 1444\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== WINDOWS SSH SKILL ==='\ncat \"$HOME/storage/shared/Download/Память пушбридже/WINDOWS_SSH_CONNECT_SKILL.md\"\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT SHOW ==='\npushbridge-agent show\necho '=== LOCAL JOURNAL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/journal.json\" 2>/dev/null || true\necho '=== WINDOWS AUTH ==='\nssh -o BatchMode=yes -o ConnectTimeout=8 -o IdentitiesOnly=yes windows-laptop 'whoami'\necho '=== WINDOWS LANGUAGES ==='\nssh -o BatchMode=yes -o ConnectTimeout=8 -o IdentitiesOnly=yes windows-laptop 'powershell.exe -NoProfile -NonInteractive -Command \"Get-WinUserLanguageList | Select-Object LanguageTag,InputMethodTips | ConvertTo-Json -Depth 4 -Compress; Write-Output INDICATOR; Get-ItemProperty ''HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'' -Name ShowInputIndicator -ErrorAction SilentlyContinue | ConvertTo-Json -Compress; Write-Output LANGBAR; Get-ItemProperty ''HKCU:\\Software\\Microsoft\\CTF\\LangBar'' -ErrorAction SilentlyContinue | Select-Object ShowStatus,Enable | ConvertTo-Json -Compress\"'\n"
 }
