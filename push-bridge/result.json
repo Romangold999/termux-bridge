@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "windows-sshd-service-autostart-verify-1434",
-  "sequence": 1434,
-  "status": "error",
-  "started_at": "2026-12-12T18:49:09.186281+00:00",
-  "finished_at": "2026-12-12T18:49:11.497599+00:00",
+  "id": "windows-sshd-service-autostart-verify-1435",
+  "sequence": 1435,
+  "status": "failed",
+  "started_at": "2026-12-12T18:50:17.909878+00:00",
+  "finished_at": "2026-12-12T18:50:18.215106+00:00",
   "exit_code": 1,
   "stdout": "",
   "stderr": "",
-  "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 256: invalid start byte"
+  "error": null
 }
