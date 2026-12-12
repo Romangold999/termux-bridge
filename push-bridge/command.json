@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-shutdown-preflight-1486",
-  "sequence": 1486,
-  "status": "completed",
+  "id": "windows-laptop-graceful-shutdown-1487",
+  "sequence": 1487,
+  "status": "ready",
   "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "set +e\npython3 - <<'PY'\nimport pathlib,subprocess\nhome=pathlib.Path.home()\nfor p in [home/'storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md',home/'storage/shared/Download/Память пушбридже/AGENT_LOOP_PROTOCOL.md']:\n print('\\n===== '+str(p)+' =====')\n if p.exists():\n  s=p.read_text(errors='replace')\n  print(s[-16000:])\n else: print('NOT_FOUND')\nprint('\\n===== AGENT STATE =====')\nfor args in [['pushbridge-agent','show'],['pushbridge','status']]:\n try:\n  q=subprocess.run(args,capture_output=True,timeout=20)\n  print('$',' '.join(args),'EXIT',q.returncode)\n  print(q.stdout.decode(errors='replace')[-6000:])\n  print(q.stderr.decode(errors='replace')[-1000:])\n except Exception as e: print(type(e).__name__,e)\nPY",
-  "completed_at": "2026-12-12T20:34:03.267798+00:00"
+  "approval": "approved",
+  "timeout_seconds": 150,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Gracefully shut down Windows laptop\" --step \"Owner explicitly requested shutdown. Issue Windows shutdown /s /t 30 without /f, then verify SSH becomes unreachable.\" --next \"Confirm host powers off; do not force-close applications.\" --command-id windows-laptop-graceful-shutdown-1487 --sequence 1487 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nimport subprocess,time\nremote=r\"\"\"\n$ErrorActionPreference='Stop'\nshutdown.exe /s /t 30 /c \"Shutdown requested by owner via ChatGPT\"\n$rc=$LASTEXITCODE\n'SHUTDOWN_EXIT='+$rc\nif($rc -ne 0){exit $rc}\n\"\"\"\nimport base64\nenc=base64.b64encode(remote.encode('utf-16le')).decode()\nq=subprocess.run(['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=8','-o','IdentitiesOnly=yes','windows-laptop','powershell.exe -NoLogo -NoProfile -NonInteractive -EncodedCommand '+enc],capture_output=True,timeout=25)\nprint('REMOTE_EXIT',q.returncode)\nprint(q.stdout.decode(errors='replace')[-2000:])\nprint(q.stderr.decode(errors='replace')[-1000:])\nif q.returncode != 0: raise SystemExit(q.returncode)\nprint('WAITING_FOR_WINDOWS_POWER_OFF')\ntime.sleep(40)\nprobe=subprocess.run(['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','ConnectionAttempts=1','-o','IdentitiesOnly=yes','windows-laptop','cmd.exe /c echo STILL_ON'],capture_output=True,timeout=10)\nif probe.returncode==0 and b'STILL_ON' in probe.stdout:\n print('VERIFY=HOST_STILL_REACHABLE; SHUTDOWN_MAY_HAVE_BEEN_CANCELLED_OR_DELAYED')\n raise SystemExit(3)\nprint('VERIFY=SSH_UNREACHABLE_AFTER_SHUTDOWN_TIMER')\nq=subprocess.run(['pushbridge-agent','update','--status','COMPLETED','--stage','Windows shutdown command issued; SSH disconnected after timer','--step','Graceful shutdown requested with 30-second delay and no force flag; SSH became unreachable after timer.','--next','No further action.','--command-id','windows-laptop-graceful-shutdown-1487','--sequence','1487'],capture_output=True,timeout=20)\nprint('AGENT_UPDATE_EXIT',q.returncode,q.stdout.decode(errors='replace')[-1500:],q.stderr.decode(errors='replace')[-1000:])\nPY"
 }
