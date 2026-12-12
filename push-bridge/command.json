@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-desktop-screenshot-interactive-1462",
   "sequence": 1462,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
