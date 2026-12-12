@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-build-recovery-preflight-1498",
   "sequence": 1498,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
