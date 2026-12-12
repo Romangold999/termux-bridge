@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-pushbridge-preflight-ssh-check-1407",
   "sequence": 1407,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
