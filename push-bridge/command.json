@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-desktop-screenshot-capture-1459",
   "sequence": 1459,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
