@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-screenshot-runtime-check-1461",
   "sequence": 1461,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
