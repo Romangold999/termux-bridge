@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "windows-laptop-graceful-shutdown-1487",
-  "sequence": 1487,
+  "id": "windows-laptop-graceful-shutdown-retry-1488",
+  "sequence": 1488,
   "status": "failed",
-  "started_at": "2026-12-12T20:34:58.295264+00:00",
-  "finished_at": "2026-12-12T20:35:39.976556+00:00",
-  "exit_code": 3,
-  "stdout": "REMOTE_EXIT 0\nSHUTDOWN_EXIT=0\n\n\nWAITING_FOR_WINDOWS_POWER_OFF\nVERIFY=HOST_STILL_REACHABLE; SHUTDOWN_MAY_HAVE_BEEN_CANCELLED_OR_DELAYED\n",
+  "started_at": "2026-12-12T20:36:27.556557+00:00",
+  "finished_at": "2026-12-12T20:36:35.900719+00:00",
+  "exit_code": 255,
+  "stdout": "REMOTE_EXIT 255\n\nREMOTE_STDERR ssh: connect to host 192.168.0.101 port 22: Connection timed out\n\n",
   "stderr": "",
   "error": null
 }
