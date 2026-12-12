@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-local-memory-preflight-1448",
   "sequence": 1448,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
