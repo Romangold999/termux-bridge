@@ -2,10 +2,11 @@
   "version": 1,
   "id": "windows-laptop-access-preflight-1383",
   "sequence": 1383,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка удалённого управления Windows 11\" --step \"Проверяю локальную память и протокол Pushbridge, состояние агента и очередь перед запуском временного LAN-канала управления ноутбуком.\" --next \"По результату подготовить безопасный временный PowerShell-агент с подтверждением каждой команды и возвратом вывода.\" --command-id \"windows-laptop-access-preflight-1383\" --sequence 1383\necho '=== AGENT ==='\npushbridge-agent show\necho '=== BRIDGE ==='\npushbridge status\npython - <<'PY'\nimport urllib.request\nu='http://127.0.0.1:18766/health'\ntry:\n print('HEALTH',urllib.request.urlopen(u,timeout=5).status)\nexcept Exception as e: print('HEALTH_ERROR',repr(e))\nPY\necho '=== LOCAL MEMORY FILES ==='\nD=\"$HOME/storage/shared/Download/Память пушбридже\"\nls -la \"$D\" | head -40\nfor f in \"$D/ПАМЯТЬ_PUSHBRIDGE.md\" \"$D/AGENT_LOOP_PROTOCOL.md\"; do\n  if [ -f \"$f\" ]; then echo \"=== $f ===\"; sed -n '1,240p' \"$f\"; else echo \"MISSING $f\"; fi\ndone\necho '=== JOURNAL CANDIDATES ==='\nfind \"$HOME/.config\" \"$HOME/.local\" \"$D\" -maxdepth 3 -type f \\( -name journal.json -o -name checkpoint.json \\) -print 2>/dev/null | head -30\n",
-  "completed_at": "2026-12-12T16:41:46.317832+00:00"
+  "completed_at": "2026-12-12T16:41:46.317832+00:00",
+  "acknowledged_at": "2026-12-12T16:42:09.045Z"
 }
