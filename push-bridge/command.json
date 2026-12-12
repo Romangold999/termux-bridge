@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-reusable-skill-preflight-1427",
   "sequence": 1427,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
