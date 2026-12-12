@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-language-indicator-enable-1452",
   "sequence": 1452,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 75,
