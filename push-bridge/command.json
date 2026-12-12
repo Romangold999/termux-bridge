@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-verify-ssh-bootstrap-report-1400",
   "sequence": 1400,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
