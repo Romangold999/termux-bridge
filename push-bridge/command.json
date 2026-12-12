@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-sync-postcheck-1502",
   "sequence": 1502,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: проверка согласованности после завершения команды' --step 'Проверить состояние Agent Loop после закрытия sequence 1501 и найти локальный протокол' --next 'Сформировать и внедрить исправление синхронизации с резервной копией и тестом' --command-id pushbridge-sync-postcheck-1502 --sequence 1502\necho '=== AGENT CLI HELP ==='\npushbridge-agent --help 2>&1 | head -100\necho '=== AGENT LOOP SHOW (COMPACT) ==='\npushbridge-agent show 2>&1 | tail -70\necho '=== JOURNAL SNAPSHOT ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\nd=json.load(open(p))\nprint(json.dumps({\"last_sequence\":d.get(\"last_sequence\"),\"active\":d.get(\"active\"),\"items\":d.get(\"items\",[])[-4:]},ensure_ascii=False,indent=2))\nPY\necho '=== LOCAL PROTOCOL FILES ==='\nfind \"$HOME/storage/downloads/Память пушбридже\" \"$HOME/.config\" \"$HOME/.local/share\" -maxdepth 5 -type f \\( -iname '*AGENT*LOOP*' -o -iname '*PROTOCOL*.md' \\) 2>/dev/null | sort | head -80\necho '=== LOCAL SOURCE CHECKSUM ==='\nsha256sum \"$HOME/.local/share/termux-push-bridge/bridge.py\"\n",
-  "completed_at": "2026-12-12T23:56:58.419769+00:00"
+  "completed_at": "2026-12-12T23:56:58.419769+00:00",
+  "acknowledged_at": "2026-12-12T23:57:43.045Z"
 }
