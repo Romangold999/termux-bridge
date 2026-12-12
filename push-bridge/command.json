@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-laptop-stop-temporary-bootstrap-server-1402",
   "sequence": 1402,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Остановка временного сервера установки SSH\" --step \"Отчёт Windows не поступил и TCP/22 закрыт; останавливаю только временный HTTP-приёмник на телефоне. Pushbridge daemon не трогаю.\" --next \"Сообщить результат проверки; при необходимости подготовить повторный короткий запуск с диагностикой ошибок.\" --command-id \"windows-laptop-stop-temporary-bootstrap-server-1402\" --sequence 1402\npython - <<'PY'\nfrom pathlib import Path\nimport os, signal\np=Path.home()/'.cache/pushbridge-laptop-share/ssh-setup-1399/server.pid'\npid=p.read_text().strip() if p.exists() else ''\nif pid:\n try:\n  os.kill(int(pid),signal.SIGTERM)\n  print('TEMP_SERVER_STOPPED pid='+pid)\n except ProcessLookupError:\n  print('TEMP_SERVER_ALREADY_STOPPED pid='+pid)\nelse: print('NO_TEMP_SERVER_PID')\nPY\n"
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Остановка временного сервера установки SSH\" --step \"Отчёт Windows не поступил и TCP/22 закрыт; останавливаю только временный HTTP-приёмник на телефоне. Pushbridge daemon не трогаю.\" --next \"Сообщить результат проверки; при необходимости подготовить повторный короткий запуск с диагностикой ошибок.\" --command-id \"windows-laptop-stop-temporary-bootstrap-server-1402\" --sequence 1402\npython - <<'PY'\nfrom pathlib import Path\nimport os, signal\np=Path.home()/'.cache/pushbridge-laptop-share/ssh-setup-1399/server.pid'\npid=p.read_text().strip() if p.exists() else ''\nif pid:\n try:\n  os.kill(int(pid),signal.SIGTERM)\n  print('TEMP_SERVER_STOPPED pid='+pid)\n except ProcessLookupError:\n  print('TEMP_SERVER_ALREADY_STOPPED pid='+pid)\nelse: print('NO_TEMP_SERVER_PID')\nPY\n",
+  "completed_at": "2026-12-12T17:28:32.545121+00:00"
 }
