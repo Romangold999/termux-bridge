@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-screenshot-preflight-1457",
   "sequence": 1457,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
