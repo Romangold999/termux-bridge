@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-agent-repair-preflight-1391",
   "sequence": 1391,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
