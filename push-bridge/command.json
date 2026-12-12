@@ -2,9 +2,10 @@
   "version": 1,
   "id": "pushbridge-laptop-transfer-preflight-1370",
   "sequence": 1370,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка передачи PowerShell-команды на ноутбук\" --step \"Проверка локальной памяти, протокола и сетевого адреса телефона; Windows пока не изменяется.\" --next \"Выбрать безопасный способ передать короткий загрузчик на ноутбук без входа в ChatGPT и без VPN.\" --command-id \"pushbridge-laptop-transfer-preflight-1370\" --sequence 1370\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== LOCAL MEMORY ==='\nMEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then cat \"$MEM\"; else echo \"MEMORY_NOT_FOUND:$MEM\"; fi\necho '=== AGENT LOOP PROTOCOL LOCATIONS ==='\nfind \"$HOME\" /storage/emulated/0/Download -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -20\necho '=== PHONE LAN ADDRESSES ==='\nip -4 -o addr show scope global\necho '=== LAN ROUTES ==='\nip route"
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка передачи PowerShell-команды на ноутбук\" --step \"Проверка локальной памяти, протокола и сетевого адреса телефона; Windows пока не изменяется.\" --next \"Выбрать безопасный способ передать короткий загрузчик на ноутбук без входа в ChatGPT и без VPN.\" --command-id \"pushbridge-laptop-transfer-preflight-1370\" --sequence 1370\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== LOCAL MEMORY ==='\nMEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then cat \"$MEM\"; else echo \"MEMORY_NOT_FOUND:$MEM\"; fi\necho '=== AGENT LOOP PROTOCOL LOCATIONS ==='\nfind \"$HOME\" /storage/emulated/0/Download -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -20\necho '=== PHONE LAN ADDRESSES ==='\nip -4 -o addr show scope global\necho '=== LAN ROUTES ==='\nip route",
+  "completed_at": "2026-12-12T16:15:04.618276+00:00"
 }
