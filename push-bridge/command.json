@@ -2,10 +2,11 @@
   "version": 1,
   "id": "windows-laptop-transfer-script-audit-1405",
   "sequence": 1405,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Проверка скрипта и сетевого адреса телефона\" --step \"Определяю IPv4 телефона через UDP route socket, проверяю PID и читаю оба временных скрипта. Сервер пока не запускаю.\" --next \"Если установщик безопасен и маршрут корректен, поднять временный HTTP сервер на телефоне и проверить отдачу точного файла.\" --command-id \"windows-laptop-transfer-script-audit-1405\" --sequence 1405\necho '=== PHONE IPV4 VIA ROUTE SOCKET ==='\npython - <<'PY'\nimport socket\ns=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)\ntry:\n s.connect(('192.168.0.101',5985))\n print('PHONE_LAN_IP='+s.getsockname()[0])\nfinally: s.close()\nPY\necho '=== SERVER PROCESS ==='\npfile=\"$HOME/.cache/pushbridge-laptop-share/ssh-setup-1399/server.pid\"\nif [ -f \"$pfile\" ]; then p=$(cat \"$pfile\"); ps -p \"$p\" -o pid,args || true; else echo NO_PID_FILE; fi\necho '=== SERVER.PY ==='\nsed -n '1,220p' \"$HOME/.cache/pushbridge-laptop-share/ssh-setup-1399/server.py\"\necho '=== SETUP.PS1 ==='\nsed -n '1,260p' \"$HOME/.cache/pushbridge-laptop-share/ssh-setup-1399/setup.ps1\"\necho '=== PUSHBRIDGE HEALTH ==='\ncurl -sS -m 4 https://fresh-valley-b07ff48b.tunnl.gg/health\n",
-  "completed_at": "2026-12-12T17:36:31.629771+00:00"
+  "completed_at": "2026-12-12T17:36:31.629771+00:00",
+  "acknowledged_at": "2026-12-12T17:36:50.316Z"
 }
