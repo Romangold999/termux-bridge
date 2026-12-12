@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-screenshot-scheduler-events-1464",
   "sequence": 1464,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
