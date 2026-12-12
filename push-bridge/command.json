@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-ssh-skill-read-1450",
   "sequence": 1450,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Windows SSH skill review\" --step \"Read the exact saved Windows SSH connection playbook before using the laptop connection.\" --next \"Use only its verified safe SSH method for read-only language and indicator inspection.\" --command-id windows-ssh-skill-read-1450 --sequence 1450 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nfrom pathlib import Path\np=Path.home()/'storage/shared/Download/Память пушбридже/WINDOWS_SSH_CONNECT_SKILL.md'\ntry:\n s=p.read_text(encoding='utf-8',errors='replace')\n print(s[:18000])\n if len(s)>18000: print('[TRUNCATED chars=%d]'%len(s))\nexcept Exception as e: print('READ_ERROR',repr(e))\nPY"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Windows SSH skill review\" --step \"Read the exact saved Windows SSH connection playbook before using the laptop connection.\" --next \"Use only its verified safe SSH method for read-only language and indicator inspection.\" --command-id windows-ssh-skill-read-1450 --sequence 1450 >/dev/null 2>&1 || exit $?\npython3 - <<'PY'\nfrom pathlib import Path\np=Path.home()/'storage/shared/Download/Память пушбридже/WINDOWS_SSH_CONNECT_SKILL.md'\ntry:\n s=p.read_text(encoding='utf-8',errors='replace')\n print(s[:18000])\n if len(s)>18000: print('[TRUNCATED chars=%d]'%len(s))\nexcept Exception as e: print('READ_ERROR',repr(e))\nPY",
+  "completed_at": "2026-12-12T19:29:12.333690+00:00"
 }
