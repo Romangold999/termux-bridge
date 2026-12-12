@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "pushbridge-read-memory-for-temp-device-transfer-skill-1379",
-  "sequence": 1379,
-  "status": "acknowledged",
+  "id": "pushbridge-read-memory-safe-utf8-1380",
+  "sequence": 1380,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Чтение локальной памяти повторяется с безопасной обработкой некорректных байтов UTF-8\" --step \"Команда 1379 завершилась UnicodeDecodeError при выводе локального Markdown; файлы не изменены.\" --next \"Повторно прочитать файлы через Python decode(errors=replace), затем добавить навык временной HTTP-передачи.\" --command-id \"pushbridge-read-memory-for-temp-device-transfer-skill-1379\" --sequence 1379",
-  "completed_at": "2026-12-12T16:34:38Z"
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Повторное чтение локальной памяти с безопасной обработкой кодировки\" --step \"Прочитать последние разделы памяти и локальный Agent Loop protocol через Python UTF-8 с errors=replace; сверить состояние агента и журнал.\" --next \"После проверки добавить документированный навык временной HTTP-передачи устройств в локальную память.\" --command-id \"pushbridge-read-memory-safe-utf8-1380\" --sequence 1380\npython3 - <<'PY'\nfrom pathlib import Path\ncandidates=[Path.home()/\"storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\",Path.home()/\"storage/shared/Downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"]\nfor p in candidates:\n if p.exists():\n  print(\"=== MEMORY FILE:\",p,\"===\")\n  s=p.read_bytes().decode(\"utf-8\",errors=\"replace\")\n  print(s[-12000:])\n  break\nelse: print(\"MEMORY_FILE_NOT_FOUND\")\nprint(\"=== AGENT LOOP PROTOCOL ===\")\nfor p in Path.home().rglob(\"AGENT_LOOP_PROTOCOL.md\"):\n try:\n  print(\"FILE:\",p); print(p.read_bytes().decode(\"utf-8\",errors=\"replace\")[-8000:]); break\n except Exception as e: print(type(e).__name__,e)\nPY\necho '=== AGENT SHOW ==='\npushbridge-agent show\necho '=== JOURNAL TAIL ==='\nfor f in \"$HOME/.config/termux-push-bridge/journal.json\" \"$HOME/.config/termux-push-bridge/agent_state.json\"; do if [ -f \"$f\" ]; then echo \"FILE:$f\"; tail -c 7000 \"$f\" | iconv -f UTF-8 -t UTF-8 -c; echo; fi; done\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== HEALTH ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/health\necho",
+  "created_at": "2026-12-12T16:35:10Z"
 }
