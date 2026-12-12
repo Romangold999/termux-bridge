@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-winrm-client-preflight-1394",
-  "sequence": 1394,
-  "status": "acknowledged",
+  "id": "windows-laptop-install-winrm-client-1395",
+  "sequence": 1395,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -e\nID=\"windows-laptop-winrm-client-preflight-1394\"\nSEQ=1394\npushbridge-agent update --status RUNNING --stage \"Подготовка WinRM-клиента на телефоне\" --step \"Проверяю наличие Termux:API и Python-библиотек для NTLM/Negotiate, не читая и не запрашивая пароль.\" --next \"Если клиент готов — организовать локальный ввод учётных данных без передачи пароля в GitHub или чат.\" --command-id \"$ID\" --sequence \"$SEQ\"\necho '=== TERMUX API ==='\ncommand -v termux-dialog || true\ncommand -v termux-toast || true\necho '=== PYTHON MODULES ==='\npython - <<'PY'\nimport importlib.util\nfor x in ('winrm','requests_ntlm','requests_kerberos','requests'):\n print(x, bool(importlib.util.find_spec(x)))\nPY\necho '=== PYTHON AND PIP ==='\npython --version\npython -m pip --version 2>/dev/null || true\necho '=== PUSHBRIDGE HEALTH ==='\ncurl -fsS http://127.0.0.1:18766/health || true\n",
-  "completed_at": "2026-12-12T17:12:14.888779+00:00"
+  "timeout_seconds": 300,
+  "command": "set -e\nID=\"windows-laptop-install-winrm-client-1395\"\nSEQ=1395\npushbridge-agent update --status RUNNING --stage \"Установка WinRM-клиента на телефон\" --step \"Устанавливаю Python-клиент pywinrm с поддержкой NTLM для прямого подключения по локальной сети.\" --next \"После установки запрошу логин и пароль только в локальном Android-диалоге, не передавая их в чат/GitHub.\" --command-id \"$ID\" --sequence \"$SEQ\"\npython -m pip install --disable-pip-version-check pywinrm\npython - <<'PY'\nimport importlib.util\nfor x in ('winrm','requests_ntlm','requests'):\n print(x, bool(importlib.util.find_spec(x)))\nPY"
 }
