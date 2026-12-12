@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "windows-laptop-graceful-shutdown-retry-1488",
-  "sequence": 1488,
-  "status": "failed",
-  "started_at": "2026-12-12T20:36:27.556557+00:00",
-  "finished_at": "2026-12-12T20:36:35.900719+00:00",
-  "exit_code": 255,
-  "stdout": "REMOTE_EXIT 255\n\nREMOTE_STDERR ssh: connect to host 192.168.0.101 port 22: Connection timed out\n\n",
+  "id": "windows-laptop-poweroff-network-check-1489",
+  "sequence": 1489,
+  "status": "completed",
+  "started_at": "2026-12-12T20:37:12.154068+00:00",
+  "finished_at": "2026-12-12T20:37:19.113006+00:00",
+  "exit_code": 0,
+  "stdout": "TCP_22=UNREACHABLE (OSError: [Errno 113] No route to host)\nTCP_3389=UNREACHABLE (OSError: [Errno 113] No route to host)\nPING_EXIT 1\nPING 192.168.0.101 (192.168.0.101) 56(84) bytes of data.\n\n--- 192.168.0.101 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n\nNEIGHBOR no entry\nPUSHBRIDGE Push bridge: RUNNING (PID 22472)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
   "stderr": "",
   "error": null
 }
