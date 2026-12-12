@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-autostart-hardware-inventory-retry-1419",
   "sequence": 1419,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
