@@ -1,0 +1,65 @@
+name: Termux Push Bridge
+on:
+  push:
+    branches:
+      - push-bridge
+    paths:
+      - 'push-bridge/command.json'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: termux-push-bridge-dispatch
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out exact pushed commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Send authenticated GitHub OIDC event to Termux
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.error, urllib.parse, urllib.request
+          with open("push-bridge/command.json", encoding="utf-8") as f:
+              command = json.load(f)
+          if command.get("status") != "ready":
+              print("No ready command; event ignored.")
+              raise SystemExit(0)
+          with open("push-bridge/tunnel-url.txt", encoding="utf-8") as f:
+              tunnel_url = f.read().strip()
+          if not tunnel_url.startswith("https://") or not tunnel_url.endswith(".tunnl.gg"):
+              raise SystemExit("Invalid push bridge tunnel URL.")
+          endpoint = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          query = urllib.parse.urlencode({"audience": "termux-push-bridge"})
+          req = urllib.request.Request(endpoint + ("&" if "?" in endpoint else "?") + query,
+              headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          with urllib.request.urlopen(req, timeout=20) as response:
+              oidc = json.load(response)["value"]
+          health = urllib.request.Request(tunnel_url.rstrip("/") + "/health",
+              headers={"User-Agent":"GitHub-Actions-Termux-Push-Bridge-Health"})
+          try:
+              with urllib.request.urlopen(health, timeout=15) as response:
+                  print("Pushbridge health:", response.status, response.read(2000).decode("utf-8","replace"))
+          except Exception as error:
+              print("Pushbridge health failed:", type(error).__name__, str(error)[:500])
+              raise
+          event = {"repository": os.environ["GITHUB_REPOSITORY"], "ref": os.environ["GITHUB_REF"],
+                   "after": os.environ["GITHUB_SHA"], "timestamp": int(time.time())}
+          body = json.dumps(event, separators=(",", ":")).encode()
+          req = urllib.request.Request(tunnel_url.rstrip("/") + "/webhook", data=body,
+              method="POST", headers={"Content-Type":"application/json","Authorization":"Bearer "+oidc,
+              "User-Agent":"GitHub-Actions-Termux-Push-Bridge"})
+          try:
+              with urllib.request.urlopen(req, timeout=120) as response:
+                  answer=response.read(2000).decode("utf-8","replace")
+                  print("Termux response:",response.status,answer)
+                  if response.status not in (200,202): raise SystemExit("Termux rejected event.")
+          except urllib.error.HTTPError as error:
+              detail=error.read(2000).decode("utf-8","replace")
+              print("Termux HTTP error:",error.code,detail)
+              raise
+          PY
