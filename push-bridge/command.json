@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-stop-temporary-bootstrap-server-1402",
-  "sequence": 1402,
-  "status": "acknowledged",
+  "id": "windows-laptop-ssh-bootstrap-live-check-1403",
+  "sequence": 1403,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 30,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Остановка временного сервера установки SSH\" --step \"Отчёт Windows не поступил и TCP/22 закрыт; останавливаю только временный HTTP-приёмник на телефоне. Pushbridge daemon не трогаю.\" --next \"Сообщить результат проверки; при необходимости подготовить повторный короткий запуск с диагностикой ошибок.\" --command-id \"windows-laptop-stop-temporary-bootstrap-server-1402\" --sequence 1402\npython - <<'PY'\nfrom pathlib import Path\nimport os, signal\np=Path.home()/'.cache/pushbridge-laptop-share/ssh-setup-1399/server.pid'\npid=p.read_text().strip() if p.exists() else ''\nif pid:\n try:\n  os.kill(int(pid),signal.SIGTERM)\n  print('TEMP_SERVER_STOPPED pid='+pid)\n except ProcessLookupError:\n  print('TEMP_SERVER_ALREADY_STOPPED pid='+pid)\nelse: print('NO_TEMP_SERVER_PID')\nPY\n",
-  "completed_at": "2026-12-12T17:28:32.545121+00:00"
+  "timeout_seconds": 90,
+  "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Проверка фактического выполнения SSH-установщика Windows\" --step \"Читаю обязательные локальные протоколы и состояние агента; проверяю только доступность ноутбука и временного URL, ничего не устанавливаю и не меняю.\" --next \"Сопоставить результаты с тем, что PowerShell показывает Operation running; определить, загружен ли скрипт и поднялся ли SSH.\" --command-id \"windows-laptop-ssh-bootstrap-live-check-1403\" --sequence 1403\necho '=== AGENT LOOP ==='\ncat ~/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== TEMP SERVER FILES ==='\nfind ~/.cache/pushbridge-laptop-share/ssh-setup-1399 -maxdepth 1 -type f -printf '%f %s bytes\\n' 2>/dev/null || true\necho '=== PHONE TO LAPTOP PORTS ==='\npython - <<'PY'\nimport socket\nhost='192.168.0.101'\nfor port in (22,5985,3389,8766):\n s=socket.socket(); s.settimeout(2)\n try: s.connect((host,port)); print(f'{host}:{port} OPEN')\n except Exception as e: print(f'{host}:{port} CLOSED ({type(e).__name__})')\n finally: s.close()\nPY\necho '=== PUSHBRIDGE HEALTH ==='\ncurl -sS -m 4 https://fresh-valley-b07ff48b.tunnl.gg/health || true\n"
 }
