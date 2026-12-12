@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-prepare-one-time-ssh-bootstrap-1399",
   "sequence": 1399,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
