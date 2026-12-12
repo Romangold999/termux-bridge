@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-taskbar-screenshot-1467",
   "sequence": 1467,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 210,
