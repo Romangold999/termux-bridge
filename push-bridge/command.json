@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-full-hardware-inventory-final-1474",
   "sequence": 1474,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 100,
