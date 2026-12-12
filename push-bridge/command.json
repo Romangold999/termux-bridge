@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-laptop-install-winrm-client-1395",
   "sequence": 1395,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
-  "command": "set -e\nID=\"windows-laptop-install-winrm-client-1395\"\nSEQ=1395\npushbridge-agent update --status RUNNING --stage \"Установка WinRM-клиента на телефон\" --step \"Устанавливаю Python-клиент pywinrm с поддержкой NTLM для прямого подключения по локальной сети.\" --next \"После установки запрошу логин и пароль только в локальном Android-диалоге, не передавая их в чат/GitHub.\" --command-id \"$ID\" --sequence \"$SEQ\"\npython -m pip install --disable-pip-version-check pywinrm\npython - <<'PY'\nimport importlib.util\nfor x in ('winrm','requests_ntlm','requests'):\n print(x, bool(importlib.util.find_spec(x)))\nPY"
+  "command": "set -e\nID=\"windows-laptop-install-winrm-client-1395\"\nSEQ=1395\npushbridge-agent update --status RUNNING --stage \"Установка WinRM-клиента на телефон\" --step \"Устанавливаю Python-клиент pywinrm с поддержкой NTLM для прямого подключения по локальной сети.\" --next \"После установки запрошу логин и пароль только в локальном Android-диалоге, не передавая их в чат/GitHub.\" --command-id \"$ID\" --sequence \"$SEQ\"\npython -m pip install --disable-pip-version-check pywinrm\npython - <<'PY'\nimport importlib.util\nfor x in ('winrm','requests_ntlm','requests'):\n print(x, bool(importlib.util.find_spec(x)))\nPY",
+  "completed_at": "2026-12-12T17:13:09.254865+00:00"
 }
