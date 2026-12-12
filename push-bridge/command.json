@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-phone-autoconnect-setup-1421",
   "sequence": 1421,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
