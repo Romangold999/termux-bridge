@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-hardware-identity-memory-audit-1420",
   "sequence": 1420,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
