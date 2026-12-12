@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-ssh-autoreconnect-live-test-1424",
   "sequence": 1424,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проверка автоматического восстановления SSH после обрыва\" --step \"Закрываю только SSH ControlMaster, оставляю watchdog работать и проверяю, что он сам восстановит соединение.\" --next \"Подтвердить reconnect и затем завершить аппаратный профиль.\" --command-id \"windows-ssh-autoreconnect-live-test-1424\" --sequence 1424\nssh -O exit windows-laptop >/dev/null 2>&1 || true\nsleep 36\necho \"=== MASTER AFTER AUTO-RECONNECT ===\"\nssh -O check windows-laptop\necho \"=== REMOTE IDENTITY ===\"\nssh windows-laptop whoami\necho \"=== WATCHDOG PID ===\"\nPIDFILE=\"$HOME/.local/share/windows-ssh/watch.pid\"\ncat \"$PIDFILE\"\nkill -0 \"$(cat \"$PIDFILE\")\"\necho \"=== WATCHDOG LOG ===\"\ntail -20 \"$HOME/.local/share/windows-ssh/autoconnect.log\"\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проверка автоматического восстановления SSH после обрыва\" --step \"Закрываю только SSH ControlMaster, оставляю watchdog работать и проверяю, что он сам восстановит соединение.\" --next \"Подтвердить reconnect и затем завершить аппаратный профиль.\" --command-id \"windows-ssh-autoreconnect-live-test-1424\" --sequence 1424\nssh -O exit windows-laptop >/dev/null 2>&1 || true\nsleep 36\necho \"=== MASTER AFTER AUTO-RECONNECT ===\"\nssh -O check windows-laptop\necho \"=== REMOTE IDENTITY ===\"\nssh windows-laptop whoami\necho \"=== WATCHDOG PID ===\"\nPIDFILE=\"$HOME/.local/share/windows-ssh/watch.pid\"\ncat \"$PIDFILE\"\nkill -0 \"$(cat \"$PIDFILE\")\"\necho \"=== WATCHDOG LOG ===\"\ntail -20 \"$HOME/.local/share/windows-ssh/autoconnect.log\"\n",
+  "completed_at": "2026-12-12T18:28:52.680623+00:00"
 }
