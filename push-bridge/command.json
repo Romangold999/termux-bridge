@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "windows-laptop-agent-design-preflight-1384",
-  "sequence": 1384,
-  "status": "acknowledged",
+  "id": "windows-laptop-agent-runtime-preflight-1385",
+  "sequence": 1385,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Проектирование временного PowerShell-агента Windows\" --step \"Ищу фактический файл протокола Agent Loop, читаю сохранённый навык LAN-передачи и проверяю состояние старого временного HTTP-сервера; ничего не запускаю и не меняю.\" --next \"Создать временный LAN command-polling сервер на телефоне и одноразовый PowerShell-клиент для текущего elevated-сеанса.\" --command-id \"windows-laptop-agent-design-preflight-1384\" --sequence 1384\necho '=== AGENT LOOP PROTOCOL LOCATIONS ==='\nfind \"$HOME\" -maxdepth 6 -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -20\necho '=== TRANSFER SKILL IN MEMORY ==='\ngrep -n -A100 -B5 -i 'временн.*HTTP\\|LAN-передач\\|PowerShell' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" | tail -140\necho '=== EXISTING TEMP SERVER ==='\nD=\"$HOME/.cache/pushbridge-laptop-share\"\nif [ -d \"$D\" ]; then ls -la \"$D\"; else echo 'NO_TEMP_DIR'; fi\necho '=== LISTENERS ==='\n(ss -ltn 2>/dev/null || netstat -ltn 2>/dev/null || true) | head -40\necho '=== SERVER PROCESSES ==='\nps -A -o pid,args 2>/dev/null | grep -E 'http.server|laptop-share|pushbridge' | grep -v grep | head -30\necho '=== JOURNAL STATE ==='\nfor f in \"$HOME/.config/termux-bridge/journal.json\" \"$HOME/.config/termux-push-bridge/journal.json\"; do [ -f \"$f\" ] && { echo \"$f\"; tail -c 2500 \"$f\"; }; done\n",
-  "completed_at": "2026-12-12T16:43:02.227065+00:00",
-  "acknowledged_at": "2026-12-12T16:43:24.460Z"
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка временного канала управления Windows\" --step \"Читаю обязательный локальный Agent Loop протокол и уточняю актуальный LAN IP телефона, доступность порта и остатки прежнего временного сервера.\" --next \"Развернуть временный HTTP command-polling endpoint с одноразовым секретом и PowerShell-клиентом для текущего elevated-сеанса.\" --command-id \"windows-laptop-agent-runtime-preflight-1385\" --sequence 1385\nP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT LOOP PROTOCOL ==='\nsed -n '1,260p' \"$P\"\necho '=== AGENT STATE ==='\npushbridge-agent show | head -100\necho '=== CURRENT PHONE LAN ==='\nip -4 route get 1.1.1.1 2>/dev/null | head -2\nip -4 -o addr show scope global\necho '=== PORT CANDIDATES ==='\npython - <<'PY'\nimport socket\nfor p in (8765,8766,8767,8770,8780,8899,18767):\n s=socket.socket()\n try: s.bind(('0.0.0.0',p)); print(p,'FREE')\n except OSError: print(p,'BUSY')\n finally: s.close()\nPY\necho '=== TEMP SERVER PROCESS CHECK ==='\nps -A -o pid,args 2>/dev/null | grep -E 'dism-report-server|http.server 876|laptop-share' | grep -v grep || true\necho '=== TRANSFER SKILL LINES ==='\nsed -n '405,425p' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\n"
 }
