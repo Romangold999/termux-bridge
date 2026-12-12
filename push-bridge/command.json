@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-ssh-autoconnect-inventory-1416",
   "sequence": 1416,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Настройка автоподключения и инвентаризация ноутбука\" --step \"Сверяю локальную память и протоколы, затем соберу данные Windows по SSH.\" --next \"Проверить протоколы и отправить read-only инвентаризацию Windows с принудительным UTF-8.\" --command-id \"windows-ssh-autoconnect-inventory-1416\" --sequence 1416\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\nsed -n '1,240p' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT LOOP PROTOCOL ==='\nsed -n '1,260p' \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== JOURNAL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/journal.json\" 2>/dev/null || true\necho '=== LOCAL BRIDGE STATUS ==='\npushbridge status\n"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Настройка автоподключения и инвентаризация ноутбука\" --step \"Сверяю локальную память и протоколы, затем соберу данные Windows по SSH.\" --next \"Проверить протоколы и отправить read-only инвентаризацию Windows с принудительным UTF-8.\" --command-id \"windows-ssh-autoconnect-inventory-1416\" --sequence 1416\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\nsed -n '1,240p' \"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT LOOP PROTOCOL ==='\nsed -n '1,260p' \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== JOURNAL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/journal.json\" 2>/dev/null || true\necho '=== LOCAL BRIDGE STATUS ==='\npushbridge status\n",
+  "completed_at": "2026-12-12T18:16:44.149761+00:00"
 }
