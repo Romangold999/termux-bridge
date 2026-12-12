@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-laptop-inventory-preflight-1366",
-  "sequence": 1366,
-  "status": "acknowledged",
+  "id": "pushbridge-laptop-windows-ports-1367",
+  "sequence": 1367,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set +e\necho '=== AGENT STATE ==='\npushbridge-agent show 2>&1\necho '=== LOCAL MEMORY LOCATION ==='\nMEM=$(find /storage/emulated/0/Download -maxdepth 3 -type f -name 'ПАМЯТЬ_PUSHBRIDGE.md' 2>/dev/null | head -n 1)\nPROTO=$(find \"$HOME\" /storage/emulated/0/Download -maxdepth 6 -type f -name 'AGENT_LOOP_PROTOCOL.md' 2>/dev/null | head -n 1)\nJOURNAL=$(find \"$HOME\" /storage/emulated/0/Download -maxdepth 6 -type f -name 'journal.json' 2>/dev/null | head -n 1)\necho \"MEMORY_FOUND=$([ -n \"$MEM\" ] && echo yes || echo no)\"\necho \"MEMORY_PATH=$MEM\"\necho \"AGENT_PROTOCOL_FOUND=$([ -n \"$PROTO\" ] && echo yes || echo no)\"\necho \"AGENT_PROTOCOL_PATH=$PROTO\"\necho \"JOURNAL_FOUND=$([ -n \"$JOURNAL\" ] && echo yes || echo no)\"\necho \"JOURNAL_PATH=$JOURNAL\"\nif [ -n \"$MEM\" ]; then echo '=== MEMORY HEADINGS ONLY ==='; grep -E '^#{1,4} ' \"$MEM\" | head -n 100; fi\nif [ -n \"$PROTO\" ]; then echo '=== LOCAL AGENT PROTOCOL ==='; cat \"$PROTO\"; fi\nif [ -n \"$JOURNAL\" ]; then echo '=== JOURNAL SAFE SUMMARY ==='; python - \"$JOURNAL\" <<'PY'\nimport json,sys\np=json.load(open(sys.argv[1]))\nif isinstance(p,dict):\n print(\"top_keys=\",\",\".join(p.keys()))\n for k in (\"status\",\"stage\",\"step\",\"next\",\"command_id\",\"sequence\",\"updated_at\",\"task\"):\n  if k in p: print(k, \"=\", str(p[k])[:500])\nelse: print(\"journal_type=\",type(p).__name__,\"items=\",len(p))\nPY\nfi\necho '=== BRIDGE STATUS ==='\npushbridge status 2>&1\n",
-  "completed_at": "2026-12-12T16:06:42.822618+00:00"
+  "timeout_seconds": 90,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка каналов доступа Windows\" --step \"Проверяю несколько стандартных портов Windows для выбора способа чтения системных сведений.\" --next \"Если найден доступный штатный канал — получить полную read-only инвентаризацию.\" --command-id \"pushbridge-laptop-windows-ports-1367\" --sequence 1367 >/dev/null 2>&1\nnmap -Pn -n -p 135,139,445,3389,5985,5986,47001 192.168.0.101 2>&1\n"
 }
