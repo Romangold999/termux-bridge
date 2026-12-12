@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-language-indicator-registry-acl-1453",
   "sequence": 1453,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 75,
