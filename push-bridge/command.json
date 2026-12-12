@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-language-indicator-reg-add-1454",
   "sequence": 1454,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 75,
