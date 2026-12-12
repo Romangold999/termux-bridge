@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-laptop-transfer-network-diagnose-1374",
   "sequence": 1374,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
