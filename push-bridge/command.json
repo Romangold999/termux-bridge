@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-laptop-transfer-preflight-1370",
-  "sequence": 1370,
-  "status": "acknowledged",
+  "id": "pushbridge-laptop-transfer-network-preflight-1371",
+  "sequence": 1371,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 180,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Подготовка передачи PowerShell-команды на ноутбук\" --step \"Проверка локальной памяти, протокола и сетевого адреса телефона; Windows пока не изменяется.\" --next \"Выбрать безопасный способ передать короткий загрузчик на ноутбук без входа в ChatGPT и без VPN.\" --command-id \"pushbridge-laptop-transfer-preflight-1370\" --sequence 1370\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== LOCAL MEMORY ==='\nMEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then cat \"$MEM\"; else echo \"MEMORY_NOT_FOUND:$MEM\"; fi\necho '=== AGENT LOOP PROTOCOL LOCATIONS ==='\nfind \"$HOME\" /storage/emulated/0/Download -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -20\necho '=== PHONE LAN ADDRESSES ==='\nip -4 -o addr show scope global\necho '=== LAN ROUTES ==='\nip route",
-  "completed_at": "2026-12-12T16:15:04.618276+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Поиск безопасного локального канала передачи на ноутбук\" --step \"Проверка IP телефона через Android/Termux API и чтение актуального Agent Loop протокола.\" --next \"Поднять временную раздачу только в локальной Wi-Fi сети и дать пользователю одну короткую PowerShell-команду.\" --command-id \"pushbridge-laptop-transfer-network-preflight-1371\" --sequence 1371\necho '=== WIFI API ==='\ncommand -v termux-wifi-connectioninfo\ntermux-wifi-connectioninfo 2>&1\necho '=== ANDROID DHCP PROPERTIES ==='\ngetprop dhcp.wlan0.ipaddress\ngetprop dhcp.wlan0.gateway\ngetprop dhcp.wlan0.mask\necho '=== IFCONFIG ==='\nif command -v ifconfig >/dev/null 2>&1; then ifconfig wlan0 2>&1; else echo \"ifconfig unavailable\"; fi\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\nP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nif [ -f \"$P\" ]; then cat \"$P\"; else echo \"AGENT_LOOP_PROTOCOL_NOT_FOUND:$P\"; fi\necho '=== WINDOWS LAPTOP MEMORY ENTRIES ==='\nMEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ngrep -n -i -A 18 -B 4 'ноутбук 192.168.0.101\\|Windows 11 ноутбук\\|OpenSSH' \"$MEM\" 2>/dev/null | tail -160\necho '=== AGENT CHECKPOINT ==='\npushbridge-agent show\necho '=== BRIDGE HEALTH LOCAL ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/health 2>&1"
 }
