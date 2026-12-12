@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-air-remote-preflight-memory-build-1495",
-  "sequence": 1495,
-  "status": "acknowledged",
+  "id": "sharp-air-remote-gradle-build-1496",
+  "sequence": 1496,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: чтение памяти и проверка среды сборки' --step 'Прочитать локальную память Pushbridge, проверить проект и Android SDK/Gradle/JDK' --next 'Исправить сборку и получить APK' --command-id sharp-air-remote-preflight-memory-build-1495 --sequence 1495\necho '=== PUSHBRIDGE MEMORY ==='\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then cat \"$MEM\"; else echo \"MEMORY_NOT_FOUND:$MEM\"; fi\necho '=== BRIDGE ==='\npushbridge status\necho '=== PROJECT ==='\nP=\"$HOME/projects/SharpAirRemote\"\nfind \"$P\" -maxdepth 8 -type f -printf '%p %s bytes\\n' | sort\necho '=== BUILD ENV ==='\njava -version 2>&1 || true\ngradle --version 2>&1 | head -18 || true\nls -ld \"$HOME/android-sdk\" \"$HOME/android-sdk/platforms\" \"$HOME/android-sdk/build-tools\" 2>&1 || true\necho '=== ANDROID ENV ==='\nenv | grep -E 'ANDROID|JAVA_HOME' | sed -E 's#=.*#=<set>#' || true\n",
-  "completed_at": "2026-12-12T23:41:23.610087+00:00"
+  "timeout_seconds": 900,
+  "command": "set -o pipefail\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: первая реальная сборка APK' --step 'Запустить Gradle assembleDebug и получить точную диагностику компиляции' --next 'Исправить ошибки Kotlin/Gradle и повторить сборку' --command-id sharp-air-remote-gradle-build-1496 --sequence 1496\ncd \"$HOME/projects/SharpAirRemote\"\necho '=== SDK PLATFORMS ==='\nls \"$ANDROID_HOME/platforms\"\necho '=== BUILD CONFIG ==='\ncat build.gradle.kts app/build.gradle.kts\necho '=== BUILD ==='\ngradle --no-daemon assembleDebug --stacktrace\nRC=$?\necho \"BUILD_EXIT=$RC\"\nfind app/build/outputs -type f -maxdepth 5 -printf '%p %s bytes\\n' 2>/dev/null || true\nexit \"$RC\""
 }
