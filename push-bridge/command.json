@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-ssh-agent-loop-protocol-read-1430",
   "sequence": 1430,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 45,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Чтение точного локального Agent Loop протокола перед фиксацией навыка\" --step \"Сверяю путь и правила работы агента, чтобы новая инструкция не противоречила текущему Pushbridge.\" --next \"Добавить Windows SSH playbook в долгосрочную память и проверить сохранение.\" --command-id \"windows-ssh-agent-loop-protocol-read-1430\" --sequence 1430\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Чтение точного локального Agent Loop протокола перед фиксацией навыка\" --step \"Сверяю путь и правила работы агента, чтобы новая инструкция не противоречила текущему Pushbridge.\" --next \"Добавить Windows SSH playbook в долгосрочную память и проверить сохранение.\" --command-id \"windows-ssh-agent-loop-protocol-read-1430\" --sequence 1430\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\n",
+  "completed_at": "2026-12-12T18:40:10.787900+00:00"
 }
