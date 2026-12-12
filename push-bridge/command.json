@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-laptop-profile-memory-save-1426",
   "sequence": 1426,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
