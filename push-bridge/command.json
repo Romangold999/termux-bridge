@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "windows-ssh-reusable-skill-locate-1428",
-  "sequence": 1428,
-  "status": "acknowledged",
+  "id": "windows-ssh-setup-script-audit-1429",
+  "sequence": 1429,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Уточнение расположения Agent Loop и существующей записи о Windows SSH\" --step \"Проверяю точные файлы состояния, существующие Windows-разделы памяти и способ безопасного добавления новой инструкции.\" --next \"Записать отдельный универсальный playbook, не затирая текущую память.\" --command-id \"windows-ssh-reusable-skill-locate-1428\" --sequence 1428\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho \"=== EXISTING WINDOWS MEMORY ===\"\ngrep -n -i -A45 -B3 -E 'Windows 11 laptop|Windows SSH|Подтверждённый Windows host' \"$MEM\" | tail -160 || true\necho \"=== FIND AGENT LOOP AND JOURNAL ===\"\nfind \"$HOME/.local/share\" \"$HOME/.config\" -type f \\( -name 'AGENT_LOOP_PROTOCOL.md' -o -name 'journal.json' -o -name 'agent_state.json' \\) -print 2>/dev/null | head -80\necho \"=== AGENT SHOW ===\"\npushbridge-agent show\necho \"=== MEMORY ENDING ===\"\ntail -18 \"$MEM\"\n",
-  "completed_at": "2026-12-12T18:37:58.223264+00:00"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Проверка проверенного Windows SSH установщика и точных файлов Agent Loop\" --step \"Читаю безопасный setup.ps1 и нахожу протокол цикла; это позволит записать проверенную последовательность, а не выдумывать её.\" --next \"Сохранить универсальный playbook с условиями, проверками, rollback и списком типичных ошибок.\" --command-id \"windows-ssh-setup-script-audit-1429\" --sequence 1429\necho \"=== SAFE SETUP SCRIPT ===\"\nS=\"$HOME/.cache/pushbridge-laptop-share/ssh-setup-1399/setup.ps1\"\nif [ -f \"$S\" ]; then ls -l \"$S\"; sed -n '1,260p' \"$S\"; else echo \"MISSING:$S\"; fi\necho \"=== AGENT LOOP PROTOCOL PATHS ===\"\nfind \"$HOME\" -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -30\necho \"=== AGENT JOURNAL PATHS ===\"\nfind \"$HOME\" -type f -name 'journal.json' -path '*agent*' -print 2>/dev/null | head -30\necho \"=== AGENT STATE ===\"\nls -l \"$HOME/.config/termux-push-bridge/agent_state.json\" 2>/dev/null || true\n"
 }
