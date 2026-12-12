@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-tv-protocol-probe-1492",
   "sequence": 1492,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
