@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-autoreconnect-live-test-1424",
   "sequence": 1424,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
