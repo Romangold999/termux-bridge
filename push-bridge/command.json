@@ -2,9 +2,10 @@
   "version": 1,
   "id": "windows-ssh-reusable-skill-preflight-1431",
   "sequence": 1431,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Фиксация повторяемого навыка подключения Windows SSH в долговременной памяти\" --step \"Проверяю локальную память, Agent Loop и состояние агента перед добавлением подробного playbook.\" --next \"Добавить Windows SSH bootstrap playbook и проверить его сохранение.\" --command-id \"windows-ssh-reusable-skill-preflight-1431\" --sequence 1431\necho \"=== AGENT SHOW ===\"\npushbridge-agent show\necho \"=== AGENT LOOP PROTOCOL ===\"\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho \"=== LOCAL MEMORY WINDOWS SECTIONS ===\"\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ngrep -n -A65 -B3 -E \"Windows 11 laptop|SSH.*Tank 2|windows-laptop\" \"$MEM\" | tail -180 || true\necho \"=== LOCAL JOURNAL ===\"\nJ=\"$HOME/.local/share/termux-push-bridge/agent/journal.json\"\nif [ -f \"$J\" ]; then tail -c 8000 \"$J\"; else echo \"journal.json not found at expected path\"; fi\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Фиксация повторяемого навыка подключения Windows SSH в долговременной памяти\" --step \"Проверяю локальную память, Agent Loop и состояние агента перед добавлением подробного playbook.\" --next \"Добавить Windows SSH bootstrap playbook и проверить его сохранение.\" --command-id \"windows-ssh-reusable-skill-preflight-1431\" --sequence 1431\necho \"=== AGENT SHOW ===\"\npushbridge-agent show\necho \"=== AGENT LOOP PROTOCOL ===\"\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho \"=== LOCAL MEMORY WINDOWS SECTIONS ===\"\nMEM=\"$HOME/storage/shared/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ngrep -n -A65 -B3 -E \"Windows 11 laptop|SSH.*Tank 2|windows-laptop\" \"$MEM\" | tail -180 || true\necho \"=== LOCAL JOURNAL ===\"\nJ=\"$HOME/.local/share/termux-push-bridge/agent/journal.json\"\nif [ -f \"$J\" ]; then tail -c 8000 \"$J\"; else echo \"journal.json not found at expected path\"; fi\n",
+  "completed_at": "2026-12-12T18:42:52.538400+00:00"
 }
