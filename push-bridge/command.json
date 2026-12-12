@@ -2,9 +2,10 @@
   "version": 1,
   "id": "pushbridge-transport-audit-checkpoint-1443",
   "sequence": 1443,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Pushbridge transport audit completed\" --step \"Read-only audit complete: daemon RUNNING, local and public health HTTP 200, OIDC accepted, webhook dispatch succeeded, SSH to Windows authenticated. One transient webhook 502 was followed by successful delivery.\" --next \"Resume user task; do not restart or reconfigure Pushbridge without new evidence.\" --command-id pushbridge-transport-audit-checkpoint-1443 --sequence 1443\npushbridge-agent show\npushbridge status\n"
+  "command": "set +e\npushbridge-agent update --status WAITING_CHATGPT --stage \"Pushbridge transport audit completed\" --step \"Read-only audit complete: daemon RUNNING, local and public health HTTP 200, OIDC accepted, webhook dispatch succeeded, SSH to Windows authenticated. One transient webhook 502 was followed by successful delivery.\" --next \"Resume user task; do not restart or reconfigure Pushbridge without new evidence.\" --command-id pushbridge-transport-audit-checkpoint-1443 --sequence 1443\npushbridge-agent show\npushbridge status\n",
+  "completed_at": "2026-12-12T19:09:23.224408+00:00"
 }
