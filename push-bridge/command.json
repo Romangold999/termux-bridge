@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-laptop-transfer-preflight-1370",
   "sequence": 1370,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
