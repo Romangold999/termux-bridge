@@ -2,7 +2,7 @@
   "version": 1,
   "id": "windows-ssh-autostart-hardware-inventory-1418",
   "sequence": 1418,
-  "status": "error",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
