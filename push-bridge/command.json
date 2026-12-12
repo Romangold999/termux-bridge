@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-sync-audit-1501",
-  "sequence": 1501,
-  "status": "completed",
+  "id": "pushbridge-sync-postcheck-1502",
+  "sequence": 1502,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: аудит синхронизации и безопасное восстановление' --step 'Сверить локальную память Agent Loop, daemon journal и версии установленных компонентов' --next 'Спроектировать и внедрить идемпотентную синхронизацию результата, затем проверить на тестовой команде' --command-id pushbridge-sync-audit-1501 --sequence 1501\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show 2>&1 || true\necho '=== LOCAL DAEMON JOURNAL ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\ntry:\n d=json.load(open(p))\n print(json.dumps({\"last_sequence\":d.get(\"last_sequence\"),\"active\":d.get(\"active\"),\"items\":d.get(\"items\",[])[-5:]},ensure_ascii=False,indent=2))\nexcept Exception as e: print(type(e).__name__+\": \"+str(e))\nPY\necho '=== LOCAL AGENT MEMORY FILE ==='\nif test -s \"$MEM\"; then\n  grep -niE 'синхрон|journal|acknowledg|result.json|очеред|active|recover|восстанов' \"$MEM\" | tail -100\nelse echo 'MEMORY_FILE_NOT_FOUND'; fi\necho '=== LOCAL DAEMON SOURCE AND BACKUP PATHS ==='\nDAEMON=\"$HOME/.local/share/termux-push-bridge/bridge.py\"\nif test -f \"$DAEMON\"; then sha256sum \"$DAEMON\"; grep -nE 'def finish|def work|def do_POST|def journal|def writej|active|last_sequence' \"$DAEMON\"; else echo 'DAEMON_SOURCE_NOT_FOUND'; fi\necho '=== RECENT LOG (REDACTED FILTER) ==='\ntail -100 \"$HOME/.config/termux-push-bridge/bridge.log\" | grep -vE 'Bearer |token|secret|github_pat_|gh[pousr]_' | tail -70\n",
-  "completed_at": "2026-12-12T23:56:13.163244+00:00"
+  "timeout_seconds": 90,
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: проверка согласованности после завершения команды' --step 'Проверить состояние Agent Loop после закрытия sequence 1501 и найти локальный протокол' --next 'Сформировать и внедрить исправление синхронизации с резервной копией и тестом' --command-id pushbridge-sync-postcheck-1502 --sequence 1502\necho '=== AGENT CLI HELP ==='\npushbridge-agent --help 2>&1 | head -100\necho '=== AGENT LOOP SHOW (COMPACT) ==='\npushbridge-agent show 2>&1 | tail -70\necho '=== JOURNAL SNAPSHOT ==='\npython - <<'PY'\nimport json,os\np=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\nd=json.load(open(p))\nprint(json.dumps({\"last_sequence\":d.get(\"last_sequence\"),\"active\":d.get(\"active\"),\"items\":d.get(\"items\",[])[-4:]},ensure_ascii=False,indent=2))\nPY\necho '=== LOCAL PROTOCOL FILES ==='\nfind \"$HOME/storage/downloads/Память пушбридже\" \"$HOME/.config\" \"$HOME/.local/share\" -maxdepth 5 -type f \\( -iname '*AGENT*LOOP*' -o -iname '*PROTOCOL*.md' \\) 2>/dev/null | sort | head -80\necho '=== LOCAL SOURCE CHECKSUM ==='\nsha256sum \"$HOME/.local/share/termux-push-bridge/bridge.py\"\n"
 }
