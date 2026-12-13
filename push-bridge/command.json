@@ -2,9 +2,10 @@
   "version": 1,
   "id": "palgate-app-storage-access-1639",
   "sequence": 1639,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка доступа к локальному хранилищу приложения\" --step \"Проверить Android sandbox, debuggable/run-as и доступ Termux к приватным файлам приложения без чтения значений секретов\" --next \"Если sandbox допускает авторизованный доступ — определить точный источник токена; если нет — зафиксировать техническое препятствие и варианты владельческого доступа\" --note \"No credential values. No app modification, no network requests, no gate actions.\"\necho '=== PACKAGE ==='\npm path com.bluegate.app\ndumpsys package com.bluegate.app | grep -E 'versionName=|versionCode=|pkgFlags=|privateFlags=|DEBUGGABLE|allowBackup|dataDir=' | head -n 30\necho '=== RUN-AS TEST ==='\nrun-as com.bluegate.app id 2>&1\necho '=== PRIVATE DATA ACCESS TEST ==='\nls -ld /data/user/0/com.bluegate.app /data/user/0/com.bluegate.app/shared_prefs 2>&1\necho '=== TERMUX ROOT CAPABILITY ==='\ncommand -v su || true\necho '=== PALGATE PROCESS ==='\nps -A | grep -i '[c]om.bluegate.app' || true\necho '=== PUSHBRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка доступа к локальному хранилищу приложения\" --step \"Проверить Android sandbox, debuggable/run-as и доступ Termux к приватным файлам приложения без чтения значений секретов\" --next \"Если sandbox допускает авторизованный доступ — определить точный источник токена; если нет — зафиксировать техническое препятствие и варианты владельческого доступа\" --note \"No credential values. No app modification, no network requests, no gate actions.\"\necho '=== PACKAGE ==='\npm path com.bluegate.app\ndumpsys package com.bluegate.app | grep -E 'versionName=|versionCode=|pkgFlags=|privateFlags=|DEBUGGABLE|allowBackup|dataDir=' | head -n 30\necho '=== RUN-AS TEST ==='\nrun-as com.bluegate.app id 2>&1\necho '=== PRIVATE DATA ACCESS TEST ==='\nls -ld /data/user/0/com.bluegate.app /data/user/0/com.bluegate.app/shared_prefs 2>&1\necho '=== TERMUX ROOT CAPABILITY ==='\ncommand -v su || true\necho '=== PALGATE PROCESS ==='\nps -A | grep -i '[c]om.bluegate.app' || true\necho '=== PUSHBRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health",
+  "completed_at": "2026-12-13T22:44:14.527954+00:00"
 }
