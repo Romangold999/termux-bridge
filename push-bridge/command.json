@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-build-diagnose-1515",
   "sequence": 1515,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
