@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-bluegate-api-device-link-1609",
   "sequence": 1609,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 240,
