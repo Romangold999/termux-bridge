@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "camera-activity-resolution-1571",
-  "sequence": 1571,
-  "status": "acknowledged",
+  "id": "open-oem-camera-current-user-1572",
+  "sequence": 1572,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\nHOMEBASE=\"$HOME/storage/shared/Download/Память пушбридже\"\necho '=== LOCAL LOOP PROTOCOL ==='\nfor f in \"$HOMEBASE/AGENT_LOOP_PROTOCOL.md\" \"$HOMEBASE/ПАМЯТЬ_PUSHBRIDЖЕ.md\"; do [ -f \"$f\" ] && echo \"FOUND $f\" || echo \"MISSING $f\"; done\necho '=== AGENT STATE CLI SOURCE ==='\nsed -n '1,240p' \"$HOME/.local/share/termux-push-bridge/agent_state.py\" 2>&1 | head -240\necho '=== AGENT UPDATE HELP ==='\npushbridge-agent update --help 2>&1\n echo '=== CAMERA PACKAGE RESOLUTION ==='\ncmd package resolve-activity --brief -a android.media.action.STILL_IMAGE_CAMERA 2>&1\n echo '=== CAMERA PACKAGES ==='\npm list packages 2>/dev/null | grep -i camera | head -25\n echo '=== ANDROID AM HELP ==='\nam help 2>&1 | head -35\n",
-  "completed_at": "2026-12-13T17:48:19.720641+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Открытие камеры Android на Unihertz Tank 2' --step 'Запустить системный camera intent для текущего Android-пользователя; при отсутствии подтверждения открыть OEM camera package' --next 'Проверить результат запуска и сохранить checkpoint WAITING_CHATGPT' --note 'Предыдущий вызов am start без --user current вернул только Starting Intent; dumpsys и package resolve без user требуют системных разрешений.' --command-id open-oem-camera-current-user-1572 --sequence 1572 2>&1\necho '=== CAMERA INTENT: CURRENT USER ==='\nOUT=$(am start --user current -W -a android.media.action.STILL_IMAGE_CAMERA 2>&1); RC=$?\nprintf '%s\\n' \"$OUT\"\necho \"INTENT_EXIT=$RC\"\nif [ \"$RC\" -ne 0 ] || ! printf '%s\\n' \"$OUT\" | grep -Eq 'Activity:|Status: ok|Complete'; then\n  echo '=== OEM CAMERA LAUNCHER FALLBACK ==='\n  monkey -p com.agold.emcamera -c android.intent.category.LAUNCHER 1 2>&1\nfi\n"
 }
