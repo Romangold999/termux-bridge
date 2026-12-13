@@ -2,9 +2,10 @@
   "version": 1,
   "id": "camera-explicit-user-zero-1574",
   "sequence": 1574,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Запуск камеры с явным Android user 0' --step 'Повторить разрешение и запуск с user ID 0, поскольку current в Termux сводится к user -2' --next 'Сверить точный компонент и результат запуска' --note 'Проверка с --user current сохранила SecurityException user -2; следующий безопасный тест — явный user 0.' --command-id camera-explicit-user-zero-1574 --sequence 1574 2>&1\necho '=== STILL CAMERA RESOLVE USER 0 ==='\ncmd package resolve-activity --user 0 --brief -a android.media.action.STILL_IMAGE_CAMERA 2>&1\necho '=== OEM LAUNCHER USER 0 ==='\ncmd package resolve-activity --user 0 --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.agold.emcamera 2>&1\necho '=== CAMERA LAUNCH USER 0 ==='\nam start --user 0 -W -a android.media.action.STILL_IMAGE_CAMERA 2>&1\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Запуск камеры с явным Android user 0' --step 'Повторить разрешение и запуск с user ID 0, поскольку current в Termux сводится к user -2' --next 'Сверить точный компонент и результат запуска' --note 'Проверка с --user current сохранила SecurityException user -2; следующий безопасный тест — явный user 0.' --command-id camera-explicit-user-zero-1574 --sequence 1574 2>&1\necho '=== STILL CAMERA RESOLVE USER 0 ==='\ncmd package resolve-activity --user 0 --brief -a android.media.action.STILL_IMAGE_CAMERA 2>&1\necho '=== OEM LAUNCHER USER 0 ==='\ncmd package resolve-activity --user 0 --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.agold.emcamera 2>&1\necho '=== CAMERA LAUNCH USER 0 ==='\nam start --user 0 -W -a android.media.action.STILL_IMAGE_CAMERA 2>&1\n",
+  "completed_at": "2026-12-13T17:50:41.215284+00:00"
 }
