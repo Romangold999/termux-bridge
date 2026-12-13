@@ -2,9 +2,10 @@
   "version": 1,
   "id": "rea-termux-install-android-tools-1646",
   "sequence": 1646,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"REA: установка Android-инструментов Termux\" --step \"Установить JADX и Apktool из репозитория Termux и проверить их запуск\" --next \"Выполнить разбор PalGate APK через JADX/Apktool и задействовать REA для анализа полученных артефактов\" --note \"User explicitly requested Termux dependency installation. Only two packages; no root, no app changes, no Pushbridge changes.\"\necho '=== INSTALL ==='\npkg install -y jadx apktool\necho '=== VERSIONS ==='\njadx --version\napktool --version\necho '=== PATHS ==='\ncommand -v jadx\ncommand -v apktool\necho '=== REA RESOURCE DECODER HELP ==='\ncd \"$HOME/projects/REA-lab\"\nnode node_modules/rea-agents/scripts/rea.mjs decode-android-resources --help 2>&1 | head -n 160\necho '=== REA DOCTOR CHECK (EXPECTED ANDROID LIMIT) ==='\nnode node_modules/rea-agents/scripts/rea.mjs doctor --provider jadx --json 2>&1 | head -n 120\necho '=== BRIDGE HEALTH ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"REA: установка Android-инструментов Termux\" --step \"Установить JADX и Apktool из репозитория Termux и проверить их запуск\" --next \"Выполнить разбор PalGate APK через JADX/Apktool и задействовать REA для анализа полученных артефактов\" --note \"User explicitly requested Termux dependency installation. Only two packages; no root, no app changes, no Pushbridge changes.\"\necho '=== INSTALL ==='\npkg install -y jadx apktool\necho '=== VERSIONS ==='\njadx --version\napktool --version\necho '=== PATHS ==='\ncommand -v jadx\ncommand -v apktool\necho '=== REA RESOURCE DECODER HELP ==='\ncd \"$HOME/projects/REA-lab\"\nnode node_modules/rea-agents/scripts/rea.mjs decode-android-resources --help 2>&1 | head -n 160\necho '=== REA DOCTOR CHECK (EXPECTED ANDROID LIMIT) ==='\nnode node_modules/rea-agents/scripts/rea.mjs doctor --provider jadx --json 2>&1 | head -n 120\necho '=== BRIDGE HEALTH ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health",
+  "completed_at": "2026-12-13T22:55:04.287543+00:00"
 }
