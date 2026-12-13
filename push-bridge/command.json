@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-root-access-check-1640",
   "sequence": 1640,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
