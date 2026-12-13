@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-board-closeups-1564",
-  "sequence": 1564,
-  "status": "acknowledged",
+  "id": "scooter-board-label-crops-1565",
+  "sequence": 1565,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "python - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageFilter,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nspec=[\n('IMG_20261213_153953_564.jpg',(180,40,780,1200)),\n('IMG_20261213_153954_013.jpg',(180,220,780,1100)),\n('IMG_20261213_153954_080.jpg',(180,220,900,1050)),\n('IMG_20261213_153954_110.jpg',(180,250,780,1100)),\n('IMG_20261213_153954_196.jpg',(180,250,780,1100)),\n]\ntiles=[]\nfor name,box in spec:\n im=Image.open(root/name).convert('RGB').crop(box)\n im=ImageEnhance.Contrast(im).enhance(1.35)\n im=ImageEnhance.Sharpness(im).enhance(2.0)\n im.thumbnail((400,650))\n tile=Image.new('RGB',(420,690),'white');tile.paste(im,((420-im.width)//2,5))\n ImageDraw.Draw(tile).text((5,670),name,fill='black');tiles.append(tile)\nsheet=Image.new('RGB',(840,((len(tiles)+1)//2)*690),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,((i%2)*420,(i//2)*690))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=40,optimize=True)\nprint(base64.b64encode(b.getvalue()).decode())\nprint('SIZE='+str(len(b.getvalue())))\nPY",
-  "completed_at": "2026-12-13T12:50:54.321851+00:00"
+  "command": "python - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nspec=[\n('IMG_20261213_153953_564.jpg',(260,550,760,1220)),\n('IMG_20261213_153954_080.jpg',(240,220,900,980)),\n('IMG_20261213_153954_110.jpg',(180,250,780,1120)),\n]\ntiles=[]\nfor name,box in spec:\n im=Image.open(root/name).convert('RGB').crop(box)\n im=ImageEnhance.Contrast(im).enhance(1.45)\n im=ImageEnhance.Sharpness(im).enhance(2.2)\n im.thumbnail((500,650))\n tile=Image.new('RGB',(520,690),'white');tile.paste(im,((520-im.width)//2,4))\n ImageDraw.Draw(tile).text((5,670),name,fill='black');tiles.append(tile)\nsheet=Image.new('RGB',(520,len(tiles)*690),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,(0,i*690))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=26,optimize=True)\nprint(base64.b64encode(b.getvalue()).decode())\nprint('SIZE='+str(len(b.getvalue())))\nPY"
 }
