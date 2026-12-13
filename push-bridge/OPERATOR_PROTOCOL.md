@@ -49,6 +49,21 @@ Safety and scope:
 - If the service restarted while a task was active, the daemon records it as `interrupted` and does not automatically replay it.
 - Never ask the user to paste tokens or secrets into chat. Do not print the token or configuration secrets in logs.
 
+## Synchronization hardening (2026-12-13)
+
+The hardened daemon uses an explicit, recoverable command/result lifecycle:
+
+1. `ready` — command committed to the queue.
+2. `running` — daemon records the start time in `command.json` before executing. A workflow triggered by this status-only commit exits without dispatching because the status is not `ready`.
+3. `completed`, `failed`, `timeout`, `error`, or `interrupted` — terminal result. The phone first persists the complete result atomically under `~/.config/termux-push-bridge/outbox/`, then updates its local journal, then synchronizes `result.json` and the terminal command status to GitHub.
+4. `acknowledged` — ChatGPT has read and verified the exact result and committed the acknowledgement. Wait for the ACK commit's Actions run to complete successfully before sending another command.
+
+**Durability rule:** an outbox record is deleted only after both the remote result and matching command status have been confirmed. Failed GitHub writes remain in the outbox and are retried by the daemon every 30 seconds. While any record is pending, new webhooks receive HTTP 409 with `sync_pending`; do not retry or replace the command. The daemon reconciles an active command after restart into a durable `interrupted` result and never silently replays it.
+
+Read-only runtime state is available at `GET /status` through the existing tunnel. It reports `idle`, `running`, or `sync_pending`, the last sequence, active command, pending outbox IDs, and a short recent journal. `GET /health` remains the liveness check only.
+
+The workflow is filtered to changes in `push-bridge/command.json`. Result commits do not dispatch commands. Status and ACK commits may start a workflow run, but it exits normally unless that exact commit contains a `ready` command.
+
 ## Platform and safety limits
 
 - Commands run as the Termux app user, not root.
