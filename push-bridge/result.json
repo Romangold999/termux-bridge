@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "evocode-population-diagnostic-1540",
-  "sequence": 1540,
-  "status": "completed",
-  "started_at": "2026-12-13T02:24:35.815899+00:00",
-  "finished_at": "2026-12-13T02:24:36.514083+00:00",
-  "exit_code": 0,
-  "stdout": "GENERATION 3 POPULATION 64\nSCORE_COUNTS {0: 30, 1: 15, 4: 19}\n--- score 4 if 0 func 0 for 0 assign 0 print 1\nprint(a + b) | \n--- score 4 if 0 func 0 for 0 assign 0 print 1\nprint(a * b) | \n--- score 4 if 0 func 0 for 0 assign 0 print 1\nprint(a / b) | \n--- score 4 if 0 func 0 for 1 assign 0 print 1\nfor i0 in range(1): |     print(a * b) | \n--- score 4 if 0 func 0 for 1 assign 0 print 1\nfor i0 in range(1): |     print(a / b) | \n--- score 4 if 0 func 0 for 1 assign 0 print 1\nfor i0 in range(1): |     print(a + b) | \n--- score 4 if 1 func 0 for 0 assign 0 print 2\nprint(a + b) | if op == '-': |     print(a) | \n--- score 4 if 1 func 0 for 0 assign 0 print 2\nprint(a / b) | if op == '*': |     print(2 + b / b) | \n--- score 4 if 1 func 0 for 0 assign 0 print 2\nprint(a + b) | if op == '/': |     print(b * a * a) | \n--- score 4 if 0 func 1 for 0 assign 0 print 1\nprint(a / b) |  | def f0(x, y): |     return y - y + 2 | \n--- score 4 if 1 func 0 for 0 assign 0 print 2\nprint(a * b) | if op == '-': |     print(-1 + a + b) | \n--- score 4 if 0 func 1 for 0 assign 0 print 1\ndef f0(x, y): |     return x / (y - y) | print(a / b) | \n=== MUTATION IMPLEMENTATION ===\n184: choice=rng.choice([\"expr\",\"expr\",\"branch\",\"branch\",\"wrap\",\"assign\",\"function\",\"loop\",\"operator\"])\n185: if choice==\"expr\" and calls:\n187: elif choice==\"branch\":\n190: elif choice==\"wrap\" and tree.body:\n194: elif choice==\"assign\":\n200: elif choice==\"function\":\n207: elif choice==\"loop\" and tree.body:\n220:def crossover(one,two,rng):\n",
+  "id": "evocode-delete-preflight-1541",
+  "sequence": 1541,
+  "status": "failed",
+  "started_at": "2026-12-13T02:26:57.417568+00:00",
+  "finished_at": "2026-12-13T02:26:57.718994+00:00",
+  "exit_code": 1,
+  "stdout": "=== LOCAL MEMORY ===\n",
   "stderr": "",
   "error": null
 }
