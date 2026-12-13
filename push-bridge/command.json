@@ -2,9 +2,10 @@
   "version": 1,
   "id": "scooter-board-detail-preflight-1561",
   "sequence": 1561,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== LOCAL AGENT PROTOCOL FILES ==='\nfind \"$HOME\" -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*AGENT*PROTOCOL*.md' \\) 2>/dev/null | head -30\necho '=== OCR TOOL ==='\ncommand -v tesseract || true\npython - <<'PY'\nfrom PIL import Image\nfrom pathlib import Path\np=Path.home()/'storage/shared/Pictures/Telegram'\nfor f in sorted(p.glob('IMG_20261213*.jpg')):\n im=Image.open(f)\n print(f.name, im.size, im.mode)\nPY\n"
+  "command": "set +e\necho '=== LOCAL AGENT PROTOCOL FILES ==='\nfind \"$HOME\" -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*AGENT*PROTOCOL*.md' \\) 2>/dev/null | head -30\necho '=== OCR TOOL ==='\ncommand -v tesseract || true\npython - <<'PY'\nfrom PIL import Image\nfrom pathlib import Path\np=Path.home()/'storage/shared/Pictures/Telegram'\nfor f in sorted(p.glob('IMG_20261213*.jpg')):\n im=Image.open(f)\n print(f.name, im.size, im.mode)\nPY\n",
+  "completed_at": "2026-12-13T12:47:56.739750+00:00"
 }
