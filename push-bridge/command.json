@@ -2,9 +2,10 @@
   "version": 1,
   "id": "palgate-runtime-capability-check-1671",
   "sequence": 1671,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка ограничений Android/REA\" --step \"Проверить точные ошибки системных dumpsys-команд, UID state, активность процесса и REA doctor/capabilities\" --next \"Решить, доступно ли наблюдение на текущем Android без ADB/root, либо нужен штатный debug build/bugreport\" --command-id palgate-runtime-capability-check-1671 --sequence 1671\necho '=== UID STATE ==='\n/system/bin/cmd activity get-uid-state com.bluegate.app 2>&1\necho \"UID_STATE_EXIT=$?\"\necho '=== ACTIVITY TOP ==='\n/system/bin/dumpsys activity activities 2>&1 | head -n 80\necho \"ACTIVITY_EXIT=${PIPESTATUS[0]}\"\necho '=== PROCESS LIST ACCESS ==='\n/system/bin/ps -A 2>&1 | head -n 25\necho \"PS_EXIT=${PIPESTATUS[0]}\"\necho '=== BLUETOOTH DUMPSYS HEAD ==='\n/system/bin/dumpsys bluetooth_manager 2>&1 | head -n 60\necho \"BT_EXIT=${PIPESTATUS[0]}\"\nREA=\"$HOME/projects/REA-lab/node_modules/rea-agents/scripts/rea.mjs\"\necho '=== REA DOCTOR ==='\nnode \"$REA\" doctor --json 2>&1 | head -n 120\necho '=== REA CAPABILITIES HELP ==='\nnode \"$REA\" capabilities --help 2>&1 | head -n 60\nexit 0\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка ограничений Android/REA\" --step \"Проверить точные ошибки системных dumpsys-команд, UID state, активность процесса и REA doctor/capabilities\" --next \"Решить, доступно ли наблюдение на текущем Android без ADB/root, либо нужен штатный debug build/bugreport\" --command-id palgate-runtime-capability-check-1671 --sequence 1671\necho '=== UID STATE ==='\n/system/bin/cmd activity get-uid-state com.bluegate.app 2>&1\necho \"UID_STATE_EXIT=$?\"\necho '=== ACTIVITY TOP ==='\n/system/bin/dumpsys activity activities 2>&1 | head -n 80\necho \"ACTIVITY_EXIT=${PIPESTATUS[0]}\"\necho '=== PROCESS LIST ACCESS ==='\n/system/bin/ps -A 2>&1 | head -n 25\necho \"PS_EXIT=${PIPESTATUS[0]}\"\necho '=== BLUETOOTH DUMPSYS HEAD ==='\n/system/bin/dumpsys bluetooth_manager 2>&1 | head -n 60\necho \"BT_EXIT=${PIPESTATUS[0]}\"\nREA=\"$HOME/projects/REA-lab/node_modules/rea-agents/scripts/rea.mjs\"\necho '=== REA DOCTOR ==='\nnode \"$REA\" doctor --json 2>&1 | head -n 120\necho '=== REA CAPABILITIES HELP ==='\nnode \"$REA\" capabilities --help 2>&1 | head -n 60\nexit 0\n",
+  "completed_at": "2026-12-13T23:50:32.704284+00:00"
 }
