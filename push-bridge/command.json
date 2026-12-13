@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-offline-build-retry-1517",
   "sequence": 1517,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
