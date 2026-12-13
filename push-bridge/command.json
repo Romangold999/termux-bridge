@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-read-agent-loop-protocol-1632",
   "sequence": 1632,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
