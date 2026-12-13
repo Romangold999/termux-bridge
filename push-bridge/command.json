@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "evocode-clean-v2-generation-3-1539",
-  "sequence": 1539,
-  "status": "acknowledged",
+  "id": "evocode-population-diagnostic-1540",
+  "sequence": 1540,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'EvoCode clean v2: эволюция поколения 3' --step 'Продвинуть сохранённую популяцию ровно на одно поколение и проверить чемпиона' --next 'Сверить новые способности и продолжить эволюцию' --command-id evocode-clean-v2-generation-3-1539 --sequence 1539 >/dev/null\ncd \"$HOME/projects/EvoCode/clean_v2\"\npython evo.py --step\necho '=== REPORT ==='\ncat reports/generation_0003.md\npython - <<'PY'\nimport json\np=json.load(open('checkpoints/latest.json'))\nprint('POPULATION',len(p['population']),'SCORE_RANGE',min(p['scores']),max(p['scores']))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage 'EvoCode clean v2: поколение 3 завершено' --step 'Новый чемпион и его тесты сохранены' --next 'Проверить и продолжить эволюцию следующего поколения' --command-id evocode-clean-v2-generation-3-1539 --sequence 1539 >/dev/null\n",
-  "completed_at": "2026-12-13T02:23:49.619458+00:00"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'EvoCode clean v2: диагностика застоя популяции' --step 'Изучить распределение генотипов, операторов и причин одинакового fitness' --next 'Скорректировать только механику мутаций, не добавляя готовое решение' --command-id evocode-population-diagnostic-1540 --sequence 1540 >/dev/null\ncd \"$HOME/projects/EvoCode/clean_v2\"\npython - <<'PY'\nimport json,ast,collections\np=json.load(open('checkpoints/latest.json'))\nprint('GENERATION',p['generation'],'POPULATION',len(p['population']))\nprint('SCORE_COUNTS',dict(sorted(collections.Counter(p['scores']).items())))\nseen={}\nfor src,score in zip(p['population'],p['scores']):\n if src not in seen:\n  t=ast.parse(src)\n  seen[src]=(score,sum(isinstance(n,ast.If) for n in ast.walk(t)),sum(isinstance(n,ast.FunctionDef) for n in ast.walk(t)),sum(isinstance(n,ast.For) for n in ast.walk(t)),sum(isinstance(n,ast.Assign) for n in ast.walk(t)),sum(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='print' for n in ast.walk(t)))\nfor src,(score,ifs,funcs,loops,assigns,prints) in sorted(seen.items(),key=lambda x:(-x[1][0],len(x[0])))[:12]:\n print('--- score',score,'if',ifs,'func',funcs,'for',loops,'assign',assigns,'print',prints)\n print(src[:600].replace('\\n',' | '))\nPY\necho '=== MUTATION IMPLEMENTATION ==='\ngrep -nE 'choice=rng.choice|choice==\"(branch|wrap|expr|assign|function|loop)\"|def crossover' evo.py\npushbridge-agent update --status WAITING_CHATGPT --stage 'EvoCode clean v2: причины застоя популяции выявлены' --step 'Снята статистика генотипов и мутационных операторов' --next 'Исправить поиск ветвей так, чтобы комбинация нескольких условий могла естественно накапливаться' --command-id evocode-population-diagnostic-1540 --sequence 1540 >/dev/null\n"
 }
