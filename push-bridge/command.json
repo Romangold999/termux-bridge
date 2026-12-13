@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "phone-flashlight-off-1555",
-  "sequence": 1555,
-  "status": "acknowledged",
+  "id": "phone-flashlight-off-1556",
+  "sequence": 1556,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Preflight завершён; Pushbridge и локальная память проверены\" --step \"Команда 1555 завершена с exit code 0; мост RUNNING, health OK\" --next \"Выполнить termux-torch off отдельной командой 1556\" --command-id \"phone-flashlight-off-1555\" --sequence 1555"
+  "timeout_seconds": 30,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Выключение фонарика\" --step \"Выполнить termux-torch off и проверить код завершения\" --next \"Подтвердить matching result и закрыть очередь\" --command-id \"phone-flashlight-off-1556\" --sequence 1556 && {\ntermux-torch off\nrc=$?\necho \"TERMUX_TORCH_OFF_EXIT=$rc\"\nexit \"$rc\"\n}"
 }
