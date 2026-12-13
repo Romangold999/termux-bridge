@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-smali-network-summary-1597",
   "sequence": 1597,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 240,
