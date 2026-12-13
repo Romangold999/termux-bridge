@@ -2,7 +2,7 @@
   "version": 1,
   "id": "phone-camera-open-verify-1569",
   "sequence": 1569,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
