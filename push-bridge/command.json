@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-air-remote-kotlin-errors-1518",
-  "sequence": 1518,
-  "status": "acknowledged",
+  "id": "sharp-air-remote-source-toolchain-audit-1519",
+  "sequence": 1519,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: извлечение точных ошибок Kotlin' --step 'Прочитать полный локальный Gradle log и оставшуюся часть MainActivity' --next 'Исправить только подтверждённые ошибки компиляции' --command-id sharp-air-remote-kotlin-errors-1518 --sequence 1518\nP=\"$HOME/projects/SharpAirRemote\"\nLOG=\"$HOME/.cache/sharp-air-remote-1517.log\"\necho '=== KOTLIN DIAGNOSTICS ==='\nif [ -f \"$LOG\" ]; then\n  grep -nE '(^e: |error:|MainActivity\\.kt:|Unresolved reference|Type mismatch|Cannot infer|No value passed|Overload resolution|Argument type mismatch)' \"$LOG\" | head -100 || true\n  echo '=== COMPILER ERROR CONTEXT ==='\n  python - \"$LOG\" <<'PY'\nimport sys\np=sys.argv[1]\na=open(p,errors=\"replace\").read().splitlines()\nix=[i for i,x in enumerate(a) if x.startswith(\"e: \") or \"MainActivity.kt:\" in x or \"Compilation error\" in x]\nseen=set()\nfor i in ix:\n for j in range(max(0,i-2),min(len(a),i+4)):\n  if j not in seen:\n   print(f\"{j+1}: {a[j]}\"); seen.add(j)\nPY\nelse echo 'Gradle log missing'; fi\necho '=== REMAINING SOURCE ==='\nsed -n '300,620p' \"$P/app/src/main/kotlin/ru/roman/sharpairremote/MainActivity.kt\"\n",
-  "completed_at": "2026-12-13T00:54:38.529804+00:00"
+  "timeout_seconds": 150,
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: проверка обрыва исходника и Kotlin toolchain' --step 'Установить точную длину файла, недостающие функции и совместимые версии Kotlin' --next 'Восстановить полный MainActivity и согласовать compiler/stdlib' --command-id sharp-air-remote-source-toolchain-audit-1519 --sequence 1519\nP=\"$HOME/projects/SharpAirRemote\"\nF=\"$P/app/src/main/kotlin/ru/roman/sharpairremote/MainActivity.kt\"\necho '=== SOURCE LENGTH AND DECLARATIONS ==='\nwc -l -c \"$F\"\ngrep -nE '^\\s*(override fun|private fun|fun |class |})' \"$F\" | tail -80\necho '=== SOURCE END ==='\ntail -n 55 \"$F\"\necho '=== KOTLIN CACHED VERSIONS ==='\nfind \"$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin\" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n' 2>/dev/null | sort -V\necho '=== KOTLIN PLUGIN CACHES ==='\nfor d in \"$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-gradle-plugin\" \"$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable\" \"$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/android\"; do\n  [ -d \"$d\" ] && find \"$d\" -mindepth 1 -maxdepth 1 -type d -printf '%p\\n' | sort -V | tail -12 || true\ndone\necho '=== KOTLIN STDLIB DEPENDENCY INSIGHT ==='\ngradle --offline --no-daemon -q -p \"$P\" :app:dependencyInsight --dependency kotlin-stdlib --configuration debugCompileClasspath 2>&1 | tail -80 || true\necho '=== PROJECT VCS ==='\ngit -C \"$P\" status --short --branch 2>&1 | head -30 || true\n"
 }
