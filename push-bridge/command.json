@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-verify-and-stop-logcat-1676",
   "sequence": 1676,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
