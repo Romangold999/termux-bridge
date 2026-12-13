@@ -2,9 +2,10 @@
   "version": 1,
   "id": "scooter-board-ocr-compact-1563",
   "sequence": 1563,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -e\necho '=== OCR ==='\nfor f in \"$HOME\"/storage/shared/Pictures/Telegram/IMG_20261213*.jpg; do\n echo \"--- $(basename \"$f\") ---\"\n tesseract \"$f\" stdout --psm 11 2>/dev/null | head -20\ndone\npython - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted(root.glob('IMG_20261213*.jpg'))\ntiles=[]\nfor p in files:\n im=Image.open(p).convert('RGB');w,h=im.size\n crop=im.crop((int(w*.27),int(h*.12),int(w*.73),int(h*.88)))\n crop=ImageEnhance.Contrast(crop).enhance(1.3);crop=ImageEnhance.Sharpness(crop).enhance(1.5)\n crop.thumbnail((180,280))\n tile=Image.new('RGB',(200,305),'white');tile.paste(crop,((200-crop.width)//2,2))\n ImageDraw.Draw(tile).text((2,285),p.name[-15:],fill='black');tiles.append(tile)\nsheet=Image.new('RGB',(400,((len(tiles)+1)//2)*305),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,((i%2)*200,(i//2)*305))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=28,optimize=True)\nprint('IMG_B64='+base64.b64encode(b.getvalue()).decode())\nprint('IMG_BYTES='+str(len(b.getvalue())))\nPY"
+  "command": "set -e\necho '=== OCR ==='\nfor f in \"$HOME\"/storage/shared/Pictures/Telegram/IMG_20261213*.jpg; do\n echo \"--- $(basename \"$f\") ---\"\n tesseract \"$f\" stdout --psm 11 2>/dev/null | head -20\ndone\npython - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted(root.glob('IMG_20261213*.jpg'))\ntiles=[]\nfor p in files:\n im=Image.open(p).convert('RGB');w,h=im.size\n crop=im.crop((int(w*.27),int(h*.12),int(w*.73),int(h*.88)))\n crop=ImageEnhance.Contrast(crop).enhance(1.3);crop=ImageEnhance.Sharpness(crop).enhance(1.5)\n crop.thumbnail((180,280))\n tile=Image.new('RGB',(200,305),'white');tile.paste(crop,((200-crop.width)//2,2))\n ImageDraw.Draw(tile).text((2,285),p.name[-15:],fill='black');tiles.append(tile)\nsheet=Image.new('RGB',(400,((len(tiles)+1)//2)*305),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,((i%2)*200,(i//2)*305))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=28,optimize=True)\nprint('IMG_B64='+base64.b64encode(b.getvalue()).decode())\nprint('IMG_BYTES='+str(len(b.getvalue())))\nPY",
+  "completed_at": "2026-12-13T12:49:51.321111+00:00"
 }
