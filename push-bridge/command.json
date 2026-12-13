@@ -2,9 +2,10 @@
   "version": 1,
   "id": "palgate-root-access-check-1640",
   "sequence": 1640,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка привилегированного доступа Android\" --step \"Проверить, даёт ли установленный su реальный root-доступ к sandbox PalGate; не читать и не выводить секреты\" --next \"При подтверждённом root выбрать локальный способ получить credential material и сохранить только на телефоне; без root зафиксировать ограничение\" --note \"Only privilege test; no credential reads, no app/network/gate changes.\"\necho '=== SU BINARY ==='\nls -l \"$(command -v su)\"\necho '=== ROOT ID TEST ==='\nsu -c id 2>&1\necho '=== ROOT ACCESS TO APP DATA ==='\nsu -c 'ls -ld /data/user/0/com.bluegate.app /data/user/0/com.bluegate.app/shared_prefs' 2>&1\necho '=== SELINUX ==='\ngetenforce 2>&1 || true\necho '=== HEALTH ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка привилегированного доступа Android\" --step \"Проверить, даёт ли установленный su реальный root-доступ к sandbox PalGate; не читать и не выводить секреты\" --next \"При подтверждённом root выбрать локальный способ получить credential material и сохранить только на телефоне; без root зафиксировать ограничение\" --note \"Only privilege test; no credential reads, no app/network/gate changes.\"\necho '=== SU BINARY ==='\nls -l \"$(command -v su)\"\necho '=== ROOT ID TEST ==='\nsu -c id 2>&1\necho '=== ROOT ACCESS TO APP DATA ==='\nsu -c 'ls -ld /data/user/0/com.bluegate.app /data/user/0/com.bluegate.app/shared_prefs' 2>&1\necho '=== SELINUX ==='\ngetenforce 2>&1 || true\necho '=== HEALTH ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health",
+  "completed_at": "2026-12-13T22:44:51.015427+00:00"
 }
