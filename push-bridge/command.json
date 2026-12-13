@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "palgate-logcat-deeper-analysis-1668",
-  "sequence": 1668,
-  "status": "acknowledged",
+  "id": "palgate-rea-runtime-guidance-1669",
+  "sequence": 1669,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: уточнение доступности системных событий\" --step \"Проверить сырой короткий журнал с редактированием чувствительных полей и запросить REA guidance для Android runtime\" --next \"Выбрать доступный штатный канал наблюдения, если logcat скрывает события приложения\" --command-id palgate-logcat-deeper-analysis-1668 --sequence 1668\nLOG=\"$HOME/projects/REA-lab/palgate-analysis/runtime-logcat-1666.txt\"\necho '=== RAW LOG (SENSITIVE VALUES REDACTED) ==='\nif [ -r \"$LOG\" ]; then sed -E 's/((token|password|authorization|cookie|secret)[=: ]+)[^ ,;]+/\\1[REDACTED]/Ig' \"$LOG\" | cut -c1-500; fi\necho '=== REA GUIDANCE: ANDROID RUNTIME ==='\nnode \"$HOME/projects/REA-lab/node_modules/rea-agents/scripts/rea.mjs\" guidance --action search --query \"Android runtime logcat\" --limit 8 2>&1 | head -n 100\necho '=== REA GUIDANCE: PROCESS CAPTURE ==='\nnode \"$HOME/projects/REA-lab/node_modules/rea-agents/scripts/rea.mjs\" guidance --action search --query \"process capture\" --limit 8 2>&1 | head -n 80\nexit 0\n",
-  "completed_at": "2026-12-13T23:48:07.821673+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: выбор следующего runtime-метода через REA\" --step \"Прочитать точные REA guides по Android app observation и native runtime observation\" --next \"Проверить, какие методы реально поддерживаются на Android ARM64 без ADB/root, затем выполнить только применимые read-only проверки\" --command-id palgate-rea-runtime-guidance-1669 --sequence 1669\nREA=\"$HOME/projects/REA-lab/node_modules/rea-agents/scripts/rea.mjs\"\necho '=== ANDROID APPLICATIONS GUIDE ==='\nnode \"$REA\" guidance --action read --locator 'rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2FuZHJvaWQtYXBwbGljYXRpb25zLm1kIiwib3JkaW5hbCI6MCwic2VjdGlvbiI6ImM4MTMxZjZmZTY4ZWM4MDM0ODU0YjA0OTU4MjI0ZGI4ODhkNjY4YjVjMmM4Y2I0MTg3MDNmNTdlMTcxZmM3NjIifQ' --token-limit 3000 2>&1 | head -n 120\necho '=== NATIVE RUNTIME OBSERVATION GUIDE ==='\nnode \"$REA\" guidance --action read --locator 'rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL3J1bnRpbWUtb2JzZXJ2YXRpb24ubWQiLCJvcmRpbmFsIjoxLCJzZWN0aW9uIjoiZGNiNDQxMzgzMDAxYjJlMmUxYjUxOGQ4MTFhMzM2ZTY1OTExOWExNzkxM2U1ZWI2ZGRjN2UyOTcyNTQ1ODEyNSJ9' --token-limit 3000 2>&1 | head -n 120\necho '=== ADB DEVICES ==='\nadb devices -l 2>&1 | head -n 20\necho '=== ANDROID SHELL SERVICES ==='\n/system/bin/cmd -l 2>&1 | grep -Ei 'activity|bluetooth|connectivity|netd|package|bugreport' | head -n 40\nexit 0\n"
 }
