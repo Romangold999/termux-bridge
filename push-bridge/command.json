@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-sync-code-audit-1504",
   "sequence": 1504,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: аудит отказоустойчивой синхронизации' --step 'Изучить реализацию sidecar и daemon на предмет гонок и потери подтверждений' --next 'Сделать backup, добавить durable outbox/reconciliation и тесты' --command-id pushbridge-sync-code-audit-1504 --sequence 1504\necho '=== AGENT STATE SOURCE ==='\nsed -n '1,280p' \"$HOME/.local/share/termux-push-bridge/agent/agent_state.py\"\necho '=== DAEMON END / STARTUP RECOVERY ==='\nsed -n '250,340p' \"$HOME/.local/share/termux-push-bridge/bridge.py\"\necho '=== PUSHBRIDGE LAUNCHER ==='\nsed -n '1,240p' \"$HOME/.local/bin/pushbridge\"\necho '=== BACKUP DIRECTORY ==='\nfind \"$HOME/.local/share/termux-push-bridge/backups\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort | tail -50\n",
-  "completed_at": "2026-12-12T23:59:43.230230+00:00"
+  "completed_at": "2026-12-12T23:59:43.230230+00:00",
+  "acknowledged_at": "2026-12-13T00:00:40.086Z"
 }
