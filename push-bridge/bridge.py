@@ -98,6 +98,8 @@ def set_remote_command_status(jid,status,at=None):
  api("PUT",f"/repos/{REPO}/contents/{CMD}",data)
 def sync_one_result(result):
  jid=result["id"];seq=result["sequence"]
+ # Reconcile the local journal even if the process died between outbox and journal writes.
+ finalize_local_result(result)
  try:
   cur,_=getfile(RESULT,BRANCH);old=json.loads(cur)
   same=old.get("id")==jid and old.get("sequence")==seq and old.get("status")==result.get("status")
