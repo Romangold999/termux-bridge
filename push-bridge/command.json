@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-source-repair-1520",
   "sequence": 1520,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
