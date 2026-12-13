@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "id": "palgate-screenshot-thumbnail-1659",
-  "sequence": 1659,
-  "status": "acknowledged",
+  "id": "palgate-bugreport-discovery-1660",
+  "sequence": 1660,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"PalGate: визуальный просмотр скриншота\" --step \"Подготовить уменьшенную копию самого свежего скриншота из Pictures/Screenshots; только чтение\" --next \"Показать скриншот в чате и определить правильный экран журнала\" --note \"No app settings changed; no app-private files or credentials accessed.\"\nIMG=\"$HOME/storage/shared/Pictures/Screenshots/Screenshot_20261214-022723.png\"\ntest -f \"$IMG\"\necho \"IMAGE_FILE=$IMG\"\necho \"IMAGE_BYTES=$(wc -c < \"$IMG\")\"\nif python -c 'from PIL import Image' >/dev/null 2>&1; then\n  python - \"$IMG\" <<'PY'\nfrom PIL import Image\nimport io,base64,sys\nim=Image.open(sys.argv[1]).convert(\"RGB\")\nim.thumbnail((720,1280))\nb=io.BytesIO(); im.save(b,format=\"JPEG\",quality=58,optimize=True)\nprint(\"SCREENSHOT_JPEG_B64=\"+base64.b64encode(b.getvalue()).decode())\nPY\nelif command -v ffmpeg >/dev/null 2>&1; then\n  TMP=\"$TMPDIR/palgate-screen.jpg\"\n  ffmpeg -y -loglevel error -i \"$IMG\" -vf \"scale='min(720,iw)':-2\" -q:v 8 \"$TMP\"\n  echo \"SCREENSHOT_JPEG_B64=$(base64 -w0 \"$TMP\")\"\nelif command -v convert >/dev/null 2>&1; then\n  TMP=\"$TMPDIR/palgate-screen.jpg\"\n  convert \"$IMG\" -resize '720x1280>' -quality 58 \"$TMP\"\n  echo \"SCREENSHOT_JPEG_B64=$(base64 -w0 \"$TMP\")\"\nelse\n  echo \"NO_IMAGE_RESIZER\"\nfi\n",
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"PalGate: поиск доступного Android Bug Report\" --step \"Перечитать локальную память и Agent Loop protocol; проверить доступные OEM-команды и последние снимки экрана\" --next \"По результатам выбрать штатный диагностический путь без изменения настроек приложения\" --note \"Read-only diagnostics only; no app-private data, tokens, or settings changes.\"\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== MEMORY TAIL ==='\ntail -n 90 \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== RECENT SCREENSHOTS ==='\nls -lt \"$HOME/storage/shared/Pictures/Screenshots\" | head -n 12\necho '=== AVAILABLE ANDROID COMMANDS ==='\nfor x in termux-info termux-api termux-dialog termux-camera-info adb cmd dumpsys am settings; do command -v \"$x\" 2>/dev/null || true; done\n",
   "completed_at": "2026-12-13T23:30:44.248829+00:00"
 }
