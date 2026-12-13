@@ -2,9 +2,10 @@
   "version": 1,
   "id": "phone-flashlight-on-1554",
   "sequence": 1554,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика\" --step \"Выполнить termux-torch on без переключения в toggle и проверить код завершения\" --next \"Подтвердить matching result; не выключать фонарик\" --command-id \"phone-flashlight-on-1554\" --sequence 1554 && {\ntermux-torch on\nrc=$?\necho \"TERMUX_TORCH_ON_EXIT=$rc\"\nexit \"$rc\"\n}"
+  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика\" --step \"Выполнить termux-torch on без переключения в toggle и проверить код завершения\" --next \"Подтвердить matching result; не выключать фонарик\" --command-id \"phone-flashlight-on-1554\" --sequence 1554 && {\ntermux-torch on\nrc=$?\necho \"TERMUX_TORCH_ON_EXIT=$rc\"\nexit \"$rc\"\n}",
+  "completed_at": "2026-12-13T11:42:12.102927+00:00"
 }
