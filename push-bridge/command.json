@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "inspect-camera-handlers-user0-1575",
-  "sequence": 1575,
-  "status": "acknowledged",
+  "id": "launch-mediatek-camera-activity-1576",
+  "sequence": 1576,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Определение установленного приложения камеры' --step 'Получить обработчики camera intent и launcher activity с Android user 0' --next 'Открыть конкретный компонент камеры, а не ResolverActivity' --note 'С user 0 camera intent разрешается в системный ResolverActivity (isDefault=false); значит нет выбранного приложения по умолчанию.' --command-id inspect-camera-handlers-user0-1575 --sequence 1575 2>&1\necho '=== CAMERA INTENT HANDLERS ==='\ncmd package query-activities --brief --components --user 0 -a android.media.action.STILL_IMAGE_CAMERA 2>&1 | head -60\necho '=== MEDIATEK LAUNCHER USER 0 ==='\ncmd package resolve-activity --user 0 --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.mediatek.camera 2>&1\necho '=== OEM LAUNCHER USER 0 ==='\ncmd package resolve-activity --user 0 --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.agold.emcamera 2>&1\necho '=== MEDIATEK PACKAGE ACTIVITIES ==='\npm dump com.mediatek.camera 2>&1 | grep -E 'Activity|STILL_IMAGE_CAMERA|android.intent.action.MAIN|LAUNCHER' | head -80\necho '=== OEM PACKAGE ACTIVITIES ==='\npm dump com.agold.emcamera 2>&1 | grep -E 'Activity|STILL_IMAGE_CAMERA|android.intent.action.MAIN|LAUNCHER' | head -80\n",
-  "completed_at": "2026-12-13T17:51:26.742099+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Открытие приложения камеры MediaTek' --step 'Запустить найденный системный camera activity com.mediatek.camera/.CameraActivity от Android user 0' --next 'Проверить результат запуска и сохранить WAITING_CHATGPT' --note 'Установлено: camera intent handlers включают com.mediatek.camera/.CameraActivity; launcher package имеет .CameraLauncher. ResolverActivity не является самой камерой.' --command-id launch-mediatek-camera-activity-1576 --sequence 1576 2>&1\necho '=== LAUNCH CAMERA ACTIVITY ==='\nam start --user 0 -W -n com.mediatek.camera/.CameraActivity 2>&1\n"
 }
