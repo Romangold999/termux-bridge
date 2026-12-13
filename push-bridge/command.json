@@ -1,1 +1,10 @@
-{"version":1,"id":"palgate-save-audit-memory-1590","sequence":1590,"status":"acknowledged","operation":"shell","approval":"not_required","timeout_seconds":120,"command":"set +e\n# PalGate audit note appended and verified in local memory.\n"}
+{
+  "version": 1,
+  "id": "palgate-phone-only-preflight-1591",
+  "sequence": 1591,
+  "status": "ready",
+  "operation": "shell",
+  "approval": "not_required",
+  "timeout_seconds": 180,
+  "command": "set +e\necho '=== AGENT LOOP UPDATE ==='\npushbridge-agent update --stage \"PalGate phone-only static audit\" --action \"Read local protocols and inspect available ARM64 APK-analysis tools\" --next \"Choose a supported local DEX/resource inspection path; do not install or modify anything\" --command-id \"palgate-phone-only-preflight-1591\" --sequence 1591\necho \"UPDATE_EXIT=$?\"\necho '=== AGENT LOOP HELP ==='\npushbridge-agent update --help 2>&1 | head -100\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show 2>&1\necho '=== LOCAL PROTOCOL CANDIDATES ==='\nfind \"$HOME\" -maxdepth 5 -type f \\( -name 'AGENT_LOOP_PROTOCOL.md' -o -name 'ПАМЯТЬ_PUSHBRIDGE.md' \\) -print 2>/dev/null | head -30\necho '=== LOCAL MEMORY ==='\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif [ -f \"$MEM\" ]; then tail -90 \"$MEM\"; else echo \"MEMORY_NOT_FOUND=$MEM\"; fi\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1\necho '=== HEALTH AND STATUS ENDPOINTS ==='\nTUNNEL=\"$(cat \"$HOME\"/.config/termux-push-bridge/tunnel-url.txt 2>/dev/null)\"\n[ -n \"$TUNNEL\" ] || TUNNEL=\"https://fresh-valley-b07ff48b.tunnl.gg\"\ncurl -sS --max-time 10 \"$TUNNEL/health\"; echo\ncurl -sS --max-time 10 \"$TUNNEL/status\"; echo\necho '=== REA AND LOCAL TOOLS ==='\nREA=\"$HOME/projects/REA-lab/node_modules/.bin/rea\"\n[ -x \"$REA\" ] && \"$REA\" doctor --json 2>&1 | head -120 || echo \"REA_CLI_NOT_FOUND\"\nfor x in jadx apktool dex2jar d8 baksmali smali aapt aapt2 apkanalyzer unzip zipinfo llvm-objdump readelf nm strings; do command -v \"$x\" 2>/dev/null; done\necho '=== APK WORKSPACE ==='\nfind \"$HOME/.cache\" -maxdepth 2 -type d -name 'palgate-rea-*' -print 2>/dev/null | tail -20\n"
+}
