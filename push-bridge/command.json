@@ -2,7 +2,7 @@
   "version": 1,
   "id": "rea-palgate-save-toolchain-audit-1654",
   "sequence": 1654,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
