@@ -2,9 +2,10 @@
   "version": 1,
   "id": "evocode-clean-v2-generation-1-1537",
   "sequence": 1537,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'EvoCode clean v2: эволюция поколения 1' --step 'Продвинуть сохранённую популяцию ровно на одно поколение и проверить чемпиона' --next 'Сверить возможности чемпиона с train/holdout; при необходимости продолжить поколение 2' --command-id evocode-clean-v2-generation-1-1537 --sequence 1537 >/dev/null\ncd \"$HOME/projects/EvoCode/clean_v2\"\npython evo.py --step\necho '=== REPORT ==='\ncat reports/generation_0001.md\necho '=== CHECKPOINT ==='\npython - <<'PY'\nimport json\np=json.load(open('checkpoints/latest.json'))\nprint('generation',p['generation'],'population',len(p['population']),'score range',min(p['scores']),max(p['scores']))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage 'EvoCode clean v2: поколение 1 завершено' --step 'Новый чемпион и его тесты сохранены' --next 'Проверить и продолжить эволюцию следующего поколения' --command-id evocode-clean-v2-generation-1-1537 --sequence 1537 >/dev/null\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'EvoCode clean v2: эволюция поколения 1' --step 'Продвинуть сохранённую популяцию ровно на одно поколение и проверить чемпиона' --next 'Сверить возможности чемпиона с train/holdout; при необходимости продолжить поколение 2' --command-id evocode-clean-v2-generation-1-1537 --sequence 1537 >/dev/null\ncd \"$HOME/projects/EvoCode/clean_v2\"\npython evo.py --step\necho '=== REPORT ==='\ncat reports/generation_0001.md\necho '=== CHECKPOINT ==='\npython - <<'PY'\nimport json\np=json.load(open('checkpoints/latest.json'))\nprint('generation',p['generation'],'population',len(p['population']),'score range',min(p['scores']),max(p['scores']))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage 'EvoCode clean v2: поколение 1 завершено' --step 'Новый чемпион и его тесты сохранены' --next 'Проверить и продолжить эволюцию следующего поколения' --command-id evocode-clean-v2-generation-1-1537 --sequence 1537 >/dev/null\n",
+  "completed_at": "2026-12-13T02:22:16.096857+00:00"
 }
