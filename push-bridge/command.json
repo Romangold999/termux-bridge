@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "palgate-app-storage-access-1639",
-  "sequence": 1639,
-  "status": "acknowledged",
+  "id": "palgate-root-access-check-1640",
+  "sequence": 1640,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка доступа к локальному хранилищу приложения\" --step \"Проверить Android sandbox, debuggable/run-as и доступ Termux к приватным файлам приложения без чтения значений секретов\" --next \"Если sandbox допускает авторизованный доступ — определить точный источник токена; если нет — зафиксировать техническое препятствие и варианты владельческого доступа\" --note \"No credential values. No app modification, no network requests, no gate actions.\"\necho '=== PACKAGE ==='\npm path com.bluegate.app\ndumpsys package com.bluegate.app | grep -E 'versionName=|versionCode=|pkgFlags=|privateFlags=|DEBUGGABLE|allowBackup|dataDir=' | head -n 30\necho '=== RUN-AS TEST ==='\nrun-as com.bluegate.app id 2>&1\necho '=== PRIVATE DATA ACCESS TEST ==='\nls -ld /data/user/0/com.bluegate.app /data/user/0/com.bluegate.app/shared_prefs 2>&1\necho '=== TERMUX ROOT CAPABILITY ==='\ncommand -v su || true\necho '=== PALGATE PROCESS ==='\nps -A | grep -i '[c]om.bluegate.app' || true\necho '=== PUSHBRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health",
-  "completed_at": "2026-12-13T22:44:14.527954+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка привилегированного доступа Android\" --step \"Проверить, даёт ли установленный su реальный root-доступ к sandbox PalGate; не читать и не выводить секреты\" --next \"При подтверждённом root выбрать локальный способ получить credential material и сохранить только на телефоне; без root зафиксировать ограничение\" --note \"Only privilege test; no credential reads, no app/network/gate changes.\"\necho '=== SU BINARY ==='\nls -l \"$(command -v su)\"\necho '=== ROOT ID TEST ==='\nsu -c id 2>&1\necho '=== ROOT ACCESS TO APP DATA ==='\nsu -c 'ls -ld /data/user/0/com.bluegate.app /data/user/0/com.bluegate.app/shared_prefs' 2>&1\necho '=== SELINUX ==='\ngetenforce 2>&1 || true\necho '=== HEALTH ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
 }
