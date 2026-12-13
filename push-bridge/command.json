@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-sync-code-audit-1504",
-  "sequence": 1504,
-  "status": "acknowledged",
+  "id": "pushbridge-sync-backup-1505",
+  "sequence": 1505,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: аудит отказоустойчивой синхронизации' --step 'Изучить реализацию sidecar и daemon на предмет гонок и потери подтверждений' --next 'Сделать backup, добавить durable outbox/reconciliation и тесты' --command-id pushbridge-sync-code-audit-1504 --sequence 1504\necho '=== AGENT STATE SOURCE ==='\nsed -n '1,280p' \"$HOME/.local/share/termux-push-bridge/agent/agent_state.py\"\necho '=== DAEMON END / STARTUP RECOVERY ==='\nsed -n '250,340p' \"$HOME/.local/share/termux-push-bridge/bridge.py\"\necho '=== PUSHBRIDGE LAUNCHER ==='\nsed -n '1,240p' \"$HOME/.local/bin/pushbridge\"\necho '=== BACKUP DIRECTORY ==='\nfind \"$HOME/.local/share/termux-push-bridge/backups\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null | sort | tail -50\n",
-  "completed_at": "2026-12-12T23:59:43.230230+00:00",
-  "acknowledged_at": "2026-12-13T00:00:40.086Z"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: подготовка безопасного улучшения синхронизации' --step 'Создать резервные копии активного демона, launcher и sidecar без остановки сервиса' --next 'Подготовить и протестировать новую версию демона до установки' --command-id pushbridge-sync-backup-1505 --sequence 1505\nBASE=\"$HOME/.local/share/termux-push-bridge\"\nSTAMP=\"$(date -u +%Y%m%dT%H%M%SZ)\"\nB=\"$BASE/backups/sync-hardening-$STAMP\"\nmkdir -p \"$B\"\ncp -p \"$BASE/bridge.py\" \"$B/bridge.py\"\ncp -p \"$HOME/.local/bin/pushbridge\" \"$B/pushbridge\"\ncp -p \"$BASE/agent/agent_state.py\" \"$B/agent_state.py\"\ncp -p \"$BASE/agent/AGENT_LOOP_PROTOCOL.md\" \"$B/AGENT_LOOP_PROTOCOL.md\"\ncp -p \"$HOME/.config/termux-push-bridge/journal.json\" \"$B/journal.json\"\ncp -p \"$HOME/.config/termux-push-bridge/agent_state.json\" \"$B/agent_state.json\"\n( cd \"$B\" && sha256sum bridge.py pushbridge agent_state.py AGENT_LOOP_PROTOCOL.md journal.json agent_state.json > SHA256SUMS )\ncat > \"$B/ROLLBACK.sh\" <<'SH'\n#!/data/data/com.termux/files/usr/bin/bash\nset -euo pipefail\nB=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nAPP=\"$HOME/.local/share/termux-push-bridge\"\necho \"Restoring PushBridge daemon and Agent Loop files from $B\"\ncp -p \"$B/bridge.py\" \"$APP/bridge.py\"\ncp -p \"$B/pushbridge\" \"$HOME/.local/bin/pushbridge\"\ncp -p \"$B/agent_state.py\" \"$APP/agent/agent_state.py\"\ncp -p \"$B/AGENT_LOOP_PROTOCOL.md\" \"$APP/agent/AGENT_LOOP_PROTOCOL.md\"\necho \"Rollback files restored. Restart Pushbridge only after reviewing status.\"\nSH\nchmod 700 \"$B/ROLLBACK.sh\"\necho \"BACKUP_DIR=$B\"\ncat \"$B/SHA256SUMS\"\necho '=== RUNNING DAEMON UNTOUCHED ==='\npushbridge status\necho '=== DISK SPACE ==='\ndf -h \"$HOME\" | tail -1\n"
 }
