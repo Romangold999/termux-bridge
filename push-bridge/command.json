@@ -2,7 +2,7 @@
   "version": 1,
   "id": "enable-phone-camera-preflight-1568",
   "sequence": 1568,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
