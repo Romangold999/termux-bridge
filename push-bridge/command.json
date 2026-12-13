@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-air-remote-build-diagnose-1515",
-  "sequence": 1515,
-  "status": "acknowledged",
+  "id": "sharp-air-remote-offline-build-1516",
+  "sequence": 1516,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: диагностика Kotlin и причин сбоя Gradle' --step 'Проверить исходник MainActivity, отчёт Gradle и локальный кэш зависимостей' --next 'Запустить сборку с корректной конфигурацией и устранить конкретную ошибку' --command-id sharp-air-remote-build-diagnose-1515 --sequence 1515\nP=\"$HOME/projects/SharpAirRemote\"\necho '=== MAIN ACTIVITY SOURCE ==='\nsed -n '1,360p' \"$P/app/src/main/kotlin/ru/roman/sharpairremote/MainActivity.kt\"\necho '=== GRADLE PROBLEMS ==='\npython - <<'PY'\nfrom html.parser import HTMLParser\nfrom pathlib import Path\np=Path.home()/\"projects/SharpAirRemote/build/reports/problems/problems-report.html\"\nif p.exists():\n s=p.read_text(errors=\"replace\")\n import re\n for pat in (\"Problems\",\"error\",\"Could not\",\"failed\",\"deprecated\",\"Kotlin\"):\n  hits=[m.start() for m in re.finditer(pat,s,re.I)]\n  print(pat, \"matches\",len(hits))\n  for i in hits[:3]:\n   print(re.sub(r\"\\s+\",\" \",re.sub(r\"<[^>]+>\",\" \",s[max(0,i-350):i+700]))[:1000])\nPY\necho '=== GRADLE VERSION ==='\ngradle --version | head -18\necho '=== CACHED ANDROID PLUGINS ==='\nfind \"$HOME/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle\" -maxdepth 2 -mindepth 2 -type d -printf '%P\\n' 2>/dev/null | sort -V | tail -10 || true\necho '=== DEPENDENCY CACHE ==='\nfind \"$HOME/.gradle/caches/modules-2/files-2.1/io.github.rhythmcache/adb-kt\" -maxdepth 3 -type f -printf '%P %s bytes\\n' 2>/dev/null | head -20 || true\n",
-  "completed_at": "2026-12-13T00:49:46.228889+00:00"
+  "timeout_seconds": 180,
+  "command": "set -u\npushbridge-agent update --status RUNNING --stage 'Sharp Air Remote: сборка APK из текущего проекта' --step 'Запустить offline Gradle assembleDebug и проверить APK подписью и package metadata' --next 'Если сборка падает — исправить конкретную ошибку; если успешна — установить/проверить на телефоне' --command-id sharp-air-remote-offline-build-1516 --sequence 1516\nP=\"$HOME/projects/SharpAirRemote\"\ncd \"$P\"\necho '=== GRADLE OFFLINE BUILD ==='\nif gradle --offline --no-daemon :app:assembleDebug --stacktrace > /tmp/sharp-air-remote-1516.log 2>&1; then\n  echo 'BUILD_EXIT=0'\nelse\n  rc=$?\n  echo \"BUILD_EXIT=$rc\"\n  tail -n 120 /tmp/sharp-air-remote-1516.log\n  exit \"$rc\"\nfi\necho '=== APK OUTPUTS ==='\nfind \"$P/app/build/outputs/apk\" -type f -name '*.apk' -printf '%p %s bytes\\n' 2>/dev/null\nAPK=\"$(find \"$P/app/build/outputs/apk\" -type f -name '*.apk' | head -1)\"\ntest -n \"$APK\"\necho \"APK=$APK\"\necho '=== PACKAGE METADATA ==='\naapt dump badging \"$APK\" | head -15\necho '=== SIGNATURE VERIFICATION ==='\nif command -v apksigner >/dev/null 2>&1; then apksigner verify --verbose \"$APK\"; else echo 'apksigner unavailable'; fi\necho '=== BUILD LOG TAIL ==='\ntail -n 25 /tmp/sharp-air-remote-1516.log\n"
 }
