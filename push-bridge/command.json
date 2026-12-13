@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-interceptor-regex-and-callchain-1627",
   "sequence": 1627,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
