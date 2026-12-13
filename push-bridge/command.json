@@ -2,10 +2,10 @@
   "version": 1,
   "id": "palgate-bugreport-discovery-1660",
   "sequence": 1660,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"PalGate: поиск доступного Android Bug Report\" --step \"Перечитать локальную память и Agent Loop protocol; проверить доступные OEM-команды и последние снимки экрана\" --next \"По результатам выбрать штатный диагностический путь без изменения настроек приложения\" --note \"Read-only diagnostics only; no app-private data, tokens, or settings changes.\"\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== MEMORY TAIL ==='\ntail -n 90 \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== RECENT SCREENSHOTS ==='\nls -lt \"$HOME/storage/shared/Pictures/Screenshots\" | head -n 12\necho '=== AVAILABLE ANDROID COMMANDS ==='\nfor x in termux-info termux-api termux-dialog termux-camera-info adb cmd dumpsys am settings; do command -v \"$x\" 2>/dev/null || true; done\n",
-  "completed_at": "2026-12-13T23:30:44.248829+00:00"
+  "completed_at": "2026-12-13T23:33:26.752119+00:00"
 }
