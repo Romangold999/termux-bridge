@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-app-storage-access-1639",
   "sequence": 1639,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
