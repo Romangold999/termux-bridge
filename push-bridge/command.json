@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "palgate-runtime-readiness-1665",
-  "sequence": 1665,
-  "status": "acknowledged",
+  "id": "palgate-logcat-capture-start-1666",
+  "sequence": 1666,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: подготовка read-only runtime наблюдения\" --step \"Проверка доступности logcat, разрешений и локального REA CLI\" --next \"Запустить ограниченную запись Android logcat и дать пользователю сигнал открыть PalGate\" --command-id palgate-runtime-readiness-1665 --sequence 1665\necho '=== LOGCAT ACCESS ==='\nlogcat -d -v brief -t 20 2>&1 | tail -n 30\necho '=== REA LAB ==='\nls -la \"$HOME/projects/REA-lab\" 2>&1 | head -n 50\necho '=== REA BINARIES ==='\nfind \"$HOME/projects/REA-lab\" -maxdepth 5 -type f \\( -name rea -o -name 'rea.js' -o -name 'rea.mjs' \\) 2>/dev/null | head -n 30\necho '=== PACKAGE BIN ==='\nnode -e \"try{const p=require('$HOME/projects/REA-lab/node_modules/rea-agents/package.json');console.log(JSON.stringify({name:p.name,version:p.version,bin:p.bin},null,2))}catch(e){console.log(e.message)}\"\necho '=== APP PROCESS ==='\n/system/bin/pidof com.bluegate.app 2>&1\n",
-  "completed_at": "2026-12-13T23:44:36.593051+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: запуск ограниченного системного захвата\" --step \"Старт 120-секундного logcat без очистки буфера; проверка CLI REA\" --next \"Попросить пользователя открыть PalGate и выполнить одну обычную попытку открытия ворот; затем остановить и локально отфильтровать журнал\" --command-id palgate-logcat-capture-start-1666 --sequence 1666\nD=\"$HOME/projects/REA-lab/palgate-analysis\"\nmkdir -p \"$D\"\nLOG=\"$D/runtime-logcat-1666.txt\"\nPID=\"$D/runtime-logcat-1666.pid\"\nif command -v timeout >/dev/null 2>&1 && command -v logcat >/dev/null 2>&1; then\n  nohup timeout 120s logcat -v threadtime -T 1 > \"$LOG\" 2>&1 </dev/null &\n  echo $! > \"$PID\"\n  sleep 1\n  echo \"CAPTURE_PID=$(cat \"$PID\")\"\n  echo \"CAPTURE_LOG=$LOG\"\n  if kill -0 \"$(cat \"$PID\")\" 2>/dev/null; then echo CAPTURE_STATUS=RUNNING; else echo CAPTURE_STATUS=STOPPED; fi\nelse echo \"CAPTURE_UNAVAILABLE timeout=$(command -v timeout) logcat=$(command -v logcat)\"; fi\necho '=== REA CLI HELP ==='\nnode \"$HOME/projects/REA-lab/node_modules/rea-agents/scripts/rea.mjs\" --help 2>&1 | head -n 90\necho '=== PALGATE PROCESS SNAPSHOT ==='\n/system/bin/cmd activity get-uid-state com.bluegate.app 2>&1 | head -n 10\nexit 0\n"
 }
