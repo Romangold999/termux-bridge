@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-board-ocr-detail-1562",
-  "sequence": 1562,
-  "status": "acknowledged",
+  "id": "scooter-board-ocr-compact-1563",
+  "sequence": 1563,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set -e\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== OCR OF SEVEN BOARD PHOTOS ==='\nfor f in \"$HOME\"/storage/shared/Pictures/Telegram/IMG_20261213*.jpg; do\n echo \"--- $(basename \"$f\") ---\"\n tesseract \"$f\" stdout --psm 11 2>/dev/null | head -35\ndone\npython - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageFilter,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted([p for p in root.glob('IMG_20261213*.jpg')],key=lambda p:p.name)\ntiles=[]\nfor p in files:\n im=Image.open(p).convert('RGB')\n w,h=im.size\n crop=im.crop((max(0,int(w*.23)),int(h*.08),min(w,int(w*.78)),int(h*.92)))\n crop=ImageEnhance.Contrast(crop).enhance(1.25)\n crop=ImageEnhance.Sharpness(crop).enhance(1.6)\n crop.thumbnail((340,560))\n tile=Image.new('RGB',(360,600),'white')\n tile.paste(crop,((360-crop.width)//2,5))\n ImageDraw.Draw(tile).text((5,575),p.name,fill='black')\n tiles.append(tile)\ncols=2; rows=(len(tiles)+1)//2\nsheet=Image.new('RGB',(cols*360,rows*600),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,((i%2)*360,(i//2)*600))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=36,optimize=True)\nprint('DETAIL_IMAGE_B64='+base64.b64encode(b.getvalue()).decode())\nprint('DETAIL_IMAGE_SIZE='+str(len(b.getvalue())))\nPY",
-  "completed_at": "2026-12-13T12:48:52.189361+00:00"
+  "command": "set -e\necho '=== OCR ==='\nfor f in \"$HOME\"/storage/shared/Pictures/Telegram/IMG_20261213*.jpg; do\n echo \"--- $(basename \"$f\") ---\"\n tesseract \"$f\" stdout --psm 11 2>/dev/null | head -20\ndone\npython - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted(root.glob('IMG_20261213*.jpg'))\ntiles=[]\nfor p in files:\n im=Image.open(p).convert('RGB');w,h=im.size\n crop=im.crop((int(w*.27),int(h*.12),int(w*.73),int(h*.88)))\n crop=ImageEnhance.Contrast(crop).enhance(1.3);crop=ImageEnhance.Sharpness(crop).enhance(1.5)\n crop.thumbnail((180,280))\n tile=Image.new('RGB',(200,305),'white');tile.paste(crop,((200-crop.width)//2,2))\n ImageDraw.Draw(tile).text((2,285),p.name[-15:],fill='black');tiles.append(tile)\nsheet=Image.new('RGB',(400,((len(tiles)+1)//2)*305),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,((i%2)*200,(i//2)*305))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=28,optimize=True)\nprint('IMG_B64='+base64.b64encode(b.getvalue()).decode())\nprint('IMG_BYTES='+str(len(b.getvalue())))\nPY"
 }
