@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-sync-final-tests-1507",
   "sequence": 1507,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage 'PushBridge: повторные тесты восстановления outbox' --step 'Загрузить последнюю версию hardening и проверить сценарий сбоя между записью outbox и journal' --next 'Установить только после успешных тестов и проверить /status после перезапуска' --command-id pushbridge-sync-final-tests-1507 --sequence 1507\nSTAGE=\"$HOME/.local/share/termux-push-bridge/staging/sync-hardening\"\ncurl -fsSL --max-time 40 \"https://raw.githubusercontent.com/Romangold999/termux-bridge/785d19b8f3a4cf7aa45198b9e7f50fbfdb1b0a4b/push-bridge/bridge.py\" -o \"$STAGE/bridge.py\"\ncurl -fsSL --max-time 40 \"https://raw.githubusercontent.com/Romangold999/termux-bridge/785d19b8f3a4cf7aa45198b9e7f50fbfdb1b0a4b/push-bridge/test_sync.py\" -o \"$STAGE/test_sync.py\"\npython -m py_compile \"$STAGE/bridge.py\" \"$STAGE/test_sync.py\"\ncd \"$STAGE\"\npython -m unittest -v test_sync\necho '=== ACTIVE DAEMON ==='\npushbridge status\ncurl -fsS --max-time 10 \"https://fresh-valley-b07ff48b.tunnl.gg/health\"\n",
-  "completed_at": "2026-12-13T00:08:29.960549+00:00"
+  "completed_at": "2026-12-13T00:08:29.960549+00:00",
+  "acknowledged_at": "2026-12-13T00:08:42.826Z"
 }
