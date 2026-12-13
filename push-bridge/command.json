@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-api-fix-build-1523",
   "sequence": 1523,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
