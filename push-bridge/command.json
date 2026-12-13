@@ -2,7 +2,7 @@
   "version": 1,
   "id": "scooter-board-closeups-1564",
   "sequence": 1564,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
