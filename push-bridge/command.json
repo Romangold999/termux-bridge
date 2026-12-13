@@ -2,7 +2,7 @@
   "version": 1,
   "id": "evocode-first-evolution-run-1530",
   "sequence": 1530,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
