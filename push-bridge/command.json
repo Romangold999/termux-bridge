@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "phone-flashlight-preflight-1553",
-  "sequence": 1553,
-  "status": "acknowledged",
+  "id": "phone-flashlight-on-1554",
+  "sequence": 1554,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 90,
-  "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Pushbridge preflight завершён; фонарик доступен через Termux:API\" --step \"Подтверждены daemon RUNNING, health HTTP 200 и termux-torch; endpoint /status в установленной версии отсутствует (HTTP 404)\" --next \"Включить torch и проверить exit code команды\" --command-id \"phone-flashlight-preflight-1553\" --sequence 1553"
+  "timeout_seconds": 30,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика\" --step \"Выполнить termux-torch on без переключения в toggle и проверить код завершения\" --next \"Подтвердить matching result; не выключать фонарик\" --command-id \"phone-flashlight-on-1554\" --sequence 1554 && {\ntermux-torch on\nrc=$?\necho \"TERMUX_TORCH_ON_EXIT=$rc\"\nexit \"$rc\"\n}"
 }
