@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "palgate-bugreport-intent-check-1662",
-  "sequence": 1662,
+  "id": "palgate-settings-bugreport-resource-audit-1663",
+  "sequence": 1663,
   "status": "completed",
-  "started_at": "2026-12-13T23:35:09.973500+00:00",
-  "finished_at": "2026-12-13T23:35:10.165235+00:00",
+  "started_at": "2026-12-13T23:36:04.681747+00:00",
+  "finished_at": "2026-12-13T23:36:04.844567+00:00",
   "exit_code": 0,
-  "stdout": "=== BUGREPORT SERVICE HELP ===\n=== BUG_REPORT ACTION USER 0 ===\n1 activities found:\n  Activity #0:\n    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\n    com.google.android.gms/.feedback.IntentListenerFeedbackActivity\n=== BUGREPORT ACTION USER 0 ===\nNo activities found\n=== FEEDBACK ACTIVITIES USER 0 ===\n1 activities found:\n  Activity #0:\n    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\n    com.google.android.feedback/.FeedbackActivity\n=== SETTINGS BUGREPORT COMPONENTS ===\n    com.android.settings/.Settings$DevelopmentSettingsDashboardActivity\n    com.android.settings/.development.DSULoader\n    com.android.settings/.Settings$BugReportHandlerPickerActivity\n    com.android.settings/.RemoteBugreportActivity\n    com.android.settings/.development.DevelopmentSettingsDisabledActivity\n",
+  "stdout": "=== SETTINGS APK PATH ===\npackage:/system_ext/priv-app/MtkSettings/MtkSettings.apk\n=== RESOURCE TOOLS ===\n/data/data/com.termux/files/usr/bin/aapt\n/data/data/com.termux/files/usr/bin/aapt2\n/data/data/com.termux/files/usr/bin/apktool\n=== SETTINGS APK RESOURCE STRINGS ===\n",
   "stderr": "",
   "error": null
 }
