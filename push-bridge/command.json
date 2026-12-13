@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-contact-sheet-compact-1560",
-  "sequence": 1560,
-  "status": "acknowledged",
+  "id": "scooter-board-detail-preflight-1561",
+  "sequence": 1561,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "python - <<'PY'\nfrom PIL import Image,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted([p for p in root.iterdir() if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp')],key=lambda p:p.stat().st_mtime,reverse=True)[:7]\ntiles=[]\nfor p in files:\n im=Image.open(p).convert('RGB'); im.thumbnail((300,220))\n tile=Image.new('RGB',(320,255),'white'); tile.paste(im,((320-im.width)//2,5))\n ImageDraw.Draw(tile).text((5,230),p.name,fill='black'); tiles.append(tile)\nsheet=Image.new('RGB',(640,((len(tiles)+1)//2)*255),(220,220,220))\nfor i,t in enumerate(tiles): sheet.paste(t,((i%2)*320,(i//2)*255))\nb=io.BytesIO(); sheet.save(b,'JPEG',quality=38,optimize=True)\nprint(base64.b64encode(b.getvalue()).decode())\nprint('SIZE='+str(len(b.getvalue())))\nPY",
-  "completed_at": "2026-12-13T12:47:02.823444+00:00"
+  "command": "set +e\necho '=== LOCAL AGENT PROTOCOL FILES ==='\nfind \"$HOME\" -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*AGENT*PROTOCOL*.md' \\) 2>/dev/null | head -30\necho '=== OCR TOOL ==='\ncommand -v tesseract || true\npython - <<'PY'\nfrom PIL import Image\nfrom pathlib import Path\np=Path.home()/'storage/shared/Pictures/Telegram'\nfor f in sorted(p.glob('IMG_20261213*.jpg')):\n im=Image.open(f)\n print(f.name, im.size, im.mode)\nPY\n"
 }
