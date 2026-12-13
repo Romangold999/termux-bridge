@@ -1,1 +1,11 @@
-{"version":1,"id":"evocode-delete-preflight-1541","sequence":1541,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":600,"command":"set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Удаление EvoCode по запросу владельца' --step 'Проверить локальную память, протокол Agent Loop и точный состав файлов эксперимента' --next 'Удалить только каталоги экспериментов EvoCode после проверки состава' --command-id evocode-delete-preflight-1541 --sequence 1541 >/dev/null\necho '=== LOCAL MEMORY ==='\nfind \"$HOME/storage\" \"$HOME/Downloads\" -maxdepth 4 -type f -name 'ПАМЯТЬ_PUSHBRIDGE.md' -print 2>/dev/null | head -10\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\nfind \"$HOME\" -maxdepth 6 -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -10\necho '=== PUSHBRIDGE AGENT STATE ==='\npushbridge-agent show\necho '=== EVOCODE TREE ==='\nif [ -d \"$HOME/projects/EvoCode\" ]; then find \"$HOME/projects/EvoCode\" -maxdepth 4 -type f -printf '%P\\t%s bytes\\n' | sort; else echo 'EvoCode directory not found'; fi\necho '=== PROJECT ROOTS ==='\nfind \"$HOME/projects\" -maxdepth 2 -mindepth 1 -type d -printf '%P\\n' 2>/dev/null | sort\n"}
+{
+  "version": 1,
+  "id": "evocode-delete-preflight-1541",
+  "sequence": 1541,
+  "status": "failed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 600,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Удаление EvoCode по запросу владельца' --step 'Проверить локальную память, протокол Agent Loop и точный состав файлов эксперимента' --next 'Удалить только каталоги экспериментов EvoCode после проверки состава' --command-id evocode-delete-preflight-1541 --sequence 1541 >/dev/null\necho '=== LOCAL MEMORY ==='\nfind \"$HOME/storage\" \"$HOME/Downloads\" -maxdepth 4 -type f -name 'ПАМЯТЬ_PUSHBRIDGE.md' -print 2>/dev/null | head -10\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\nfind \"$HOME\" -maxdepth 6 -type f -name 'AGENT_LOOP_PROTOCOL.md' -print 2>/dev/null | head -10\necho '=== PUSHBRIDGE AGENT STATE ==='\npushbridge-agent show\necho '=== EVOCODE TREE ==='\nif [ -d \"$HOME/projects/EvoCode\" ]; then find \"$HOME/projects/EvoCode\" -maxdepth 4 -type f -printf '%P\\t%s bytes\\n' | sort; else echo 'EvoCode directory not found'; fi\necho '=== PROJECT ROOTS ==='\nfind \"$HOME/projects\" -maxdepth 2 -mindepth 1 -type d -printf '%P\\n' 2>/dev/null | sort\n",
+  "completed_at": "2026-12-13T02:26:57.718994+00:00"
+}
