@@ -2,9 +2,10 @@
   "version": 1,
   "id": "open-oem-camera-current-user-1572",
   "sequence": 1572,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Открытие камеры Android на Unihertz Tank 2' --step 'Запустить системный camera intent для текущего Android-пользователя; при отсутствии подтверждения открыть OEM camera package' --next 'Проверить результат запуска и сохранить checkpoint WAITING_CHATGPT' --note 'Предыдущий вызов am start без --user current вернул только Starting Intent; dumpsys и package resolve без user требуют системных разрешений.' --command-id open-oem-camera-current-user-1572 --sequence 1572 2>&1\necho '=== CAMERA INTENT: CURRENT USER ==='\nOUT=$(am start --user current -W -a android.media.action.STILL_IMAGE_CAMERA 2>&1); RC=$?\nprintf '%s\\n' \"$OUT\"\necho \"INTENT_EXIT=$RC\"\nif [ \"$RC\" -ne 0 ] || ! printf '%s\\n' \"$OUT\" | grep -Eq 'Activity:|Status: ok|Complete'; then\n  echo '=== OEM CAMERA LAUNCHER FALLBACK ==='\n  monkey -p com.agold.emcamera -c android.intent.category.LAUNCHER 1 2>&1\nfi\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Открытие камеры Android на Unihertz Tank 2' --step 'Запустить системный camera intent для текущего Android-пользователя; при отсутствии подтверждения открыть OEM camera package' --next 'Проверить результат запуска и сохранить checkpoint WAITING_CHATGPT' --note 'Предыдущий вызов am start без --user current вернул только Starting Intent; dumpsys и package resolve без user требуют системных разрешений.' --command-id open-oem-camera-current-user-1572 --sequence 1572 2>&1\necho '=== CAMERA INTENT: CURRENT USER ==='\nOUT=$(am start --user current -W -a android.media.action.STILL_IMAGE_CAMERA 2>&1); RC=$?\nprintf '%s\\n' \"$OUT\"\necho \"INTENT_EXIT=$RC\"\nif [ \"$RC\" -ne 0 ] || ! printf '%s\\n' \"$OUT\" | grep -Eq 'Activity:|Status: ok|Complete'; then\n  echo '=== OEM CAMERA LAUNCHER FALLBACK ==='\n  monkey -p com.agold.emcamera -c android.intent.category.LAUNCHER 1 2>&1\nfi\n",
+  "completed_at": "2026-12-13T17:49:11.781700+00:00"
 }
