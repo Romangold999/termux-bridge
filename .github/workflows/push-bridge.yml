@@ -31,6 +31,19 @@ jobs:
               raise SystemExit(0)
           with open("push-bridge/tunnel-url.txt", encoding="utf-8") as f:
               tunnel_url = f.read().strip()
+          event_data = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          commit_message = (event_data.get("head_commit") or {}).get("message", "")
+          if commit_message.startswith("[status-probe]"):
+              if not tunnel_url.startswith("https://") or not tunnel_url.endswith(".tunnl.gg"):
+                  raise SystemExit("Invalid push bridge tunnel URL.")
+              req = urllib.request.Request(tunnel_url.rstrip("/") + "/status",
+                  headers={"User-Agent":"GitHub-Actions-Termux-Push-Bridge-Status"})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  payload = response.read(5000).decode("utf-8", "replace")
+                  print("READ-ONLY PUSHBRIDGE STATUS:", response.status, payload)
+                  if response.status != 200:
+                      raise SystemExit("Status endpoint unavailable.")
+              raise SystemExit(0)
           if not tunnel_url.startswith("https://") or not tunnel_url.endswith(".tunnl.gg"):
               raise SystemExit("Invalid push bridge tunnel URL.")
           endpoint = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
