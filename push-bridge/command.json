@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "palgate-manifest-access-path-1641",
-  "sequence": 1641,
-  "status": "acknowledged",
+  "id": "rea-termux-preflight-1642",
+  "sequence": 1642,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"PalGate: проверка доступных Android export/backup путей\" --step \"Проверить manifest флаги debuggable/allowBackup, экспортированные provider и наличие ADB; без доступа к секретам\" --next \"Оценить, есть ли поддерживаемый владелецкий путь чтения app data без root\" --note \"Static manifest only; no credential values or app data reads.\"\nAPK=$(pm path com.bluegate.app 2>/dev/null | head -n1 | sed 's/^package://')\necho '=== TOOLING ==='\ncommand -v adb || true\ncommand -v apkanalyzer || true\necho '=== MANIFEST FLAGS ==='\n\"$HOME/android-sdk/cmdline-tools/latest/bin/apkanalyzer\" manifest print \"$APK\" 2>&1 | grep -E 'application|debuggable|allowBackup|dataExtractionRules|fullBackupContent|provider|exported|backupAgent' | head -n 80\necho '=== BRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health",
-  "completed_at": "2026-12-13T22:45:32.714710+00:00"
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"REA: восстановление локального протокола и проверка среды\" --step \"Прочитать локальные правила и память, проверить REA 7.1.0 и доступные Termux-инструменты\" --next \"Подключить REA к локальному APK-анализу и установить только недостающие совместимые зависимости\" --note \"Read-only preflight; no app data, tokens, root changes, or Pushbridge config changes.\"\necho '=== AGENT LOOP PROTOCOL ==='\nsed -n '1,240p' \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== OWNER MEMORY: REA / PALGATE ==='\ngrep -ni -E -A8 -B4 'REA|PalGate|JADX|Apktool|Frida|Ghidra' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" | tail -n 220\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show\necho '=== REA PROJECT ==='\ncd \"$HOME/projects/REA-lab\"\nnode -e 'const p=require(\"./node_modules/rea-agents/package.json\"); console.log(JSON.stringify({name:p.name,version:p.version,bin:p.bin,scripts:p.scripts,engines:p.engines,dependencies:p.dependencies,optionalDependencies:p.optionalDependencies},null,2))'\necho '=== REA FILES ==='\nls -la | head -n 50\necho '=== NODE DEPENDENCIES ==='\nnpm ls --depth=0 2>&1 | tail -n 80\necho '=== TOOL AVAILABILITY ==='\nfor x in rea jadx apktool frida frida-server gh adb apkanalyzer java javac clang cmake make python python3; do printf '%-16s' \"$x\"; command -v \"$x\" || true; done\necho '=== STORAGE ==='\ndf -h \"$HOME\" | tail -n 2\necho '=== BRIDGE HEALTH ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
 }
