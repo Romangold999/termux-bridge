@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "evocode-clean-v2-generation-2-1538",
-  "sequence": 1538,
+  "id": "evocode-clean-v2-generation-3-1539",
+  "sequence": 1539,
   "status": "completed",
-  "started_at": "2026-12-13T02:23:03.575400+00:00",
-  "finished_at": "2026-12-13T02:23:04.713829+00:00",
+  "started_at": "2026-12-13T02:23:48.387515+00:00",
+  "finished_at": "2026-12-13T02:23:49.619458+00:00",
   "exit_code": 0,
-  "stdout": "{\"generation\": 2, \"train\": 4, \"holdout\": 4, \"champion\": \"print(a + b)\\n\"}\n=== REPORT ===\n# EvoCode clean — generation 2\n\nTrain: 4/16\nHoldout: 4/16\n\nprint(a + b)\nPOPULATION 64 SCORE_RANGE 0 4\n",
+  "stdout": "{\"generation\": 3, \"train\": 4, \"holdout\": 4, \"champion\": \"print(a + b)\\n\"}\n=== REPORT ===\n# EvoCode clean — generation 3\n\nTrain: 4/16\nHoldout: 4/16\n\nprint(a + b)\nPOPULATION 64 SCORE_RANGE 0 4\n",
   "stderr": "",
   "error": null
 }
