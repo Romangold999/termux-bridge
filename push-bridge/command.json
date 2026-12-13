@@ -2,7 +2,7 @@
   "version": 1,
   "id": "rea-palgate-jadx-resource-analysis-1647",
   "sequence": 1647,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
