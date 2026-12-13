@@ -89,6 +89,16 @@ class SyncHardeningTests(unittest.TestCase):
         saved = bridge.readj(bridge.outbox_path("test-sync-1"), {})
         self.assertEqual(saved["exit_code"], 125)
 
+    def test_outbox_replay_repairs_journal_if_process_died_between_writes(self):
+        result = self.result()
+        bridge.persist_outbox(result)
+        # Simulate crash before finalize_local_result: active journal remains.
+        bridge.sync_pending_once()
+        journal = bridge.journal()
+        self.assertIsNone(journal["active"])
+        self.assertEqual(journal["items"][-1]["sync_status"], "synced")
+        self.assertEqual(bridge.pending_sync_ids(), [])
+
     def test_running_status_is_published_before_terminal_status(self):
         bridge.set_remote_command_status("test-sync-1", "running", "start")
         self.assertEqual(self.command["status"], "running")
