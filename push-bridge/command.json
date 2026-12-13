@@ -1,1 +1,11 @@
-{"version":1,"id":"palgate-read-agent-loop-protocol-1632","sequence":1632,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":180,"command":"set -e\npushbridge-agent update --status RUNNING --stage \"PalGate: восстановление локального Agent Loop protocol\" --step \"Прочитать точный локальный AGENT_LOOP_PROTOCOL.md и сверить указания перед дальнейшей диагностикой\" --next \"Выбрать следующий read-only анализ без повторения QR/Link Device\" --note \"Read-only. No credentials, session values, cookies, UUIDs, device IDs. Do not change app, controller, SIM, or bridge daemon/config.\"\nP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\ntest -f \"$P\"\nprintf '=== PROTOCOL PATH ===\\n%s\\n=== PROTOCOL CONTENT ===\\n' \"$P\"\ncat \"$P\"\nprintf '\\n=== QUEUE / HEALTH ===\\n'\npushbridge status\ncurl -sS -o /dev/null -w 'health_http=%{http_code}\\n' http://127.0.0.1:18766/health\n"}
+{
+  "version": 1,
+  "id": "palgate-read-agent-loop-protocol-1632",
+  "sequence": 1632,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "not_required",
+  "timeout_seconds": 180,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"PalGate: восстановление локального Agent Loop protocol\" --step \"Прочитать точный локальный AGENT_LOOP_PROTOCOL.md и сверить указания перед дальнейшей диагностикой\" --next \"Выбрать следующий read-only анализ без повторения QR/Link Device\" --note \"Read-only. No credentials, session values, cookies, UUIDs, device IDs. Do not change app, controller, SIM, or bridge daemon/config.\"\nP=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\ntest -f \"$P\"\nprintf '=== PROTOCOL PATH ===\\n%s\\n=== PROTOCOL CONTENT ===\\n' \"$P\"\ncat \"$P\"\nprintf '\\n=== QUEUE / HEALTH ===\\n'\npushbridge status\ncurl -sS -o /dev/null -w 'health_http=%{http_code}\\n' http://127.0.0.1:18766/health\n",
+  "completed_at": "2026-12-13T22:20:12.815365+00:00"
+}
