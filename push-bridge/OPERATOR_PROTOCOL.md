@@ -51,12 +51,14 @@ Safety and scope:
 
 ## Synchronization hardening (2026-12-13)
 
-The hardened daemon uses an explicit, recoverable command/result lifecycle:
+When the hardened daemon is installed and verified (the phone's `/status` endpoint returns its JSON state), it uses an explicit, recoverable command/result lifecycle:
 
 1. `ready` — command committed to the queue.
 2. `running` — daemon records the start time in `command.json` before executing. A workflow triggered by this status-only commit exits without dispatching because the status is not `ready`.
 3. `completed`, `failed`, `timeout`, `error`, or `interrupted` — terminal result. The phone first persists the complete result atomically under `~/.config/termux-push-bridge/outbox/`, then updates its local journal, then synchronizes `result.json` and the terminal command status to GitHub.
 4. `acknowledged` — ChatGPT has read and verified the exact result and committed the acknowledgement. Wait for the ACK commit's Actions run to complete successfully before sending another command.
+
+**Deployment verification:** a GitHub source commit, passing unit tests, an Actions success, or HTTP 202 does not prove that the phone is running this version. Confirm the installed daemon SHA-256 matches the staged file and `GET /status` returns the new state payload before describing the runtime as upgraded. If no matching terminal result exists, do not acknowledge the command or send another one.
 
 **Durability rule:** an outbox record is deleted only after both the remote result and matching command status have been confirmed. Failed GitHub writes remain in the outbox and are retried by the daemon every 30 seconds. While any record is pending, new webhooks receive HTTP 409 with `sync_pending`; do not retry or replace the command. The daemon reconciles an active command after restart into a durable `interrupted` result and never silently replays it.
 
