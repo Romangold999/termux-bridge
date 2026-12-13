@@ -2,10 +2,9 @@
   "version": 1,
   "id": "phone-flashlight-off-1555",
   "sequence": 1555,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Выключение фонарика\" --step \"Проверить локальную память, протокол и состояние очереди; выключить фонарик\" --next \"Выполнить termux-torch off и проверить exit code\" --command-id \"phone-flashlight-off-1555\" --sequence 1555 && {\necho '=== LOCAL MEMORY ==='\nf=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntest -f \"$f\" && cat \"$f\" || { echo MEMORY_FILE_MISSING; exit 30; }\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\na=\"$HOME/storage/downloads/Память пушбридже/AGENT_LOOP_PROTOCOL.md\"\nif [ -f \"$a\" ]; then cat \"$a\"; else echo AGENT_LOOP_PROTOCOL_NOT_FOUND; fi\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== BRIDGE ==='\npushbridge status\ncurl -fsS --max-time 8 http://127.0.0.1:18766/health\necho\n}",
-  "completed_at": "2026-12-13T11:43:19.246820+00:00"
+  "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Preflight завершён; Pushbridge и локальная память проверены\" --step \"Команда 1555 завершена с exit code 0; мост RUNNING, health OK\" --next \"Выполнить termux-torch off отдельной командой 1556\" --command-id \"phone-flashlight-off-1555\" --sequence 1555"
 }
