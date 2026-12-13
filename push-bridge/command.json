@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-board-label-crops-1565",
-  "sequence": 1565,
-  "status": "acknowledged",
+  "id": "scooter-module-closeup-1566",
+  "sequence": 1566,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "python - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nspec=[\n('IMG_20261213_153953_564.jpg',(260,550,760,1220)),\n('IMG_20261213_153954_080.jpg',(240,220,900,980)),\n('IMG_20261213_153954_110.jpg',(180,250,780,1120)),\n]\ntiles=[]\nfor name,box in spec:\n im=Image.open(root/name).convert('RGB').crop(box)\n im=ImageEnhance.Contrast(im).enhance(1.45)\n im=ImageEnhance.Sharpness(im).enhance(2.2)\n im.thumbnail((500,650))\n tile=Image.new('RGB',(520,690),'white');tile.paste(im,((520-im.width)//2,4))\n ImageDraw.Draw(tile).text((5,670),name,fill='black');tiles.append(tile)\nsheet=Image.new('RGB',(520,len(tiles)*690),(220,220,220))\nfor i,t in enumerate(tiles):sheet.paste(t,(0,i*690))\nb=io.BytesIO();sheet.save(b,'JPEG',quality=26,optimize=True)\nprint(base64.b64encode(b.getvalue()).decode())\nprint('SIZE='+str(len(b.getvalue())))\nPY",
-  "completed_at": "2026-12-13T12:51:42.360037+00:00"
+  "command": "python - <<'PY'\nfrom PIL import Image,ImageEnhance,ImageFilter\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nim=Image.open(root/'IMG_20261213_153954_080.jpg').convert('RGB')\nim=im.crop((250,300,900,930))\nim=ImageEnhance.Contrast(im).enhance(1.5)\nim=ImageEnhance.Sharpness(im).enhance(2.5)\nim=im.resize((780,756))\nb=io.BytesIO();im.save(b,'JPEG',quality=34,optimize=True)\nprint(base64.b64encode(b.getvalue()).decode())\nprint('SIZE='+str(len(b.getvalue())))\nPY"
 }
