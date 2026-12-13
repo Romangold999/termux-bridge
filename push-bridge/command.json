@@ -2,10 +2,10 @@
   "version": 1,
   "id": "palgate-bugreport-intent-check-1662",
   "sequence": 1662,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set +e\necho '=== BUGREPORT SERVICE HELP ==='\ncmd bugreport help 2>&1 | head -n 100\necho '=== BUG_REPORT ACTION USER 0 ==='\ncmd package query-activities --brief --user 0 -a android.intent.action.BUG_REPORT 2>&1 | head -n 80\necho '=== BUGREPORT ACTION USER 0 ==='\ncmd package query-activities --brief --user 0 -a android.intent.action.BUGREPORT 2>&1 | head -n 80\necho '=== FEEDBACK ACTIVITIES USER 0 ==='\ncmd package query-activities --brief --user 0 -p com.google.android.feedback 2>&1 | head -n 80\necho '=== SETTINGS BUGREPORT COMPONENTS ==='\ncmd package query-activities --brief --user 0 -p com.android.settings 2>&1 | grep -Ei 'bug|report|development' | head -n 100\n",
-  "completed_at": "2026-12-13T23:34:20.823688+00:00"
+  "completed_at": "2026-12-13T23:35:10.165235+00:00"
 }
