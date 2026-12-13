@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-board-image-inspection-1558",
-  "sequence": 1558,
-  "status": "acknowledged",
+  "id": "scooter-contact-sheet-1559",
+  "sequence": 1559,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== LOCATE LOCAL PROTOCOL ==='\nfind \"$HOME/storage/shared\" -maxdepth 5 -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*ПАМЯТЬ*PUSHBRIDGE*.md' \\) 2>/dev/null | head -30\necho '=== IMAGE PROCESSING CAPABILITY ==='\npython -c 'from PIL import Image,ImageOps,ImageDraw; print(\"PIL_AVAILABLE\")' 2>&1\ncommand -v magick || true\ncommand -v montage || true\necho '=== RECENT TELEGRAM IMAGES ==='\nfind \"$HOME/storage/shared/Pictures/Telegram\" \"$HOME/storage/shared/Android/media/org.telegram.messenger/Telegram/Telegram Images\" -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) -printf '%T@|%s|%p\\n' 2>/dev/null | sort -nr | head -15\n",
-  "completed_at": "2026-12-13T12:45:28.407039+00:00"
+  "command": "set -e\npython - <<'PY'\nfrom PIL import Image, ImageOps, ImageDraw\nfrom pathlib import Path\nimport base64, io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted(root.glob('*'), key=lambda p:p.stat().st_mtime, reverse=True)\nfiles=[p for p in files if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp')][:7]\nthumbs=[]\nfor p in files:\n    im=Image.open(p).convert('RGB')\n    im.thumbnail((480,360))\n    tile=Image.new('RGB',(500,405),'white')\n    tile.paste(im,((500-im.width)//2,8))\n    d=ImageDraw.Draw(tile)\n    d.text((8,375),p.name,fill='black')\n    thumbs.append(tile)\ncols=2; rows=(len(thumbs)+cols-1)//cols\nsheet=Image.new('RGB',(cols*500,rows*405),(225,225,225))\nfor i,im in enumerate(thumbs): sheet.paste(im,((i%cols)*500,(i//cols)*405))\nbuf=io.BytesIO()\nsheet.save(buf,format='JPEG',quality=52,optimize=True)\ndata=base64.b64encode(buf.getvalue()).decode()\nprint('CONTACT_SHEET_JPEG_BASE64='+data)\nprint('CONTACT_SHEET_BYTES='+str(len(buf.getvalue())))\nPY\n"
 }
