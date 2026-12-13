@@ -2,7 +2,7 @@
   "version": 1,
   "id": "scooter-contact-sheet-compact-1560",
   "sequence": 1560,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
