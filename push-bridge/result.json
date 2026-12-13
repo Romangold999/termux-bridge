@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "evocode-clean-v2-engine-1536",
-  "sequence": 1536,
+  "id": "evocode-clean-v2-generation-1-1537",
+  "sequence": 1537,
   "status": "completed",
-  "started_at": "2026-12-13T02:21:28.199665+00:00",
-  "finished_at": "2026-12-13T02:21:29.556763+00:00",
+  "started_at": "2026-12-13T02:22:14.770487+00:00",
+  "finished_at": "2026-12-13T02:22:16.096857+00:00",
   "exit_code": 0,
-  "stdout": "SELFTEST OK: safe interpreter, AST policy, arithmetic, mutation\n=== SECURITY SCAN ===\nNo exec/eval calls\n{\"generation\": 0, \"train\": 4, \"holdout\": 4, \"champion\": \"print(a + b)\\n\"}\n=== FILES ===\nREADME.md 349 bytes\nchampion.py 13 bytes\ncheckpoints/latest.json 5386 bytes\nevo.py 13932 bytes\nreports/generation_0000.md 74 bytes\n",
+  "stdout": "{\"generation\": 1, \"train\": 4, \"holdout\": 4, \"champion\": \"print(a + b)\\n\"}\n=== REPORT ===\n# EvoCode clean — generation 1\n\nTrain: 4/16\nHoldout: 4/16\n\nprint(a + b)\n=== CHECKPOINT ===\ngeneration 1 population 64 score range 0 4\n",
   "stderr": "",
   "error": null
 }
