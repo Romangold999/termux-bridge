@@ -2,7 +2,7 @@
   "version": 1,
   "id": "scooter-board-photo-preflight-1557",
   "sequence": 1557,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
