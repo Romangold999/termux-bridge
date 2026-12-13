@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-board-photo-preflight-1557",
-  "sequence": 1557,
-  "status": "acknowledged",
+  "id": "scooter-board-image-inspection-1558",
+  "sequence": 1558,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set +e\necho '=== LOCAL MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/storage/downloads/Память пушбридже/AGENT_LOOP_PROTOCOL.md\"\necho '=== PUSHBRIDGE STATE ==='\npushbridge status\npushbridge-agent show\necho '=== ENDPOINT HEALTH ==='\nTUNNEL=\"$(cat \"$HOME/.config/termux-push-bridge/tunnel-url.txt\" 2>/dev/null)\"\n[ -n \"$TUNNEL\" ] || TUNNEL=\"$(cat \"$HOME/storage/downloads/Память пушбридже/tunnel-url.txt\" 2>/dev/null)\"\necho \"TUNNEL_CONFIG_PRESENT=$([ -n \"$TUNNEL\" ] && echo yes || echo no)\"\nif [ -n \"$TUNNEL\" ]; then curl -sS --max-time 8 -w '\\nHTTP=%{http_code}\\n' \"$TUNNEL/health\"; curl -sS --max-time 8 -w '\\nSTATUS_HTTP=%{http_code}\\n' \"$TUNNEL/status\"; fi\necho '=== TELEGRAM IMAGE LOCATIONS ==='\nfor d in \"$HOME/storage/shared/Telegram/Telegram Images\" \"$HOME/storage/shared/Pictures/Telegram\" \"$HOME/storage/shared/Android/media/org.telegram.messenger/Telegram/Telegram Images\" \"$HOME/storage/shared/Android/media/org.telegram.messenger/Telegram/Telegram Images/\"; do\n  if [ -d \"$d\" ]; then\n    echo \"FOUND_DIR=$d\"\n    find \"$d\" -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.heic' \\) -printf '%T@|%s|%p\\n' 2>/dev/null | sort -nr | head -25\n  fi\ndone\necho '=== OTHER TELEGRAM MEDIA DIRS ==='\nfind \"$HOME/storage/shared/Android/media/org.telegram.messenger\" -maxdepth 5 -type d 2>/dev/null | head -40\n",
-  "completed_at": "2026-12-13T12:43:13.387167+00:00"
+  "command": "set +e\necho '=== LOCATE LOCAL PROTOCOL ==='\nfind \"$HOME/storage/shared\" -maxdepth 5 -type f \\( -iname 'AGENT_LOOP_PROTOCOL.md' -o -iname '*ПАМЯТЬ*PUSHBRIDGE*.md' \\) 2>/dev/null | head -30\necho '=== IMAGE PROCESSING CAPABILITY ==='\npython -c 'from PIL import Image,ImageOps,ImageDraw; print(\"PIL_AVAILABLE\")' 2>&1\ncommand -v magick || true\ncommand -v montage || true\necho '=== RECENT TELEGRAM IMAGES ==='\nfind \"$HOME/storage/shared/Pictures/Telegram\" \"$HOME/storage/shared/Android/media/org.telegram.messenger/Telegram/Telegram Images\" -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \\) -printf '%T@|%s|%p\\n' 2>/dev/null | sort -nr | head -15\n"
 }
