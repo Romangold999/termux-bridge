@@ -2,7 +2,7 @@
   "version": 1,
   "id": "evocode-clean-v2-generation-3-1539",
   "sequence": 1539,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
