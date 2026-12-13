@@ -2,10 +2,10 @@
   "version": 1,
   "id": "palgate-settings-bugreport-resource-audit-1663",
   "sequence": 1663,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set +e\necho '=== SETTINGS APK PATH ==='\ncmd package path --user 0 com.android.settings 2>&1\necho '=== RESOURCE TOOLS ==='\ncommand -v aapt\ncommand -v aapt2\ncommand -v apktool\necho '=== SETTINGS APK RESOURCE STRINGS ==='\nAPK=$(cmd package path --user 0 com.android.settings 2>/dev/null | sed -n 's/^package://p' | head -n1)\nif [ -n \"$APK\" ] && command -v aapt2 >/dev/null 2>&1; then\n  aapt2 dump resources --values \"$APK\" 2>/dev/null | grep -i -C 3 -E 'bug.?report|report.?bug|take.?bug' | head -n 160\nelif [ -n \"$APK\" ] && command -v aapt >/dev/null 2>&1; then\n  aapt dump resources \"$APK\" 2>/dev/null | grep -i -C 3 -E 'bug.?report|report.?bug|take.?bug' | head -n 160\nelse\n  echo 'No accessible APK/resource dumper'\nfi\n",
-  "completed_at": "2026-12-13T23:35:10.165235+00:00"
+  "completed_at": "2026-12-13T23:36:04.844567+00:00"
 }
