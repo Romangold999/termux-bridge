@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-air-remote-offline-build-1516",
   "sequence": 1516,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
