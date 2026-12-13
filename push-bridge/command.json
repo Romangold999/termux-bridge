@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-registration-flow-symbol-map-1633",
   "sequence": 1633,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 240,
