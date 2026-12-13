@@ -2,7 +2,7 @@
   "version": 1,
   "id": "evocode-context-preflight-1534",
   "sequence": 1534,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
