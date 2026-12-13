@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "evocode-clean-v2-generation-2-1538",
-  "sequence": 1538,
-  "status": "acknowledged",
+  "id": "evocode-clean-v2-generation-3-1539",
+  "sequence": 1539,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'EvoCode clean v2: эволюция поколения 2' --step 'Продвинуть сохранённую популяцию ровно на одно поколение и проверить чемпиона' --next 'Сверить новые способности и продолжить эволюцию' --command-id evocode-clean-v2-generation-2-1538 --sequence 1538 >/dev/null\ncd \"$HOME/projects/EvoCode/clean_v2\"\npython evo.py --step\necho '=== REPORT ==='\ncat reports/generation_0002.md\npython - <<'PY'\nimport json\np=json.load(open('checkpoints/latest.json'))\nprint('POPULATION',len(p['population']),'SCORE_RANGE',min(p['scores']),max(p['scores']))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage 'EvoCode clean v2: поколение 2 завершено' --step 'Новый чемпион и его тесты сохранены' --next 'Проверить и продолжить эволюцию следующего поколения' --command-id evocode-clean-v2-generation-2-1538 --sequence 1538 >/dev/null\n",
-  "completed_at": "2026-12-13T02:23:04.713829+00:00"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'EvoCode clean v2: эволюция поколения 3' --step 'Продвинуть сохранённую популяцию ровно на одно поколение и проверить чемпиона' --next 'Сверить новые способности и продолжить эволюцию' --command-id evocode-clean-v2-generation-3-1539 --sequence 1539 >/dev/null\ncd \"$HOME/projects/EvoCode/clean_v2\"\npython evo.py --step\necho '=== REPORT ==='\ncat reports/generation_0003.md\npython - <<'PY'\nimport json\np=json.load(open('checkpoints/latest.json'))\nprint('POPULATION',len(p['population']),'SCORE_RANGE',min(p['scores']),max(p['scores']))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage 'EvoCode clean v2: поколение 3 завершено' --step 'Новый чемпион и его тесты сохранены' --next 'Проверить и продолжить эволюцию следующего поколения' --command-id evocode-clean-v2-generation-3-1539 --sequence 1539 >/dev/null\n"
 }
