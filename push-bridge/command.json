@@ -2,7 +2,7 @@
   "version": 1,
   "id": "scooter-board-image-inspection-1558",
   "sequence": 1558,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
