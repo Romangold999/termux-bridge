@@ -10,6 +10,7 @@
 - Демон: [push-bridge/bridge.py](push-bridge/bridge.py)
 - Установщик: [push-bridge/setup.py](push-bridge/setup.py)
 - Workflow: [.github/workflows/push-bridge.yml](.github/workflows/push-bridge.yml)
+- Надёжная синхронизация: локальный durable outbox, повторная отправка результата, восстановление после прерывания и `GET /status` — описано в [операторском протоколе](push-bridge/OPERATOR_PROTOCOL.md).
 - Операторский протокол: [push-bridge/OPERATOR_PROTOCOL.md](push-bridge/OPERATOR_PROTOCOL.md)
 - Архитектура и ограничения: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Возможности GitHub CLI на телефоне владельца: [docs/GITHUB_CLI_ON_DEVICE.md](docs/GITHUB_CLI_ON_DEVICE.md)
