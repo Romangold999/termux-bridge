@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-establish-link-callsite-1614",
   "sequence": 1614,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 300,
