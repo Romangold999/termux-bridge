@@ -2,9 +2,10 @@
   "version": 1,
   "id": "resolve-camera-component-current-user-1573",
   "sequence": 1573,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Разрешение конкретного Android camera activity' --step 'Получить component камеры для текущего пользователя и открыть найденный компонент' --next 'Подтвердить ответ am start и сохранить checkpoint' --note 'Установлено: packages com.agold.emcamera и com.mediatek.camera; системный intent принялся, но без строки Activity. dumpsys/monkey недоступны.' --command-id resolve-camera-component-current-user-1573 --sequence 1573 2>&1\necho '=== STILL IMAGE RESOLUTION (CURRENT USER) ==='\ncmd package resolve-activity --user current --brief -a android.media.action.STILL_IMAGE_CAMERA 2>&1\necho '=== OEM LAUNCHER COMPONENT ==='\ncmd package resolve-activity --user current --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.agold.emcamera 2>&1\necho '=== MEDIATEK LAUNCHER COMPONENT ==='\ncmd package resolve-activity --user current --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.mediatek.camera 2>&1\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage 'Разрешение конкретного Android camera activity' --step 'Получить component камеры для текущего пользователя и открыть найденный компонент' --next 'Подтвердить ответ am start и сохранить checkpoint' --note 'Установлено: packages com.agold.emcamera и com.mediatek.camera; системный intent принялся, но без строки Activity. dumpsys/monkey недоступны.' --command-id resolve-camera-component-current-user-1573 --sequence 1573 2>&1\necho '=== STILL IMAGE RESOLUTION (CURRENT USER) ==='\ncmd package resolve-activity --user current --brief -a android.media.action.STILL_IMAGE_CAMERA 2>&1\necho '=== OEM LAUNCHER COMPONENT ==='\ncmd package resolve-activity --user current --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.agold.emcamera 2>&1\necho '=== MEDIATEK LAUNCHER COMPONENT ==='\ncmd package resolve-activity --user current --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.mediatek.camera 2>&1\n",
+  "completed_at": "2026-12-13T17:49:54.391525+00:00"
 }
