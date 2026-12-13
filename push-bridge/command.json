@@ -2,7 +2,7 @@
   "version": 1,
   "id": "scooter-board-ocr-detail-1562",
   "sequence": 1562,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
