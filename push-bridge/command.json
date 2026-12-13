@@ -1,10 +1,10 @@
 {
-    "version": 1,
-    "id": "rea-termux-cli-capability-1643",
-    "sequence": 1643,
-    "status": "ready",
-    "operation": "shell",
-    "approval": "not_required",
-    "timeout_seconds": 240,
-    "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"REA: проверка CLI и Android/Termux адаптера\" --step \"Изучить doctor-jadx, интерфейс rea, поддерживаемые Android инструменты и пакеты Termux\" --next \"Подключить REA к APK PalGate; установить только подтверждённо совместимые зависимости\" --note \"Read-only capability check; no APK modifications, no credential access, no root changes.\"\ncd \"$HOME/projects/REA-lab\"\necho '=== LOCAL BIN LINKS ==='\nls -la node_modules/.bin/rea* 2>&1 || true\necho '=== REA CLI HELP ==='\nnode node_modules/rea-agents/scripts/rea.mjs --help 2>&1 | head -n 180\necho '=== REA DOCTOR JADx REPORT ==='\ncat doctor-jadx.json\necho '=== ANDROID PACKAGE REPORT ==='\ncat android-package.json\necho '=== REA ANDROID / TERMUX DOC LOCATIONS ==='\nfind node_modules/rea-agents -maxdepth 4 -type f \\( -iname '*android*' -o -iname '*termux*' -o -iname '*jadx*' \\) 2>/dev/null | head -n 100\necho '=== COMPATIBILITY REFERENCES ==='\ngrep -Rni -m 2 -E 'android/arm64|Termux|build:termux|jadx' node_modules/rea-agents/README* node_modules/rea-agents/docs 2>/dev/null | head -n 120 || true\necho '=== TERMUX PACKAGE CANDIDATES ==='\npkg search jadx 2>&1 | head -n 40 || true\npkg search apktool 2>&1 | head -n 40 || true\npkg search frida 2>&1 | head -n 40 || true\necho '=== CURRENT BRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
+  "version": 1,
+  "id": "rea-termux-cli-capability-1643",
+  "sequence": 1643,
+  "status": "acknowledged",
+  "operation": "shell",
+  "approval": "not_required",
+  "timeout_seconds": 240,
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"REA: проверка CLI и Android/Termux адаптера\" --step \"Изучить doctor-jadx, интерфейс rea, поддерживаемые Android инструменты и пакеты Termux\" --next \"Подключить REA к APK PalGate; установить только подтверждённо совместимые зависимости\" --note \"Read-only capability check; no APK modifications, no credential access, no root changes.\"\ncd \"$HOME/projects/REA-lab\"\necho '=== LOCAL BIN LINKS ==='\nls -la node_modules/.bin/rea* 2>&1 || true\necho '=== REA CLI HELP ==='\nnode node_modules/rea-agents/scripts/rea.mjs --help 2>&1 | head -n 180\necho '=== REA DOCTOR JADx REPORT ==='\ncat doctor-jadx.json\necho '=== ANDROID PACKAGE REPORT ==='\ncat android-package.json\necho '=== REA ANDROID / TERMUX DOC LOCATIONS ==='\nfind node_modules/rea-agents -maxdepth 4 -type f \\( -iname '*android*' -o -iname '*termux*' -o -iname '*jadx*' \\) 2>/dev/null | head -n 100\necho '=== COMPATIBILITY REFERENCES ==='\ngrep -Rni -m 2 -E 'android/arm64|Termux|build:termux|jadx' node_modules/rea-agents/README* node_modules/rea-agents/docs 2>/dev/null | head -n 120 || true\necho '=== TERMUX PACKAGE CANDIDATES ==='\npkg search jadx 2>&1 | head -n 40 || true\npkg search apktool 2>&1 | head -n 40 || true\npkg search frida 2>&1 | head -n 40 || true\necho '=== CURRENT BRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health"
 }
