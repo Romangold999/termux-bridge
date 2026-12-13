@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 import base64,hashlib,hmac,http.server,json,os,re,signal,subprocess,threading,time,urllib.error,urllib.parse,urllib.request,sys
 from datetime import datetime,timezone
-ROOT=os.path.expanduser("~/.config/termux-push-bridge"); CONFIG=ROOT+"/config.json"; JOURNAL=ROOT+"/journal.json"; LOG=ROOT+"/bridge.log"
+ROOT=os.path.expanduser("~/.config/termux-push-bridge"); CONFIG=ROOT+"/config.json"; JOURNAL=ROOT+"/journal.json"; LOG=ROOT+"/bridge.log"; OUTBOX=ROOT+"/outbox"
 REPO="Romangold999/termux-bridge"; BRANCH="push-bridge"; CMD="push-bridge/command.json"; RESULT="push-bridge/result.json"; WORKFLOW=".github/workflows/push-bridge.yml"; PORT=18766
-stop=threading.Event(); busy=threading.Lock(); cfg={}; token=""; tunnel_proc=None
+stop=threading.Event(); busy=threading.Lock(); sync_lock=threading.Lock(); cfg={}; token=""; tunnel_proc=None
 def log(s):
  line="["+datetime.now(timezone.utc).isoformat()+"] "+str(s); print(line,flush=True)
  try:
@@ -63,6 +63,76 @@ def putfile(path,content,msg):
  return api("PUT",f"/repos/{REPO}/contents/{path}",d)
 def journal():return readj(JOURNAL,{"last_sequence":0,"items":[],"active":None})
 def savejournal(j):j["items"]=j.get("items",[])[-100:];writej(JOURNAL,j)
+def outbox_path(jid):
+ safe=re.sub(r"[^A-Za-z0-9._-]","_",str(jid))[:120]
+ return os.path.join(OUTBOX,safe+".json")
+def pending_sync_ids():
+ try:return sorted(os.path.basename(x)[:-5] for x in __import__("glob").glob(os.path.join(OUTBOX,"*.json")))
+ except:return []
+def persist_outbox(result):
+ os.makedirs(OUTBOX,mode=0o700,exist_ok=True);os.chmod(OUTBOX,0o700)
+ writej(outbox_path(result["id"]),result)
+def finalize_local_result(result):
+ j=journal();jid=result["id"];seq=result["sequence"];status=result["status"]
+ item=next((x for x in j.get("items",[]) if x.get("id")==jid),None)
+ if item is None:
+  item={"id":jid,"sequence":seq,"status":status,"finished_at":result.get("finished_at"),"sync_status":"pending"}
+  j.setdefault("items",[]).append(item)
+ else:item.update({"sequence":seq,"status":status,"finished_at":result.get("finished_at"),"sync_status":item.get("sync_status","pending")})
+ j["last_sequence"]=max(j.get("last_sequence",0),seq)
+ if (j.get("active") or {}).get("id")==jid:j["active"]=None
+ savejournal(j)
+def set_remote_command_status(jid,status,at=None):
+ cur,sha=getfile(CMD,BRANCH);obj=json.loads(cur)
+ if obj.get("id")!=jid:raise RuntimeError("Queue command changed before sync; refusing to overwrite another ID.")
+ old=obj.get("status")
+ if old=="acknowledged" or old==status:return
+ if status=="running":
+  if old!="ready":raise RuntimeError("Cannot mark command running from "+str(old))
+  obj["started_at"]=at or datetime.now(timezone.utc).isoformat()
+ else:
+  if old not in ("ready","running"):raise RuntimeError("Cannot set terminal status from "+str(old))
+  obj["completed_at"]=at or datetime.now(timezone.utc).isoformat()
+ obj["status"]=status
+ data={"message":"Push bridge command "+status+" "+jid,"content":base64.b64encode(json.dumps(obj,ensure_ascii=False,indent=2).encode()).decode(),"sha":sha,"branch":BRANCH}
+ api("PUT",f"/repos/{REPO}/contents/{CMD}",data)
+def sync_one_result(result):
+ jid=result["id"];seq=result["sequence"]
+ try:
+  cur,_=getfile(RESULT,BRANCH);old=json.loads(cur)
+  same=old.get("id")==jid and old.get("sequence")==seq and old.get("status")==result.get("status")
+ except Exception:same=False
+ if not same:putfile(RESULT,json.dumps(result,ensure_ascii=False,indent=2),"Push bridge result "+jid)
+ set_remote_command_status(jid,result["status"],result.get("finished_at"))
+ j=journal()
+ for item in j.get("items",[]):
+  if item.get("id")==jid and item.get("sequence")==seq:
+   item["sync_status"]="synced";item["synced_at"]=datetime.now(timezone.utc).isoformat()
+ savejournal(j)
+ try:os.unlink(outbox_path(jid))
+ except FileNotFoundError:pass
+ log("Remote sync confirmed "+jid+" status="+result["status"])
+def sync_pending_once():
+ if not sync_lock.acquire(False):return
+ try:
+  for name in pending_sync_ids():
+   path=os.path.join(OUTBOX,name+".json");result=readj(path,None)
+   if not isinstance(result,dict):log("Invalid outbox record "+name);continue
+   try:sync_one_result(result)
+   except Exception as e:log("Sync pending "+str(result.get("id"))+": "+type(e).__name__+": "+str(e)[:500])
+ finally:sync_lock.release()
+def sync_loop():
+ while not stop.wait(30):sync_pending_once()
+def recover_active():
+ j=journal();a=j.get("active")
+ if not a:return
+ path=outbox_path(a["id"]);result=readj(path,None)
+ if not isinstance(result,dict):
+  ended=datetime.now(timezone.utc).isoformat()
+  result={"version":1,"id":a["id"],"sequence":a["sequence"],"status":"interrupted","started_at":a.get("started_at"),"finished_at":ended,"exit_code":125,"stdout":"","stderr":"","error":"Service restarted while command was running; command was NOT rerun."}
+  persist_outbox(result)
+ finalize_local_result(result)
+ log("Recovered active command into durable outbox: "+a["id"]+" status="+result["status"])
 def load():
  global cfg,token
  os.makedirs(ROOT,mode=0o700,exist_ok=True);os.chmod(ROOT,0o700)
@@ -140,8 +210,9 @@ def finish(c,commit):
  started=datetime.now(timezone.utc).isoformat();jid=c["id"];j=journal()
  if any(x.get("id")==jid for x in j["items"]):log("Duplicate ignored "+jid);return
  j["active"]={"id":jid,"sequence":c["sequence"],"status":"running","started_at":started};savejournal(j);log("Executing #"+str(c["sequence"])+" "+jid)
+ try:set_remote_command_status(jid,"running",started)
+ except Exception as e:log("Could not publish running state; execution continues under local lock: "+str(e)[:400])
  status="completed";rc=1;out="";err="";error=None
- p=None
  try:
   p=subprocess.Popen(["bash","-lc",c["command"]],cwd=os.path.expanduser("~"),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
   try:
@@ -161,17 +232,11 @@ def finish(c,commit):
   status="error";rc=1;out="";err="";error=type(e).__name__+": "+str(e)[:1000]
  ended=datetime.now(timezone.utc).isoformat()
  result={"version":1,"id":jid,"sequence":c["sequence"],"status":status,"started_at":started,"finished_at":ended,"exit_code":rc,"stdout":out,"stderr":err,"error":error}
- try:
-  putfile(RESULT,json.dumps(result,ensure_ascii=False,indent=2),"Push bridge result "+jid)
-  try:
-   cur,sha=getfile(CMD,BRANCH);o=json.loads(cur)
-   if o.get("id")==jid:
-    o["status"]=status;o["completed_at"]=ended
-    api("PUT",f"/repos/{REPO}/contents/{CMD}",{"message":"Acknowledge push bridge "+jid,"content":base64.b64encode(json.dumps(o,ensure_ascii=False,indent=2).encode()).decode(),"sha":sha,"branch":BRANCH})
-  except Exception as e:log("Command ack failed: "+str(e)[:500])
- except Exception as e:result["publish_error"]=str(e)[:1000];log("Result upload failed: "+str(e)[:1000])
- j=journal();j["last_sequence"]=max(j.get("last_sequence",0),c["sequence"]);j["items"].append({"id":jid,"sequence":c["sequence"],"status":status,"finished_at":ended});j["active"]=None;savejournal(j)
- log("Finished "+jid+" status="+status+" exit="+str(rc))
+ persist_outbox(result)
+ finalize_local_result(result)
+ sync_pending_once()
+ if os.path.exists(outbox_path(jid)):log("Finished "+jid+" status="+status+" exit="+str(rc)+"; remote sync PENDING")
+ else:log("Finished "+jid+" status="+status+" exit="+str(rc)+"; remote sync CONFIRMED")
 def work(c,commit):
  try:finish(c,commit)
  finally:busy.release()
@@ -179,6 +244,10 @@ class H(http.server.BaseHTTPRequestHandler):
  def log_message(self,f,*a):log("HTTP "+f%a)
  def do_GET(self):
   if self.path=="/health":send(self,200,{"status":"ok","bridge":"push"})
+  elif self.path=="/status":
+   j=journal();pending=pending_sync_ids();active=j.get("active")
+   state="running" if active else ("sync_pending" if pending else "idle")
+   send(self,200,{"status":state,"last_sequence":j.get("last_sequence",0),"active":active,"pending_sync":pending,"recent":j.get("items",[])[-5:]})
   else:send(self,404,{"error":"not_found"})
  def do_POST(self):
   if self.path!="/webhook":send(self,404,{"error":"not_found"});return
@@ -196,6 +265,8 @@ class H(http.server.BaseHTTPRequestHandler):
   try:age=abs(time.time()-int(e.get("timestamp",0)))
   except:age=999999
   if age>3600:send(self,401,{"error":"stale_event"});return
+  pending=pending_sync_ids()
+  if pending:send(self,409,{"error":"sync_pending","pending":pending[:5]});return
   if not busy.acquire(False):send(self,409,{"error":"command_in_progress"});return
   lock_owned_by_handler=True
   try:
@@ -263,14 +334,9 @@ def keepalive():
 def main():
  global cfg,token
  os.makedirs(ROOT,mode=0o700,exist_ok=True);load()
- j=journal()
- if j.get("active"):
-  a=j["active"];ended=datetime.now(timezone.utc).isoformat()
-  res={"version":1,"id":a["id"],"sequence":a["sequence"],"status":"interrupted","started_at":a.get("started_at"),"finished_at":ended,"exit_code":125,"stdout":"","stderr":"","error":"Service restarted while command was running; command was NOT rerun."}
-  try:putfile(RESULT,json.dumps(res,indent=2),"Interrupted push bridge command "+a["id"])
-  except Exception as e:log("Interrupted result upload failed: "+str(e)[:500])
-  j["last_sequence"]=max(j.get("last_sequence",0),a["sequence"]);j["items"].append({"id":a["id"],"sequence":a["sequence"],"status":"interrupted"});j["active"]=None;savejournal(j)
-  log("Interrupted command recorded; not replayed.")
+ os.makedirs(OUTBOX,mode=0o700,exist_ok=True);os.chmod(OUTBOX,0o700)
+ recover_active()
+ sync_pending_once()
  server=http.server.ThreadingHTTPServer(("127.0.0.1",PORT),H);server.daemon_threads=True
  def shutdown(*_):
   global tunnel_proc
@@ -280,7 +346,7 @@ def main():
   except Exception:pass
   threading.Thread(target=server.shutdown,daemon=True).start()
  signal.signal(signal.SIGTERM,shutdown);signal.signal(signal.SIGINT,shutdown)
- threading.Thread(target=tunnel_loop,daemon=True).start();threading.Thread(target=keepalive,daemon=True).start()
+ threading.Thread(target=tunnel_loop,daemon=True).start();threading.Thread(target=keepalive,daemon=True).start();threading.Thread(target=sync_loop,daemon=True).start()
  log(f"Listening on 127.0.0.1:{PORT}; original polling bridge untouched.")
  try:server.serve_forever(poll_interval=.5)
  finally:stop.set();server.server_close();log("Push bridge stopped.")
