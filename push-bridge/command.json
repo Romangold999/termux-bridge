@@ -2,10 +2,9 @@
   "version": 1,
   "id": "phone-flashlight-preflight-1553",
   "sequence": 1553,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Включение фонарика телефона\" --step \"Прочитать локальную память и протокол Agent Loop; проверить состояние моста и доступность управления фонариком\" --next \"Если preflight чистый, включить фонарик через Termux:API и проверить состояние\" --command-id \"phone-flashlight-preflight-1553\" --sequence 1553 && {\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\nf=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntest -f \"$f\" && cat \"$f\" || { echo \"MEMORY_FILE_MISSING\"; exit 30; }\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\na=\"$HOME/storage/downloads/Память пушбридже/AGENT_LOOP_PROTOCOL.md\"\nif [ -f \"$a\" ]; then cat \"$a\"; else echo \"AGENT_LOOP_PROTOCOL_NOT_FOUND\"; fi\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show\necho '=== DAEMON STATUS ==='\npushbridge status\necho '=== HEALTH ==='\ncurl -fsS --max-time 8 http://127.0.0.1:18766/health\necho\necho '=== RUNTIME STATUS ==='\ncurl -fsS --max-time 8 http://127.0.0.1:18766/status\necho\necho '=== FLASHLIGHT CAPABILITY ==='\ncommand -v termux-torch || true\ntermux-torch --help 2>&1 | head -30 || true\n}",
-  "completed_at": "2026-12-13T11:41:25.842912+00:00"
+  "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Pushbridge preflight завершён; фонарик доступен через Termux:API\" --step \"Подтверждены daemon RUNNING, health HTTP 200 и termux-torch; endpoint /status в установленной версии отсутствует (HTTP 404)\" --next \"Включить torch и проверить exit code команды\" --command-id \"phone-flashlight-preflight-1553\" --sequence 1553"
 }
