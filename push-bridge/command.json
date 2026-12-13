@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-unbounded-logcat-start-1673",
   "sequence": 1673,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
