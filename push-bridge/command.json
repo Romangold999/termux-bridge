@@ -2,11 +2,12 @@
   "version": 1,
   "id": "palgate-installed-apk-access-1579",
   "sequence": 1579,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "set +e\necho '=== SEARCH LOCAL AGENT LOOP PROTOCOL ==='\nfind \"$HOME\" -path '*/node_modules' -prune -o -path '*/.npm' -prune -o -name AGENT_LOOP_PROTOCOL.md -type f -print 2>/dev/null | head -40\necho '=== MEMORY REFERENCES TO AGENT LOOP AND PALGATE ==='\ngrep -niE 'AGENT_LOOP_PROTOCOL|PalGate|com\\.bluegate' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" 2>/dev/null | tail -80\necho '=== PALGATE INSTALLED APK PATHS ==='\npm path com.bluegate.app 2>&1\necho '=== PALGATE PACKAGE METADATA ==='\ndumpsys package com.bluegate.app 2>/dev/null | grep -E 'Package \\[|versionName=|versionCode=|firstInstallTime=|lastUpdateTime=|installerPackageName=|flags=' | head -40\necho '=== INSTALLED APK ACCESS CHECK ==='\nfor p in $(pm path com.bluegate.app 2>/dev/null | sed 's/^package://'); do ls -l \"$p\" 2>&1; stat -c '%n %s bytes %a' \"$p\" 2>&1; done\ncd \"$HOME/projects/REA-lab\" || exit 0\nREA=\"$PWD/node_modules/.bin/rea\"\nfor c in inspect-android-package decode-android-resources inspect-android-class inspect-android-method inspect-apk-signature identify-flutter-build analyze inspect guidance; do\n echo \"=== REA HELP: $c ===\"\n \"$REA\" \"$c\" --help 2>&1 | head -100\ndone\n",
   "status_probe_marker": "palgate-readonly-status-probe",
-  "completed_at": "2026-12-13T20:32:52.757238+00:00"
+  "completed_at": "2026-12-13T20:32:52.757238+00:00",
+  "acknowledged_at": "2026-12-13T20:33:30Z"
 }
