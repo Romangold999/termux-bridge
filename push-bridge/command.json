@@ -2,7 +2,7 @@
   "version": 1,
   "id": "evocode-audit-and-expand-plan-1531",
   "sequence": 1531,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
