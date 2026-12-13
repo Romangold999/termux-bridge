@@ -2,9 +2,10 @@
   "version": 1,
   "id": "rea-jadx-failure-diagnostic-1648",
   "sequence": 1648,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"REA: диагностика JADX на Android ARM64\" --step \"Прочитать локальный jadx.log и выяснить причину отказа без повторной тяжёлой декомпиляции\" --next \"Выбрать корректные параметры JADX или использовать Apktool/REA parser\" --note \"No app data, credentials, runtime instrumentation, or Pushbridge changes.\"\nOUT=\"$HOME/projects/REA-lab/palgate-analysis\"\necho '=== JADX LOG ==='\nif test -f \"$OUT/jadx.log\"; then tail -n 160 \"$OUT/jadx.log\"; else echo \"jadx.log missing\"; fi\necho '=== OUTPUT TREE ==='\nfind \"$OUT\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null | head -n 80\necho '=== TOOL VERSIONS ==='\njadx --version 2>&1\napktool --version 2>&1\njava -version 2>&1 | head -n 3\necho '=== APK READABILITY ==='\nBASE=$(pm path com.bluegate.app | head -n1 | sed 's/^package://')\nls -l \"$BASE\"\nsha256sum \"$BASE\"\necho '=== REA DECODER LOG EXISTS ==='\nls -l \"$OUT/rea-resources.json\" \"$OUT/rea-resources.stderr\" 2>&1\necho '=== BRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health\nexit 0"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"REA: диагностика JADX на Android ARM64\" --step \"Прочитать локальный jadx.log и выяснить причину отказа без повторной тяжёлой декомпиляции\" --next \"Выбрать корректные параметры JADX или использовать Apktool/REA parser\" --note \"No app data, credentials, runtime instrumentation, or Pushbridge changes.\"\nOUT=\"$HOME/projects/REA-lab/palgate-analysis\"\necho '=== JADX LOG ==='\nif test -f \"$OUT/jadx.log\"; then tail -n 160 \"$OUT/jadx.log\"; else echo \"jadx.log missing\"; fi\necho '=== OUTPUT TREE ==='\nfind \"$OUT\" -maxdepth 3 -type f -printf '%p %s bytes\\n' 2>/dev/null | head -n 80\necho '=== TOOL VERSIONS ==='\njadx --version 2>&1\napktool --version 2>&1\njava -version 2>&1 | head -n 3\necho '=== APK READABILITY ==='\nBASE=$(pm path com.bluegate.app | head -n1 | sed 's/^package://')\nls -l \"$BASE\"\nsha256sum \"$BASE\"\necho '=== REA DECODER LOG EXISTS ==='\nls -l \"$OUT/rea-resources.json\" \"$OUT/rea-resources.stderr\" 2>&1\necho '=== BRIDGE ==='\npushbridge status\ncurl -fsS http://127.0.0.1:18766/health\nexit 0",
+  "completed_at": "2026-12-13T22:59:02.267069+00:00"
 }
