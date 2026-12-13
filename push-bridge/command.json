@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "scooter-contact-sheet-1559",
-  "sequence": 1559,
-  "status": "acknowledged",
+  "id": "scooter-contact-sheet-compact-1560",
+  "sequence": 1560,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "set -e\npython - <<'PY'\nfrom PIL import Image, ImageOps, ImageDraw\nfrom pathlib import Path\nimport base64, io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted(root.glob('*'), key=lambda p:p.stat().st_mtime, reverse=True)\nfiles=[p for p in files if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp')][:7]\nthumbs=[]\nfor p in files:\n    im=Image.open(p).convert('RGB')\n    im.thumbnail((480,360))\n    tile=Image.new('RGB',(500,405),'white')\n    tile.paste(im,((500-im.width)//2,8))\n    d=ImageDraw.Draw(tile)\n    d.text((8,375),p.name,fill='black')\n    thumbs.append(tile)\ncols=2; rows=(len(thumbs)+cols-1)//cols\nsheet=Image.new('RGB',(cols*500,rows*405),(225,225,225))\nfor i,im in enumerate(thumbs): sheet.paste(im,((i%cols)*500,(i//cols)*405))\nbuf=io.BytesIO()\nsheet.save(buf,format='JPEG',quality=52,optimize=True)\ndata=base64.b64encode(buf.getvalue()).decode()\nprint('CONTACT_SHEET_JPEG_BASE64='+data)\nprint('CONTACT_SHEET_BYTES='+str(len(buf.getvalue())))\nPY\n",
-  "completed_at": "2026-12-13T12:46:08.854768+00:00"
+  "command": "python - <<'PY'\nfrom PIL import Image,ImageDraw\nfrom pathlib import Path\nimport base64,io\nroot=Path.home()/'storage/shared/Pictures/Telegram'\nfiles=sorted([p for p in root.iterdir() if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp')],key=lambda p:p.stat().st_mtime,reverse=True)[:7]\ntiles=[]\nfor p in files:\n im=Image.open(p).convert('RGB'); im.thumbnail((300,220))\n tile=Image.new('RGB',(320,255),'white'); tile.paste(im,((320-im.width)//2,5))\n ImageDraw.Draw(tile).text((5,230),p.name,fill='black'); tiles.append(tile)\nsheet=Image.new('RGB',(640,((len(tiles)+1)//2)*255),(220,220,220))\nfor i,t in enumerate(tiles): sheet.paste(t,((i%2)*320,(i//2)*255))\nb=io.BytesIO(); sheet.save(b,'JPEG',quality=38,optimize=True)\nprint(base64.b64encode(b.getvalue()).decode())\nprint('SIZE='+str(len(b.getvalue())))\nPY"
 }
