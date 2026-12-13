@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-phone-only-preflight-1591",
   "sequence": 1591,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
