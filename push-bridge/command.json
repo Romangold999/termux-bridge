@@ -2,7 +2,7 @@
   "version": 1,
   "id": "evocode-protocol-and-archive-1535",
   "sequence": 1535,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 600,
