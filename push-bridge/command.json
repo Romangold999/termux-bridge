@@ -2,9 +2,10 @@
   "version": 1,
   "id": "santa-video-sheet-transfer-1748",
   "sequence": 1748,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\npushbridge-agent update --status RUNNING --stage 'Santa video: visual review of sampled frames' --step 'Compress contact sheet for ChatGPT visual inspection; keep source video and 24 extracted frames unchanged' --next 'Evaluate rotation coverage and frame consistency, then derive 3D reconstruction plan' --command-id santa-video-sheet-transfer-1748 --sequence 1748 >/dev/null 2>&1 || true\nffmpeg -hide_banner -loglevel error -y -i \"$D/contact_sheet.jpg\" -vf \"scale=480:-1\" -frames:v 1 -q:v 12 \"$D/contact_sheet_small.jpg\"\necho \"CONTACT_SHEET_BYTES=$(stat -c%s \"$D/contact_sheet_small.jpg\")\"\necho 'SHEET_B64_BEGIN'\nbase64 -w0 \"$D/contact_sheet_small.jpg\"\necho\necho 'SHEET_B64_END'\necho \"FRAME_COUNT=$(find \"$D/frames\" -maxdepth 1 -type f -name '*.jpg' | wc -l)\"\n"
+  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\npushbridge-agent update --status RUNNING --stage 'Santa video: visual review of sampled frames' --step 'Compress contact sheet for ChatGPT visual inspection; keep source video and 24 extracted frames unchanged' --next 'Evaluate rotation coverage and frame consistency, then derive 3D reconstruction plan' --command-id santa-video-sheet-transfer-1748 --sequence 1748 >/dev/null 2>&1 || true\nffmpeg -hide_banner -loglevel error -y -i \"$D/contact_sheet.jpg\" -vf \"scale=480:-1\" -frames:v 1 -q:v 12 \"$D/contact_sheet_small.jpg\"\necho \"CONTACT_SHEET_BYTES=$(stat -c%s \"$D/contact_sheet_small.jpg\")\"\necho 'SHEET_B64_BEGIN'\nbase64 -w0 \"$D/contact_sheet_small.jpg\"\necho\necho 'SHEET_B64_END'\necho \"FRAME_COUNT=$(find \"$D/frames\" -maxdepth 1 -type f -name '*.jpg' | wc -l)\"\n",
+  "completed_at": "2026-12-14T16:23:08.244586+00:00"
 }
