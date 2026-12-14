@@ -2,10 +2,11 @@
   "version": 1,
   "id": "santa-3d-reference-transfer-1740",
   "sequence": 1740,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Santa 3D: передача исходного изображения для визуального анализа' --step 'Передать уменьшенную копию исходной фотографии в текущий чат; не изменять оригинал' --next 'По силуэту и деталям спроектировать параметрическую 360° модель, сохранить отдельный скрипт и контрольную точку' --command-id santa-3d-reference-transfer-1740 --sequence 1740 >/dev/null 2>&1\nB=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-full-3d/source_preview.b64\"\necho \"PREVIEW_BASE64_BEGIN\"; cat \"$B\"; echo; echo \"PREVIEW_BASE64_END\"\n",
-  "completed_at": "2026-12-14T15:34:12.752525+00:00"
+  "completed_at": "2026-12-14T15:34:12.752525+00:00",
+  "acknowledged_at": "2026-12-14T15:34:28.873Z"
 }
