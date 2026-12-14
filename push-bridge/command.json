@@ -1,1 +1,11 @@
-{"version":1,"id":"santa-semantic-3d-build-retry2-1813","sequence":1813,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":360,"command":"set -e\npushbridge-agent update --status RUNNING --stage \"Santa: устранение ошибки обработки масок\" --step \"Исправляю несовпадение списка и массива в коде масок; никаких пакетов устанавливать не требуется\" --next \"Повторить Blender-сборку и проверить экспорт/топологию\" --command-id \"santa-semantic-3d-build-retry2-1813\" --sequence 1813 --note \"Ошибка 1812: у list нет .shape; исправление только в генераторе.\"\nWORK=\"/storage/emulated/0/Download/Blender-Test/Scene-Reconstruction-Skill/Santa\"\npython3 - <<'PY'\np='/storage/emulated/0/Download/Blender-Test/Scene-Reconstruction-Skill/Santa/build_santa_semantic.py'\ns=open(p,encoding='utf-8').read()\nif 'hh, ww = mask.shape' not in s: raise SystemExit('expected shape line not found')\ns=s.replace('hh, ww = mask.shape','hh, ww = len(mask), len(mask[0])')\nopen(p,'w',encoding='utf-8').write(s)\nprint('PATCHED_LIST_DIMENSIONS')\nPY\nproot-distro login ubuntu -- blender -b --python \"$WORK/build_santa_semantic.py\" 2>&1 | tee \"$WORK/build_santa_semantic_retry2.log\""}
+{
+  "version": 1,
+  "id": "santa-semantic-3d-build-retry2-1813",
+  "sequence": 1813,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 360,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Santa: устранение ошибки обработки масок\" --step \"Исправляю несовпадение списка и массива в коде масок; никаких пакетов устанавливать не требуется\" --next \"Повторить Blender-сборку и проверить экспорт/топологию\" --command-id \"santa-semantic-3d-build-retry2-1813\" --sequence 1813 --note \"Ошибка 1812: у list нет .shape; исправление только в генераторе.\"\nWORK=\"/storage/emulated/0/Download/Blender-Test/Scene-Reconstruction-Skill/Santa\"\npython3 - <<'PY'\np='/storage/emulated/0/Download/Blender-Test/Scene-Reconstruction-Skill/Santa/build_santa_semantic.py'\ns=open(p,encoding='utf-8').read()\nif 'hh, ww = mask.shape' not in s: raise SystemExit('expected shape line not found')\ns=s.replace('hh, ww = mask.shape','hh, ww = len(mask), len(mask[0])')\nopen(p,'w',encoding='utf-8').write(s)\nprint('PATCHED_LIST_DIMENSIONS')\nPY\nproot-distro login ubuntu -- blender -b --python \"$WORK/build_santa_semantic.py\" 2>&1 | tee \"$WORK/build_santa_semantic_retry2.log\"",
+  "completed_at": "2026-12-14T20:50:00.754640+00:00"
+}
