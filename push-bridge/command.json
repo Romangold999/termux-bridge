@@ -2,10 +2,11 @@
   "version": 1,
   "id": "blender-skills-download-review-1732",
   "sequence": 1732,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
   "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Blender Skills: загрузка исходников и аудит' --step 'Клонировать два выбранных публичных репозитория в отдельный staging, проверить лицензии, состав SKILL.md, зависимости и MCP-only вызовы' --next 'Собрать адаптированный Pushbridge/headless skill pack в отдельном каталоге, не трогая daemon и Blender' --command-id blender-skills-download-review-1732 --sequence 1732 >/dev/null 2>&1\nSTAGE=\"$HOME/.cache/blender-skills-staging-20261214\"\nmkdir -p \"$STAGE\"\nif test ! -d \"$STAGE/cc-blender-skill/.git\"; then git clone --depth 1 https://github.com/RobLe3/cc-blender-skill.git \"$STAGE/cc-blender-skill\"; fi\nif test ! -d \"$STAGE/blender/.git\"; then git clone --depth 1 https://github.com/jithinolickal/blender.git \"$STAGE/blender\"; fi\necho '=== REPO VERSIONS ==='; git -C \"$STAGE/cc-blender-skill\" log -1 --format='%H %cs %s'; git -C \"$STAGE/blender\" log -1 --format='%H %cs %s'\necho '=== LICENSES ==='; for f in \"$STAGE/cc-blender-skill/LICENSE\" \"$STAGE/blender/LICENSE\"; do echo \"--- $f\"; if test -f \"$f\"; then head -40 \"$f\"; else echo MISSING; fi; done\necho '=== SKILL FILE INVENTORY ==='; find \"$STAGE/cc-blender-skill/plugin/skills\" -name SKILL.md -type f | sort | sed -n '1,100p'; echo '=== SECOND SKILL TREE ==='; find \"$STAGE/blender/skills/blender\" -maxdepth 3 -type f -print | sort\necho '=== MCP CALLS / EXECUTABLES / DEPENDENCIES ==='; grep -RInE 'mcp__blender|claude mcp|uvx blender-mcp|pip install|subprocess|os\\.system|socket|https?://' \"$STAGE/cc-blender-skill/plugin/skills\" \"$STAGE/blender/skills/blender\" | head -250 || true\necho '=== REPO SIZE ==='; du -sh \"$STAGE/cc-blender-skill\" \"$STAGE/blender\"\necho '=== CURRENT BLENDER ==='; blender --version | head -3\n",
-  "completed_at": "2026-12-14T15:20:33.733752+00:00"
+  "completed_at": "2026-12-14T15:20:33.733752+00:00",
+  "acknowledged_at": "2026-12-14T15:20:47.351Z"
 }
