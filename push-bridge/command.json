@@ -2,10 +2,11 @@
   "version": 1,
   "id": "santa-silhouette-sheet-1752",
   "sequence": 1752,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\npushbridge-agent update --status RUNNING --stage 'Santa video: inspect binary silhouette quality' --step 'Create compact mask contact sheet and summarize mask coverage before reconstruction' --next 'Approve the segmentation geometry parameters and build visual hull volume' --command-id santa-silhouette-sheet-1752 --sequence 1752 >/dev/null 2>&1 || true\npython - <<'PY'\nfrom PIL import Image\nimport glob,os,base64,numpy as np\nD='/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction'\np=D+'/silhouette_sheet.jpg'\nim=Image.open(p).convert('RGB'); im.thumbnail((480,620))\nout=D+'/silhouette_sheet_small.jpg'; im.save(out,'JPEG',quality=28,optimize=True)\nareas=[]\nfor f in sorted(glob.glob(D+'/masks/*.png')):\n a=np.asarray(Image.open(f).convert('L'))\n areas.append(int((a>127).sum()))\nprint('MASK_COUNT',len(areas),'AREA_MIN',min(areas),'AREA_MAX',max(areas),'AREA_MEDIAN',int(np.median(areas)),'SHEET_BYTES',os.path.getsize(out))\nprint('MASK_B64_BEGIN')\nprint(base64.b64encode(open(out,'rb').read()).decode())\nprint('MASK_B64_END')\nPY\n",
-  "completed_at": "2026-12-14T16:28:23.314409+00:00"
+  "completed_at": "2026-12-14T16:28:23.314409+00:00",
+  "acknowledged_at": "2026-12-14T16:29:00Z"
 }
