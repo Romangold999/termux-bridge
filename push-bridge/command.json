@@ -2,10 +2,11 @@
   "version": 1,
   "id": "santa-hull-halfturn-test-1766",
   "sequence": 1766,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\npushbridge-agent update --status RUNNING --stage 'Santa video: test one-sided versus mirrored hull constraints' --step 'Compare both possible rotation signs using only the 24 observed half-turn views, then mirror the resulting 3D occupancy across the bilateral plane instead of applying synthetic extra camera constraints' --next 'Rebuild from the better full-height occupancy and retexture the front from the original high-resolution PNG' --command-id santa-hull-halfturn-test-1766 --sequence 1766 >/dev/null 2>&1 || true\npython - <<'PY'\nimport numpy as np,glob,cv2,os\nD='/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction'\nmasks=[cv2.imread(p,0) for p in sorted(glob.glob(D+'/masks/filled_*.png'))]\nNX=128;NY=128;NZ=224;W=448;H=832;scale=416.;cx=224.\nx=np.linspace(-.58,.58,NX,dtype=np.float32);y=np.linspace(-.58,.58,NY,dtype=np.float32);z=np.linspace(0,1.995,NZ,dtype=np.float32)\nfor sign in [1,-1]:\n o=np.ones((NX,NY,NZ),bool)\n for i,m in enumerate(masks):\n  a=np.pi*i/23;c=np.cos(a);s=np.sin(a)\n  u=cx+(x[:,None]*c+sign*y[None,:]*s)*scale\n  valid=(u>=0)&(u<W);ui=np.clip(np.rint(u),0,W-1).astype(np.int16)\n  v=(H-1)-z*scale;validz=(v>=0)&(v<H);vi=np.clip(np.rint(v),0,H-1).astype(np.int16)\n  inside=(m[vi[None,None,:],ui[:,:,None]]>0)&valid[:,:,None]&validz[None,None,:]\n  o &= inside\n idx=np.where(o)\n print('SIGN',sign,'raw_count',int(o.sum()),'bounds',[(int(q.min()),int(q.max())) for q in idx] if len(idx[0]) else None,'zslice_counts',{k:int(o[:,:,k].sum()) for k in [0,1,5,10,20,40,60,70,100,150,200,220,223]})\n mirrored=o[::-1,:,:]\n union=o|mirrored\n idx=np.where(union)\n print('SIGN',sign,'mirrored_union_count',int(union.sum()),'union_bounds',[(int(q.min()),int(q.max())) for q in idx] if len(idx[0]) else None,'union_z_bottom',int(union[:,:,:10].sum()),'union_z_top',int(union[:,:,-10:].sum()))\nPY\n",
-  "completed_at": "2026-12-14T16:58:31.565845+00:00"
+  "completed_at": "2026-12-14T16:58:31.565845+00:00",
+  "acknowledged_at": "2026-12-14T17:00:00Z"
 }
