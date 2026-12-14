@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-santa-download-list-1716",
   "sequence": 1716,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
