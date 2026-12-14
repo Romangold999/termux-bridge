@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "gearbox-blender-preflight-1798",
-  "sequence": 1798,
-  "status": "failed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\nprintf '\\n===== LOCAL OPERATOR PROTOCOL =====\\n'\ncat \"$HOME/.local/share/termux-push-bridge/OPERATOR_PROTOCOL.md\" 2>/dev/null || true\nprintf '\\n===== LOCAL AGENT LOOP PROTOCOL =====\\n'\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n===== PUSHBRIDGE LOCAL MEMORY =====\\n'\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n===== AGENT STATE =====\\n'\npushbridge-agent show\nprintf '\\n===== HEALTH =====\\n'\ncurl -fsS --max-time 10 http://127.0.0.1:18766/health\nprintf '\\n\\n===== STATUS =====\\n'\ncurl -fsS --max-time 10 http://127.0.0.1:18766/status\nprintf '\\n\\n===== TARGET DIRECTORY =====\\n'\nmkdir -p /storage/emulated/0/Download/Blender-Test/gearbox-two-piece\nprintf 'TARGET=/storage/emulated/0/Download/Blender-Test/gearbox-two-piece\\n'\nprintf '\\n===== BLENDER =====\\n'\ncommand -v blender || true\nblender --version | head -n 3 || true\nprintf '\\n===== DISK =====\\n'\ndf -h /storage/emulated/0/Download \"$HOME\"",
-  "completed_at": "2026-12-14T20:04:40.492462+00:00"
-}
+{"version":1,"id":"gearbox-blender-preflight-1798","sequence":1798,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set -e\nprintf '\\n===== LOCAL OPERATOR PROTOCOL =====\\n'\ncat \"$HOME/.local/share/termux-push-bridge/OPERATOR_PROTOCOL.md\" 2>/dev/null || true\nprintf '\\n===== LOCAL AGENT LOOP PROTOCOL =====\\n'\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n===== PUSHBRIDGE LOCAL MEMORY =====\\n'\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n===== AGENT STATE =====\\n'\npushbridge-agent show\nprintf '\\n===== HEALTH =====\\n'\ncurl -fsS --max-time 10 http://127.0.0.1:18766/health\nprintf '\\n\\n===== STATUS =====\\n'\ncurl -fsS --max-time 10 http://127.0.0.1:18766/status\nprintf '\\n\\n===== TARGET DIRECTORY =====\\n'\nmkdir -p /storage/emulated/0/Download/Blender-Test/gearbox-two-piece\nprintf 'TARGET=/storage/emulated/0/Download/Blender-Test/gearbox-two-piece\\n'\nprintf '\\n===== BLENDER =====\\n'\ncommand -v blender || true\nblender --version | head -n 3 || true\nprintf '\\n===== DISK =====\\n'\ndf -h /storage/emulated/0/Download \"$HOME\"","completed_at":"2026-12-14T20:04:40.492462+00:00"}
