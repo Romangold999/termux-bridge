@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-install-and-smoke-test-1701",
   "sequence": 1701,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 1800,
