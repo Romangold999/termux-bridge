@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-termux-launcher-download-memory-1703",
   "sequence": 1703,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
