@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "santa-hull-halfturn-test-1766",
-  "sequence": 1766,
-  "status": "completed",
-  "started_at": "2026-12-14T16:58:26.938235+00:00",
-  "finished_at": "2026-12-14T16:58:31.565845+00:00",
-  "exit_code": 0,
-  "stdout": "SIGN 1 raw_count 694216 bounds [(9, 122), (5, 109), (3, 217)] zslice_counts {0: 0, 1: 0, 5: 543, 10: 805, 20: 345, 40: 1180, 60: 970, 70: 560, 100: 4522, 150: 8030, 200: 1087, 220: 0, 223: 0}\nSIGN 1 mirrored_union_count 871020 union_bounds [(5, 122), (5, 109), (3, 217)] union_z_bottom 8458 union_z_top 1730\nSIGN -1 raw_count 694216 bounds [(9, 122), (18, 122), (3, 217)] zslice_counts {0: 0, 1: 0, 5: 543, 10: 805, 20: 345, 40: 1180, 60: 970, 70: 560, 100: 4522, 150: 8030, 200: 1087, 220: 0, 223: 0}\nSIGN -1 mirrored_union_count 871020 union_bounds [(5, 122), (18, 122), (3, 217)] union_z_bottom 8458 union_z_top 1730\n",
+  "id": "santa-fullbody-photo-hull-1767",
+  "sequence": 1767,
+  "status": "failed",
+  "started_at": "2026-12-14T17:01:13.726508+00:00",
+  "finished_at": "2026-12-14T17:02:03.845863+00:00",
+  "exit_code": 1,
+  "stdout": "FULLBODY_HULL_REPORT={\"observed_views\": 24, \"observed_turn_degrees\": 180, \"mirrored_unobserved_half\": true, \"diagonal_patterns_filled\": [248, 18, 0], \"voxel_count\": 871546, \"grid\": [128, 128, 224], \"vertex_count\": 117112, \"quad_faces\": 117102, \"source_photo_bbox\": [97, 9, 905, 1522], \"video_color_mean\": [113.5999984741211, 63.400001525878906, 58.400001525878906], \"combined_color_mean\": [127.4, 71.2, 65.9], \"z_voxel_bounds\": [3, 217], \"ply_bytes\": 3747653}\n00:00.298  system.path      | WARNING Could not get a list of mounted file-systems\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/import_fullbody_hull.py:11: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  mat=bpy.data.materials.new('Santa high-resolution photo front + video sides');mat.diffuse_color=(.55,.12,.08,1);mat.use_nodes=True\nTraceback (most recent call last):\n  File \"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/import_fullbody_hull.py\", line 33, in <module>\n    report={'dimensions_mm':obj.get('dimensions_mm'),'base_mesh':base,'evaluated_mesh':evaluated,'stl_roundtrip':rt,'color_attribute':attr.name if attr else None,'files':{n:os.path.getsize(D+'/'+n) for n in os.listdir(D) if n.startswith('Santa_From_Rotation_Video.')}}\n                            ^^^^^^^\nReferenceError: StructRNA of type Object has been removed\nInfo: Saved as \"Santa_From_Rotation_Video.blend\"\nInfo: File exported successfully\nInfo: File exported successfully\n\nError: script failed, file: '/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/import_fullbody_hull.py', exiting.\nBlender 5.0.1\nPLY import of 'Santa_Video_VisualHull_Color.ply' took 271.60 ms\nTimer 'STL Export' took 236.58 ms\nWriting to /storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/Santa_From_Rotation_Video.obj\nOBJ export of 'Santa_From_Rotation_Video.obj' took 588.14 ms\nTimer 'STL Import' took 2074.88 ms\n\nBlender quit\n",
   "stderr": "",
   "error": null
 }
