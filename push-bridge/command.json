@@ -2,10 +2,11 @@
   "version": 1,
   "id": "blender-astronomical-armillary-preflight-1704",
   "sequence": 1704,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 900,
   "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Blender: подготовка сложной механической модели\" --step \"Прочитать локальную память и Agent Loop protocol, проверить очередь, Blender и целевую папку перед генерацией\" --next \"Создать параметрическую сцену астрономической армиллярной сферы, экспортировать детали STL и проверить сетки\" --command-id blender-astronomical-armillary-preflight-1704 --sequence 1704\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\ntest -f \"$MEM\" && test -f \"$PROTO\"\necho '=== MEMORY: BLENDER SECTION ==='\ngrep -ni -A22 -B3 'Blender в Pushbridge' \"$MEM\" | tail -n 35\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$PROTO\"\necho '=== QUEUE / RESULT SNAPSHOT ==='\nprintf 'Current command/result files are acknowledged by GitHub; local agent state follows.\\n'\npushbridge-agent show || true\necho '=== BLENDER / TARGET DIRECTORY ==='\nproot-distro login ubuntu -- bash -lc 'set -e; blender --version | head -n 2; mkdir -p /sdcard/Download/Blender-Test; ls -lah /sdcard/Download/Blender-Test'\necho '=== AVAILABLE STL EXPORT OPERATOR ==='\nproot-distro login ubuntu -- blender -b --python-expr 'import bpy; print(\"BLENDER\", bpy.app.version_string); print(\"STL_EXPORT\", hasattr(bpy.ops.wm, \"stl_export\")); print(\"EXPORT_MESH_STL\", hasattr(bpy.ops.export_mesh, \"stl\"))' 2>&1 | tail -n 12\npushbridge-agent update --status WAITING_CHATGPT --stage \"Blender: preflight завершён\" --step \"Локальная память и протокол перечитаны; проверены очередь, Blender и Blender-Test\" --next \"Создать параметрическую механическую армиллярную сферу и экспортировать STL\" --command-id blender-astronomical-armillary-preflight-1704 --sequence 1704",
-  "completed_at": "2026-12-14T02:03:36.244684+00:00"
+  "completed_at": "2026-12-14T02:03:36.244684+00:00",
+  "acknowledged_at": "2026-12-14T02:04:03.045Z"
 }
