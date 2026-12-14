@@ -2,7 +2,7 @@
   "version": 1,
   "id": "santa-source-image-png-1839",
   "sequence": 1839,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
