@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-installation-inventory-1698",
   "sequence": 1698,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
