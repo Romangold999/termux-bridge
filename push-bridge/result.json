@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "santa-visual-hull-manifold-repair-1756",
-  "sequence": 1756,
-  "status": "completed",
-  "started_at": "2026-12-14T16:38:14.441119+00:00",
-  "finished_at": "2026-12-14T16:38:28.146521+00:00",
-  "exit_code": 0,
-  "stdout": "DIAGONAL_EDGE_PATTERNS_FILLED [514, 72, 30, 0]\nTOPOLOGY_REPAIR={\"diagonal_patterns_filled_by_iteration\": [514, 72, 30, 0], \"voxel_count\": 539534, \"vertices\": 111300, \"faces\": 111588, \"ply_bytes\": 3566735}\n00:00.261  system.path      | WARNING Could not get a list of mounted file-systems\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/import_visual_hull_repaired.py:9: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  mat=bpy.data.materials.new('Santa video multiview vertex color'); mat.diffuse_color=(0.55,0.12,0.08,1); mat.use_nodes=True\nInfo: Saved as \"Santa_From_Rotation_Video.blend\"\nInfo: File exported successfully\nInfo: File exported successfully\nSANTA_VIDEO_REPAIRED_AUDIT={\"dimensions_mm\": [156.76, 123.76, 200.0], \"mesh_audit\": {\"vertices\": 111300, \"edges\": 223176, \"faces\": 111588, \"boundary_edges\": 0, \"nonmanifold_edges\": 0, \"wire_edges\": 0, \"loose_vertices\": 0, \"degenerate_faces\": 0}, \"stl_roundtrip\": {\"vertices\": 111300, \"faces\": 223176, \"boundary_edges\": 0, \"nonmanifold_edges\": 0, \"wire_edges\": 0, \"loose_vertices\": 0}, \"color_attribute\": \"Col\", \"files\": {\"Santa_From_Rotation_Video.stl\": 11158884, \"Santa_From_Rotation_Video.blend\": 3726029, \"Santa_From_Rotation_Video.obj\": 8240575, \"Santa_From_Rotation_Video.mtl\": 285, \"Santa_From_Rotation_Video.blend1\": 3743331}}\nSANTA_VIDEO_REPAIRED_EXPORT_OK\nBlender 5.0.1\nPLY import of 'Santa_Video_VisualHull_Color.ply' took 210.08 ms\nTimer 'STL Export' took 72.00 ms\nWriting to /storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/Santa_From_Rotation_Video.obj\nOBJ export of 'Santa_From_Rotation_Video.obj' took 147.13 ms\nTimer 'STL Import' took 489.94 ms\n\nBlender quit\n",
+  "id": "santa-video-render-preview-1757",
+  "sequence": 1757,
+  "status": "failed",
+  "started_at": "2026-12-14T16:40:13.403773+00:00",
+  "finished_at": "2026-12-14T16:40:18.315915+00:00",
+  "exit_code": 1,
+  "stdout": "00:00.276  system.path      | WARNING Could not get a list of mounted file-systems\n00:01.872  blend            | Read blend: \"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/Santa_From_Rotation_Video.blend\"\nTraceback (most recent call last):\n  File \"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/render_preview.py\", line 17, in <module>\n    scene.world.color=(0.035,0.035,0.035)\n    ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'color' and no __dict__ for setting new attributes\n\nError: script failed, file: '/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/render_preview.py', exiting.\nBlender 5.0.1\n\nBlender quit\n",
   "stderr": "",
   "error": null
 }
