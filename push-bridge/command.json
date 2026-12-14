@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-santa-photo-inventory-1715",
   "sequence": 1715,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
