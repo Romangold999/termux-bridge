@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-repeat-memory-checkpoint-1779",
   "sequence": 1779,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
