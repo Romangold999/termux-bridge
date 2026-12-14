@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-arm64-package-preflight-1699",
   "sequence": 1699,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
