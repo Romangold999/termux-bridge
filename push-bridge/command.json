@@ -1,1 +1,11 @@
-{"version":1,"id":"gearbox-blender-runtime-test-1800","sequence":1800,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set -e\npushbridge-agent update --status RUNNING --stage \"Gearbox Blender: проверка рабочего окружения\" --step \"Pushbridge исправен; каталог проекта подготовлен, Blender найден в Termux wrapper; проверяю Ubuntu runtime и навыки\" --next \"Создать параметрическую сцену редуктора в Blender и выполнить проверку геометрии/экспорта\" --command-id \"gearbox-blender-runtime-test-1800\" --sequence 1800 --note \"Существующие файлы Blender-Test не перезаписывать.\"\nprintf '\\n===== BLENDER WRAPPER =====\\n'\ncat \"$PREFIX/bin/blender\"\nprintf '\\n===== PROOT DISTROS =====\\n'\nproot-distro list\nprintf '\\n===== UBUNTU BLENDER =====\\n'\nproot-distro login ubuntu -- bash -lc 'command -v blender; blender --version | head -n 4; python3 --version; ls -ld /storage/emulated/0/Download/Blender-Test'\nprintf '\\n===== SKILL FILES =====\\n'\nfind /storage/emulated/0/Download/Blender-Test/Blender-Skills -maxdepth 4 -type f -printf '%p %s bytes\\n' | head -n 100\nprintf '\\n===== TARGET =====\\n'\nmkdir -p /storage/emulated/0/Download/Blender-Test/gearbox-two-piece\n"}
+{
+  "version": 1,
+  "id": "gearbox-blender-runtime-test-1800",
+  "sequence": 1800,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 180,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Gearbox Blender: проверка рабочего окружения\" --step \"Pushbridge исправен; каталог проекта подготовлен, Blender найден в Termux wrapper; проверяю Ubuntu runtime и навыки\" --next \"Создать параметрическую сцену редуктора в Blender и выполнить проверку геометрии/экспорта\" --command-id \"gearbox-blender-runtime-test-1800\" --sequence 1800 --note \"Существующие файлы Blender-Test не перезаписывать.\"\nprintf '\\n===== BLENDER WRAPPER =====\\n'\ncat \"$PREFIX/bin/blender\"\nprintf '\\n===== PROOT DISTROS =====\\n'\nproot-distro list\nprintf '\\n===== UBUNTU BLENDER =====\\n'\nproot-distro login ubuntu -- bash -lc 'command -v blender; blender --version | head -n 4; python3 --version; ls -ld /storage/emulated/0/Download/Blender-Test'\nprintf '\\n===== SKILL FILES =====\\n'\nfind /storage/emulated/0/Download/Blender-Test/Blender-Skills -maxdepth 4 -type f -printf '%p %s bytes\\n' | head -n 100\nprintf '\\n===== TARGET =====\\n'\nmkdir -p /storage/emulated/0/Download/Blender-Test/gearbox-two-piece\n",
+  "completed_at": "2026-12-14T20:06:45.254647+00:00"
+}
