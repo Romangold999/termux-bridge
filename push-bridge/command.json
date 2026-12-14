@@ -2,7 +2,7 @@
   "version": 1,
   "id": "termux-real-disk-space-1714",
   "sequence": 1714,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
