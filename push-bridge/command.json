@@ -2,10 +2,11 @@
   "version": 1,
   "id": "palgate-open-path-static-analysis-1679",
   "sequence": 1679,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"PalGate: read-only трассировка обработчика открытия\" --step \"Прочитать обязательные локальные инструкции и проверить точные пути отчётов; найти локальные декомпилированные классы, связанные с открытием ворот, MQTT, BLE и REST\" --next \"Построить call graph только из статических исходников и установить, есть ли поддерживаемый локальный headless интерфейс; не вызывать API, BLE, MQTT и не открывать ворота\" --command-id palgate-open-path-static-analysis-1679 --sequence 1679\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== PALGATE MEMORY CHECKPOINT ==='\ngrep -n -i -A 10 -B 3 'PalGate\\|palgate' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" | tail -n 240\necho '=== REPORT LOCATIONS ==='\nfind \"$HOME/storage/downloads/Память пушбридже\" \"$HOME/projects/REA-lab/palgate-analysis\" -maxdepth 2 -type f \\( -iname '*PALGATE*' -o -iname '*rea*toolchain*' \\) -printf '%p\\t%s bytes\\n' 2>/dev/null | sort\necho '=== NETWORK AUTH REPORT ==='\nfor f in \"$HOME/storage/downloads/Память пушбридже/PALGATE_NETWORK_AUTH_AUDIT_2026-12-14.md\" \"$HOME/projects/REA-lab/palgate-analysis/PALGATE_NETWORK_AUTH_AUDIT_2026-12-14.md\"; do if [ -f \"$f\" ]; then cat \"$f\"; break; fi; done\necho '=== SOURCE INVENTORY ==='\nfind \"$HOME/projects/REA-lab/palgate-analysis\" -maxdepth 4 -type f \\( -name '*.java' -o -name '*.smali' -o -name '*.json' -o -name '*.txt' \\) -printf '%p\\t%s bytes\\n' | sort | head -n 180\necho '=== OPEN HANDLER SYMBOL SEARCH ==='\ngrep -RniE --include='*.java' --include='*.smali' 'deviceOpenGate|openGate|open_gate|gateOpen|openBarrier|openBleDevice|PalMqttSignaling|initMqtt|sendMessage|GatesFragment' \"$HOME/projects/REA-lab/palgate-analysis\" 2>/dev/null | head -n 420 || true\necho '=== CHECKPOINT ==='\npushbridge-agent update --status WAITING_CHATGPT --stage \"PalGate: локальные статические материалы собраны\" --step \"Получены протокол, память, найденные отчёты и локальная карта callsites; взаимодействия с приложением, сервером и воротами не выполнялись\" --next \"Разобрать конкретные open-gate callsites и определить headless feasibility по статическому коду\" --command-id palgate-open-path-static-analysis-1679 --sequence 1679\npushbridge-agent show 2>&1 | tail -n 30\nexit 0",
-  "created_at": "2026-12-14T00:03:58.258Z"
+  "created_at": "2026-12-14T00:03:58.258Z",
+  "completed_at": "2026-12-14T00:04:17.659695+00:00"
 }
