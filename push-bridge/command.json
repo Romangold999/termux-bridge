@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "blender-santa-photo-inventory-1715",
-  "sequence": 1715,
-  "status": "acknowledged",
+  "id": "blender-santa-download-list-1716",
+  "sequence": 1716,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Blender: поиск фото Санты в Downloads\" --step \"Проверить локальную память, Agent Loop и найти исходное фото Санты; ничего не изменять\" --next \"Передать выбранное фото для анализа и построить модель в Blender-Test\" --command-id blender-santa-photo-inventory-1715 --sequence 1715\nprintf '\\n===== AGENT STATE =====\\n'\npushbridge-agent show\nprintf '\\n===== JOURNAL LOCATION =====\\n'\nfor p in \"$HOME/.config/termux-push-bridge/journal.json\" \"$HOME/.local/share/termux-push-bridge/journal.json\"; do [ -f \"$p\" ] && { echo \"$p\"; tail -n 8 \"$p\"; }; done\nprintf '\\n===== DOWNLOAD IMAGE FILES =====\\n'\nfind \"$HOME/storage/downloads\" -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.heic' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -n 100\nprintf '\\n===== SANTA-NAMED FILES =====\\n'\nfind \"$HOME/storage/downloads\" -maxdepth 3 -type f -iname '*sant*' -printf '%s %p\\n' 2>/dev/null | head -n 50\npushbridge-agent update --status WAITING_CHATGPT --stage \"Blender: инвентаризация фото Downloads завершена\" --step \"Список локальных изображений и совпадений Santa получен; файлы не менялись\" --next \"Выбрать исходное фото, передать его для визуального анализа и создать 3D-модель\" --command-id blender-santa-photo-inventory-1715 --sequence 1715",
-  "completed_at": "2026-12-14T02:35:32.226943+00:00"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Blender: инвентаризация изображений Downloads\" --step \"Получить список изображений без полного дампа журнала Agent Loop\" --next \"Найти и визуально передать фото Санты\" --command-id blender-santa-download-list-1716 --sequence 1716\necho \"DOWNLOADS_REALPATH=$(readlink -f \"$HOME/storage/downloads\")\"\necho \"IMAGE_FILES_BEGIN\"\nfind \"$HOME/storage/downloads\" -maxdepth 2 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.heic' \\) -printf '%TY-%Tm-%Td %TH:%TM | %s bytes | %p\\n' 2>/dev/null | sort -r | head -n 150\necho \"IMAGE_FILES_END\"\necho \"SANTA_NAME_MATCHES\"\nfind \"$HOME/storage/downloads\" -maxdepth 3 -type f -iname '*sant*' -printf '%s | %p\\n' 2>/dev/null | head -n 40\necho \"MEMORY_BLENDER_POLICY\"\ngrep -n -A5 -B2 -E 'Постоянный каталог всех создаваемых STL|Рекомендуемый путь для готовых файлов' \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Blender: список изображений Downloads получен\" --step \"Получен компактный список файлов без изменений\" --next \"Передать выбранное фото в ChatGPT и построить 3D-модель\" --command-id blender-santa-download-list-1716 --sequence 1716"
 }
