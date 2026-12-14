@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "santa-video-sheet-transfer-1748",
-  "sequence": 1748,
-  "status": "acknowledged",
+  "id": "santa-video-geometry-preflight-1749",
+  "sequence": 1749,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\npushbridge-agent update --status RUNNING --stage 'Santa video: visual review of sampled frames' --step 'Compress contact sheet for ChatGPT visual inspection; keep source video and 24 extracted frames unchanged' --next 'Evaluate rotation coverage and frame consistency, then derive 3D reconstruction plan' --command-id santa-video-sheet-transfer-1748 --sequence 1748 >/dev/null 2>&1 || true\nffmpeg -hide_banner -loglevel error -y -i \"$D/contact_sheet.jpg\" -vf \"scale=480:-1\" -frames:v 1 -q:v 12 \"$D/contact_sheet_small.jpg\"\necho \"CONTACT_SHEET_BYTES=$(stat -c%s \"$D/contact_sheet_small.jpg\")\"\necho 'SHEET_B64_BEGIN'\nbase64 -w0 \"$D/contact_sheet_small.jpg\"\necho\necho 'SHEET_B64_END'\necho \"FRAME_COUNT=$(find \"$D/frames\" -maxdepth 1 -type f -name '*.jpg' | wc -l)\"\n",
-  "completed_at": "2026-12-14T16:23:08.244586+00:00",
-  "acknowledged_at": "2026-12-14T16:24:30Z"
+  "timeout_seconds": 300,
+  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\npushbridge-agent update --status RUNNING --stage 'Santa video: silhouette and 3D toolchain preflight' --step 'Check local notes, Python imaging/meshing modules, frame masks and storage before building visual-hull geometry' --next 'Construct a multi-view silhouette volume and inspect mesh quality before committing to a high-resolution build' --command-id santa-video-geometry-preflight-1749 --sequence 1749 >/dev/null 2>&1 || true\necho '=== MEMORY INDEX ==='\nif [ -f \"$MEM\" ]; then grep -nEi 'Santa|Ded Moroz|Blender|video|Agent Loop|mandatory wait|rollback' \"$MEM\" | tail -55; else echo \"MISSING $MEM\"; fi\necho '=== PYTHON MODULES ==='\npython - <<'PY'\nimport importlib.util,sys\nprint('python',sys.version)\nfor m in ['PIL','numpy','cv2','scipy','skimage','trimesh','open3d','vtk','matplotlib']:\n print(m, bool(importlib.util.find_spec(m)))\nPY\necho '=== FRAME MASK ANALYSIS ==='\npython - <<'PY'\ntry:\n from PIL import Image\n import glob,os\n fs=sorted(glob.glob('/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction/frames/*.jpg'))\n print('frames',len(fs))\n for p in [fs[0],fs[len(fs)//4],fs[len(fs)//2],fs[3*len(fs)//4],fs[-1]]:\n  im=Image.open(p).convert('RGB'); w,h=im.size\n  pix=im.load(); pts=[]\n  for y in range(0,h,4):\n   for x in range(0,w,4):\n    r,g,b=pix[x,y]\n    if max(r,g,b)>28 and (r+g+b)>65: pts.append((x,y))\n  if pts: print(os.path.basename(p),im.size,'bbox',min(x for x,y in pts),min(y for x,y in pts),max(x for x,y in pts),max(y for x,y in pts),'sample_foreground',len(pts))\n  print('corners',[pix[x,y] for x,y in [(0,0),(w-1,0),(0,h-1),(w-1,h-1)]])\nexcept Exception as e: print('PIL_ANALYSIS_ERROR',repr(e))\nPY\necho '=== STORAGE ==='\ndf -h /storage/emulated/0/Download \"$HOME\"\necho '=== BLENDER ==='\nblender --version | head -3\necho '=== FILES ==='\ndu -sh \"$D\" \"$D/frames\"\n"
 }
