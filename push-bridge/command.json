@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-repeat-smoke-test-1776",
   "sequence": 1776,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 360,
