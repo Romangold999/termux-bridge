@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "santa-final-phone-health-check-1771",
-  "sequence": 1771,
-  "status": "acknowledged",
+  "id": "blender-skills-install-bootstrap-1772",
+  "sequence": 1772,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show 2>&1 || true\necho '=== TUNNEL HEALTH ==='\ncurl -fsS --max-time 12 \"https://fresh-valley-b07ff48b.tunnl.gg/health\" || true\necho\necho '=== FINAL AUDIT ==='\ncat \"$D/Santa_Video_Blender_Audit.json\"\necho '=== FINAL PACKAGE ==='\ntest -s \"$D/Santa_From_Rotation_Video.blend\"\ntest -s \"$D/Santa_From_Rotation_Video.stl\"\ntest -s \"$D/Santa_From_Rotation_Video.obj\"\ntest -s \"$D/Santa_From_Rotation_Video_Package.zip\"\nunzip -t \"$D/Santa_From_Rotation_Video_Package.zip\" | tail -2\nls -lh \"$D/Santa_From_Rotation_Video.blend\" \"$D/Santa_From_Rotation_Video.stl\" \"$D/Santa_From_Rotation_Video.obj\" \"$D/Santa_From_Rotation_Video_Package.zip\"\necho 'FINAL_PHONE_CHECK_OK'\n",
-  "completed_at": "2026-12-14T17:13:26.721977+00:00",
-  "acknowledged_at": "2026-12-14T17:14:00Z"
+  "command": "set -euo pipefail\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho\necho '=== AGENT CLI UPDATE HELP ==='\npushbridge-agent update --help 2>&1 || true\necho\necho '=== AGENT STATE ==='\npushbridge-agent show\necho\necho '=== LOCAL QUEUE / JOURNAL ==='\npython - <<'PY'\nimport json, pathlib\np=pathlib.Path.home()/\".config/termux-push-bridge\"\nfor name in [\"journal.json\",\"command.json\",\"result.json\"]:\n f=p/name\n print(\"\\n--\",f,\"exists=\",f.exists())\n if f.exists():\n  try:\n   d=json.loads(f.read_text())\n   print(json.dumps(d if name!=\"journal.json\" else d[-5:] if isinstance(d,list) else d,ensure_ascii=False,indent=2)[:12000])\n  except Exception as e: print(\"READ_ERROR\",e)\nPY\necho\necho '=== PUSHBRIDGE LIVE STATUS ==='\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/status\n"
 }
