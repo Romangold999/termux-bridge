@@ -2,10 +2,11 @@
   "version": 1,
   "id": "blender-skills-preflight-1731",
   "sequence": 1731,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Blender Skills: preflight локальных инструкций и состояния' --step 'Прочитать локальную память Pushbridge, Agent Loop Protocol, состояние агента и журнал; проверить каталоги для изолированной установки навыков' --next 'Скачать исходники обоих Blender Skills во временный staging, проверить содержимое и собрать адаптированный комплект без изменения Blender/daemon' --command-id blender-skills-preflight-1731 --sequence 1731 >/dev/null 2>&1\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== LOCAL MEMORY ==='; test -f \"$MEM\"; tail -n 100 \"$MEM\"\necho '=== AGENT LOOP PROTOCOL ==='; test -f \"$PROTO\"; cat \"$PROTO\"\necho '=== AGENT SHOW ==='; pushbridge-agent show\necho '=== JOURNAL ==='; J=\"$HOME/.config/termux-push-bridge/journal.json\"; if test -f \"$J\"; then tail -c 12000 \"$J\"; else find \"$HOME\" -path '*/journal.json' -type f -print 2>/dev/null | head -20; fi\necho '=== QUEUE ==='; cat \"$HOME\"/.config/termux-push-bridge/command.json 2>/dev/null || true\n",
-  "completed_at": "2026-12-14T15:19:47.551313+00:00"
+  "completed_at": "2026-12-14T15:19:47.551313+00:00",
+  "acknowledged_at": "2026-12-14T15:19:59.587Z"
 }
