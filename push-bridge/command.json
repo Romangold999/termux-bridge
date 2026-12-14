@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "santa-video-storyboard-preflight-1793",
-  "sequence": 1793,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 240,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Santa storyboard: восстановление локального протокола и проверка исходного видео\" --step \"Прочитать локальную память и AGENT_LOOP_PROTOCOL, проверить очередь и метаданные исходного видео\" --next \"Извлечь равномерную раскадровку в отдельную папку Downloads и собрать контактный лист\" --command-id \"santa-video-storyboard-preflight-1793\" --sequence 1793 --note \"Не менять исходное видео и модели; только новая папка раскадровки.\"\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\necho '=== VIDEO FILE ==='\nVIDEO=\"/storage/emulated/0/Download/alice_video_aa9f422c0a7e4a6b.mp4\"\ntest -f \"$VIDEO\"\nls -lh \"$VIDEO\"\nffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,duration,nb_frames -show_entries format=duration,size -of json \"$VIDEO\"\necho '=== FRAME EXTRACTION TOOLS ==='\ncommand -v ffmpeg\n",
-  "completed_at": "2026-12-14T18:54:29.599063+00:00"
-}
+{"version":1,"id":"santa-video-storyboard-preflight-1793","sequence":1793,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":240,"command":"set -euo pipefail\npushbridge-agent update --status WAITING_CHATGPT --stage \"Santa storyboard: исходное видео подтверждено, параметры съёмки проверены\" --step \"Готов к извлечению 97 кадров из видео 448x832, 4.041667 секунды\" --next \"Извлечь 24-32 равномерных кадра без изменения источника и создать contact sheet\" --command-id \"santa-video-storyboard-preflight-1793\" --sequence 1793 --note \"ffmpeg найден; исходный MP4 цел и остаётся нетронутым. Локальные инструкции/память прочитаны.\""}
