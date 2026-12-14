@@ -2,7 +2,7 @@
   "version": 1,
   "id": "santa-realistic-rebuild-egl-render-1792",
   "sequence": 1792,
-  "status": "timeout",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 600,
