@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "blender-santa-geometry-audit-1723",
-  "sequence": 1723,
-  "status": "completed",
-  "started_at": "2026-12-14T02:46:15.444314+00:00",
-  "finished_at": "2026-12-14T02:46:20.278953+00:00",
-  "exit_code": 0,
-  "stdout": "AUDIT_OBJECTS_WITH_OPEN_EDGES\n{\"object\": \"Left ivory coat piping\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\n{\"object\": \"Right ivory coat piping\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\n{\"object\": \"Left red sleeve\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\n{\"object\": \"Right red sleeve\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\n{\"object\": \"Sack rope\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\n{\"object\": \"Sack shoulder strap\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\n{\"object\": \"White eyebrow\", \"verts\": 420, \"faces\": 404, \"nonmanifold_edges\": 48}\n{\"object\": \"White eyebrow.001\", \"verts\": 420, \"faces\": 404, \"nonmanifold_edges\": 48}\n{\"object\": \"Hat curved tip\", \"verts\": 612, \"faces\": 596, \"nonmanifold_edges\": 48}\nTOTAL {\"mesh_objects\": 57, \"vertices\": 25211, \"faces\": 25651, \"nonmanifold_edges\": 432}\n00:00.220  system.path      | WARNING Could not get a list of mounted file-systems\n00:01.603  blend            | Read blend: \"/sdcard/Download/Blender-Test/Santa/Santa_Ded_Moroz_3D.blend\"\nGLOBAL_BOUNDS {\"min\": [-35.37287902832031, -32.560001373291016, 0.3600001335144043], \"max\": [34.719993591308594, 32.560001373291016, 180.32000732421875], \"size\": [70.0928726196289, 65.12000274658203, 179.96000719070435]}\nMESH_NAMES ['Round display plinth', 'Plinth gold rim', 'Boot toe', 'Boot shaft', 'Boot cuff', 'Boot toe.001', 'Boot shaft.001', 'Boot cuff.001', 'Lower trousers', 'Long flared Santa coat', 'Coat hem fur', 'Wide leather belt', 'Gold buckle', 'Buckle centre', 'Left ivory coat piping', 'Right ivory coat piping', 'Gold coat button', 'Gold coat button.001', 'Gold coat button.002', 'Left red sleeve', 'Right red sleeve', 'Left fur cuff', 'Right fur cuff', 'Left hand', 'Right hand', 'Large gift sack', 'Sack gathered neck', 'Sack rope', 'Sack shoulder strap', 'Neck', 'Face', 'Ear', 'Ear.001', 'Main flowing beard', 'Pointed beard', 'Beard lock', 'Beard lock.001', 'Beard lock.002', 'Beard lock.003', 'Left moustache', 'Right moustache', 'Nose', 'Eye', 'Eye glint', 'White eyebrow', 'Eye.001', 'Eye glint.001', 'White eyebrow.001', 'Hat white fur brim', 'Red Santa hat', 'Hat curved tip', 'Hat pompom', 'Neck fur collar', 'Coat gold stitch', 'Coat gold stitch.001', 'Coat gold stitch.002', 'Coat gold stitch.003']\nBlender 5.0.1\n\nBlender quit\nSTL_SIZE=2489584\n",
+  "id": "blender-santa-cap-and-reexport-1724",
+  "sequence": 1724,
+  "status": "failed",
+  "started_at": "2026-12-14T02:47:22.328222+00:00",
+  "finished_at": "2026-12-14T02:47:25.887745+00:00",
+  "exit_code": 1,
+  "stdout": "",
   "stderr": "",
   "error": null
 }
