@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "santa-3d-source-audit-1739",
-  "sequence": 1739,
-  "status": "acknowledged",
+  "id": "santa-3d-reference-transfer-1740",
+  "sequence": 1740,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Santa 3D: аудит исходника и прежней модели' --step 'Проверить оригинальное фото, прежние файлы/скрипты, извлечь визуальный thumbnail для анализа и определить безопасную стратегию полноценной 360° модели' --next 'Построить реалистичную объёмную статуэтку с отдельными формами головы, лица, шапки, меха, туловища, рук и сапог' --command-id santa-3d-source-audit-1739 --sequence 1739 >/dev/null 2>&1\nSRC=\"/storage/emulated/0/Download/Santa_Ded_Moroz.png\"\nDEST=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-full-3d\"\nmkdir -p \"$DEST\"\necho '=== SOURCE ==='; ls -lh \"$SRC\"; file \"$SRC\"\necho '=== OLD SANTA FOLDER ==='; find \"/storage/emulated/0/Download/Blender-Test/Santa\" -maxdepth 2 -type f -printf '%p %s bytes\\n' 2>/dev/null || true\necho '=== RELATED FILES ==='; find \"/storage/emulated/0/Download/Blender-Test\" -maxdepth 4 -type f \\( -iname '*santa*' -o -iname '*ded*moroz*' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -80\necho '=== IMAGE INFO + THUMB ==='\npython - <<'PY'\nfrom PIL import Image\nimport os\np='/storage/emulated/0/Download/Santa_Ded_Moroz.png'\nim=Image.open(p).convert('RGBA')\nprint('size=',im.size,'mode=',im.mode,'bbox=',im.getbbox())\nbg=Image.new('RGBA',im.size,(45,45,45,255)); bg.alpha_composite(im)\nbg.convert('RGB').thumbnail((384,576))\nbg.convert('RGB').save('/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-full-3d/source_preview.jpg',quality=82)\nPY\nbase64 -w0 \"$DEST/source_preview.jpg\" > \"$DEST/source_preview.b64\"\necho '=== PREVIOUS MODEL AUDIT ==='\nfor f in /storage/emulated/0/Download/Blender-Test/Santa/Santa_Photoreal_Relief_Audit.json /storage/emulated/0/Download/Blender-Test/Blender-Skills/smoke-test/smoke_test.log; do if test -f \"$f\"; then cat \"$f\"; fi; done\necho '=== DISK ==='; df -h /storage/emulated/0/Download\n",
-  "completed_at": "2026-12-14T15:33:11.494420+00:00",
-  "acknowledged_at": "2026-12-14T15:33:20.797Z"
+  "timeout_seconds": 120,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Santa 3D: передача исходного изображения для визуального анализа' --step 'Передать уменьшенную копию исходной фотографии в текущий чат; не изменять оригинал' --next 'По силуэту и деталям спроектировать параметрическую 360° модель, сохранить отдельный скрипт и контрольную точку' --command-id santa-3d-reference-transfer-1740 --sequence 1740 >/dev/null 2>&1\nB=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-full-3d/source_preview.b64\"\necho \"PREVIEW_BASE64_BEGIN\"; cat \"$B\"; echo; echo \"PREVIEW_BASE64_END\"\n"
 }
