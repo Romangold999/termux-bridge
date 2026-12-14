@@ -2,9 +2,10 @@
   "version": 1,
   "id": "blender-repeat-local-bootstrap-1775",
   "sequence": 1775,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n=== AGENT LOOP PROTOCOL ===\\n'\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n=== BOOTSTRAP READ COMPLETE ===\\n'\n"
+  "command": "set -euo pipefail\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nprintf '\\n=== AGENT LOOP PROTOCOL ===\\n'\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\nprintf '\\n=== BOOTSTRAP READ COMPLETE ===\\n'\n",
+  "completed_at": "2026-12-14T17:46:25.180451+00:00"
 }
