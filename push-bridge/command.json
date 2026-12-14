@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-readonly-inventory-1689",
   "sequence": 1689,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
