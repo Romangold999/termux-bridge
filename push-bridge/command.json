@@ -1,11 +1,1 @@
-{
-  "version": 1,
-  "id": "santa-storyboard-root-files-1795",
-  "sequence": 1795,
-  "status": "failed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Santa storyboard: выдача отдельных файлов в корне папки Downloads\" --step \"Прочитать память/протокол, сверить очередь и разложить JPEG отдельно в корень Santa_Storyboard\" --next \"Проверить, что в корне лежат 33 отдельных JPEG, без склейки; сохранить ZIP и контактный лист отдельно\" --command-id \"santa-storyboard-root-files-1795\" --sequence 1795 --note \"Пользователь уточнил: нужны отдельные фотографии по одной, не коллаж. Создаю прямой доступ к каждому JPEG в корне папки.\"\necho '=== LOCAL MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho '=== AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== AGENT STATE ==='\npushbridge-agent show\nOUT=\"/storage/emulated/0/Download/Santa_Storyboard\"\ntest -d \"$OUT/frames\"\ncp \"$OUT\"/frames/frame_*.jpg \"$OUT/\"\necho '=== ROOT INDIVIDUAL PHOTOS ==='\nfind \"$OUT\" -maxdepth 1 -type f -name 'frame_*.jpg' -printf '%f %s bytes\\n' | sort\nN=$(find \"$OUT\" -maxdepth 1 -type f -name 'frame_*.jpg' | wc -l)\ntest \"$N\" -eq 33\necho \"VERIFIED_INDIVIDUAL_JPEG_COUNT=$N\"\n",
-  "completed_at": "2026-12-14T18:59:51.589707+00:00"
-}
+{"version":1,"id":"santa-storyboard-root-files-1795","sequence":1795,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":"pushbridge-agent update --status WAITING_CHATGPT --stage \"Santa storyboard: исправляю размещение отдельных JPEG\" --step \"Предыдущая команда остановилась на preflight; файлы пока остаются в frames/\" --next \"Скопировать каждый JPEG в корень папки Santa_Storyboard и проверить количество\" --command-id \"santa-storyboard-root-files-1795\" --sequence 1795 --note \"Результат 1795 failed exit 1 до подтверждения копирования; исходные 33 кадра в frames/ сохранены.\""}
