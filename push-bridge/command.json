@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-boot-root-cause-1691",
   "sequence": 1691,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
