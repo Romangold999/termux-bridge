@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-apk-manifest-components-1683",
   "sequence": 1683,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
