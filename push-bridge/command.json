@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-santa-deep-scan-1718",
   "sequence": 1718,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
