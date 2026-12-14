@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "santa-hull-vertical-debug-1765",
-  "sequence": 1765,
+  "id": "santa-hull-halfturn-test-1766",
+  "sequence": 1766,
   "status": "completed",
-  "started_at": "2026-12-14T16:57:04.249656+00:00",
-  "finished_at": "2026-12-14T16:57:05.793417+00:00",
+  "started_at": "2026-12-14T16:58:26.938235+00:00",
+  "finished_at": "2026-12-14T16:58:31.565845+00:00",
   "exit_code": 0,
-  "stdout": "OCC_SHAPE (128, 128, 224) BOUNDS [-0.5799999833106995, 0.5799999833106995, -0.5799999833106995, 0.5799999833106995, 0.0, 1.9950000047683716]\nOCC_INDEX_BOUNDS [(9, 122), (19, 108), (70, 217)] COUNT 539534\nZSLICE 0 voxels 0\nZSLICE 1 voxels 0\nZSLICE 5 voxels 0\nZSLICE 10 voxels 0\nZSLICE 20 voxels 0\nZSLICE 40 voxels 0\nZSLICE 60 voxels 0\nZSLICE 69 voxels 0\nZSLICE 70 voxels 8\nZSLICE 80 voxels 3274\nZSLICE 100 voxels 3864\nZSLICE 150 voxels 6982\nZSLICE 200 voxels 620\nZSLICE 220 voxels 0\nZSLICE 223 voxels 0\nMASK filled_001.png rows [(0, 23), (20, 80), (100, 195), (300, 438), (500, 334), (570, 227), (600, 240), (700, 177), (800, 232), (820, 120), (828, 7), (831, 0)]\nMASK filled_013.png rows [(0, 43), (20, 97), (100, 137), (300, 377), (500, 329), (570, 242), (600, 232), (700, 189), (800, 261), (820, 122), (828, 24), (831, 18)]\nMASK filled_024.png rows [(0, 0), (20, 0), (100, 277), (300, 429), (500, 343), (570, 236), (600, 238), (700, 187), (800, 208), (820, 191), (828, 90), (831, 47)]\nPHOTO_ALPHA 1 bbox [0, 0, 1019, 1535] pixels 766563\nPHOTO_ALPHA 10 bbox [96, 8, 908, 1523] pixels 747732\nPHOTO_ALPHA 64 bbox [97, 8, 907, 1523] pixels 742180\nPHOTO_ALPHA 128 bbox [97, 9, 905, 1522] pixels 738468\nPHOTO_ALPHA 200 bbox [97, 9, 904, 1522] pixels 734225\nPHOTO_ALPHA 250 bbox [98, 10, 903, 1520] pixels 716875\n",
+  "stdout": "SIGN 1 raw_count 694216 bounds [(9, 122), (5, 109), (3, 217)] zslice_counts {0: 0, 1: 0, 5: 543, 10: 805, 20: 345, 40: 1180, 60: 970, 70: 560, 100: 4522, 150: 8030, 200: 1087, 220: 0, 223: 0}\nSIGN 1 mirrored_union_count 871020 union_bounds [(5, 122), (5, 109), (3, 217)] union_z_bottom 8458 union_z_top 1730\nSIGN -1 raw_count 694216 bounds [(9, 122), (18, 122), (3, 217)] zslice_counts {0: 0, 1: 0, 5: 543, 10: 805, 20: 345, 40: 1180, 60: 970, 70: 560, 100: 4522, 150: 8030, 200: 1087, 220: 0, 223: 0}\nSIGN -1 mirrored_union_count 871020 union_bounds [(5, 122), (18, 122), (3, 217)] union_z_bottom 8458 union_z_top 1730\n",
   "stderr": "",
   "error": null
 }
