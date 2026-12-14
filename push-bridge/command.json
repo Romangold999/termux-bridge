@@ -2,10 +2,11 @@
   "version": 1,
   "id": "santa-hull-vertical-debug-1765",
   "sequence": 1765,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\npushbridge-agent update --status RUNNING --stage 'Santa video: debug vertical silhouette carving' --step 'Compare filled mask bottom rows with surviving visual-hull z slices and inspect original PNG alpha threshold to locate why lower-body geometry was clipped' --next 'Correct projection/mask handling and rebuild full-height hull before accepting current render' --command-id santa-hull-vertical-debug-1765 --sequence 1765 >/dev/null 2>&1 || true\npython - <<'PY'\nimport numpy as np,glob,cv2,os\nD='/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction'\na=np.load(D+'/visual_hull_volume.npz');o=a['occupancy'].astype(bool);print('OCC_SHAPE',o.shape,'BOUNDS',a['bounds'].tolist())\nidx=np.where(o);print('OCC_INDEX_BOUNDS',[(int(v.min()),int(v.max())) for v in idx],'COUNT',int(o.sum()))\nfor k in [0,1,5,10,20,40,60,69,70,80,100,150,200,220,223]:\n if k<o.shape[2]: print('ZSLICE',k,'voxels',int(o[:,:,k].sum()))\nfor p in [D+'/masks/filled_001.png',D+'/masks/filled_013.png',D+'/masks/filled_024.png']:\n m=cv2.imread(p,0);print('MASK',os.path.basename(p),'rows',[(y,int((m[y]>0).sum())) for y in [0,20,100,300,500,570,600,700,800,820,828,831]])\nsrc='/storage/emulated/0/Download/Santa_Ded_Moroz.png'\nfrom PIL import Image\nim=Image.open(src).convert('RGBA'); ar=np.asarray(im);alpha=ar[:,:,3]\nfor t in [1,10,64,128,200,250]:\n ys,xs=np.where(alpha>=t)\n print('PHOTO_ALPHA',t,'bbox',[int(xs.min()),int(ys.min()),int(xs.max()),int(ys.max())] if len(xs) else None,'pixels',len(xs))\nPY\n",
-  "completed_at": "2026-12-14T16:57:05.793417+00:00"
+  "completed_at": "2026-12-14T16:57:05.793417+00:00",
+  "acknowledged_at": "2026-12-14T16:59:00Z"
 }
