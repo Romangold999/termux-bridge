@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "santa-image-depth-preflight-1728",
-  "sequence": 1728,
+  "id": "santa-photo-relief-build-1729",
+  "sequence": 1729,
   "status": "completed",
-  "started_at": "2026-12-14T02:52:29.958425+00:00",
-  "finished_at": "2026-12-14T02:52:33.715301+00:00",
+  "started_at": "2026-12-14T02:54:24.853561+00:00",
+  "finished_at": "2026-12-14T02:54:40.863535+00:00",
   "exit_code": 0,
-  "stdout": "=== SOURCE IMAGE ===\nsize (1024, 1536) alpha_minmax 0 254 transparent_pixels 806301 opaque_pixels 0 partial 766563\nalpha_bbox (96, 8, 908, 1523)\nalpha_threshold_128_bbox (97, 9, 905, 1522)\n=== BLENDER ===\nBlender 5.0.1\n=== TARGET DIRECTORY ===\n/storage/emulated/0/Download/Blender-Test/Santa\nFilesystem      Size Used Avail Use% Mounted on\n/dev/fuse       466G 369G   97G  80% /storage/emulated\n=== PREVIOUS MODEL CANDIDATES ===\n",
+  "stdout": "CROPPED_SOURCE (96, 8, 909, 1524) GRID 320 597 ACTIVE_PIXELS 115807\n00:00.189  system.path      | WARNING Could not get a list of mounted file-systems\n/sdcard/Download/Blender-Test/Santa/create_santa_relief.py:54: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  front.use_nodes=True\n/sdcard/Download/Blender-Test/Santa/create_santa_relief.py:63: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  back.diffuse_color=(0.22,0.025,0.02,1); back.use_nodes=True\nInfo: File exported successfully\nInfo: Saved as \"Santa_Ded_Moroz_Photoreal_Relief.blend\"\nSANTA_RELIEF_AUDIT={\"source\": \"/sdcard/Download/Santa_Ded_Moroz.png\", \"source_texture\": \"/sdcard/Download/Blender-Test/Santa/Santa_Ded_Moroz_Texture.png\", \"grid\": [320, 597], \"mesh_vertices\": 234362, \"mesh_edges\": 468728, \"mesh_faces\": 234364, \"nonmanifold_edges\": 0, \"boundary_edges\": 0, \"wire_edges\": 0, \"loose_vertices\": 0, \"dimensions_mm\": [96.0, 179.1, 8.0], \"blend\": \"/sdcard/Download/Blender-Test/Santa/Santa_Ded_Moroz_Photoreal_Relief.blend\", \"stl\": \"/sdcard/Download/Blender-Test/Santa/Santa_Ded_Moroz_Photoreal_Relief.stl\", \"note\": \"Single-view photo-derived textured bas-relief; preserves the exact photographed appearance from the front, not a fully reconstructed 360-degree sculpture.\"}\nSANTA_RELIEF_OK\nBlender 5.0.1\nTimer 'STL Export' took 136.17 ms\n\nBlender quit\n=== OUTPUT FILES IN ANDROID DOWNLOADS ===\n-rw-rw----. 1 u0_a208 media_rw 7.7M Dec 14 05:54 /storage/emulated/0/Download/Blender-Test/Santa/Santa_Ded_Moroz_Photoreal_Relief.blend\n-rw-rw----. 1 u0_a208 media_rw  23M Dec 14 05:54 /storage/emulated/0/Download/Blender-Test/Santa/Santa_Ded_Moroz_Photoreal_Relief.stl\n-rw-rw----. 1 u0_a208 media_rw 297K Dec 14 05:54 /storage/emulated/0/Download/Blender-Test/Santa/Santa_Ded_Moroz_Texture.png\n-rw-rw----. 1 u0_a208 media_rw  738 Dec 14 05:54 /storage/emulated/0/Download/Blender-Test/Santa/Santa_Photoreal_Relief_Audit.json\na2a4f6378e90a249170204dacf86895c589b10ff1a3f08757ceb62f36b8916c7  /storage/emulated/0/Download/Blender-Test/Santa/Santa_Ded_Moroz_Photoreal_Relief.blend\naf3e328bed7bac256ea36d642d17370de268e2c20a95c3074a8bd49aa2f76004  /storage/emulated/0/Download/Blender-Test/Santa/Santa_Ded_Moroz_Photoreal_Relief.stl\n",
   "stderr": "",
   "error": null
 }
