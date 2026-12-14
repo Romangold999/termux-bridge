@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-santa-reference-compact-sheet-1721",
   "sequence": 1721,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
