@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "id": "santa-realistic-rebuild-multiview-obj-1788",
-  "sequence": 1788,
-  "status": "acknowledged",
+  "id": "santa-realistic-rebuild-multiview-obj-retry-1789",
+  "sequence": 1789,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -euo pipefail\npushbridge-agent update --status WAITING_CHATGPT --stage \"Santa rebuild: multiview script syntax error isolated\" --step \"The new OBJ/atlas build did not start; one missing closing parenthesis in red color segmentation dictionary\" --next \"Correct the single syntax error, compile the builder, then rerun from unchanged references\" --command-id \"santa-realistic-rebuild-multiview-obj-1788\" --sequence 1788 --note \"No old projects touched; no new mesh written yet.\""
+  "timeout_seconds": 180,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Santa rebuild: исправление multiview OBJ builder\" --step \"Исправить синтаксис сегментации цвета, проверить компиляцию и повторить генерацию новой геометрии\" --next \"Проверить отчёт размеров/полигонов/атласа и импортировать модель в Blender\" --command-id \"santa-realistic-rebuild-multiview-obj-retry-1789\" --sequence 1789 --note \"Референсы и прежние проекты неизменны.\"\nOUT=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-realistic-rebuild\"\npython - <<'PY'\np='/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-realistic-rebuild/build_multiview_obj.py'\nlines=open(p,encoding='utf-8').read().splitlines()\nfor i,line in enumerate(lines):\n if line.strip().startswith(\"'red':\"):\n  lines[i]=\" 'red':a&(((hsv[:,:,0]<=10)|(hsv[:,:,0]>=170))&(hsv[:,:,1]>=70)&(hsv[:,:,2]>=35)),\"\nopen(p,'w',encoding='utf-8').write('\\n'.join(lines)+'\\n')\nprint('PATCHED',p)\nPY\npython -m py_compile \"$OUT/build_multiview_obj.py\"\npython \"$OUT/build_multiview_obj.py\"\nprintf '\\n=== BUILD REPORT ===\\n'\ncat \"$OUT/multiview_build_report.json\"\nprintf '\\n=== FEATURE LANDMARKS ===\\n'\ncat \"$OUT/source_features.json\"\nprintf '\\n=== NEW PROJECT FILES ===\\n'\nfind \"$OUT\" -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort | tail -n 40\n"
 }
