@@ -2,7 +2,7 @@
   "version": 1,
   "id": "santa-source-image-inspect-1838",
   "sequence": 1838,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
