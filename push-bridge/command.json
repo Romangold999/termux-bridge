@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "blender-skills-preflight-1731",
-  "sequence": 1731,
-  "status": "acknowledged",
+  "id": "blender-skills-download-review-1732",
+  "sequence": 1732,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Blender Skills: preflight локальных инструкций и состояния' --step 'Прочитать локальную память Pushbridge, Agent Loop Protocol, состояние агента и журнал; проверить каталоги для изолированной установки навыков' --next 'Скачать исходники обоих Blender Skills во временный staging, проверить содержимое и собрать адаптированный комплект без изменения Blender/daemon' --command-id blender-skills-preflight-1731 --sequence 1731 >/dev/null 2>&1\nMEM=\"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nPROTO=\"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho '=== LOCAL MEMORY ==='; test -f \"$MEM\"; tail -n 100 \"$MEM\"\necho '=== AGENT LOOP PROTOCOL ==='; test -f \"$PROTO\"; cat \"$PROTO\"\necho '=== AGENT SHOW ==='; pushbridge-agent show\necho '=== JOURNAL ==='; J=\"$HOME/.config/termux-push-bridge/journal.json\"; if test -f \"$J\"; then tail -c 12000 \"$J\"; else find \"$HOME\" -path '*/journal.json' -type f -print 2>/dev/null | head -20; fi\necho '=== QUEUE ==='; cat \"$HOME\"/.config/termux-push-bridge/command.json 2>/dev/null || true\n",
-  "completed_at": "2026-12-14T15:19:47.551313+00:00",
-  "acknowledged_at": "2026-12-14T15:19:59.587Z"
+  "timeout_seconds": 900,
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Blender Skills: загрузка исходников и аудит' --step 'Клонировать два выбранных публичных репозитория в отдельный staging, проверить лицензии, состав SKILL.md, зависимости и MCP-only вызовы' --next 'Собрать адаптированный Pushbridge/headless skill pack в отдельном каталоге, не трогая daemon и Blender' --command-id blender-skills-download-review-1732 --sequence 1732 >/dev/null 2>&1\nSTAGE=\"$HOME/.cache/blender-skills-staging-20261214\"\nmkdir -p \"$STAGE\"\nif test ! -d \"$STAGE/cc-blender-skill/.git\"; then git clone --depth 1 https://github.com/RobLe3/cc-blender-skill.git \"$STAGE/cc-blender-skill\"; fi\nif test ! -d \"$STAGE/blender/.git\"; then git clone --depth 1 https://github.com/jithinolickal/blender.git \"$STAGE/blender\"; fi\necho '=== REPO VERSIONS ==='; git -C \"$STAGE/cc-blender-skill\" log -1 --format='%H %cs %s'; git -C \"$STAGE/blender\" log -1 --format='%H %cs %s'\necho '=== LICENSES ==='; for f in \"$STAGE/cc-blender-skill/LICENSE\" \"$STAGE/blender/LICENSE\"; do echo \"--- $f\"; if test -f \"$f\"; then head -40 \"$f\"; else echo MISSING; fi; done\necho '=== SKILL FILE INVENTORY ==='; find \"$STAGE/cc-blender-skill/plugin/skills\" -name SKILL.md -type f | sort | sed -n '1,100p'; echo '=== SECOND SKILL TREE ==='; find \"$STAGE/blender/skills/blender\" -maxdepth 3 -type f -print | sort\necho '=== MCP CALLS / EXECUTABLES / DEPENDENCIES ==='; grep -RInE 'mcp__blender|claude mcp|uvx blender-mcp|pip install|subprocess|os\\.system|socket|https?://' \"$STAGE/cc-blender-skill/plugin/skills\" \"$STAGE/blender/skills/blender\" | head -250 || true\necho '=== REPO SIZE ==='; du -sh \"$STAGE/cc-blender-skill\" \"$STAGE/blender\"\necho '=== CURRENT BLENDER ==='; blender --version | head -3\n"
 }
