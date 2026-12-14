@@ -2,9 +2,10 @@
   "version": 1,
   "id": "santa-final-phone-health-check-1771",
   "sequence": 1771,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show 2>&1 || true\necho '=== TUNNEL HEALTH ==='\ncurl -fsS --max-time 12 \"https://fresh-valley-b07ff48b.tunnl.gg/health\" || true\necho\necho '=== FINAL AUDIT ==='\ncat \"$D/Santa_Video_Blender_Audit.json\"\necho '=== FINAL PACKAGE ==='\ntest -s \"$D/Santa_From_Rotation_Video.blend\"\ntest -s \"$D/Santa_From_Rotation_Video.stl\"\ntest -s \"$D/Santa_From_Rotation_Video.obj\"\ntest -s \"$D/Santa_From_Rotation_Video_Package.zip\"\nunzip -t \"$D/Santa_From_Rotation_Video_Package.zip\" | tail -2\nls -lh \"$D/Santa_From_Rotation_Video.blend\" \"$D/Santa_From_Rotation_Video.stl\" \"$D/Santa_From_Rotation_Video.obj\" \"$D/Santa_From_Rotation_Video_Package.zip\"\necho 'FINAL_PHONE_CHECK_OK'\n"
+  "command": "set -euo pipefail\nD=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/santa-video-reconstruction\"\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== AGENT LOOP STATE ==='\npushbridge-agent show 2>&1 || true\necho '=== TUNNEL HEALTH ==='\ncurl -fsS --max-time 12 \"https://fresh-valley-b07ff48b.tunnl.gg/health\" || true\necho\necho '=== FINAL AUDIT ==='\ncat \"$D/Santa_Video_Blender_Audit.json\"\necho '=== FINAL PACKAGE ==='\ntest -s \"$D/Santa_From_Rotation_Video.blend\"\ntest -s \"$D/Santa_From_Rotation_Video.stl\"\ntest -s \"$D/Santa_From_Rotation_Video.obj\"\ntest -s \"$D/Santa_From_Rotation_Video_Package.zip\"\nunzip -t \"$D/Santa_From_Rotation_Video_Package.zip\" | tail -2\nls -lh \"$D/Santa_From_Rotation_Video.blend\" \"$D/Santa_From_Rotation_Video.stl\" \"$D/Santa_From_Rotation_Video.obj\" \"$D/Santa_From_Rotation_Video_Package.zip\"\necho 'FINAL_PHONE_CHECK_OK'\n",
+  "completed_at": "2026-12-14T17:13:26.721977+00:00"
 }
