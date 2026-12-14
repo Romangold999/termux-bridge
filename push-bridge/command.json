@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-repeat-final-artifact-audit-1778",
   "sequence": 1778,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
