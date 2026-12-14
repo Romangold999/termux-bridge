@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-open-path-static-analysis-1678",
   "sequence": 1678,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
