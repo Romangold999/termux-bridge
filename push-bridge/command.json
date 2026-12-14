@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-santa-geometry-audit-1723",
   "sequence": 1723,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
