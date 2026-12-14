@@ -2,7 +2,7 @@
   "version": 1,
   "id": "blender-santa-image-files-1717",
   "sequence": 1717,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
