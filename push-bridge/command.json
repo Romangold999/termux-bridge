@@ -2,9 +2,10 @@
   "version": 1,
   "id": "blender-skills-install-bootstrap-1772",
   "sequence": 1772,
-  "status": "ready",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho\necho '=== AGENT CLI UPDATE HELP ==='\npushbridge-agent update --help 2>&1 || true\necho\necho '=== AGENT STATE ==='\npushbridge-agent show\necho\necho '=== LOCAL QUEUE / JOURNAL ==='\npython - <<'PY'\nimport json, pathlib\np=pathlib.Path.home()/\".config/termux-push-bridge\"\nfor name in [\"journal.json\",\"command.json\",\"result.json\"]:\n f=p/name\n print(\"\\n--\",f,\"exists=\",f.exists())\n if f.exists():\n  try:\n   d=json.loads(f.read_text())\n   print(json.dumps(d if name!=\"journal.json\" else d[-5:] if isinstance(d,list) else d,ensure_ascii=False,indent=2)[:12000])\n  except Exception as e: print(\"READ_ERROR\",e)\nPY\necho\necho '=== PUSHBRIDGE LIVE STATUS ==='\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/status\n"
+  "command": "set -euo pipefail\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho\necho '=== AGENT CLI UPDATE HELP ==='\npushbridge-agent update --help 2>&1 || true\necho\necho '=== AGENT STATE ==='\npushbridge-agent show\necho\necho '=== LOCAL QUEUE / JOURNAL ==='\npython - <<'PY'\nimport json, pathlib\np=pathlib.Path.home()/\".config/termux-push-bridge\"\nfor name in [\"journal.json\",\"command.json\",\"result.json\"]:\n f=p/name\n print(\"\\n--\",f,\"exists=\",f.exists())\n if f.exists():\n  try:\n   d=json.loads(f.read_text())\n   print(json.dumps(d if name!=\"journal.json\" else d[-5:] if isinstance(d,list) else d,ensure_ascii=False,indent=2)[:12000])\n  except Exception as e: print(\"READ_ERROR\",e)\nPY\necho\necho '=== PUSHBRIDGE LIVE STATUS ==='\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/status\n",
+  "completed_at": "2026-12-14T17:38:51.369973+00:00"
 }
