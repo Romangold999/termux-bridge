@@ -2,9 +2,10 @@
   "version": 1,
   "id": "blender-skills-smoke-diagnose-1735",
   "sequence": 1735,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Blender Skills: диагностика smoke test' --step 'Прочитать лог Blender smoke test, выяснить точную причину exit_code 1, проверить файлы и версию bpy без изменений' --next 'Исправить только тестовый скрипт, повторить smoke test и зафиксировать проверенный результат' --command-id blender-skills-smoke-diagnose-1735 --sequence 1735 >/dev/null 2>&1\nOUT=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/smoke-test\"\necho '=== LOG EXISTS ==='; ls -la \"$OUT\"\necho '=== SMOKE LOG ==='; if test -f \"$OUT/smoke_test.log\"; then cat \"$OUT/smoke_test.log\"; else echo NO_LOG; fi\necho '=== SCRIPT TAIL ==='; tail -n 40 \"$OUT/smoke_test.py\"\necho '=== BLENDER OPERATOR CHECK ==='; blender -b --python-expr \"import bpy; print('VERSION',bpy.app.version_string); print('STL_EXPORT',hasattr(bpy.ops.wm,'stl_export')); print('STL_IMPORT',hasattr(bpy.ops.wm,'stl_import')); print('EEVEE', 'BLENDER_EEVEE_NEXT' in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items.keys())\" 2>&1 | tail -40\n"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage 'Blender Skills: диагностика smoke test' --step 'Прочитать лог Blender smoke test, выяснить точную причину exit_code 1, проверить файлы и версию bpy без изменений' --next 'Исправить только тестовый скрипт, повторить smoke test и зафиксировать проверенный результат' --command-id blender-skills-smoke-diagnose-1735 --sequence 1735 >/dev/null 2>&1\nOUT=\"/storage/emulated/0/Download/Blender-Test/Blender-Skills/smoke-test\"\necho '=== LOG EXISTS ==='; ls -la \"$OUT\"\necho '=== SMOKE LOG ==='; if test -f \"$OUT/smoke_test.log\"; then cat \"$OUT/smoke_test.log\"; else echo NO_LOG; fi\necho '=== SCRIPT TAIL ==='; tail -n 40 \"$OUT/smoke_test.py\"\necho '=== BLENDER OPERATOR CHECK ==='; blender -b --python-expr \"import bpy; print('VERSION',bpy.app.version_string); print('STL_EXPORT',hasattr(bpy.ops.wm,'stl_export')); print('STL_IMPORT',hasattr(bpy.ops.wm,'stl_import')); print('EEVEE', 'BLENDER_EEVEE_NEXT' in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items.keys())\" 2>&1 | tail -40\n",
+  "completed_at": "2026-12-14T15:23:23.901240+00:00"
 }
