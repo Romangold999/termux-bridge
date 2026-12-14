@@ -2,7 +2,7 @@
   "version": 1,
   "id": "palgate-first-screenshot-visual-1688",
   "sequence": 1688,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
