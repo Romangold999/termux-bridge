@@ -1,1 +1,11 @@
-{"version":1,"id":"santa-storyboard-individual-jpegs-1796","sequence":1796,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":90,"command":"set -e\nOUT=\"/storage/emulated/0/Download/Santa_Storyboard\"\nmkdir -p \"$OUT\"\ncp \"$OUT\"/frames/frame_*.jpg \"$OUT\"/\nN=$(find \"$OUT\" -maxdepth 1 -type f -name 'frame_*.jpg' | wc -l)\necho \"INDIVIDUAL_JPEG_COUNT=$N\"\ntest \"$N\" -eq 33\nls -1 \"$OUT\"/frame_*.jpg | head -5\nls -1 \"$OUT\"/frame_*.jpg | tail -5\n"}
+{
+  "version": 1,
+  "id": "santa-storyboard-individual-jpegs-1796",
+  "sequence": 1796,
+  "status": "failed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 90,
+  "command": "set -e\nOUT=\"/storage/emulated/0/Download/Santa_Storyboard\"\nmkdir -p \"$OUT\"\ncp \"$OUT\"/frames/frame_*.jpg \"$OUT\"/\nN=$(find \"$OUT\" -maxdepth 1 -type f -name 'frame_*.jpg' | wc -l)\necho \"INDIVIDUAL_JPEG_COUNT=$N\"\ntest \"$N\" -eq 33\nls -1 \"$OUT\"/frame_*.jpg | head -5\nls -1 \"$OUT\"/frame_*.jpg | tail -5\n",
+  "completed_at": "2026-12-14T19:00:46.528661+00:00"
+}
