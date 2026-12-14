@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "blender-skills-install-bootstrap-1772",
-  "sequence": 1772,
-  "status": "acknowledged",
+  "id": "blender-skills-verify-install-1773",
+  "sequence": 1773,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -euo pipefail\necho '=== LOCAL PUSHBRIDGE MEMORY ==='\ncat \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\necho\necho '=== LOCAL AGENT LOOP PROTOCOL ==='\ncat \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\"\necho\necho '=== AGENT CLI UPDATE HELP ==='\npushbridge-agent update --help 2>&1 || true\necho\necho '=== AGENT STATE ==='\npushbridge-agent show\necho\necho '=== LOCAL QUEUE / JOURNAL ==='\npython - <<'PY'\nimport json, pathlib\np=pathlib.Path.home()/\".config/termux-push-bridge\"\nfor name in [\"journal.json\",\"command.json\",\"result.json\"]:\n f=p/name\n print(\"\\n--\",f,\"exists=\",f.exists())\n if f.exists():\n  try:\n   d=json.loads(f.read_text())\n   print(json.dumps(d if name!=\"journal.json\" else d[-5:] if isinstance(d,list) else d,ensure_ascii=False,indent=2)[:12000])\n  except Exception as e: print(\"READ_ERROR\",e)\nPY\necho\necho '=== PUSHBRIDGE LIVE STATUS ==='\ncurl -fsS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/status\n",
-  "completed_at": "2026-12-14T17:38:51.369973+00:00",
-  "acknowledged_at": "2026-12-14T17:39:09.935Z"
+  "command": "set -euo pipefail\npushbridge-agent update --status RUNNING --stage \"Blender skills: проверка установленных исходников и discovery link\" --step \"Сверить оба git checkout, лицензии, custom skill и symlink\" --next \"Исправлять только отсутствующие/повреждённые части; затем прочитать инструкции для Santa rebuild\" --command-id \"blender-skills-verify-install-1773\" --sequence 1773 --note \"Bootstrap 1772 прочитал локальную память и протокол; завершился exit 22 только из-за неподдерживаемого /status (HTTP 404), result проверен и ACK workflow успешен.\"\nBASE=\"$HOME/storage/downloads/Blender-Test/Blender-Skills\"\necho \"=== ROOT ===\"; printf '%s\\n' \"$BASE\"; ls -la \"$BASE\"\nfor d in \"$BASE/sources/cc-blender-skill\" \"$BASE/sources/jithinolickal-blender\"; do\n echo \"=== REPO $d ===\"\n test -d \"$d/.git\"\n git -C \"$d\" remote -v\n git -C \"$d\" rev-parse HEAD\n git -C \"$d\" status --short\n test -f \"$d/LICENSE\" || test -f \"$d/LICENSE.md\"\n done\necho \"=== CC SKILLS ===\"; find \"$BASE/sources/cc-blender-skill\" -name SKILL.md -type f | wc -l\necho \"=== CUSTOM SKILL LINK ===\"; ls -l \"$HOME/.agents/skills/blender-pushbridge\"\nreadlink -f \"$HOME/.agents/skills/blender-pushbridge\"\necho \"=== CUSTOM SKILL FILES ===\"; ls -lah \"$BASE/skills/blender-pushbridge\"\necho \"=== CUSTOM SKILL ===\"; sed -n '1,260p' \"$BASE/skills/blender-pushbridge/SKILL.md\"\necho \"=== README ===\"; sed -n '1,220p' \"$BASE/README_RU.md\"\necho \"=== INSTALL MANIFEST ===\"; cat \"$BASE/INSTALL_MANIFEST.txt\"\necho \"=== VERIFY OK ===\"\n"
 }
