@@ -1,1 +1,11 @@
-{"version":1,"id":"sharp-tv-adb-reconnect-1842","sequence":1842,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":150,"command":"set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB-соединения\" --step \"Проверить два ранее использовавшихся локальных адреса телевизора и снять read-only диагностику при успешном подключении\" --next \"Собрать память, накопитель, процессы и сеть Android TV\" --command-id \"sharp-tv-adb-reconnect-1842\" --sequence 1842\nprintf '\\n=== NETWORK ROUTE ===\\n'; ip route 2>&1 | head -15\nprintf '\\n=== TRY PREVIOUS ADB ADDRESSES ===\\n'; adb connect 192.168.0.104:5555 2>&1; adb connect 192.168.0.103:5555 2>&1\nsleep 2\nprintf '\\n=== DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== TV READONLY DIAGNOSTICS ===\\n'; adb shell 'echo MODEL; getprop ro.product.model; echo ANDROID; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi; echo MEMORY; cat /proc/meminfo | head -14; echo STORAGE; df -h /data /cache 2>/dev/null; echo UPTIME; cat /proc/uptime; echo TOP_PROCESSES; top -b -n 1 2>/dev/null | head -18; echo NETWORK; ip addr 2>/dev/null | head -30' 2>&1 | head -130\n"}
+{
+  "version": 1,
+  "id": "sharp-tv-adb-reconnect-1842",
+  "sequence": 1842,
+  "status": "completed",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 150,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB-соединения\" --step \"Проверить два ранее использовавшихся локальных адреса телевизора и снять read-only диагностику при успешном подключении\" --next \"Собрать память, накопитель, процессы и сеть Android TV\" --command-id \"sharp-tv-adb-reconnect-1842\" --sequence 1842\nprintf '\\n=== NETWORK ROUTE ===\\n'; ip route 2>&1 | head -15\nprintf '\\n=== TRY PREVIOUS ADB ADDRESSES ===\\n'; adb connect 192.168.0.104:5555 2>&1; adb connect 192.168.0.103:5555 2>&1\nsleep 2\nprintf '\\n=== DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== TV READONLY DIAGNOSTICS ===\\n'; adb shell 'echo MODEL; getprop ro.product.model; echo ANDROID; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi; echo MEMORY; cat /proc/meminfo | head -14; echo STORAGE; df -h /data /cache 2>/dev/null; echo UPTIME; cat /proc/uptime; echo TOP_PROCESSES; top -b -n 1 2>/dev/null | head -18; echo NETWORK; ip addr 2>/dev/null | head -30' 2>&1 | head -130\n",
+  "completed_at": "2026-12-15T20:03:36.367872+00:00"
+}
