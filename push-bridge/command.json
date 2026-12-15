@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-network-dns-diagnostics-1845",
-  "sequence": 1845,
-  "status": "completed",
+  "id": "sharp-tv-connection-check-1846",
+  "sequence": 1846,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 150,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: проверка сетевого доступа и DNS\" --step \"Проверить локальный шлюз, DNS и HTTPS с телефона, а также доступность сетевых служб телевизора без изменения конфигурации\" --next \"Сопоставить результаты и определить, локальная ли проблема сети телевизора или роутера\" --command-id \"sharp-tv-network-dns-diagnostics-1845\" --sequence 1845\nprintf '\\n=== PHONE WIFI / CONNECTIVITY ===\\n'; dumpsys connectivity 2>&1 | grep -iE 'WIFI|CONNECTED|VALIDATED|INTERNET|DNS|LinkProperties|Routes|192\\.168\\.0\\.' | head -65\nprintf '\\n=== PHONE WIFI PROPERTIES ===\\n'; getprop | grep -iE 'wifi|dhcp|dns' | head -50\nprintf '\\n=== GATEWAY PING ===\\n'; ping -c 3 -W 2 192.168.0.1 2>&1\nprintf '\\n=== DNS LOOKUP ===\\n'; (getent hosts google.com 2>&1 || nslookup google.com 2>&1 || ping -c 1 -W 2 google.com 2>&1) | head -25\nprintf '\\n=== HTTPS TESTS ===\\n'; for u in https://connectivitycheck.gstatic.com/generate_204 https://www.google.com/generate_204 https://1.1.1.1; do echo \"$u\"; curl -L -I --connect-timeout 5 --max-time 8 \"$u\" 2>&1 | head -7; done\nprintf '\\n=== TV COMMON PORTS ===\\n'; for p in 53 80 443 5555 8008 8009 8080; do echo -n \"$p \"; ncat -z -w 2 192.168.0.104 \"$p\" 2>&1; done\nprintf '\\n=== ADB STATUS ===\\n'; adb devices -l 2>&1\n",
-  "completed_at": "2026-12-15T20:09:25.621031+00:00"
+  "timeout_seconds": 120,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: проверка восстановления соединения\" --step \"Проверить ping, TCP ADB и доступность shell к телевизору после восстановления интернета\" --next \"Если ADB подключён, снять краткую read-only сетевую сводку\" --command-id \"sharp-tv-connection-check-1846\" --sequence 1846\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP ADB PORT ===\\n'; ncat -z -v -w 3 192.168.0.104 5555 2>&1\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1\nsleep 2\nprintf '\\n=== ADB DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== ADB SHELL TEST ===\\n'; adb -s 192.168.0.104:5555 shell 'echo SHARP_CONNECTED; getprop ro.product.model; getprop ro.build.version.release; ip route 2>/dev/null; getprop | grep -iE \"net.dns|http.proxy\"' 2>&1 | head -50\n"
 }
