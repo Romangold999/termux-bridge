@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-tv-connection-check-1846",
   "sequence": 1846,
-  "status": "ready",
+  "status": "timeout",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: проверка восстановления соединения\" --step \"Проверить ping, TCP ADB и доступность shell к телевизору после восстановления интернета\" --next \"Если ADB подключён, снять краткую read-only сетевую сводку\" --command-id \"sharp-tv-connection-check-1846\" --sequence 1846\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP ADB PORT ===\\n'; ncat -z -v -w 3 192.168.0.104 5555 2>&1\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1\nsleep 2\nprintf '\\n=== ADB DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== ADB SHELL TEST ===\\n'; adb -s 192.168.0.104:5555 shell 'echo SHARP_CONNECTED; getprop ro.product.model; getprop ro.build.version.release; ip route 2>/dev/null; getprop | grep -iE \"net.dns|http.proxy\"' 2>&1 | head -50\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: проверка восстановления соединения\" --step \"Проверить ping, TCP ADB и доступность shell к телевизору после восстановления интернета\" --next \"Если ADB подключён, снять краткую read-only сетевую сводку\" --command-id \"sharp-tv-connection-check-1846\" --sequence 1846\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP ADB PORT ===\\n'; ncat -z -v -w 3 192.168.0.104 5555 2>&1\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1\nsleep 2\nprintf '\\n=== ADB DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== ADB SHELL TEST ===\\n'; adb -s 192.168.0.104:5555 shell 'echo SHARP_CONNECTED; getprop ro.product.model; getprop ro.build.version.release; ip route 2>/dev/null; getprop | grep -iE \"net.dns|http.proxy\"' 2>&1 | head -50\n",
+  "completed_at": "2026-12-15T20:16:54.462518+00:00"
 }
