@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-adb-reconnect-retry-1843",
-  "sequence": 1843,
-  "status": "completed",
+  "id": "sharp-tv-network-adb-probe-1844",
+  "sequence": 1844,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB .104\" --step \"Сбросить только клиентское ADB-соединение на телефоне и повторить подключение к подтверждённому адресу телевизора\" --next \"Если ADB станет device, снять read-only диагностику Android TV\" --command-id \"sharp-tv-adb-reconnect-retry-1843\" --sequence 1843\nprintf '\\n=== ADB VERSION ===\\n'; adb version 2>&1 | head -3\nprintf '\\n=== ADB KEY STATUS ===\\n'; ls -l ~/.android/adbkey* 2>&1\nprintf '\\n=== DISCONNECT STALE TRANSPORT ===\\n'; adb disconnect 192.168.0.104:5555 2>&1\nprintf '\\n=== RECONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1\nsleep 3\nprintf '\\n=== DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== RECONNECT OFFLINE ===\\n'; adb reconnect offline 2>&1\nsleep 3\nprintf '\\n=== DEVICES FINAL ===\\n'; adb devices -l 2>&1\n",
-  "completed_at": "2026-12-15T20:05:24.961548+00:00"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: диагностика сети и ADB без изменения настроек\" --step \"Проверить достижимость подтверждённого IP, TCP 5555, соседей сети и объявления ADB mDNS\" --next \"Определить сетевую причину offline и выбрать точный способ восстановления\" --command-id \"sharp-tv-network-adb-probe-1844\" --sequence 1844\nprintf '\\n=== PHONE NETWORK ===\\n'; ip -4 addr show 2>&1 | head -35\nprintf '\\n=== ROUTES ===\\n'; ip route show 2>&1 | head -20\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP 5555 ===\\n'; (timeout 4 sh -c 'cat </dev/null >/dev/tcp/192.168.0.104/5555' && echo OPEN) 2>&1 || echo CLOSED_OR_FILTERED\nprintf '\\n=== NC CHECK ===\\n'; if command -v nc >/dev/null 2>&1; then nc -vz -w 3 192.168.0.104 5555 2>&1; else echo \"nc unavailable\"; fi\nprintf '\\n=== ADB MDNS ===\\n'; adb mdns services 2>&1 | head -30\nprintf '\\n=== NEIGHBORS ===\\n'; ip neigh show 2>&1 | head -30\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1; sleep 2; adb devices -l 2>&1\n"
 }
