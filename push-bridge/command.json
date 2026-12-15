@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-tv-network-adb-probe-1844",
   "sequence": 1844,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: диагностика сети и ADB без изменения настроек\" --step \"Проверить достижимость подтверждённого IP, TCP 5555, соседей сети и объявления ADB mDNS\" --next \"Определить сетевую причину offline и выбрать точный способ восстановления\" --command-id \"sharp-tv-network-adb-probe-1844\" --sequence 1844\nprintf '\\n=== PHONE NETWORK ===\\n'; ip -4 addr show 2>&1 | head -35\nprintf '\\n=== ROUTES ===\\n'; ip route show 2>&1 | head -20\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP 5555 ===\\n'; (timeout 4 sh -c 'cat </dev/null >/dev/tcp/192.168.0.104/5555' && echo OPEN) 2>&1 || echo CLOSED_OR_FILTERED\nprintf '\\n=== NC CHECK ===\\n'; if command -v nc >/dev/null 2>&1; then nc -vz -w 3 192.168.0.104 5555 2>&1; else echo \"nc unavailable\"; fi\nprintf '\\n=== ADB MDNS ===\\n'; adb mdns services 2>&1 | head -30\nprintf '\\n=== NEIGHBORS ===\\n'; ip neigh show 2>&1 | head -30\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1; sleep 2; adb devices -l 2>&1\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: диагностика сети и ADB без изменения настроек\" --step \"Проверить достижимость подтверждённого IP, TCP 5555, соседей сети и объявления ADB mDNS\" --next \"Определить сетевую причину offline и выбрать точный способ восстановления\" --command-id \"sharp-tv-network-adb-probe-1844\" --sequence 1844\nprintf '\\n=== PHONE NETWORK ===\\n'; ip -4 addr show 2>&1 | head -35\nprintf '\\n=== ROUTES ===\\n'; ip route show 2>&1 | head -20\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP 5555 ===\\n'; (timeout 4 sh -c 'cat </dev/null >/dev/tcp/192.168.0.104/5555' && echo OPEN) 2>&1 || echo CLOSED_OR_FILTERED\nprintf '\\n=== NC CHECK ===\\n'; if command -v nc >/dev/null 2>&1; then nc -vz -w 3 192.168.0.104 5555 2>&1; else echo \"nc unavailable\"; fi\nprintf '\\n=== ADB MDNS ===\\n'; adb mdns services 2>&1 | head -30\nprintf '\\n=== NEIGHBORS ===\\n'; ip neigh show 2>&1 | head -30\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1; sleep 2; adb devices -l 2>&1\n",
+  "completed_at": "2026-12-15T20:07:54.573687+00:00"
 }
