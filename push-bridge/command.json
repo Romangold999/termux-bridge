@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-tv-adb-reconnect-retry-1843",
   "sequence": 1843,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB .104\" --step \"Сбросить только клиентское ADB-соединение на телефоне и повторить подключение к подтверждённому адресу телевизора\" --next \"Если ADB станет device, снять read-only диагностику Android TV\" --command-id \"sharp-tv-adb-reconnect-retry-1843\" --sequence 1843\nprintf '\\n=== ADB VERSION ===\\n'; adb version 2>&1 | head -3\nprintf '\\n=== ADB KEY STATUS ===\\n'; ls -l ~/.android/adbkey* 2>&1\nprintf '\\n=== DISCONNECT STALE TRANSPORT ===\\n'; adb disconnect 192.168.0.104:5555 2>&1\nprintf '\\n=== RECONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1\nsleep 3\nprintf '\\n=== DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== RECONNECT OFFLINE ===\\n'; adb reconnect offline 2>&1\nsleep 3\nprintf '\\n=== DEVICES FINAL ===\\n'; adb devices -l 2>&1\n"
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: восстановление ADB .104\" --step \"Сбросить только клиентское ADB-соединение на телефоне и повторить подключение к подтверждённому адресу телевизора\" --next \"Если ADB станет device, снять read-only диагностику Android TV\" --command-id \"sharp-tv-adb-reconnect-retry-1843\" --sequence 1843\nprintf '\\n=== ADB VERSION ===\\n'; adb version 2>&1 | head -3\nprintf '\\n=== ADB KEY STATUS ===\\n'; ls -l ~/.android/adbkey* 2>&1\nprintf '\\n=== DISCONNECT STALE TRANSPORT ===\\n'; adb disconnect 192.168.0.104:5555 2>&1\nprintf '\\n=== RECONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1\nsleep 3\nprintf '\\n=== DEVICES ===\\n'; adb devices -l 2>&1\nprintf '\\n=== RECONNECT OFFLINE ===\\n'; adb reconnect offline 2>&1\nsleep 3\nprintf '\\n=== DEVICES FINAL ===\\n'; adb devices -l 2>&1\n",
+  "completed_at": "2026-12-15T20:05:24.961548+00:00"
 }
