@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-network-adb-probe-1844",
-  "sequence": 1844,
-  "status": "completed",
+  "id": "sharp-tv-network-dns-diagnostics-1845",
+  "sequence": 1845,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: диагностика сети и ADB без изменения настроек\" --step \"Проверить достижимость подтверждённого IP, TCP 5555, соседей сети и объявления ADB mDNS\" --next \"Определить сетевую причину offline и выбрать точный способ восстановления\" --command-id \"sharp-tv-network-adb-probe-1844\" --sequence 1844\nprintf '\\n=== PHONE NETWORK ===\\n'; ip -4 addr show 2>&1 | head -35\nprintf '\\n=== ROUTES ===\\n'; ip route show 2>&1 | head -20\nprintf '\\n=== TV PING ===\\n'; ping -c 3 -W 2 192.168.0.104 2>&1\nprintf '\\n=== TCP 5555 ===\\n'; (timeout 4 sh -c 'cat </dev/null >/dev/tcp/192.168.0.104/5555' && echo OPEN) 2>&1 || echo CLOSED_OR_FILTERED\nprintf '\\n=== NC CHECK ===\\n'; if command -v nc >/dev/null 2>&1; then nc -vz -w 3 192.168.0.104 5555 2>&1; else echo \"nc unavailable\"; fi\nprintf '\\n=== ADB MDNS ===\\n'; adb mdns services 2>&1 | head -30\nprintf '\\n=== NEIGHBORS ===\\n'; ip neigh show 2>&1 | head -30\nprintf '\\n=== ADB CONNECT ===\\n'; adb connect 192.168.0.104:5555 2>&1; sleep 2; adb devices -l 2>&1\n",
-  "completed_at": "2026-12-15T20:07:54.573687+00:00"
+  "timeout_seconds": 150,
+  "command": "set +e\npushbridge-agent update --status RUNNING --stage \"Sharp TV: проверка сетевого доступа и DNS\" --step \"Проверить локальный шлюз, DNS и HTTPS с телефона, а также доступность сетевых служб телевизора без изменения конфигурации\" --next \"Сопоставить результаты и определить, локальная ли проблема сети телевизора или роутера\" --command-id \"sharp-tv-network-dns-diagnostics-1845\" --sequence 1845\nprintf '\\n=== PHONE WIFI / CONNECTIVITY ===\\n'; dumpsys connectivity 2>&1 | grep -iE 'WIFI|CONNECTED|VALIDATED|INTERNET|DNS|LinkProperties|Routes|192\\.168\\.0\\.' | head -65\nprintf '\\n=== PHONE WIFI PROPERTIES ===\\n'; getprop | grep -iE 'wifi|dhcp|dns' | head -50\nprintf '\\n=== GATEWAY PING ===\\n'; ping -c 3 -W 2 192.168.0.1 2>&1\nprintf '\\n=== DNS LOOKUP ===\\n'; (getent hosts google.com 2>&1 || nslookup google.com 2>&1 || ping -c 1 -W 2 google.com 2>&1) | head -25\nprintf '\\n=== HTTPS TESTS ===\\n'; for u in https://connectivitycheck.gstatic.com/generate_204 https://www.google.com/generate_204 https://1.1.1.1; do echo \"$u\"; curl -L -I --connect-timeout 5 --max-time 8 \"$u\" 2>&1 | head -7; done\nprintf '\\n=== TV COMMON PORTS ===\\n'; for p in 53 80 443 5555 8008 8009 8080; do echo -n \"$p \"; ncat -z -w 2 192.168.0.104 \"$p\" 2>&1; done\nprintf '\\n=== ADB STATUS ===\\n'; adb devices -l 2>&1\n"
 }
