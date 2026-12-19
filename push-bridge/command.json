@@ -2,10 +2,11 @@
   "version": 1,
   "id": "clearline-house-coordinate-grid-review-1872",
   "sequence": 1872,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
   "command": "set -e\nOUT=\"/storage/emulated/0/Download/House-3D\"\npushbridge-agent update --status RUNNING --stage \"ClearLine: визуально проверяю координатную сетку\" --step \"Передать размеченный растр кладочного плана для визуального чтения координат внутренних стен\" --next \"Уточнить координаты стен и внести исправления в отдельную версию Blender\" --command-id \"clearline-house-coordinate-grid-review-1872\" --sequence 1872 >/dev/null\npython - <<'PY'\nfrom PIL import Image\nimport io,base64\np=\"/storage/emulated/0/Download/House-3D/Source-Plan/Plan05_coordinate_grid.jpg\"\nim=Image.open(p).convert(\"RGB\"); im.thumbnail((900,700))\nb=io.BytesIO();im.save(b,\"JPEG\",quality=65,optimize=True)\nprint(\"COORD_GRID_BASE64=\"+base64.b64encode(b.getvalue()).decode(\"ascii\"))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"ClearLine: координатная сетка готова к проверке\" --step \"Размеченный чертёж передан для визуальной проверки; Blender-файл не менялся\" --next \"Свести координаты перегородок и сделать исправленную версию проекта\" --command-id \"clearline-house-coordinate-grid-review-1872\" --sequence 1872 >/dev/null",
-  "completed_at": "2026-12-19T01:10:45.586596+00:00"
+  "completed_at": "2026-12-19T01:10:45.586596+00:00",
+  "acknowledged_at": "2026-12-19T01:11:36.461Z"
 }
