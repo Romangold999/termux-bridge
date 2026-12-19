@@ -2,10 +2,11 @@
   "version": 1,
   "id": "clearline-house-model-retry-1853",
   "sequence": 1853,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 1500,
   "command": "set -e\npushbridge-agent update --status RUNNING --stage \"ClearLine house: fix Blender engine and generate deliverables\" --step \"Switch Blender 5.0.1 render engine to its supported EEVEE enum; rerun scene generation, export and render\" --next \"Verify BLEND/GLB/PNG and embedded textures\" --command-id \"clearline-house-model-retry-1853\" --sequence 1853\nOUT=\"/storage/emulated/0/Download/House-3D\"\nSCRIPT=\"$OUT/Build_ClearLine_House.py\"\nsed -i \"s/BLENDER_EEVEE_NEXT/BLENDER_EEVEE/\" \"$SCRIPT\"\ngrep -n \"render.engine\" \"$SCRIPT\"\nproot-distro login ubuntu -- bash -lc 'blender -b -t 4 --python \"/storage/emulated/0/Download/House-3D/Build_ClearLine_House.py\"'\necho \"=== FILE AUDIT ===\"\ntest -s \"$OUT/ClearLine_House_Textured.blend\"\ntest -s \"$OUT/ClearLine_House_Textured.glb\"\npython3 - <<'PY'\nimport os,struct\np=\"/storage/emulated/0/Download/House-3D\"\nfor n in [\"ClearLine_House_Textured.blend\",\"ClearLine_House_Textured.glb\",\"ClearLine_House_Exterior_Preview.png\"]:\n f=os.path.join(p,n)\n print(n,os.path.getsize(f) if os.path.exists(f) else \"MISSING\")\n if n.endswith(\".glb\") and os.path.exists(f):\n  with open(f,\"rb\") as h: print(\"GLB_HEADER\",h.read(12))\n if n.endswith(\".blend\") and os.path.exists(f):\n  with open(f,\"rb\") as h: print(\"BLEND_HEADER\",h.read(7))\nprint(\"TEXTURES\",len([x for x in os.listdir(os.path.join(p,\"Textures\")) if x.endswith(\".png\")]))\nPY\nls -lh \"$OUT\" \"$OUT/Textures\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"ClearLine house: BLEND and GLB exported\" --step \"Исправлен EEVEE engine; исходный проект и обменная GLB-модель созданы, preview проверяется\" --next \"Проверить render и качество геометрии/текстур; закрыть задачу\" --command-id \"clearline-house-model-retry-1853\" --sequence 1853\npushbridge-agent show",
-  "completed_at": "2026-12-19T00:28:03.061245+00:00"
+  "completed_at": "2026-12-19T00:28:03.061245+00:00",
+  "acknowledged_at": "2026-12-19T00:28:16.930Z"
 }
