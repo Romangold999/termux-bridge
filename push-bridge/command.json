@@ -2,10 +2,11 @@
   "version": 1,
   "id": "clearline-house-floorplan-calibrated-grid-1878",
   "sequence": 1878,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
   "command": "set -e\nOUT=\"/storage/emulated/0/Download/House-3D\"\nP=\"$OUT/Source-Plan/ocr-hires/page-03.png\"\npushbridge-agent update --status RUNNING --stage \"ClearLine: точная привязка плана к осям 1–2 и А–В\" --step \"Построить координатную сетку по центрам наружных стен, привязав габарит 11 000×7 700 мм к растру этажного плана\" --next \"По точной сетке скорректировать перегородки и площади комнат\" --command-id \"clearline-house-floorplan-calibrated-grid-1878\" --sequence 1878 >/dev/null\npython - <<'PY'\nfrom PIL import Image,ImageDraw\nimport io,base64,os\np=\"/storage/emulated/0/Download/House-3D/Source-Plan/ocr-hires/page-03.png\"\nim=Image.open(p).convert(\"RGB\")\nbx0,bx1=1794,3773; bytop,bybot=1034,2485\ncrop=im.crop((bx0-130,bytop-100,bx1+130,bybot+100))\nd=ImageDraw.Draw(crop)\nsx=(bx1-bx0)/11;sy=(bybot-bytop)/7.7\nfor k in range(23):\n m=k*.5;x=round(130+m*sx)\n d.line((x,100,x,bybot-bytop+100),fill=(255,0,0),width=1)\n if k%2==0:d.text((x+2,102),f\"{m:g}\",fill=(255,0,0))\nfor k in range(16):\n m=k*.5;y=round(100+(7.7-m)*sy)\n d.line((130,y,130+bx1-bx0,y),fill=(0,70,255),width=1)\n if k%2==0:d.text((132,y+2),f\"{m:g}\",fill=(0,70,255))\ncrop.thumbnail((900,700))\nout=\"/storage/emulated/0/Download/House-3D/Source-Plan/Plan03_calibrated_grid.jpg\"\ncrop.save(out,\"JPEG\",quality=65,optimize=True)\nb=io.BytesIO();crop.save(b,\"JPEG\",quality=65,optimize=True)\nprint(\"CAL_GRID\",out,os.path.getsize(out),crop.size)\nprint(\"CAL_GRID_BASE64=\"+base64.b64encode(b.getvalue()).decode(\"ascii\"))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"ClearLine: этажный план привязан к реальным габаритам\" --step \"Сохранён откалиброванный лист 02 с сеткой 0,5 м, привязанной к наружным стенам\" --next \"Свести координаты перегородок с размерами комнат и собрать Plan v03\" --command-id \"clearline-house-floorplan-calibrated-grid-1878\" --sequence 1878 >/dev/null",
-  "completed_at": "2026-12-19T01:19:38.014978+00:00"
+  "completed_at": "2026-12-19T01:19:38.014978+00:00",
+  "acknowledged_at": "2026-12-19T01:20:35.306Z"
 }
