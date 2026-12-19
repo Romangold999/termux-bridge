@@ -2,10 +2,11 @@
   "version": 1,
   "id": "clearline-house-plan-wall-peaks-1877",
   "sequence": 1877,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
   "command": "set -e\nOUT=\"/storage/emulated/0/Download/House-3D\"\nP=\"$OUT/Source-Plan/ocr-hires/page-03.png\"\npushbridge-agent update --status RUNNING --stage \"ClearLine: определяю реальные линии стен по этажному плану\" --step \"Рассчитать проекции чёрных стен на листе 02 и определить центры наружных и внутренних стен в пикселях; сверить их с площадями помещений\" --next \"Исправить несовпадающие стены и зоны, затем сохранить Plan v03\" --command-id \"clearline-house-plan-wall-peaks-1877\" --sequence 1877 >/dev/null\npython - <<'PY'\nfrom PIL import Image\np=\"/storage/emulated/0/Download/House-3D/Source-Plan/ocr-hires/page-03.png\"\nim=Image.open(p).convert(\"L\");w,h=im.size;px=im.load()\nx0,x1=int(w*.28),int(w*.82);y0,y1=int(h*.22),int(h*.72)\ndef peaks(v,base,minv,n=28):\n sm=[]\n for i in range(len(v)):\n  a=max(0,i-4);b=min(len(v),i+5);sm.append(sum(v[a:b])/(b-a))\n out=[]\n for i in range(8,len(v)-8):\n  if sm[i]>=minv and sm[i]>=max(sm[i-4:i]+sm[i+1:i+5]):out.append((round(sm[i],1),base+i))\n return sorted(out,reverse=True)[:n]\nvert=[sum(1 for y in range(y0,y1) if px[x,y]<75) for x in range(x0,x1)]\nhoriz=[sum(1 for x in range(x0,x1) if px[x,y]<75) for y in range(y0,y1)]\nprint(\"PAGE\",w,h,\"REGION\",x0,x1,y0,y1)\nprint(\"VERTICAL WALL PEAKS\",peaks(vert,x0,120))\nprint(\"HORIZONTAL WALL PEAKS\",peaks(horiz,y0,120))\nPY\necho \"=== ROOM LABEL OCR POSITIONS ===\"\ntesseract \"$P\" stdout -l ukr+eng --psm 11 tsv 2>/dev/null | awk -F '\\t' 'NR==1 || ($12 ~ /^(19[.,]18|10[.,]51|14[.,]80|6[.,]37|9[.,]06|10[.,]36|3[.,]74|4[.,]41)$/) {print $7,$8,$9,$10,$12}' | head -40\npushbridge-agent update --status WAITING_CHATGPT --stage \"ClearLine: основные линии стен и площади сопоставлены\" --step \"Получены координаты тёмных стеновых полос и позиции подписей помещений на листе 02\" --next \"Свести координаты в исправленную сцену и проверить все площади\" --command-id \"clearline-house-plan-wall-peaks-1877\" --sequence 1877 >/dev/null",
-  "completed_at": "2026-12-19T01:18:19.569293+00:00"
+  "completed_at": "2026-12-19T01:18:19.569293+00:00",
+  "acknowledged_at": "2026-12-19T01:18:50.420Z"
 }
