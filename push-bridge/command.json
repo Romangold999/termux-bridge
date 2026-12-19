@@ -2,10 +2,11 @@
   "version": 1,
   "id": "clearline-house-masonry-extract-1865",
   "sequence": 1865,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 900,
   "command": "set -e\nOUT=\"/storage/emulated/0/Download/House-3D\"\nD=\"$OUT/Source-Plan\"\npushbridge-agent update --status RUNNING --stage \"ClearLine: извлечение точной кладочной геометрии\" --step \"После подтверждения результата 1864 извлечь полный план стен, размеры и параметры проёмов с листа кладочного плана; проверить скрипт построения и текущие стены без изменения blend\" --next \"Составить координатную схему перегородок и затем внести только подтверждённые чертежом изменения\" --command-id \"clearline-house-masonry-extract-1865\" --sequence 1865\necho \"=== PDF PAGES AND FILES ===\"\npdfinfo \"$OUT/ClearLine_House_Architecture.pdf\" | head -20\nfind \"$D\" -maxdepth 2 -type f -printf '%p %s bytes\\n' | sort | tail -40\necho \"=== PDF TEXT PAGES 4-6 ===\"\npdftotext -layout -f 4 -l 6 \"$OUT/ClearLine_House_Architecture.pdf\" -\necho \"=== OCR MASONRY PAGE 05 MODES ===\"\nfor p in 3 6 11 12; do echo \"--- PSM $p\"; tesseract \"$D/ocr-hires/page-05.png\" stdout -l ukr+eng --psm $p 2>/dev/null | head -220; done\necho \"=== OPENING SCHEDULE OCR PAGE 06 ===\"\nfor p in 6 11; do echo \"--- PSM $p\"; tesseract \"$D/ocr-hires/page-06.png\" stdout -l ukr+eng --psm $p 2>/dev/null | head -180; done\necho \"=== BUILD SCRIPT ===\"\nsed -n '1,360p' \"$OUT/Build_ClearLine_House.py\"\necho \"=== PLAN AUDIT LOG ===\"\nsed -n '1,300p' \"$OUT/plan_audit.log\"\necho \"=== CURRENT SCENE OBJECTS / PARTITIONS ===\"\ngrep -Ei 'partition|divider|wall|door|window|lintel|sill' \"$OUT/plan_audit.log\" | head -220\npushbridge-agent update --status WAITING_CHATGPT --stage \"ClearLine: OCR кладочного плана и анализ сцены завершены\" --step \"Получены варианты OCR листов кладочного плана и перемычек, полный скрипт сборки и журнал аудита; blend не изменён\" --next \"Построить координатную карту стен по подтверждённым размерным цепочкам и обновить модель с резервной копией\" --command-id \"clearline-house-masonry-extract-1865\" --sequence 1865\npushbridge-agent show",
-  "completed_at": "2026-12-19T01:01:32.216198+00:00"
+  "completed_at": "2026-12-19T01:01:32.216198+00:00",
+  "acknowledged_at": "2026-12-19T01:01:48.000Z"
 }
