@@ -2,10 +2,11 @@
   "version": 1,
   "id": "clearline-house-pdf-fetch-1851",
   "sequence": 1851,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
   "command": "set -e\npushbridge-agent update --status RUNNING --stage \"ClearLine house: download and inspect source PDF\" --step \"Download architecture.pdf directly into Android Download; verify PDF and inspect available Blender/PDF tools\" --next \"Read floor plan, masonry plan, sections, roof plan and facades; then build textured Blender model\" --command-id \"clearline-house-pdf-fetch-1851\" --sequence 1851\nOUT=\"/storage/emulated/0/Download/House-3D\"\nmkdir -p \"$OUT\"\ncurl -fL --retry 2 --connect-timeout 20 --max-time 180 \"https://clearline.com.ua/architecture.pdf\" -o \"$OUT/ClearLine_House_Architecture.pdf\"\ntest -s \"$OUT/ClearLine_House_Architecture.pdf\"\necho \"=== PDF FILE ===\"\nls -lh \"$OUT/ClearLine_House_Architecture.pdf\"\nsha256sum \"$OUT/ClearLine_House_Architecture.pdf\"\necho \"=== TERMUX TOOLS ===\"\nfor x in pdfinfo pdftotext pdftoppm curl python python3; do command -v \"$x\" || true; done\necho \"=== UBUNTU TOOLS ===\"\nproot-distro login ubuntu -- bash -lc 'for x in blender pdfinfo pdftotext pdftoppm python3; do command -v \"$x\" || true; done; blender --version 2>/dev/null | head -2 || true; pdfinfo \"/storage/emulated/0/Download/House-3D/ClearLine_House_Architecture.pdf\" 2>/dev/null | head -12 || true; pdftotext -layout \"/storage/emulated/0/Download/House-3D/ClearLine_House_Architecture.pdf\" - 2>/dev/null | head -160 || true'\npushbridge-agent update --status WAITING_CHATGPT --stage \"ClearLine house: source PDF downloaded\" --step \"PDF сохранён в Download/House-3D; инвентаризация инструментов выполнена\" --next \"Изучить листы и построить параметрическую модель Blender с текстурами\" --command-id \"clearline-house-pdf-fetch-1851\" --sequence 1851\npushbridge-agent show",
-  "completed_at": "2026-12-19T00:24:47.535172+00:00"
+  "completed_at": "2026-12-19T00:24:47.535172+00:00",
+  "acknowledged_at": "2026-12-19T00:25:20.054Z"
 }
