@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-build-1992",
-  "sequence": 1992,
+  "id": "minecraft-park-ultra-inspect-1993",
+  "sequence": 1993,
   "status": "completed",
-  "started_at": "2026-12-20T19:20:32.005968+00:00",
-  "finished_at": "2026-12-20T19:20:35.414133+00:00",
+  "started_at": "2026-12-20T19:24:09.169452+00:00",
+  "finished_at": "2026-12-20T19:24:12.360282+00:00",
   "exit_code": 0,
-  "stdout": "",
+  "stdout": "=== FILES ===\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/park.osm.json 634 bytes\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/park-map.osm 7573863 bytes\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/park-boundary.json 2191 bytes\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/park-features-inventory.json 31321 bytes\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py 6608 bytes\n=== PYTHON TAIL ===\nfor w in ways.values():\n t=tags(w);p=way_xy(w)\n if len(p)>3 and p[0]==p[-1] and (t.get(\"natural\")==\"water\" or t.get(\"water\") in (\"pond\",\"lake\")) and in_park(*centroid(p)):\n  p=p[:-1];water_polys.append(p);dry=t.get(\"intermittent\")==\"yes\" or \"сухой\" in t.get(\"name\",\"\").lower()\n  for z,a,b in scan(p):\n   for x in range(a,b+1):water_cells.add((x,z))\n   add(f\"fill {a} 59 {z} {b} 59 {z} {'sand' if dry else 'clay'}\")\n   add(f\"fill {a} 60 {z} {b} 60 {z} {'sand' if dry else 'water'}\")\n  if not dry:runs(line_cells(p+[p[0]],2),block=\"sandstone\")\nfor w in ways.values():\n t=tags(w);p=way_xy(w)\n if len(p)>1 and t.get(\"waterway\")==\"stream\" and in_park(*centroid(p)):\n  c=line_cells(p,3);water_cells.update(c);runs(c,lambda x,z:60,\"water\")\nprint(\"PATHS\")\npath_cells=set()\nfor w in ways.values():\n t=tags(w);p=way_xy(w);h=t.get(\"highway\")\n if len(p)<2 or h not in (\"footway\",\"path\",\"steps\",\"pedestrian\",\"service\") or not in_park(*centroid(p)):continue\n width={\"footway\":5,\"path\":3,\"steps\":4,\"pedestrian\":8,\"service\":6}.get(h,4)\n c=line_cells(p,width);path_cells.update(c)\n block=\"smooth_quartz\" if t.get(\"surface\") in (\"paving_stones\",\"concrete\",\"paved\") or h==\"pedestrian\" else (\"stone_bricks\" if h==\"steps\" else \"polished_andesite\")\n runs(c,surface_y,block)\nbuilding_polys=[];stadiums=[]\nfor w in ways.values():\n t=tags(w);p=way_xy(w)\n if len(p)<4 or p[0]!=p[-1]:continue\n c=centroid(p)\n if t.get(\"building\") and (in_park(*c) or (t.get(\"building\")==\"stadium\" and math.hypot(*c)<4000)):\n  if t.get(\"building\")==\"stadium\" or t.get(\"leisure\")==\"stadium\":stadiums.append(p[:-1])\n  else:building_polys.append((p[:-1],t))\n if t.get(\"leisure\")==\"stadium\" and math.hypot(*c)<4000:stadiums.append(p[:-1])\nfor rid,r in rels.items():\n if tags(r).get(\"building\")==\"stadium\":\n  stadiums.extend(p for p in relation_rings(rid) if math.hypot(*centroid(p))<4000)\nprint(\"GEOMETRY READY\",len(building_polys),\"buildings\",len(stadiums),\"stadiums\",len(path_cells),\"path cells\")\n=== SYNTAX ===\n=== DISK ===\n/dev/fuse       466G 371G   95G  80% /storage/emulated\n",
   "stderr": "",
   "error": null
 }
