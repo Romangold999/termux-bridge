@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-inspect-eiffel-geometry-2027",
   "sequence": 2027,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -e\nID=minecraft-inspect-eiffel-geometry-2027\npushbridge-agent update --status RUNNING --stage \"Разбор исходной геометрии Эйфелевой башни\" --step \"inspect_original_pack_and_prior_build_artifacts\" --next \"rebuild_direct_no_tick_package\" --command-id \"$ID\" --sequence 2027 >/dev/null 2>&1\nSRC=/storage/emulated/0/Download/Eiffel_Tower_1m.mcpack\nmkdir -p \"$HOME/minecraft-rebuild/eiffel\"\ncp \"$SRC\" \"$HOME/minecraft-rebuild/eiffel/source_Eiffel_Tower_1m.mcpack\"\npython - <<'PY'\nimport zipfile,os,collections,re,json,glob\np=os.path.expanduser('~/minecraft-rebuild/eiffel/source_Eiffel_Tower_1m.mcpack')\nz=zipfile.ZipFile(p)\nprint('SOURCE',p,'BYTES',os.path.getsize(p),'ENTRIES',len(z.namelist()))\nfor n in z.namelist():\n i=z.getinfo(n); print('ZIP',n,i.file_size)\n if n.endswith('.json'):\n  print('JSON',n,z.read(n).decode('utf-8','replace')[:5000])\nfuncs=[n for n in z.namelist() if n.endswith('.mcfunction')]\nprint('FUNCTION_COUNT',len(funcs))\ntotal=0; cmdtypes=collections.Counter(); examples=[]\nfor n in funcs:\n s=z.read(n).decode('utf-8','replace'); lines=s.splitlines(); total+=len(lines)\n for line in lines:\n  t=line.strip().split(' ',1)[0] if line.strip() else ''\n  cmdtypes[t]+=1\n  if len(examples)<35 and line.strip(): examples.append((n,line[:250]))\n print('FUNC',n,'LINES',len(lines),'FIRST',repr(lines[:5]),'LAST',repr(lines[-3:]))\nprint('TOTAL_LINES',total,'COMMAND_TYPES',cmdtypes)\nprint('EXAMPLES',examples)\nPY\necho '=== PRIOR EIFFEL NOTES ==='\nfor f in \"$HOME/storage/downloads/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\" \"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"; do\n [ -f \"$f\" ] && grep -n -i -A35 -B8 'Eiffel\\|Эйфел' \"$f\" | tail -240\ndone\necho '=== PRIOR EIFFEL ARTIFACT PATHS ==='\nfind \"$HOME\" -maxdepth 7 -type f \\( -iname '*eiffel*' -o -iname '*tower*' \\) -printf '%p|%s bytes\\n' 2>/dev/null | head -200\npushbridge-agent update --status WAITING_CHATGPT --stage \"Разбор исходной геометрии Эйфелевой башни\" --step \"original_pack_inspected\" --next \"rebuild_direct_no_tick_package\" --command-id \"$ID\" --sequence 2027 >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T21:43:24.129983+00:00"
+  "started_at": "2026-12-20T21:43:24.129983+00:00",
+  "completed_at": "2026-12-20T21:43:31.869422+00:00"
 }
