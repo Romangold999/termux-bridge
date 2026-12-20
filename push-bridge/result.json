@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-transfer-2005",
-  "sequence": 2005,
+  "id": "minecraft-park-ultra-remote-verify-2006",
+  "sequence": 2006,
   "status": "completed",
-  "started_at": "2026-12-20T19:40:40.518660+00:00",
-  "finished_at": "2026-12-20T19:40:44.513254+00:00",
+  "started_at": "2026-12-20T19:48:47.279249+00:00",
+  "finished_at": "2026-12-20T19:48:51.379338+00:00",
   "exit_code": 0,
-  "stdout": "device\nLOCAL_SHA=65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265\nREMOTE_SHA=65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265\nLOCAL_SIZE=1396494\nREMOTE_SIZE=1396494\nREMOTE_PATH=/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n-rw-rw---- 1 u0_a213 media_rw 1396494 2026-12-20 22:39 /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n",
-  "stderr": "/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack: 1 file pushed, 0 skipped. 89.1 MB/s (1396494 bytes in 0.015s)\n",
+  "stdout": "device\nDAVID_DEVICE_COPY_SHA256 65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265\nFILE_BYTES 1396494\nZIP_CRC OK\nMANIFEST_ROOT True\nPACK_NAME Парк Галицкого ULTRA — детальная реконструкция\nPACK_UUID 3a10d7a8-17d8-4e5d-94e1-f750b110ea1a\nFUNCTION_FILES 545\nFUNCTION_LINES 189619\nTICK_JSON {\"values\": [\"galitsky_ultra/tick\"]}\nBUILD_ENTRY True\nREADME ПАРК ГАЛИЦКОГО ULTRA\nКоманда запуска: /function krasnodar/park_galitsky_ultra\nПроверка прогресса: /function galitsky_ultra/status\nМасштаб: 1 блок = 0,5 м. Строительство идёт автоматически, по одной партии за игровой тик.\nСтарый пакет не изменяется. Новый пакет имеет отдельный UUID и отдельное простр\n-rw-rw---- 1 u0_a213 media_rw 1396494 2026-12-20 22:39 /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265  /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n",
+  "stderr": "/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack: 1 file pulled, 0 skipped. 3.0 MB/s (1396494 bytes in 0.443s)\n",
   "error": null
 }
