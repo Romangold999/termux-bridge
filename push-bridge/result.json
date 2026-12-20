@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-pierrefonds-remote-locate-2053",
-  "sequence": 2053,
+  "id": "minecraft-armored-suv-inspect-2054",
+  "sequence": 2054,
   "status": "completed",
-  "started_at": "2026-12-20T23:19:02.088047+00:00",
-  "finished_at": "2026-12-20T23:19:05.654793+00:00",
+  "started_at": "2026-12-20T23:31:44.257785+00:00",
+  "finished_at": "2026-12-20T23:31:48.045588+00:00",
   "exit_code": 0,
-  "stdout": "List of devices attached\n192.168.0.100:46197\tdevice\n\nREMOTE_FILE_NOT_FOUND\nREMOTE_SHA256 2e26b59a1c0583ca5aad59e63c556237fb1060bd0edb34cc92fd7d84a79ba1ef\nREMOTE_SIZE 12428\n",
-  "stderr": "/storage/emulated/0/Download/Pierrefonds_Minecraft_Build/Pierrefonds_Castle.mcpack: 1 file pushed, 0 skipped. 12.5 MB/s (12428 bytes in 0.001s)\n/sdcard/Download/Pierrefonds_Castle.mcpack: 1 file pulled, 0 skipped. 0.3 MB/s (12428 bytes in 0.039s)\n",
+  "stdout": "ADB\nList of devices attached\n192.168.0.100:46197\tdevice\n\nDAVID_MINECRAFT\n    versionCode=982607101 minSdk=29 targetSdk=36\n    versionName=1.26.71.1\nLOCAL_MINECRAFT\nTOOLS\njson True\nzipfile True\nuuid True\nPIL True\npython /data/data/com.termux/files/usr/bin/python\nzip /data/data/com.termux/files/usr/bin/zip\nadb /data/data/com.termux/files/usr/bin/adb\nnode /data/data/com.termux/files/usr/bin/node\ngit /data/data/com.termux/files/usr/bin/git\nDOWNLOADS\ndrwxrws---. 56 u0_a208 media_rw 122880 Dec 21 02:16 /storage/emulated/0/Download\nEXISTING_NEW_PREFIX\n",
+  "stderr": "",
   "error": null
 }
