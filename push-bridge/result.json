@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-scan-all-apk-xapk-certs-1933",
-  "sequence": 1933,
+  "id": "david-minecraft-full-storage-signer-search-1934",
+  "sequence": 1934,
   "status": "completed",
-  "started_at": "2026-12-20T16:00:31.768596+00:00",
-  "finished_at": "2026-12-20T16:00:47.594701+00:00",
+  "started_at": "2026-12-20T16:02:31.537750+00:00",
+  "finished_at": "2026-12-20T16:02:35.185103+00:00",
   "exit_code": 0,
-  "stdout": "=== APK 1: /sdcard/Download/5play.info.apk ===\nCERT /sdcard/Download/5play.info.apk :: META-INF/CERT.RSA :: ANDROID_SIGNATURE_HASH=25a9df7e\nsubject=CN=FivePlay, OU=FivePlay, O=Internet, L=RU\nsha256 Fingerprint=7C:43:08:8B:C0:0A:CE:F9:00:4B:C0:E6:25:1E:38:0B:60:68:7E:DB:30:46:73:F6:4E:5A:63:CC:17:7D:98:AD\n=== XAPK CONTAINERS ===\nXAPK=/sdcard/Download/Minecraft_Mod_-_Servers_Master_26e60584.xapk\nINNER_APK=com.xenonstudio.monitoringminecraft.apk\nINNER_APK_BYTES=38341927\nXAPK:/sdcard/Download/Minecraft_Mod_-_Servers_Master_26e60584.xapk:com.xenonstudio.monitoringminecraft.apk NO_V1_CERT\nINNER_APK=config.en.apk\nINNER_APK_BYTES=58094\nXAPK:/sdcard/Download/Minecraft_Mod_-_Servers_Master_26e60584.xapk:config.en.apk CERT=META-INF/BNDLTOOL.RSA ANDROID_SIGNATURE_HASH=97a7dbbf\nsubject=C=US, ST=California, L=Mountain View, O=Google Inc., OU=Android, CN=Android\nsha256 Fingerprint=1A:67:C9:E5:EA:0F:BE:7D:98:6E:9F:86:E6:87:C8:2D:9B:F3:E5:0D:E6:6A:BB:94:96:4F:6A:F7:BF:C6:A0:10\nINNER_APK=config.fr.apk\nINNER_APK_BYTES=33177\nXAPK:/sdcard/Download/Minecraft_Mod_-_Servers_Master_26e60584.xapk:config.fr.apk CERT=META-INF/BNDLTOOL.RSA ANDROID_SIGNATURE_HASH=97a7dbbf\nsubject=C=US, ST=California, L=Mountain View, O=Google Inc., OU=Android, CN=Android\nsha256 Fingerprint=1A:67:C9:E5:EA:0F:BE:7D:98:6E:9F:86:E6:87:C8:2D:9B:F3:E5:0D:E6:6A:BB:94:96:4F:6A:F7:BF:C6:A0:10\nINNER_APK=config.mdpi.apk\nINNER_APK_BYTES=80647\nXAPK:/sdcard/Download/Minecraft_Mod_-_Servers_Master_26e60584.xapk:config.mdpi.apk CERT=META-INF/BNDLTOOL.RSA ANDROID_SIGNATURE_HASH=97a7dbbf\nsubject=C=US, ST=California, L=Mountain View, O=Google Inc., OU=Android, CN=Android\nsha256 Fingerprint=1A:67:C9:E5:EA:0F:BE:7D:98:6E:9F:86:E6:87:C8:2D:9B:F3:E5:0D:E6:6A:BB:94:96:4F:6A:F7:BF:C6:A0:10\nAPK_FILES_SCANNED=1 CERTS_FOUND=4 OLD_SIGNATURE_MATCHES=0\nCERT_SCAN_TEMP_CLEANUP=OK\n",
+  "stdout": "=== ARCHIVE CONTAINERS ===\nAPK_FILES_SCANNED=0 CERTS_FOUND=0 OLD_SIGNATURE_MATCHES=0\nCERT_SCAN_TEMP_CLEANUP=OK\n",
   "stderr": "",
   "error": null
 }
