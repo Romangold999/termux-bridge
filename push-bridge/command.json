@@ -1,1 +1,11 @@
-{"version":1,"id":"david-adb-pair-1906","sequence":1906,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":120,"command":"set -u\npushbridge-agent update --status RUNNING --stage \"Сопряжение ADB с телефоном Давида\" --step \"Выполнить adb pair по адресу 192.168.0.100:40103 с выданным кодом; проверить результат\" --next \"Установить ADB shell-соединение и удалить остатки Minecraft\" --command-id \"david-adb-pair-1906\" --sequence 1906 >/dev/null\necho \"=== ADB PAIR ===\"\ntimeout 30 adb pair 192.168.0.100:40103 556579 2>&1\nPAIR_RC=$?\necho \"PAIR_RC=$PAIR_RC\"\necho \"=== ADB DEVICES ===\"\nadb devices -l 2>&1\necho \"=== ADB CONNECTIVITY CHECK ===\"\nadb version 2>&1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Сопряжение ADB завершено или требует уточнения\" --step \"Сверить результат pair и получить порт подключения Wireless debugging\" --next \"Подключить ADB shell и удалить остатки Minecraft\" --command-id \"david-adb-pair-1906\" --sequence 1906 >/dev/null"}
+{
+  "version": 1,
+  "id": "david-adb-pair-1906",
+  "sequence": 1906,
+  "status": "running",
+  "operation": "shell",
+  "approval": "not_required",
+  "timeout_seconds": 120,
+  "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Сопряжение ADB с телефоном Давида\" --step \"Выполнить adb pair по адресу 192.168.0.100:40103 с выданным кодом; проверить результат\" --next \"Установить ADB shell-соединение и удалить остатки Minecraft\" --command-id \"david-adb-pair-1906\" --sequence 1906 >/dev/null\necho \"=== ADB PAIR ===\"\ntimeout 30 adb pair 192.168.0.100:40103 556579 2>&1\nPAIR_RC=$?\necho \"PAIR_RC=$PAIR_RC\"\necho \"=== ADB DEVICES ===\"\nadb devices -l 2>&1\necho \"=== ADB CONNECTIVITY CHECK ===\"\nadb version 2>&1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Сопряжение ADB завершено или требует уточнения\" --step \"Сверить результат pair и получить порт подключения Wireless debugging\" --next \"Подключить ADB shell и удалить остатки Minecraft\" --command-id \"david-adb-pair-1906\" --sequence 1906 >/dev/null",
+  "started_at": "2026-12-20T14:50:14.222386+00:00"
+}
