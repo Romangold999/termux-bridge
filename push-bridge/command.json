@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-adb-connect-clean-minecraft-1907",
   "sequence": 1907,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Подключение ADB к телефону Давида\" --step \"Подключиться к 192.168.0.100:45003 и проверить устройство\" --next \"Удалить пакет Minecraft и его данные\" --command-id \"david-adb-connect-clean-minecraft-1907\" --sequence 1907 >/dev/null\necho \"=== ADB CONNECT ===\"\nadb connect 192.168.0.100:45003 2>&1\necho \"=== DEVICES ===\"\nadb devices -l 2>&1\necho \"=== DEVICE IDENTITY ===\"\nadb -s 192.168.0.100:45003 shell 'getprop ro.product.model; getprop ro.build.version.release; id' 2>&1\necho \"=== MINECRAFT PACKAGE BEFORE ===\"\nadb -s 192.168.0.100:45003 shell 'pm list packages --user 0 -u -f -U | grep -iE \"minecraft|mojang\" || true' 2>&1\necho \"=== REMOVE PACKAGE FOR USER 0 ===\"\nadb -s 192.168.0.100:45003 shell 'pm uninstall --user 0 com.mojang.minecraftpe' 2>&1\necho \"=== REMOVE MINECRAFT DATA DIRECTORIES ===\"\nadb -s 192.168.0.100:45003 shell 'for p in /sdcard/Android/data/com.mojang.minecraftpe /sdcard/Android/obb/com.mojang.minecraftpe /sdcard/Android/media/com.mojang.minecraftpe /sdcard/games/com.mojang; do if [ -e \"$p\" ]; then echo \"REMOVING $p\"; rm -rf \"$p\"; else echo \"ABSENT $p\"; fi; done' 2>&1\necho \"=== VERIFY PACKAGE ===\"\nadb -s 192.168.0.100:45003 shell 'pm list packages --user 0 -u -f -U | grep -iE \"minecraft|mojang\" || echo NO_MINECRAFT_PACKAGES' 2>&1\necho \"=== VERIFY DATA DIRS ===\"\nadb -s 192.168.0.100:45003 shell 'for p in /sdcard/Android/data/com.mojang.minecraftpe /sdcard/Android/obb/com.mojang.minecraftpe /sdcard/Android/media/com.mojang.minecraftpe /sdcard/games/com.mojang; do [ -e \"$p\" ] && echo \"REMAINS $p\" || echo \"CLEAN $p\"; done' 2>&1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Удаление Minecraft завершено, идёт проверка\" --step \"Сверить остатки пакета и пользовательских данных\" --next \"Подтвердить чистоту телефона Давида\" --command-id \"david-adb-connect-clean-minecraft-1907\" --sequence 1907 >/dev/null",
-  "started_at": "2026-12-20T14:52:30.418636+00:00"
+  "started_at": "2026-12-20T14:52:30.418636+00:00",
+  "completed_at": "2026-12-20T14:52:34.560584+00:00"
 }
