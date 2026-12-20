@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-minecraft-ssh-package-check-1889",
   "sequence": 1889,
-  "status": "ready",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
-  "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Сверка установленного Pushbridge\" --step \"Проверить версию демона и состояние Agent Loop на Tank2\" --next \"Определить совместимость старого runtime с GitHub и продолжить задачу\" --command-id \"david-minecraft-ssh-package-check-1889\" --sequence 1889 >/dev/null\necho '=== STATUS ==='\npushbridge status 2>&1 || true\necho '=== AGENT ==='\npushbridge-agent show 2>&1 || true\necho '=== BRIDGE GIT HASH ==='\ngit hash-object \"$HOME/.local/share/termux-push-bridge/bridge.py\" 2>&1 || true\necho '=== HEALTH ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/health 2>&1 || true\necho\necho '=== STATUS ENDPOINT ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/status 2>&1 || true\necho\npushbridge-agent update --status WAITING_CHATGPT --stage \"Сверка runtime завершена\" --step \"Проанализировать фактическую версию и состояние очереди\" --next \"Выбрать безопасный способ обновления runtime и продолжить SSH диагностику\" --command-id \"david-minecraft-ssh-package-check-1889\" --sequence 1889 >/dev/null"
+  "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Сверка установленного Pushbridge\" --step \"Проверить версию демона и состояние Agent Loop на Tank2\" --next \"Определить совместимость старого runtime с GitHub и продолжить задачу\" --command-id \"david-minecraft-ssh-package-check-1889\" --sequence 1889 >/dev/null\necho '=== STATUS ==='\npushbridge status 2>&1 || true\necho '=== AGENT ==='\npushbridge-agent show 2>&1 || true\necho '=== BRIDGE GIT HASH ==='\ngit hash-object \"$HOME/.local/share/termux-push-bridge/bridge.py\" 2>&1 || true\necho '=== HEALTH ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/health 2>&1 || true\necho\necho '=== STATUS ENDPOINT ==='\ncurl -sS --max-time 5 http://127.0.0.1:18766/status 2>&1 || true\necho\npushbridge-agent update --status WAITING_CHATGPT --stage \"Сверка runtime завершена\" --step \"Проанализировать фактическую версию и состояние очереди\" --next \"Выбрать безопасный способ обновления runtime и продолжить SSH диагностику\" --command-id \"david-minecraft-ssh-package-check-1889\" --sequence 1889 >/dev/null",
+  "completed_at": "2026-12-20T14:25:05.789843+00:00"
 }
