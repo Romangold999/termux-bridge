@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "david-minecraft-install-error-capture-1911",
-  "sequence": 1911,
-  "status": "acknowledged",
+  "id": "david-minecraft-remove-orphan-package-1912",
+  "sequence": 1912,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 180,
-  "command": "set -u\nID=\"david-minecraft-install-error-capture-1911\"\nSEQ=1911\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Снятие ошибки установки Minecraft\" --step \"Чтение свежего PackageInstaller logcat и списка пакетов\" --next \"Определить точный конфликтующий пакет и устранить только его\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"\nadb -s \"$D\" get-state 2>&1\necho \"=== INSTALLER LOG ===\"\nadb -s \"$D\" logcat -d -t 8000 -v threadtime 2>&1 | grep -iE 'PackageManager|PackageInstaller|PackageInstallerSession|installd|INSTALL_FAILED|com\\\\.mojang|signature|conflict|duplicate.permission|shared.user|provider|install.*fail|failed.*install' | tail -350\necho \"=== PACKAGE MATCHES ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== USER PROFILES ===\"\nadb -s \"$D\" shell pm list users 2>&1\necho \"=== MINECRAFT PACKAGE DUMP ===\"\nadb -s \"$D\" shell dumpsys package com.mojang.minecraftpe 2>&1 | head -220\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Журнал ошибки установки получен\" --step \"Анализ точного кода конфликта\" --next \"Исправить конфликтующий пакет или профиль по результатам диагностики\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T15:06:43.381194+00:00",
-  "completed_at": "2026-12-20T15:06:46.683628+00:00"
+  "timeout_seconds": 120,
+  "command": "set -u\nID=\"david-minecraft-remove-orphan-package-1912\"\nSEQ=1912\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Удаление скрытой записи Minecraft\" --step \"Удалить com.mojang.minecraftpe только у пользователя 0 через ADB\" --next \"Проверить PackageManager и отсутствие Minecraft в списке пакетов\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== BEFORE ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== UNINSTALL USER 0 ===\"\nadb -s \"$D\" shell pm uninstall --user 0 com.mojang.minecraftpe 2>&1\nRC=$?\necho \"UNINSTALL_RC=$RC\"\necho \"=== AFTER PACKAGE LIST ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== AFTER PACKAGE DUMP ===\"\nadb -s \"$D\" shell dumpsys package com.mojang.minecraftpe 2>&1 | grep -iE 'Package \\\\[|pkg=|codePath=|versionCode=|User 0:|installed=|signatures=' | head -80\necho \"=== RESULT ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Удаление скрытой записи проверено\" --step \"Сверить результат удаления и принять решение о следующем шаге\" --next \"Если пакет удалён — повторная установка; если нет — разобрать отказ PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0"
 }
