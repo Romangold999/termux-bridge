@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-minecraft-mansion-pack-1946",
-  "sequence": 1946,
+  "id": "pushbridge-copy-mansion-to-david-1947",
+  "sequence": 1947,
   "status": "completed",
-  "started_at": "2026-12-20T16:45:36.487078+00:00",
-  "finished_at": "2026-12-20T16:45:39.553537+00:00",
+  "started_at": "2026-12-20T16:46:39.172060+00:00",
+  "finished_at": "2026-12-20T16:46:42.344528+00:00",
   "exit_code": 0,
-  "stdout": "PACK_BUILT /storage/emulated/0/Download/Luxury_Mansion.mcpack\nBYTES 2574\nCOMMANDS 216\nSHA256 785c59f330e57b67fcc5802ab24d06ad8e40a98d18bc30fe3a1593ba70db8285\n=== ADB CONNECT ===\nalready connected to 192.168.0.100:41179\nList of devices attached\n192.168.0.100:41179    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:5\n\n",
-  "stderr": "",
+  "stdout": "LOCAL_SHA256=785c59f330e57b67fcc5802ab24d06ad8e40a98d18bc30fe3a1593ba70db8285\nREMOTE_SHA256=785c59f330e57b67fcc5802ab24d06ad8e40a98d18bc30fe3a1593ba70db8285\n-rw-rw---- 1 u0_a213 media_rw 2574 2026-12-20 19:45 /sdcard/Download/Luxury_Mansion.mcpack\nInfinix X6882\nDAVID_DOWNLOAD_VERIFIED\n",
+  "stderr": "/storage/emulated/0/Download/Luxury_Mansion.mcpack: 1 file pushed, 0 skipped. 1.7 MB/s (2574 bytes in 0.001s)\n",
   "error": null
 }
