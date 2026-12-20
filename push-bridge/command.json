@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-copy-mansion-to-david-1947",
   "sequence": 1947,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 150,
   "command": "set -euo pipefail\nID=\"pushbridge-copy-mansion-to-david-1947\"; SEQ=1947\npushbridge-agent update --status RUNNING --stage \"Передача Minecraft Mansion Pack на телефон Давида\" --step \"Скопировать проверенный mcpack в Download телефона Infinix и сверить контрольную сумму\" --next \"Проверить файл на целевом телефоне и завершить\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nSRC=\"/storage/emulated/0/Download/Luxury_Mansion.mcpack\"\nDST=\"/sdcard/Download/Luxury_Mansion.mcpack\"\ntest -s \"$SRC\"\nLOCAL=\"$(sha256sum \"$SRC\" | awk '{print $1}')\"\nadb -s 192.168.0.100:41179 push \"$SRC\" \"$DST\"\nREMOTE=\"$(adb -s 192.168.0.100:41179 shell toybox sha256sum \"$DST\" | awk '{print $1}' | tr -d '\\r')\"\necho \"LOCAL_SHA256=$LOCAL\"\necho \"REMOTE_SHA256=$REMOTE\"\ntest \"$LOCAL\" = \"$REMOTE\"\nadb -s 192.168.0.100:41179 shell ls -l \"$DST\"\nadb -s 192.168.0.100:41179 shell getprop ro.product.model\necho \"DAVID_DOWNLOAD_VERIFIED\"\n",
   "approval": "approved",
-  "started_at": "2026-12-20T16:46:39.172060+00:00"
+  "started_at": "2026-12-20T16:46:39.172060+00:00",
+  "completed_at": "2026-12-20T16:46:42.344528+00:00"
 }
