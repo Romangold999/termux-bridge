@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-generate-2002",
   "sequence": 2002,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
