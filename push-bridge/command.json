@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-deep-package-audit-1913",
   "sequence": 1913,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
   "command": "set -u\nID=\"david-minecraft-deep-package-audit-1913\"\nSEQ=1913\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Глубокая диагностика записи Minecraft\" --step \"Проверить состояние пакета по всем профилям и системный PackageManager\" --next \"Выбрать штатный способ убрать осиротевшую запись либо установить совместимый APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"; adb -s \"$D\" get-state 2>&1\necho \"=== USERS ===\"; adb -s \"$D\" shell pm list users 2>&1\necho \"=== PACKAGE LIST ALL USERS ===\"; adb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== PACKAGE LIST USER 0 ===\"; adb -s \"$D\" shell pm list packages --user 0 -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== PACKAGE DUMP MATCH ===\"; adb -s \"$D\" shell dumpsys package 2>&1 | grep -i -B 8 -A 30 'com.mojang.minecraftpe' | head -240\necho \"=== PACKAGE HELP ===\"; adb -s \"$D\" shell pm help 2>&1 | grep -iE 'uninstall|clear|install-existing|disable|archive|user|package' | head -100\necho \"=== RECENT INSTALL ERRORS ===\"; adb -s \"$D\" logcat -d -t 4000 -v brief 2>&1 | grep -iE 'com.mojang|INSTALL_FAILED|PackageInstaller|PackageManager|duplicate.permission|conflicting.provider|signature|already exists|not installed' | tail -250\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Глубокий аудит завершён\" --step \"Сопоставить реальную запись пакета и допустимые команды PackageManager\" --next \"Выполнить адресное исправление без вмешательства в системные файлы\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T15:09:31.719742+00:00"
+  "started_at": "2026-12-20T15:09:31.719742+00:00",
+  "completed_at": "2026-12-20T15:09:41.852242+00:00"
 }
