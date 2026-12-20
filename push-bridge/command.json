@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-geometry-inspect-1985",
   "sequence": 1985,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"minecraft-park-geometry-inspect-1985\"; SEQ=1985\npushbridge-agent update --status RUNNING --stage \"Диагностика геометрии парка\" --step \"Проверить исходные функции и параметры координат генерации\" --next \"Найти причину синей полосы и парящих дорожек\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nD=192.168.0.100:41179\nadb connect \"$D\" >/dev/null\nROOT=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—\"\necho \"=== INSTALLED PACK ===\"\nadb -s \"$D\" shell \"ls -la '$ROOT'; find '$ROOT/functions/krasnodar' -maxdepth 3 -type f -name '*.mcfunction' | head -80\"\necho \"=== TOP LEVEL FUNCTION ===\"\nadb -s \"$D\" shell \"sed -n '1,100p' '$ROOT/functions/krasnodar/park_galitsky.mcfunction'\"\necho \"=== BUILD FUNCTION ===\"\nadb -s \"$D\" shell \"sed -n '1,160p' '$ROOT/functions/krasnodar/park/build.mcfunction'\"\necho \"=== TICK FUNCTION ===\"\nadb -s \"$D\" shell \"sed -n '1,100p' '$ROOT/functions/krasnodar/park/tick.mcfunction' 2>/dev/null || true\"\necho \"=== DOWNLOAD SOURCE CANDIDATES ===\"\nadb -s \"$D\" shell \"find /sdcard/Download -maxdepth 3 -type f \\\\( -iname '*galits*' -o -iname '*krasnodar*' -o -iname '*park*' \\\\) -printf '%p %s bytes\\\\n' 2>/dev/null | head -100\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Диагностика геометрии парка\" --step \"Исходные файлы и координатные параметры собраны\" --next \"Исправить генератор после выявления ошибки\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:05:50.521330+00:00"
+  "started_at": "2026-12-20T19:05:50.521330+00:00",
+  "completed_at": "2026-12-20T19:05:53.900869+00:00"
 }
