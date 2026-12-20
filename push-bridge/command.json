@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "id": "minecraft-armored-mrap-documentsui-open-2067",
-  "sequence": 2067,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -eu\nID=\"minecraft-armored-mrap-documentsui-open-2067\"\nSEQ=2067\nADB=\"192.168.0.100:46197\"\npushbridge-agent update --status RUNNING --stage \"Open Android DocumentsUI with explicit MIME and component\" --step \"Launch the system file picker without wildcard expansion and inspect visible entries\" --next \"Navigate to Downloads and grant Minecraft the addon URI\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\nadb -s \"$ADB\" shell am start -n com.google.android.documentsui/com.android.documentsui.picker.PickActivity -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t application/x-minecraft-addon\nsleep 3\necho \"=== TOP ACTIVITY ===\"\nadb -s \"$ADB\" shell dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | head -2 || true\necho \"=== UI TREE ===\"\nadb -s \"$ADB\" shell uiautomator dump /sdcard/window_mrap_docs.xml >/dev/null 2>&1\nadb -s \"$ADB\" shell cat /sdcard/window_mrap_docs.xml | head -c 16000\necho\npushbridge-agent update --status WAITING_CHATGPT --stage \"DocumentsUI activity inspected\" --step \"Select the Downloads provider and MRAP archive\" --next \"Complete import and validate the entity in Minecraft\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:54:06.778659+00:00",
-  "completed_at": "2026-12-20T23:54:15.514550+00:00"
-}
+{"version":1,"id":"minecraft-armored-mrap-documentsui-open-2067","sequence":2067,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":""}
