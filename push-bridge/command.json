@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-pierrefonds-remote-locate-2053",
   "sequence": 2053,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
