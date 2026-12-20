@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-repair-orphan-1914",
   "sequence": 1914,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
   "command": "set +e\nID=\"david-minecraft-repair-orphan-1914\"\nSEQ=1914\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Восстановление и удаление осиротевшей записи Minecraft\" --step \"Выполнить install-existing и затем штатное удаление только Minecraft\" --next \"Проверить, исчезла ли запись com.mojang.minecraftpe из PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== BEFORE PATH ===\"\nadb -s \"$D\" shell pm path com.mojang.minecraftpe 2>&1\necho \"=== INSTALL EXISTING ===\"\nadb -s \"$D\" shell pm install-existing --user 0 com.mojang.minecraftpe 2>&1\necho \"INSTALL_EXISTING_RC=$?\"\necho \"=== STATE AFTER RESTORE ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== UNINSTALL PACKAGE ===\"\nadb -s \"$D\" shell pm uninstall --user 0 com.mojang.minecraftpe 2>&1\necho \"UNINSTALL_RC=$?\"\necho \"=== STATE AFTER UNINSTALL ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== PATH AFTER ===\"\nadb -s \"$D\" shell pm path com.mojang.minecraftpe 2>&1\necho \"=== APP DATA DIR CHECK ===\"\nadb -s \"$D\" shell ls -ld /data/user/0/com.mojang.minecraftpe /data/data/com.mojang.minecraftpe 2>&1\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Штатное удаление Minecraft проверено\" --step \"Проверить итоговый статус пакета и подготовить повторную установку\" --next \"Если запись исчезла — поставить APK; если нет — определить следующий безопасный шаг\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T15:11:23.097925+00:00"
+  "started_at": "2026-12-20T15:11:23.097925+00:00",
+  "completed_at": "2026-12-20T15:11:26.780151+00:00"
 }
