@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-inspect-galitsky-sources-2029",
   "sequence": 2029,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
