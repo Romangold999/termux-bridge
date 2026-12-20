@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-smarthome-device-audit-1950",
-  "sequence": 1950,
+  "id": "pushbridge-build-smarthome-bunker-1951",
+  "sequence": 1951,
   "status": "completed",
-  "started_at": "2026-12-20T17:16:17.347849+00:00",
-  "finished_at": "2026-12-20T17:16:21.058069+00:00",
+  "started_at": "2026-12-20T17:18:15.182337+00:00",
+  "finished_at": "2026-12-20T17:18:21.949242+00:00",
   "exit_code": 0,
-  "stdout": "ADB_DEVICES\nList of devices attached\n192.168.0.100:41179    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:5\n\nPHONE_MODEL\nInfinix X6882\nANDROID_VERSION\n14\nMINECRAFT_PACKAGE\n    versionCode=982607101 minSdk=29 targetSdk=36\n    versionName=1.26.71.1\n    lastUpdateTime=2026-12-20 19:32:55\n      firstInstallTime=2026-12-20 19:32:55\nMINECRAFT_DATA_DIRS\nls: /sdcard/games/com.mojang: No such file or directory\ndrwxrws---  3 u0_a432 ext_data_rw 3452 2026-12-20 19:33 /sdcard/Android/data/com.mojang.minecraftpe\ndrwxrws--- 13 u0_a432 ext_data_rw 3452 2026-12-20 19:59 /sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\nDOWNLOAD_DIR\ndrwxrws--- 10 u0_a213 media_rw 53248 2026-12-20 19:48 /sdcard/Download\n",
-  "stderr": "",
+  "stdout": "ZIP_ENTRIES ['README.txt', 'functions/smarthome/install.mcfunction', 'manifest.json', 'scripts/main.js']\nSCRIPT_BYTES 6069\nFUNCTION_LINES 33\nPACK_BYTES 4600\nPACK_SHA256 2c3156db090dbd0475c8a1126da2bedfe1d9e2f46e7bba1608de84a9fa7f1c16\nLOCAL_SHA256=2c3156db090dbd0475c8a1126da2bedfe1d9e2f46e7bba1608de84a9fa7f1c16\nREMOTE_SHA256=2c3156db090dbd0475c8a1126da2bedfe1d9e2f46e7bba1608de84a9fa7f1c16\n-rw-rw---- 1 u0_a213 media_rw 4600 2026-12-20 20:18 /sdcard/Download/Smart_Home_Bunker.mcpack\nSMART_HOME_PACK_DELIVERED_AND_VERIFIED\n",
+  "stderr": "/storage/emulated/0/Download/Smart_Home_Bunker.mcpack: 1 file pushed, 0 skipped. 2.7 MB/s (4600 bytes in 0.002s)\n",
   "error": null
 }
