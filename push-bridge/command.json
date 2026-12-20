@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "id": "minecraft-armored-mrap-mediastore-2065",
-  "sequence": 2065,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set -eu\nID=\"minecraft-armored-mrap-mediastore-2065\"\nSEQ=2065\nADB=\"192.168.0.100:46197\"\nPATHF=\"/storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon\"\npushbridge-agent update --status RUNNING --stage \"Expose addon through Android MediaStore\" --step \"Request media scan and locate the addon content URI; inspect DocumentsUI picker activity\" --next \"Open the content URI in Minecraft with read permission\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\necho \"=== SCAN DOWNLOAD FILE ===\"\nadb -s \"$ADB\" shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d \"file://$PATH\" 2>&1 || true\nsleep 2\necho \"=== MEDIASTORE MATCH ===\"\nadb -s \"$ADB\" shell content query --uri content://media/external_primary/file --projection _id,_display_name,mime_type 2>&1 | grep -F \"Armored_MRAP_5Seat_20261221.mcaddon\" || true\necho \"=== DOCUMENTSUI ACTIVITIES ===\"\nadb -s \"$ADB\" shell dumpsys package com.google.android.documentsui | grep -E \"PickActivity|FilesActivity|DocumentsActivity\" | head -20 || true\necho \"=== OPEN_DOCUMENT RESOLUTION ===\"\nadb -s \"$ADB\" shell cmd package resolve-activity --brief -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t \"*/*\" 2>&1 || true\necho \"=== FILE PERMISSIONS ===\"\nadb -s \"$ADB\" shell ls -l \"$PATHF\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"MediaStore scan and picker handler checked\" --step \"Choose a safe Android URI handoff to Minecraft\" --next \"Import addon and verify it appears in world packs\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:52:03.593435+00:00",
-  "completed_at": "2026-12-20T23:52:10.655877+00:00"
-}
+{"version":1,"id":"minecraft-armored-mrap-mediastore-2065","sequence":2065,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":90,"command":""}
