@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-stadium-2003",
   "sequence": 2003,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
