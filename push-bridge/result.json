@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-krasnodar-park-full-1965",
-  "sequence": 1965,
-  "status": "completed",
-  "started_at": "2026-12-20T18:12:55.132737+00:00",
-  "finished_at": "2026-12-20T18:13:33.984729+00:00",
-  "exit_code": 0,
-  "stdout": "PACK_PATH=/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\nPACK_BYTES=905320\nPACK_SHA256=21322cfccfda6021e260e621f9c3d27d6708b734c3574c731228fd660989ae30\nZIP_TEST=OK\nMANIFEST_JSON=OK\nFUNCTION_FILES=265\nSECTORS=262\nCOMMANDS=147639\nCOVERAGE_HA_ESTIMATE=62.86\nLANDMARKS=18\nCALL_GRAPH=OK\nFILL_LIMIT=OK\nPACK_CREATED_AND_VERIFIED\n",
-  "stderr": "",
+  "id": "pushbridge-krasnodar-park-batches-1966",
+  "sequence": 1966,
+  "status": "failed",
+  "started_at": "2026-12-20T18:15:20.874976+00:00",
+  "finished_at": "2026-12-20T18:15:25.062548+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 94, in <module>\nAssertionError: [('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_10.mcfunction', 'krasnodar/park/s_'), ('functions/krasnodar/park/batch_10.mcfunction', 'krasnodar/park/s_'), ('functions/krasnodar/park/batch_10.mcfunction', 'krasnodar/park/s_')]\n",
   "error": null
 }
