@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-check-content-log-settings-1984",
-  "sequence": 1984,
-  "status": "acknowledged",
+  "id": "minecraft-park-geometry-inspect-1985",
+  "sequence": 1985,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
-  "command": "set -e\nID=\"pushbridge-check-content-log-settings-1984\"; SEQ=1984\npushbridge-agent update --status RUNNING --stage \"Проверка Content Log\" --step \"Проверить настройки Content Log и каталог журналов Minecraft\" --next \"Получить точные сообщения загрузчика Bedrock\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nD=192.168.0.100:41179\nROOT=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\"\necho \"=== OPTIONS FILE ===\"\nadb -s \"$D\" shell \"find '$ROOT' -maxdepth 3 -type f -name options.txt -print\"\nadb -s \"$D\" shell \"for f in '$ROOT/minecraftpe/options.txt' '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftpe/options.txt'; do if [ -f \\\"\\$f\\\" ]; then echo ---\\$f; grep -E 'content_log|mp_username' \\\"\\$f\\\" || true; fi; done\"\necho \"=== LOG DIRECTORY ===\"\nadb -s \"$D\" shell \"ls -la '$ROOT/logs' 2>&1 || true; find '$ROOT/logs' -maxdepth 2 -type f -printf '%p %s bytes %TY-%Tm-%Td %TH:%TM:%TS\\\\n' 2>/dev/null | head -80\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка Content Log\" --step \"Настройки логирования проверены\" --next \"Включить журнал и прочитать ошибки\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:00:16.915405+00:00",
-  "completed_at": "2026-12-20T19:00:20.420584+00:00"
+  "command": "set -e\nID=\"minecraft-park-geometry-inspect-1985\"; SEQ=1985\npushbridge-agent update --status RUNNING --stage \"Диагностика геометрии парка\" --step \"Проверить исходные функции и параметры координат генерации\" --next \"Найти причину синей полосы и парящих дорожек\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nD=192.168.0.100:41179\nadb connect \"$D\" >/dev/null\nROOT=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—\"\necho \"=== INSTALLED PACK ===\"\nadb -s \"$D\" shell \"ls -la '$ROOT'; find '$ROOT/functions/krasnodar' -maxdepth 3 -type f -name '*.mcfunction' | head -80\"\necho \"=== TOP LEVEL FUNCTION ===\"\nadb -s \"$D\" shell \"sed -n '1,100p' '$ROOT/functions/krasnodar/park_galitsky.mcfunction'\"\necho \"=== BUILD FUNCTION ===\"\nadb -s \"$D\" shell \"sed -n '1,160p' '$ROOT/functions/krasnodar/park/build.mcfunction'\"\necho \"=== TICK FUNCTION ===\"\nadb -s \"$D\" shell \"sed -n '1,100p' '$ROOT/functions/krasnodar/park/tick.mcfunction' 2>/dev/null || true\"\necho \"=== DOWNLOAD SOURCE CANDIDATES ===\"\nadb -s \"$D\" shell \"find /sdcard/Download -maxdepth 3 -type f \\\\( -iname '*galits*' -o -iname '*krasnodar*' -o -iname '*park*' \\\\) -printf '%p %s bytes\\\\n' 2>/dev/null | head -100\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Диагностика геометрии парка\" --step \"Исходные файлы и координатные параметры собраны\" --next \"Исправить генератор после выявления ошибки\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
