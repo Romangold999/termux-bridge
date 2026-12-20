@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-package-diagnostic-1887",
-  "sequence": 1887,
+  "id": "david-minecraft-package-diagnostic-1888",
+  "sequence": 1888,
   "status": "completed",
-  "started_at": "2026-12-20T14:18:00.063403+00:00",
-  "finished_at": "2026-12-20T14:18:06.695014+00:00",
+  "started_at": "2026-12-20T14:19:09.281860+00:00",
+  "finished_at": "2026-12-20T14:19:14.398780+00:00",
   "exit_code": 0,
-  "stdout": "=== OWNER PUSHBRIDGE ===\nPush bridge: RUNNING (PID 18586)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== TUNNEL STATUS ===\n{\"error\": \"not_found\"}\n=== ADB ON OWNER ===\n/data/data/com.termux/files/usr/bin/adb\nList of devices attached\n\n=== OWNER NETWORK ===\nCannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n=== DAVID SSH TEST ===\nssh: connect to host 192.168.0.106 port 8022: No route to host\n=== DAVID ADB PORT TEST ===\nCLOSED_OR_UNREACHABLE\n",
+  "stdout": "=== PUSHBRIDGE HEALTH ===\n{\"status\": \"ok\", \"bridge\": \"push\"}\n=== SSH DAVID .100:8022 ===\nssh: connect to host 192.168.0.100 port 8022: Connection refused\n=== ADB CONNECT DAVID .100 ===\nfailed to connect to '192.168.0.100:5555': Connection refused\nList of devices attached\n\n=== PACKAGE SEARCH VIA ADB ===\n=== MINECRAFT PACKAGE DETAILS ===\nadb: device '192.168.0.100:5555' not found\n=== DEVICE AND ANDROID VERSION ===\nadb: device '192.168.0.100:5555' not found\nadb: device '192.168.0.100:5555' not found\n",
   "stderr": "",
   "error": null
 }
