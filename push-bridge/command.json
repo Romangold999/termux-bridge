@@ -1,12 +1,9 @@
 {
   "version": 1,
-  "id": "david-minecraft-signature-cache-cleanup-1925",
-  "sequence": 1925,
-  "status": "acknowledged",
+  "id": "david-minecraft-infinix-tooling-probe-1926",
+  "sequence": 1926,
+  "status": "ready",
   "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set +e\nID=\"david-minecraft-signature-cache-cleanup-1925\"; SEQ=1925\npushbridge-agent update --status RUNNING --stage \"Очистка временной копии APK на Tank 2\" --step \"Удалить только временный каталог аудита сертификатов\" --next \"Проверить инструменты на Infinix и сопоставить подписи с остаточной записью PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nBASE=\"$HOME/.cache/david-minecraft-signature-audit\"\necho \"CACHE_BEFORE=\"; du -sh \"$BASE\" 2>/dev/null || true\nif [ -d \"$BASE\" ]; then rm -rf -- \"$BASE\"; fi\nif [ -e \"$BASE\" ]; then echo CLEANUP=FAILED; exit 2; else echo CLEANUP=OK; fi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Временные копии APK удалены\" --step \"Очистка cache подтверждена; перейти к анализу сертификатов и PackageManager\" --next \"Проверить инструменты Infinix и получить точное соответствие Java Signature hash\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T15:51:28.479618+00:00",
-  "completed_at": "2026-12-20T15:51:32.128688+00:00"
+  "timeout_seconds": 180,
+  "command": "set +e\nID=\"david-minecraft-infinix-tooling-probe-1926\"; SEQ=1926\npushbridge-agent update --status RUNNING --stage \"Проверка инструментов на телефоне Давида\" --step \"Проверить ADB, доступные системные средства анализа APK и состояние PackageManager без изменений\" --next \"Использовать доступный runtime для точного сравнения подписи старого пакета с сертификатами APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nADB=\"$HOME/android-sdk/platform-tools/adb\"; [ -x \"$ADB\" ] || ADB=\"$(command -v adb)\"\necho \"ADB=$ADB\"\n\"$ADB\" connect 192.168.0.100:41179 2>&1\necho \"=== DEVICE TOOLS ===\"\n\"$ADB\" -s 192.168.0.100:41179 shell 'for x in aapt apksigner unzip toybox python3 openssl dalvikvm app_process cmd; do printf \"%s=\" \"$x\"; command -v \"$x\" 2>/dev/null || true; done; echo \"-- binaries --\"; ls /system/bin 2>/dev/null | grep -Ei \"apk|zip|dex|sign|pm\" | head -80'\necho \"=== PACKAGE RECORD ===\"\n\"$ADB\" -s 192.168.0.100:41179 shell 'dumpsys package com.mojang.minecraftpe | head -100; echo \"-- pm path --\"; pm path com.mojang.minecraftpe; echo \"-- users --\"; pm list users'\necho \"=== DEVICE ===\"\n\"$ADB\" -s 192.168.0.100:41179 shell 'getprop ro.build.version.release; getprop ro.product.cpu.abi; df -h /data'\npushbridge-agent update --status WAITING_CHATGPT --stage \"Инструменты Infinix проверены\" --step \"Собраны доступные средства анализа и текущая запись PackageManager\" --next \"Сопоставить сертификат APK с остаточным Java Signature hash; не устанавливать APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\n"
 }
