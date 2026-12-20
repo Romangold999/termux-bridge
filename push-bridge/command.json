@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-build-debug-inspect-2015",
   "sequence": 2015,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
