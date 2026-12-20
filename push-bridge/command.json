@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-package-manager-clean-1900",
   "sequence": 1900,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Телефон Давида: очистка остаточной записи Minecraft\" --step \"Проверить install-existing и если PackageManager может восстановить запись — сразу штатно удалить приложение с очисткой данных\" --next \"Проверить пакет и каталоги Minecraft после PackageManager cleanup\" --command-id \"david-minecraft-package-manager-clean-1900\" --sequence 1900 >/dev/null\nssh -o BatchMode=yes -o ConnectTimeout=10 -p 8022 u0_a299@192.168.0.100 'set +e\necho \"=== INSTALL-EXISTING HELP ===\"\npm help 2>&1 | grep -A3 -B2 -i \"install-existing\" || true\necho \"=== REATTACH OLD PACKAGE RECORD ===\"\npm install-existing --user 0 com.mojang.minecraftpe 2>&1\nINSTALL_RC=$?\necho \"INSTALL_EXISTING_RC=$INSTALL_RC\"\nif [ \"$INSTALL_RC\" -eq 0 ]; then\n  echo \"=== IMMEDIATE PACKAGE UNINSTALL (REMOVE DATA) ===\"\n  pm uninstall --user 0 com.mojang.minecraftpe 2>&1\n  echo \"UNINSTALL_RC=$?\"\nelse\n  echo \"PackageManager could not reattach the uninstalled package; no reinstall occurred.\"\nfi\necho \"=== FINAL PACKAGE LIST ===\"\npm list packages --user 0 2>&1 | grep -iE \"minecraft|mojang\" || true\npm list packages -u --user 0 -f -U 2>&1 | grep -iE \"minecraft|mojang\" || true\necho \"=== FINAL MINECRAFT DIRECTORIES ===\"\nls -ld /sdcard/Android/data/com.mojang.minecraftpe /sdcard/Android/obb/com.mojang.minecraftpe 2>&1\n' 2>&1\necho \"SSH_EXIT_CODE=$?\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"PackageManager cleanup Minecraft завершён\" --step \"Сверить финальные записи и каталоги\" --next \"Подтвердить результат и при необходимости запросить системный доступ для оставшихся файлов\" --command-id \"david-minecraft-package-manager-clean-1900\" --sequence 1900 >/dev/null",
-  "started_at": "2026-12-20T14:40:59.880098+00:00"
+  "started_at": "2026-12-20T14:40:59.880098+00:00",
+  "completed_at": "2026-12-20T14:41:03.469323+00:00"
 }
