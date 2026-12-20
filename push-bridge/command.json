@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-krasnodar-park-pack-1959",
   "sequence": 1959,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
