@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-ssh-inspect-1896",
-  "sequence": 1896,
+  "id": "david-minecraft-residue-audit-1897",
+  "sequence": 1897,
   "status": "completed",
-  "started_at": "2026-12-20T14:32:59.761265+00:00",
-  "finished_at": "2026-12-20T14:33:05.018474+00:00",
+  "started_at": "2026-12-20T14:37:19.237037+00:00",
+  "finished_at": "2026-12-20T14:37:22.985052+00:00",
   "exit_code": 0,
-  "stdout": "=== SSH DAVID PHONE ===\nWarning: Permanently added '[192.168.0.100]:8022' (ED25519) to the list of known hosts.\nSSH_OK\nuid=10299(u0_a299) gid=10299(u0_a299) groups=10299(u0_a299),3003(inet),9997(everybody),20299(u0_a299_cache),50299(all_a299) context=u:r:untrusted_app_27:s0:c43,c257,c512,c768\nANDROID\n14\nInfinix X6882\nMINECRAFT_PACKAGES_ALL\npackage:com.mojang.minecraftpe\nMINECRAFT_PACKAGES_INSTALLED\nPACKAGE_DETAILS\nPACKAGE_PATH\nSSH_EXIT_CODE=0\n",
+  "stdout": "=== USERS ===\n\nException occurred while executing 'list':\njava.lang.SecurityException: You either need MANAGE_USERS or CREATE_USERS permission to: query users\n\tat com.android.server.pm.UserManagerService.checkCreateUsersPermission(UserManagerService.java:3359)\n\tat com.android.server.pm.UserManagerService.getUsers(UserManagerService.java:1069)\n\tat com.android.server.pm.UserManagerServiceShellCommand.runList(UserManagerServiceShellCommand.java:186)\n\tat com.android.server.pm.UserManagerServiceShellCommand.onCommand(UserManagerServiceShellCommand.java:138)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.pm.UserManagerService.onShellCommand(UserManagerService.java:6596)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat com.android.server.pm.PackageManagerShellCommand.runList(PackageManagerShellCommand.java:811)\n\tat com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6775)\n\tat android.os.Binder.shellCommand(Binder.java:1068)\n\tat android.os.Binder.onTransact(Binder.java:888)\n\tat android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4948)\n\tat com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6759)\n\tat android.os.Binder.execTransactInternal(Binder.java:1348)\n\tat android.os.Binder.execTransact(Binder.java:1275)\n=== ALL PACKAGE MATCHES ===\npackage:com.mojang.minecraftpe\n=== USER 0 MATCHES ===\npackage:com.mojang.minecraftpe\n=== PACKAGE DUMP MATCHES ===\n=== INSTALL LOCATION ===\n0[auto]\n=== SHARED STORAGE MATCHES ===\n=== ANDROID DATA DIRS ===\nls: cannot access '/sdcard/games/com.mojang': No such file or directory\ndrwxrws---+ 3 u0_a414 ext_data_rw 3452 May 11  2026 /sdcard/Android/data/com.mojang.minecraftpe\ndrwxrws---+ 2 u0_a414 ext_obb_rw  3452 May 11  2026 /sdcard/Android/obb/com.mojang.minecraftpe\n=== TERMUX HOME MATCHES ===\n/data/data/com.termux/files/home/downloads/minecraft-26-71-01-xbox-servers-compressed.apk\nSSH_EXIT_CODE=0\n",
   "stderr": "",
   "error": null
 }
