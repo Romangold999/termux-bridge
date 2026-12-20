@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-inspect-krasnodar-mcpack-1975",
-  "sequence": 1975,
-  "status": "acknowledged",
+  "id": "pushbridge-check-mc-folders-1976",
+  "sequence": 1976,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -e\nID=\"pushbridge-inspect-krasnodar-mcpack-1975\"; SEQ=1975\npushbridge-agent update --status RUNNING --stage \"Проверка Minecraft-пакета Краснодар\" --step \"Инспекция ZIP, manifest и функций\" --next \"Установить точную причину function not found\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nSRC=\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\"\ntest -f \"$SRC\"\necho \"=== FILE ===\"\nwc -c \"$SRC\"\nsha256sum \"$SRC\"\necho \"=== ZIP TEST ===\"\nunzip -t \"$SRC\" | tail -n 3\necho \"=== ZIP ROOT / FIRST 100 ENTRIES ===\"\nunzip -Z1 \"$SRC\" | sed -n '1,100p'\necho \"=== MANIFEST ===\"\nunzip -p \"$SRC\" manifest.json\necho\necho \"=== FUNCTION PATHS ===\"\nunzip -Z1 \"$SRC\" | grep -E '(^|/)functions/.*\\.mcfunction$|(^|/)functions/tick\\.json$' | sed -n '1,100p' || true\necho \"=== TARGET FUNCTION ===\"\nunzip -p \"$SRC\" functions/krasnodar/park_galitsky.mcfunction || true\necho\necho \"=== STATUS FUNCTION ===\"\nunzip -p \"$SRC\" functions/krasnodar/status.mcfunction || true\necho\necho \"=== BUILD FUNCTION ===\"\nunzip -p \"$SRC\" functions/krasnodar/park/build.mcfunction || true\necho\necho \"=== TICK JSON ===\"\nunzip -p \"$SRC\" functions/tick.json || true\necho\necho \"=== REFERENCED FUNCTIONS ===\"\nunzip -Z1 \"$SRC\" | grep '\\.mcfunction$' | sort\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка Minecraft-пакета Краснодар\" --step \"ZIP и manifest прочитаны\" --next \"Сверить пути и назвать корректную команду\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:47:08.533729+00:00",
-  "completed_at": "2026-12-20T18:47:11.564199+00:00"
+  "timeout_seconds": 180,
+  "command": "set -e\nID=\"pushbridge-check-mc-folders-1976\"; SEQ=1976\npushbridge-agent update --status RUNNING --stage \"Проверка каталогов Minecraft\" --step \"Чтение каталогов паков\" --next \"Найти расположение behavior packs\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nadb -s 192.168.0.100:41179 shell ls -la /sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/\nadb -s 192.168.0.100:41179 shell ls -la /sdcard/games/com.mojang/\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка каталогов Minecraft\" --step \"Каталоги прочитаны\" --next \"Проверить активные пакеты мира\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
