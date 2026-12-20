@@ -1,1 +1,11 @@
-{"version":1,"id":"minecraft-pierrefonds-estate-inspect-2044","sequence":2044,"status":"ready","operation":"shell","approval":"approved","timeout_seconds":120,"command":"set -eu\npushbridge-agent update --status RUNNING --stage \"Minecraft Pierrefonds estate\" --step \"Inspect build environment\" --next \"Check Blender, ADB, storage and project folders; no changes\" --command-id minecraft-pierrefonds-estate-inspect-2044 --sequence 2044 >/dev/null 2>&1\npushbridge-agent show\nadb devices -l || true\nadb -s 192.168.0.100:46197 shell 'getprop ro.product.model; getprop ro.build.version.release; df -h /sdcard; command -v blender || true; command -v python || true' 2>&1 || true\ncommand -v blender || true\nblender --version 2>/dev/null | head -n 2 || true\nfind /storage/emulated/0/Download -maxdepth 2 -type d \\( -iname '*minecraft*' -o -iname '*castle*' -o -iname '*blender*' -o -iname '*palace*' \\) -print 2>/dev/null | head -n 60\npushbridge-agent update --status WAITING_CHATGPT --stage \"Minecraft Pierrefonds estate\" --step \"Environment inspection completed\" --next \"Prepare new project using inspected environment\" --command-id minecraft-pierrefonds-estate-inspect-2044 --sequence 2044 >/dev/null 2>&1"}
+{
+  "version": 1,
+  "id": "minecraft-pierrefonds-estate-inspect-2044",
+  "sequence": 2044,
+  "status": "running",
+  "operation": "shell",
+  "approval": "approved",
+  "timeout_seconds": 120,
+  "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Minecraft Pierrefonds estate\" --step \"Inspect build environment\" --next \"Check Blender, ADB, storage and project folders; no changes\" --command-id minecraft-pierrefonds-estate-inspect-2044 --sequence 2044 >/dev/null 2>&1\npushbridge-agent show\nadb devices -l || true\nadb -s 192.168.0.100:46197 shell 'getprop ro.product.model; getprop ro.build.version.release; df -h /sdcard; command -v blender || true; command -v python || true' 2>&1 || true\ncommand -v blender || true\nblender --version 2>/dev/null | head -n 2 || true\nfind /storage/emulated/0/Download -maxdepth 2 -type d \\( -iname '*minecraft*' -o -iname '*castle*' -o -iname '*blender*' -o -iname '*palace*' \\) -print 2>/dev/null | head -n 60\npushbridge-agent update --status WAITING_CHATGPT --stage \"Minecraft Pierrefonds estate\" --step \"Environment inspection completed\" --next \"Prepare new project using inspected environment\" --command-id minecraft-pierrefonds-estate-inspect-2044 --sequence 2044 >/dev/null 2>&1",
+  "started_at": "2026-12-20T22:58:51.835203+00:00"
+}
