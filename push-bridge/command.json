@@ -2,9 +2,10 @@
   "version": 1,
   "id": "minecraft-park-ultra-script-inspect-2000",
   "sequence": 2000,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nID=\"minecraft-park-ultra-script-inspect-2000\"; SEQ=2000\npushbridge-agent update --status RUNNING --stage \"Исправление генератора\" --step \"Проверка точного места для добавления списка зелёных зон\" --next \"Исправить сборку и повторить упаковку\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nS=\"$HOME/tmp/krasnodar-park-survey/build_ultra.py\"\ngrep -n -C 4 -E 'building_cells|green=|treepos=|cx,cz=.*centroid|Пагода|Фонтан' \"$S\" | head -150\necho \"=== TAIL ===\"\ntail -30 \"$S\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Исправление генератора\" --step \"Позиции переменных проверены\" --next \"Исправить и собрать mcpack\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
+  "command": "set -e\nID=\"minecraft-park-ultra-script-inspect-2000\"; SEQ=2000\npushbridge-agent update --status RUNNING --stage \"Исправление генератора\" --step \"Проверка точного места для добавления списка зелёных зон\" --next \"Исправить сборку и повторить упаковку\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nS=\"$HOME/tmp/krasnodar-park-survey/build_ultra.py\"\ngrep -n -C 4 -E 'building_cells|green=|treepos=|cx,cz=.*centroid|Пагода|Фонтан' \"$S\" | head -150\necho \"=== TAIL ===\"\ntail -30 \"$S\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Исправление генератора\" --step \"Позиции переменных проверены\" --next \"Исправить и собрать mcpack\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
+  "started_at": "2026-12-20T19:34:06.522428+00:00"
 }
