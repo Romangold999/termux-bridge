@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-adb-discover-pairing-1905",
   "sequence": 1905,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Поиск порта сопряжения ADB телефона Давида\" --step \"Обнаружить сервис Wireless debugging через mDNS и проверить локальные ADB endpoints\" --next \"Сопрячься с телефоном по коду пользователя и очистить Minecraft\" --command-id \"david-adb-discover-pairing-1905\" --sequence 1905 >/dev/null\necho \"=== ADB MDNS SERVICES ===\"\nadb mdns services 2>&1 || true\necho \"=== ADB DEVICES ===\"\nadb devices -l 2>&1 || true\necho \"=== PHONE SSH PORT CHECK ===\"\nssh -o BatchMode=yes -o ConnectTimeout=5 -p 8022 u0_a299@192.168.0.100 'getprop init.svc.adbd; getprop service.adb.tcp.port; getprop persist.adb.tcp.port' 2>&1 || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Поиск порта сопряжения ADB завершён\" --step \"Получить pairing endpoint для введённого кода\" --next \"Сопрячься и удалить остатки Minecraft\" --command-id \"david-adb-discover-pairing-1905\" --sequence 1905 >/dev/null",
-  "started_at": "2026-12-20T14:49:03.394326+00:00"
+  "started_at": "2026-12-20T14:49:03.394326+00:00",
+  "completed_at": "2026-12-20T14:49:11.465883+00:00"
 }
