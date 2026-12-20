@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-tick-inspect-2009",
   "sequence": 2009,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
