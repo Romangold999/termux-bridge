@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-build-eiffel-direct-2028",
   "sequence": 2028,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
