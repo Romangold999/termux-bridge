@@ -4,6 +4,10 @@
 
 Это не модель ИИ, не Skill и не root-инструмент. PushBridge — исполнительная инфраструктура; Skills и адаптеры объясняют конкретным агентам, как ей пользоваться.
 
+## Обязательная инструкция для ChatGPT и операторов
+
+Перед любой работой через мост сначала прочитать [PUSHBRIDGE_SKILL.md](PUSHBRIDGE_SKILL.md). Перед dispatch исполняемая команда в `push-bridge/command.json` должна иметь ровно `"status": "ready"`; `pending` приводит к `No ready command; event ignored.` Нельзя отправлять событие до read-back проверки `ready`. Правило действует для всех проектов и новых чатов.
+
 ## Текущая реализация
 
 - Рабочая ветка: [push-bridge](https://github.com/Romangold999/termux-bridge/tree/push-bridge)
