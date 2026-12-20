@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-architecture-1997",
   "sequence": 1997,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
