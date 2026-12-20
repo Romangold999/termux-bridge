@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-pierrefonds-reference-pack-2045",
-  "sequence": 2045,
-  "status": "completed",
-  "started_at": "2026-12-20T23:00:17.289284+00:00",
-  "finished_at": "2026-12-20T23:00:28.286393+00:00",
-  "exit_code": 0,
-  "stdout": "=== REFERENCES ===\nArchive_Chapel_Section_1858.jpg 44621 bytes\nArchive_Elevation_Section_1867.jpg 33536 bytes\nArchive_Ground_Floor_Plan_1880.jpg 46441 bytes\nPierrefonds_Mesqui_Architectural_Study.pdf 3759659 bytes\nPierrefonds_Official_Visitor_Plans.pdf 839116 bytes\n6b95e890bf03dce51c7e4d0078601b40c7cb1dfb8ff08b112d7b705eb5e8dc8f  /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026/References/Archive_Chapel_Section_1858.jpg\na4a2073c0112f15ed2208bfdd83820c91e3ca5c64cf712cdc47bf972abca5f0c  /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026/References/Archive_Elevation_Section_1867.jpg\n499514e3aae94c6a469a479f0732b97f9c777faa0cc8224b96a87e6cdd1e183b  /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026/References/Archive_Ground_Floor_Plan_1880.jpg\n7fe75f3fd9d8a4710aa953053c37d0ad0547a4a2d7b7b3a01f48bdab46f713f0  /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026/References/Pierrefonds_Mesqui_Architectural_Study.pdf\n2c31e1e0db92f50cba6d05e538f9f64f881598377670cc5b94c1f50f0d571faf  /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026/References/Pierrefonds_Official_Visitor_Plans.pdf\n=== BLENDER SKILLS ===\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/cc-blender-skill/.gitignore\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/cc-blender-skill/CHANGELOG.md\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/cc-blender-skill/LICENSE\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/cc-blender-skill/README.md\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/cc-blender-skill/VERSIONING.md\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/cc-blender-skill/requirements.txt\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/jithinolickal-blender/.gitignore\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/jithinolickal-blender/LICENSE\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/sources/jithinolickal-blender/README.md\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/skills/blender-pushbridge/SKILL.md\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/skills/blender-pushbridge/SKILL.md.bak-1736\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/README_RU.md\n/storage/emulated/0/Download/Blender-Test/Blender-Skills/INSTALL_MANIFEST.txt\n=== BLENDER / PYTHON MODULES ===\nBlender 5.0.1\nPIL OK 13.0.0\nnumpy OK 2.5.5\ntrimesh NO ModuleNotFoundError\nbpy NO ModuleNotFoundError\nmcstructure NO ModuleNotFoundError\namulet NO ModuleNotFoundError\n=== PROJECT ===\n/storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026\n",
-  "stderr": "",
+  "id": "minecraft-pierrefonds-archive-audit-2046",
+  "sequence": 2046,
+  "status": "failed",
+  "started_at": "2026-12-20T23:01:54.174610+00:00",
+  "finished_at": "2026-12-20T23:01:57.405388+00:00",
+  "exit_code": 22,
+  "stdout": "",
+  "stderr": "curl: (22) The requested URL returned error: 404\n",
   "error": null
 }
