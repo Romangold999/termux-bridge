@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-block-audit-1987",
   "sequence": 1987,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
