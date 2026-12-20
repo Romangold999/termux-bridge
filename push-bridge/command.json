@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-geometry-inspect-1985",
   "sequence": 1985,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
