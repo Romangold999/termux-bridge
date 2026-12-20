@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-smarthome-device-audit-1950",
   "sequence": 1950,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
   "command": "set -euo pipefail\nID=\"pushbridge-smarthome-device-audit-1950\"; SEQ=1950\npushbridge-agent update --status RUNNING --stage \"Проверка Minecraft Bedrock\" --step \"Проверить версию игры и ADB-подключение телефона Давида\" --next \"Собрать совместимый Smart Home System addon\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"ADB_DEVICES\"; adb devices -l\necho \"PHONE_MODEL\"; adb -s 192.168.0.100:41179 shell getprop ro.product.model\necho \"ANDROID_VERSION\"; adb -s 192.168.0.100:41179 shell getprop ro.build.version.release\necho \"MINECRAFT_PACKAGE\"; adb -s 192.168.0.100:41179 shell dumpsys package com.mojang.minecraftpe | grep -m 5 -E \"versionName=|versionCode=|firstInstallTime=|lastUpdateTime=\" || true\necho \"MINECRAFT_DATA_DIRS\"; adb -s 192.168.0.100:41179 shell ls -ld /sdcard/games/com.mojang /sdcard/Android/data/com.mojang.minecraftpe /sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang 2>&1 || true\necho \"DOWNLOAD_DIR\"; adb -s 192.168.0.100:41179 shell ls -ld /sdcard/Download\n",
-  "started_at": "2026-12-20T17:16:17.347849+00:00"
+  "started_at": "2026-12-20T17:16:17.347849+00:00",
+  "completed_at": "2026-12-20T17:16:21.058069+00:00"
 }
