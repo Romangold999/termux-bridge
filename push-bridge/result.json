@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-runtime-compile-check-1893",
-  "sequence": 1893,
+  "id": "pushbridge-runtime-deploy-1894",
+  "sequence": 1894,
   "status": "completed",
-  "started_at": "2026-12-20T14:29:19.967225+00:00",
-  "finished_at": "2026-12-20T14:29:20.663160+00:00",
+  "started_at": "2026-12-20T14:30:35.813962+00:00",
+  "finished_at": "2026-12-20T14:30:36.527017+00:00",
   "exit_code": 0,
-  "stdout": "STAGED_GIT_BLOB d2502a60813090f1a9ee06f3e2221ae9b90ccc7e\nEXPECTED_GIT_BLOB d2502a60813090f1a9ee06f3e2221ae9b90ccc7e\nPYTHON_COMPILE_OK 19218 bytes\nCURRENT_GIT_BLOB 16fa0f7f0b2787ecf638d0f3771b9f6da5989d15\nJOURNAL_LAST_SEQUENCE 1892\nJOURNAL_ACTIVE {'id': 'pushbridge-runtime-compile-check-1893', 'sequence': 1893, 'status': 'running', 'started_at': '2026-12-20T14:29:19.967225+00:00'}\n",
-  "stderr": "ACTIVE_COMMAND_PRESENT\n",
+  "stdout": "STAGED_SOURCE_COMPILE_OK\nCURRENT_BACKUP=/data/data/com.termux/files/home/.local/share/termux-push-bridge/bridge.py.pre-github-update-20261220-1894\nSTAGED_SOURCE_GIT_BLOB=d2502a60813090f1a9ee06f3e2221ae9b90ccc7e\nUPDATER_PID=13645\nUPDATER_WAITING_FOR_ACK=pushbridge-runtime-deploy-1894\n",
+  "stderr": "",
   "error": null
 }
