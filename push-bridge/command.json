@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-ultra-align-1995",
   "sequence": 1995,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -e\nID=\"minecraft-park-ultra-align-1995\"; SEQ=1995\npushbridge-agent update --status RUNNING --stage \"Сверка масштаба и привязки\" --step \"Проверка старого пакета, исходных координат и landmark-позиций\" --next \"Запустить новый генератор\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\npython - <<'PY'\nimport zipfile,json,os\np=\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\"\nwith zipfile.ZipFile(p) as z:\n names=z.namelist()\n for n in (\"functions/krasnodar/park_galitsky.mcfunction\",\"functions/krasnodar/park/build.mcfunction\",\"metadata/build_stats.json\",\"metadata/landmarks.json\"):\n  if n in names:\n   b=z.read(n).decode(\"utf-8\",\"replace\")\n   print(\"###\",n,len(b));print(b[:2600])\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Сверка масштаба и привязки\" --step \"Исходная привязка проверена\" --next \"Построить и проверить новую версию\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:26:22.678421+00:00"
+  "started_at": "2026-12-20T19:26:22.678421+00:00",
+  "completed_at": "2026-12-20T19:26:25.998399+00:00"
 }
