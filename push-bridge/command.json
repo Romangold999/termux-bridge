@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-read-agent-loop-protocol-1891",
   "sequence": 1891,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"PushBridge: читаю локальный протокол Agent Loop и отката\" --step \"Проверить правила sidecar, контрольную точку и старый runtime backup перед обновлением\" --next \"Подготовить проверяемую копию актуального daemon, сохранить rollback и обновить только bridge.py\" --command-id \"pushbridge-read-agent-loop-protocol-1891\" --sequence 1891 >/dev/null\necho '=== ACTIVE AGENT LOOP PROTOCOL ==='\nsed -n '1,260p' \"$HOME/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\" 2>&1 || true\necho '=== BASELINE MANIFEST ==='\nfor f in \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/SHA256SUMS\" \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/ROLLBACK.json\"; do\n  if [ -f \"$f\" ]; then echo \"=== $f ===\"; cat \"$f\"; fi\ndone\necho '=== CURRENT AND CANDIDATE HASHES ==='\nfor f in \"$HOME/.local/share/termux-push-bridge/bridge.py\" \"$HOME/.local/share/termux-push-bridge/bridge.py.new\" \"$HOME/.local/share/termux-push-bridge/backups/agent-loop-baseline-20261207/bridge.py\"; do\n  if [ -f \"$f\" ]; then git hash-object \"$f\"; ls -l \"$f\"; fi\ndone\necho '=== LAUNCHER HASH / PERMISSIONS ==='\ngit hash-object \"$HOME/.local/bin/pushbridge\" 2>&1 || true\nstat -c '%a %n' \"$HOME/.local/bin/pushbridge\" \"$HOME/.local/share/termux-push-bridge/bridge.py\" \"$HOME/.config/termux-push-bridge/config.json\" \"$HOME/.config/termux-bridge/config.json\" 2>&1 || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Локальный протокол и rollback проверены\" --step \"Подтвердить минимальный способ обновления без запуска setup.py и без изменения launcher/config\" --next \"Загрузить daemon в staging, сверить Git blob SHA и compile; затем атомарно заменить и перезапустить\" --command-id \"pushbridge-read-agent-loop-protocol-1891\" --sequence 1891 >/dev/null",
-  "completed_at": "2026-12-20T14:26:59.095160+00:00"
+  "completed_at": "2026-12-20T14:26:59.095160+00:00",
+  "acknowledged_at": "2026-12-20T14:27:07.840Z"
 }
