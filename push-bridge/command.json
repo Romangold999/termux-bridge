@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-build-init-inspect-2010",
   "sequence": 2010,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
