@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-enable-wireless-adb-settings-1903",
-  "sequence": 1903,
+  "id": "tank2-prepare-adb-client-1904",
+  "sequence": 1904,
   "status": "completed",
-  "started_at": "2026-12-20T14:44:42.299550+00:00",
-  "finished_at": "2026-12-20T14:44:47.745195+00:00",
+  "started_at": "2026-12-20T14:45:47.639211+00:00",
+  "finished_at": "2026-12-20T14:45:50.610444+00:00",
   "exit_code": 0,
-  "stdout": "=== DEVELOPMENT SETTINGS ===\nStarting: Intent { act=android.settings.APPLICATION_DEVELOPMENT_SETTINGS }\n=== WIRELESS DEBUGGING SETTINGS ===\nStarting: Intent { act=android.settings.WIRELESS_DEBUGGING_SETTINGS }\nError: Activity not started, unable to resolve Intent { act=android.settings.WIRELESS_DEBUGGING_SETTINGS flg=0x10000000 }\n=== SETTINGS PACKAGE ===\npackage:com.google.android.documentsui\npackage:com.android.settings.intelligence\npackage:com.android.settings.resoverlay\npackage:com.google.android.overlay.modules.documentsui\npackage:com.android.settings\nSSH_EXIT_CODE=0\n",
+  "stdout": "=== ADB CLIENT ===\nAndroid Debug Bridge version 1.0.41\nVersion 37.0.0p1-android-tools\nInstalled as /data/data/com.termux/files/usr/bin/adb\nRunning on Linux 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 (aarch64)\n=== ADB READY ===\n/data/data/com.termux/files/usr/bin/adb\n",
   "stderr": "",
   "error": null
 }
