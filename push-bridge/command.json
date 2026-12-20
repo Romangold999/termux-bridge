@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-ultra-remote-verify-2006",
   "sequence": 2006,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"minecraft-park-ultra-remote-verify-2006\"; SEQ=2006\npushbridge-agent update --status RUNNING --stage \"Проверка файла на телефоне Давида\" --step \"Повторная проверка ZIP, manifest, функций и SHA256 непосредственно с устройства\" --next \"Передать итоговый статус\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nA=\"192.168.0.100:41179\"\nadb connect \"$A\" >/dev/null\nadb -s \"$A\" get-state\nD=\"$HOME/tmp/krasnodar-park-survey/david_verify.mcpack\"\nadb -s \"$A\" pull /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack \"$D\" >/dev/null\npython - <<'PY'\nimport zipfile,json,hashlib,os\np=os.path.expanduser(\"~/tmp/krasnodar-park-survey/david_verify.mcpack\")\nh=hashlib.sha256(open(p,\"rb\").read()).hexdigest()\nwith zipfile.ZipFile(p) as z:\n bad=z.testzip()\n names=z.namelist()\n m=json.loads(z.read(\"manifest.json\"))\n funcs=[n for n in names if n.endswith(\".mcfunction\")]\n cmds=sum(len(z.read(n).splitlines()) for n in funcs)\n print(\"DAVID_DEVICE_COPY_SHA256\",h)\n print(\"FILE_BYTES\",os.path.getsize(p))\n print(\"ZIP_CRC\", \"OK\" if bad is None else \"FAIL:\"+bad)\n print(\"MANIFEST_ROOT\", \"manifest.json\" in names)\n print(\"PACK_NAME\",m[\"header\"][\"name\"])\n print(\"PACK_UUID\",m[\"header\"][\"uuid\"])\n print(\"FUNCTION_FILES\",len(funcs))\n print(\"FUNCTION_LINES\",cmds)\n print(\"TICK_JSON\",z.read(\"functions/tick.json\").decode())\n print(\"BUILD_ENTRY\",\"functions/krasnodar/park_galitsky_ultra.mcfunction\" in names)\n print(\"README\",z.read(\"README.txt\").decode()[:300])\nPY\nadb -s \"$A\" shell 'ls -l /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack; sha256sum /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack'\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка файла на телефоне Давида\" --step \"Повторная проверка содержимого и контрольной суммы завершена\" --next \"Сообщить подтверждённый результат\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:48:47.279249+00:00"
+  "started_at": "2026-12-20T19:48:47.279249+00:00",
+  "completed_at": "2026-12-20T19:48:51.379338+00:00"
 }
