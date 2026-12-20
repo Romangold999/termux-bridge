@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-tick-world-inspect-2008",
   "sequence": 2008,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
