@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-pierrefonds-transfer-check-2052",
   "sequence": 2052,
-  "status": "running",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Verify Pierrefonds pack on David phone\" --step \"Check file, size, archive integrity and SHA256\" --next \"Report import readiness\" --command-id minecraft-pierrefonds-transfer-check-2052 --sequence 2052 >/dev/null 2>&1\nadb connect 192.168.0.100:46197\nadb -s 192.168.0.100:46197 shell 'test -f /sdcard/Download/Pierrefonds_Castle.mcpack && ls -l /sdcard/Download/Pierrefonds_Castle.mcpack && sha256sum /sdcard/Download/Pierrefonds_Castle.mcpack'\nadb -s 192.168.0.100:46197 pull /sdcard/Download/Pierrefonds_Castle.mcpack /storage/emulated/0/Download/Pierrefonds_Minecraft_Build/David_phone_verify.mcpack\npython - <<'PY'\nimport zipfile,hashlib,os\np=\"/storage/emulated/0/Download/Pierrefonds_Minecraft_Build/David_phone_verify.mcpack\"\nwith zipfile.ZipFile(p) as z:\n assert z.testzip() is None\n names=z.namelist()\n assert \"manifest.json\" in names\n assert \"functions/pierrefonds/build.mcfunction\" in names\n assert not any(n.endswith(\"tick.json\") for n in names)\nprint(\"REMOTE_COPY_SIZE\",os.path.getsize(p))\nprint(\"REMOTE_COPY_SHA256\",hashlib.sha256(open(p,\"rb\").read()).hexdigest())\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Verify Pierrefonds pack on David phone\" --step \"Remote file pulled and archive checked\" --next \"Report checksum match and Minecraft import instructions\" --command-id minecraft-pierrefonds-transfer-check-2052 --sequence 2052 >/dev/null 2>&1",
-  "started_at": "2026-12-20T23:17:46.365299+00:00"
+  "started_at": "2026-12-20T23:17:46.365299+00:00",
+  "completed_at": "2026-12-20T23:17:48.895221+00:00"
 }
