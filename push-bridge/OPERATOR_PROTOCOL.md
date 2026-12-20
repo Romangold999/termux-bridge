@@ -29,6 +29,20 @@ Safety and scope:
 - HTTP 202 means accepted, not completed. Verify the phone's `push-bridge/result.json` and matching ID/sequence before claiming success.
 - HTTP 400, 409, 502 or timeout must be diagnosed; do not blindly retry a command that might already have been accepted.
 
+## КРИТИЧЕСКИЙ PRE-DISPATCH GATE: READY ОБЯЗАТЕЛЕН
+
+**Каждая команда, предназначенная для немедленного исполнения, должна быть записана в `push-bridge/command.json` со статусом ровно `"ready"`.** `pending` не является допустимым статусом для dispatch. Workflow проверяет `command.get("status") != "ready"` и при `pending` штатно завершает job с `No ready command; event ignored.` Зелёный Actions run в таком случае НЕ означает, что телефон получил или исполнил команду.
+
+Жёсткий порядок:
+1. Проверить предыдущий ID/sequence, терминальный `result.json`, acknowledgement и успешный ACK Actions run.
+2. Подготовить и проверить JSON и побочные эффекты новой команды.
+3. Установить `status: "ready"` до commit.
+4. Перечитать закоммиченный `push-bridge/command.json`; подтвердить тот же ID, sequence и `status == "ready"`.
+5. Только после read-back проверки инициировать Actions event.
+6. Проверить лог dispatch: он должен пройти ветку webhook, а не вывести `No ready command; event ignored.` Затем проверить matching result на телефоне.
+
+Если команда ещё не подготовлена или небезопасна, держать её в плане/черновике вне исполняемого `command.json`. Не публиковать `pending` и не запускать workflow в надежде, что он сам переведёт статус. Никогда не считать успешный workflow достаточным подтверждением исполнения.
+
 ## Mandatory preflight
 
 1. Fetch `push-bridge/command.json` and `push-bridge/result.json` from branch `push-bridge`.
