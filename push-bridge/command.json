@@ -2,11 +2,12 @@
   "version": 1,
   "id": "minecraft-palace-template-inspection-2031",
   "sequence": 2031,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -e\nID=minecraft-palace-template-inspection-2031\npushbridge-agent update --status RUNNING --stage \"Royal Palace Minecraft build\" --step \"inspect_working_build_tools_and_pack_template\" --next \"design_and_generate_furnished_palace_pack\" --command-id \"$ID\" --sequence 2031 >/dev/null 2>&1\necho '=== AGENT ==='\npushbridge-agent show | head -32\necho '=== BUILD PROJECTS ==='\nfind \"$HOME\" -maxdepth 5 -type f \\( -iname '*eiffel*.py' -o -iname '*tower*.py' -o -iname '*palace*.py' -o -iname '*minecraft*.py' -o -iname '*mcpack*' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -100\necho '=== DOWNLOAD TEMPLATE ==='\nls -l /storage/emulated/0/Download/Eiffel_Tower_DIRECT_1m.mcpack 2>/dev/null || true\npython3 - <<'PY'\nimport zipfile,os,json\np='/storage/emulated/0/Download/Eiffel_Tower_DIRECT_1m.mcpack'\nif os.path.isfile(p):\n z=zipfile.ZipFile(p)\n print('ZIP files',len(z.namelist()))\n for n in ('manifest.json','pack_icon.png','functions/eiffel/tower.mcfunction'):\n  if n in z.namelist():\n   b=z.read(n)\n   print('###',n,'bytes',len(b))\n   if n.endswith('.json') or n.endswith('.mcfunction'): print(b.decode('utf-8','replace')[:5000])\nPY\necho '=== DAVID DEVICE ==='\nadb connect 192.168.0.100:46197 >/dev/null 2>&1 || true\nadb -s 192.168.0.100:46197 shell getprop ro.build.version.release\nadb -s 192.168.0.100:46197 shell 'ls -ld /sdcard/Download'\npushbridge-agent update --status WAITING_CHATGPT --stage \"Royal Palace Minecraft build\" --step \"build_template_and_runtime_inspected\" --next \"generate_fresh_royal_palace_pack_with_interior_gardens\" --command-id \"$ID\" --sequence 2031 >/dev/null 2>&1\n",
   "started_at": "2026-12-20T22:02:31.029193+00:00",
-  "completed_at": "2026-12-20T22:02:39.764975+00:00"
+  "completed_at": "2026-12-20T22:02:39.764975+00:00",
+  "acknowledged_at": "2026-12-20T22:03:57.028Z"
 }
