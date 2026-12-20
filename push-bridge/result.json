@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-pierrefonds-transfer-check-2052",
-  "sequence": 2052,
-  "status": "failed",
-  "started_at": "2026-12-20T23:17:46.365299+00:00",
-  "finished_at": "2026-12-20T23:17:48.895221+00:00",
-  "exit_code": 1,
-  "stdout": "already connected to 192.168.0.100:46197\n",
-  "stderr": "",
+  "id": "minecraft-pierrefonds-remote-locate-2053",
+  "sequence": 2053,
+  "status": "completed",
+  "started_at": "2026-12-20T23:19:02.088047+00:00",
+  "finished_at": "2026-12-20T23:19:05.654793+00:00",
+  "exit_code": 0,
+  "stdout": "List of devices attached\n192.168.0.100:46197\tdevice\n\nREMOTE_FILE_NOT_FOUND\nREMOTE_SHA256 2e26b59a1c0583ca5aad59e63c556237fb1060bd0edb34cc92fd7d84a79ba1ef\nREMOTE_SIZE 12428\n",
+  "stderr": "/storage/emulated/0/Download/Pierrefonds_Minecraft_Build/Pierrefonds_Castle.mcpack: 1 file pushed, 0 skipped. 12.5 MB/s (12428 bytes in 0.001s)\n/sdcard/Download/Pierrefonds_Castle.mcpack: 1 file pulled, 0 skipped. 0.3 MB/s (12428 bytes in 0.039s)\n",
   "error": null
 }
