@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-minecraft-signature-cache-cleanup-1925",
   "sequence": 1925,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
-  "command": "set +e\nID=\"david-minecraft-signature-cache-cleanup-1925\"; SEQ=1925\npushbridge-agent update --status RUNNING --stage \"Очистка временной копии APK на Tank 2\" --step \"Удалить только временный каталог аудита сертификатов\" --next \"Проверить инструменты на Infinix и сопоставить подписи с остаточной записью PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nBASE=\"$HOME/.cache/david-minecraft-signature-audit\"\necho \"CACHE_BEFORE=\"; du -sh \"$BASE\" 2>/dev/null || true\nif [ -d \"$BASE\" ]; then rm -rf -- \"$BASE\"; fi\nif [ -e \"$BASE\" ]; then echo CLEANUP=FAILED; exit 2; else echo CLEANUP=OK; fi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Временные копии APK удалены\" --step \"Очистка cache подтверждена; перейти к анализу сертификатов и PackageManager\" --next \"Проверить инструменты Infinix и получить точное соответствие Java Signature hash\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0"
+  "command": "set +e\nID=\"david-minecraft-signature-cache-cleanup-1925\"; SEQ=1925\npushbridge-agent update --status RUNNING --stage \"Очистка временной копии APK на Tank 2\" --step \"Удалить только временный каталог аудита сертификатов\" --next \"Проверить инструменты на Infinix и сопоставить подписи с остаточной записью PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nBASE=\"$HOME/.cache/david-minecraft-signature-audit\"\necho \"CACHE_BEFORE=\"; du -sh \"$BASE\" 2>/dev/null || true\nif [ -d \"$BASE\" ]; then rm -rf -- \"$BASE\"; fi\nif [ -e \"$BASE\" ]; then echo CLEANUP=FAILED; exit 2; else echo CLEANUP=OK; fi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Временные копии APK удалены\" --step \"Очистка cache подтверждена; перейти к анализу сертификатов и PackageManager\" --next \"Проверить инструменты Infinix и получить точное соответствие Java Signature hash\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
+  "started_at": "2026-12-20T15:51:28.479618+00:00"
 }
