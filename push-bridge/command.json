@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-minecraft-remove-orphan-package-1912",
   "sequence": 1912,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
