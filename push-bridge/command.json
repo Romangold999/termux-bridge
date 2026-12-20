@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-minecraft-infinix-tooling-probe-1926",
   "sequence": 1926,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 180,
   "command": "set +e\nID=\"david-minecraft-infinix-tooling-probe-1926\"; SEQ=1926\npushbridge-agent update --status RUNNING --stage \"Проверка инструментов на телефоне Давида\" --step \"Проверить ADB, доступные системные средства анализа APK и состояние PackageManager без изменений\" --next \"Использовать доступный runtime для точного сравнения подписи старого пакета с сертификатами APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nADB=\"$HOME/android-sdk/platform-tools/adb\"; [ -x \"$ADB\" ] || ADB=\"$(command -v adb)\"\necho \"ADB=$ADB\"\n\"$ADB\" connect 192.168.0.100:41179 2>&1\necho \"=== DEVICE TOOLS ===\"\n\"$ADB\" -s 192.168.0.100:41179 shell 'for x in aapt apksigner unzip toybox python3 openssl dalvikvm app_process cmd; do printf \"%s=\" \"$x\"; command -v \"$x\" 2>/dev/null || true; done; echo \"-- binaries --\"; ls /system/bin 2>/dev/null | grep -Ei \"apk|zip|dex|sign|pm\" | head -80'\necho \"=== PACKAGE RECORD ===\"\n\"$ADB\" -s 192.168.0.100:41179 shell 'dumpsys package com.mojang.minecraftpe | head -100; echo \"-- pm path --\"; pm path com.mojang.minecraftpe; echo \"-- users --\"; pm list users'\necho \"=== DEVICE ===\"\n\"$ADB\" -s 192.168.0.100:41179 shell 'getprop ro.build.version.release; getprop ro.product.cpu.abi; df -h /data'\npushbridge-agent update --status WAITING_CHATGPT --stage \"Инструменты Infinix проверены\" --step \"Собраны доступные средства анализа и текущая запись PackageManager\" --next \"Сопоставить сертификат APK с остаточным Java Signature hash; не устанавливать APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\n",
-  "started_at": "2026-12-20T15:52:23.742731+00:00"
+  "started_at": "2026-12-20T15:52:23.742731+00:00",
+  "completed_at": "2026-12-20T15:52:26.536332+00:00"
 }
