@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-pm-reboot-recheck-1920",
   "sequence": 1920,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
   "command": "set +e\nID=\"david-minecraft-pm-reboot-recheck-1920\"; SEQ=1920; D=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Перезапуск PackageManager\" --step \"Перезагрузить телефон Давида и проверить, исчезла ли осиротевшая запись Minecraft\" --next \"При исчезновении записи установить APK; иначе проверить доступные штатные средства удаления\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== REBOOT DAVID PHONE ===\"\nadb -s \"$D\" reboot\necho \"REBOOT_REQUEST_RC=$?\"\necho \"=== WAIT FOR ADB RECONNECT ===\"\nfor i in $(seq 1 36); do\n  sleep 3\n  adb connect \"$D\" >/dev/null 2>&1\n  S=$(adb -s \"$D\" get-state 2>/dev/null)\n  if [ \"$S\" = \"device\" ]; then\n    echo \"ADB_RECONNECTED after=$((i*3))s\"\n    break\n  fi\ndone\nif [ \"$(adb -s \"$D\" get-state 2>/dev/null)\" != \"device\" ]; then\n  echo \"ADB_RECONNECT_FAILED port_may_have_changed_after_reboot\"\n  pushbridge-agent update --status WAITING_CHATGPT --stage \"Телефон перезагружен\" --step \"ADB беспроводной порт не восстановился автоматически\" --next \"Восстановить ADB-соединение и проверить PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\n  exit 0\nfi\necho \"=== PACKAGE PATH ===\"\nadb -s \"$D\" shell pm path com.mojang.minecraftpe\necho \"=== PACKAGE LIST ===\"\nadb -s \"$D\" shell pm list packages -u -f -U | grep -i mojang || true\necho \"=== PACKAGE RECORD ===\"\nadb -s \"$D\" shell dumpsys package com.mojang.minecraftpe | grep -E 'Package \\\\[|pkg=|codePath=|versionCode=|signatures=|User 0:' || true\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка после перезагрузки завершена\" --step \"Определить безопасный способ устранения конфликта подписи\" --next \"Если запись очищена — установить Minecraft; если осталась — изучить штатные команды PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T15:26:58.261046+00:00"
+  "started_at": "2026-12-20T15:26:58.261046+00:00",
+  "completed_at": "2026-12-20T15:29:37.291488+00:00"
 }
