@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-pierrefonds-inspect-2050",
   "sequence": 2050,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Minecraft castle build\" --step \"Inspect extracted Pierrefonds plans and Minecraft packaging environment\" --next \"Generate a new Bedrock mcpack directly from Minecraft blocks\" --command-id minecraft-pierrefonds-inspect-2050 --sequence 2050 >/dev/null 2>&1\necho \"=== AGENT ===\"\npushbridge-agent show 2>&1 | tail -35\necho \"=== REFERENCES ===\"\nfind /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026/References -maxdepth 2 -type f -printf '%p %s bytes\\n' 2>/dev/null | head -40\necho \"=== AVAILABLE PDF TOOLS ===\"\ncommand -v pdftotext || true\ncommand -v pdfinfo || true\necho \"=== DOWNLOAD FOLDERS ===\"\nls -ld /storage/emulated/0/Download /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026 2>/dev/null || true\necho \"=== ADB ===\"\nadb devices 2>/dev/null | tail -8 || true\necho \"=== BEDROCK PACKAGE TOOLS ===\"\ncommand -v zip || true\npython -V 2>&1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Minecraft castle build\" --step \"Build environment inspected\" --next \"Create the Pierrefonds Bedrock package\" --command-id minecraft-pierrefonds-inspect-2050 --sequence 2050 >/dev/null 2>&1",
-  "started_at": "2026-12-20T23:13:07.718369+00:00"
+  "started_at": "2026-12-20T23:13:07.718369+00:00",
+  "completed_at": "2026-12-20T23:13:34.040642+00:00"
 }
