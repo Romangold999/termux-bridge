@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-minecraft-apk-signature-audit-1916",
   "sequence": 1916,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
