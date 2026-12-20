@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-inspect-minecraft-world-attachments-1979",
   "sequence": 1979,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
   "command": "set -e\nID=\"pushbridge-inspect-minecraft-world-attachments-1979\"; SEQ=1979\npushbridge-agent update --status RUNNING --stage \"Проверка миров Minecraft\" --step \"Сопоставить папки миров и подключённые behavior packs\" --next \"Определить, почему функции не видны в используемом мире\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nD=192.168.0.100:41179\nW=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftWorlds\"\necho \"=== MINECRAFT VERSION ===\"\nadb -s \"$D\" shell dumpsys package com.mojang.minecraftpe | grep -m 1 -E 'versionName=|versionCode=' || true\necho \"=== WORLDS AND PACK ATTACHMENTS ===\"\nadb -s \"$D\" shell \"for d in '$W'/*; do [ -d \\\"\\$d\\\" ] || continue; echo '--- WORLD DIR:' \\\"\\$(basename \\\"\\$d\\\")\\\"; if [ -f \\\"\\$d/levelname.txt\\\" ]; then printf 'NAME: '; cat \\\"\\$d/levelname.txt\\\"; fi; if [ -f \\\"\\$d/world_behavior_packs.json\\\" ]; then echo 'BEHAVIOR PACKS:'; cat \\\"\\$d/world_behavior_packs.json\\\"; else echo 'BEHAVIOR PACKS: NONE'; fi; stat -c 'WORLD_DIR_MTIME: %y' \\\"\\$d\\\" 2>/dev/null || true; done\"\necho \"=== INSTALLED PACK MANIFEST ===\"\nP=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—\"\nadb -s \"$D\" shell \"cat '$P/manifest.json'\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка миров Minecraft\" --step \"Миры и подключения считаны\" --next \"Сопоставить активный мир и регистрацию функций\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:53:54.527529+00:00"
+  "started_at": "2026-12-20T18:53:54.527529+00:00",
+  "completed_at": "2026-12-20T18:53:58.118793+00:00"
 }
