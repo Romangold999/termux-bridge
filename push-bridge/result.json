@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-eiffel-tower-1m-build-2011",
-  "sequence": 2011,
-  "status": "completed",
-  "started_at": "2026-12-20T20:03:32.251810+00:00",
-  "finished_at": "2026-12-20T20:03:36.402805+00:00",
-  "exit_code": 0,
-  "stdout": "Eiffel pack: /sdcard/Download/Eiffel_Tower_1m.mcpack\nBytes: 72082\nUUID: 344af436-15f2-4a62-9c52-8d4fdcbf9682\nSection lines: [12067, 8056, 5892, 2892]\nTotal setblock commands: 28907\nce36feee67ca3edf105d364803ecdff68a3ad2c213b102c47cabd2811c3ec069  /sdcard/Download/Eiffel_Tower_1m.mcpack\n-rw-rw---- 1 u0_a213 media_rw 72082 2026-12-20 23:03 /sdcard/Download/Eiffel_Tower_1m.mcpack\n",
-  "stderr": "/sdcard/Download/Eiffel_Tower_1m.mcpack: 1 file pushed, 0 skipped. 5.2 MB/s (72082 bytes in 0.013s)\n",
+  "id": "minecraft-eiffel-tower-1m-batched-fix-2012",
+  "sequence": 2012,
+  "status": "failed",
+  "started_at": "2026-12-20T20:04:43.737269+00:00",
+  "finished_at": "2026-12-20T20:04:47.473698+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/data/data/com.termux/files/home/eiffel_1m.py\", line 140, in <module>\n    assert \"manifest.json\" in names and \"functions/eiffel/tower.mcfunction\" in names\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
   "error": null
 }
