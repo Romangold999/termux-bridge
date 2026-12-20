@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-finalize-2004",
-  "sequence": 2004,
+  "id": "minecraft-park-ultra-transfer-2005",
+  "sequence": 2005,
   "status": "completed",
-  "started_at": "2026-12-20T19:38:48.339937+00:00",
-  "finished_at": "2026-12-20T19:39:28.191437+00:00",
+  "started_at": "2026-12-20T19:40:40.518660+00:00",
+  "finished_at": "2026-12-20T19:40:44.513254+00:00",
   "exit_code": 0,
-  "stdout": "/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py:28: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.\n  if not r:return []\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py:32: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.\n  if w:\nBASE GROUND\nPARK CLOUDS TERRAIN\nWATER\nPATHS\nGEOMETRY READY 31 buildings 2 stadiums 410177 path cells\nWATER SURFACE CLEANUP\nBUILDING SHELLS 31\nOZON ARENA OUTER RINGS 1\nLANDSCAPE AND TREE DISTRIBUTION\nTREES 9290\nSHRUBS 6663 FLOWER PATCHES 4025 AMENITIES 52\nPACK ASSEMBLY\nVALID ZIP 551 entries bytes 1396494 commands 189071 batches 541\nSTATS {\"origin\": {\"lat\": 45.041251, \"lon\": 39.031935}, \"scale_m_per_block\": 0.5, \"park_boundary_area_m2\": 444000, \"commands\": 189071, \"batches\": 541, \"batch_size\": 350, \"buildings\": 31, \"stadium_rings\": 1, \"paths_cells\": 410177, \"water_cells\": 49301, \"trees\": 9290, \"shrubs\": 6663, \"flower_patches\": 4025, \"amenities\": 52, \"landmarks\": 18, \"osm_nodes\": 18954, \"osm_ways\": 2292, \"uuid\": \"3a10d7a8-17d8-4e5d-94e1-f750b110ea1a\"}\nFUNCTIONS 545 missing_refs 0 CRC OK\n-rw-rw----. 1 u0_a208 media_rw 1396494 Dec 20 22:39 /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265  /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n",
-  "stderr": "",
+  "stdout": "device\nLOCAL_SHA=65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265\nREMOTE_SHA=65cb2c25e307cf2f53b1fdb4185cd0ca05a4faf355244b5f0fad192300ce6265\nLOCAL_SIZE=1396494\nREMOTE_SIZE=1396494\nREMOTE_PATH=/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n-rw-rw---- 1 u0_a213 media_rw 1396494 2026-12-20 22:39 /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n",
+  "stderr": "/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack: 1 file pushed, 0 skipped. 89.1 MB/s (1396494 bytes in 0.015s)\n",
   "error": null
 }
