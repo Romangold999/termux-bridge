@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-audit-galitsky-geometry-2030",
   "sequence": 2030,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
