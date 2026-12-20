@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-build-init-inspect-2010",
-  "sequence": 2010,
+  "id": "minecraft-eiffel-tower-1m-build-2011",
+  "sequence": 2011,
   "status": "completed",
-  "started_at": "2026-12-20T20:01:32.962046+00:00",
-  "finished_at": "2026-12-20T20:01:43.087701+00:00",
+  "started_at": "2026-12-20T20:03:32.251810+00:00",
+  "finished_at": "2026-12-20T20:03:36.402805+00:00",
   "exit_code": 0,
-  "stdout": "=== BUILD FUNCTION ===\nscoreboard objectives add gpark_ultra dummy\nscoreboard players set #gpark gpark_ultra 1\ntellraw @s {\"rawtext\":[{\"text\":\"Парк Галицкого ULTRA: начата детальная постройка. Пакет выполняет по одной партии за тик.\"}]}\n=== STATUS FUNCTION ===\nscoreboard players get #gpark gpark_ultra\n=== WORLD PACK UUIDS ===\n\n[\n\t\n\t{\n\t\t\"pack_id\" : \"3a10d7a8-17d8-4e5d-94e1-f750b110ea1a\",\n\t\t\"version\" : [ 1, 0, 0 ]\n\t}\n]\n\nКраснодар=== WORLD PACK ACTIVE CHECK ===\n/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftWorlds/Fati5NFkYuk=/world_behavior_packs.json:5:\t\t\"pack_id\" : \"3a10d7a8-17d8-4e5d-94e1-f750b110ea1a\",\n=== MANIFEST ===\n{\n  \"format_version\": 2,\n  \"header\": {\n    \"name\": \"Парк Галицкого ULTRA — детальная реконструкция\",\n    \"description\": \"Детальная реконструкция парка Краснодар по OpenStreetMap, схемам и фотоматериалам. Масштаб 1 блок = 0,5 м.\",\n    \"uuid\": \"3a10d7a8-17d8-4e5d-94e1-f750b110ea1a\",\n    \"version\": [\n      1,\n      0,\n      0\n    ],\n    \"min_engine_version\": [\n      1,\n      20,\n      0\n    ]\n  },\n  \"modules\": [\n    {\n      \"type\": \"data\",\n      \"uuid\": \"176da9b1-7118-4c21-abbb-207f9a7dd144\",\n      \"version\": [\n        1,\n        0,\n        0\n      ]\n    }\n  ]\n}=== BUILD COORDINATES RANGE ===\nfill 1797 62 -944 1799 62 -944 dirt\nfill 1797 63 -944 1799 63 -944 grass_block\nfill 1792 62 -943 1799 62 -943 dirt\nfill 1792 63 -943 1799 63 -943 grass_block\nfill 1788 62 -942 1799 62 -942 dirt\nfill 1788 63 -942 1799 63 -942 grass_block\nfill 921 65 -347 921 73 -347 dark_oak_log\nfill 909 72 -347 923 74 -347 dark_oak_planks\nfill 908 75 -349 924 75 -345 deepslate_tiles\nfill 912 76 -348 920 76 -346 dark_oak_planks\nfill 1188 64 -398 1192 66 -394 quartz_block\nfill 1189 67 -400 1191 68 -392 gold_block\n=== FILE COUNTS ===\n544\n9.0M\t/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/ПаркГалицк\n",
-  "stderr": "",
+  "stdout": "Eiffel pack: /sdcard/Download/Eiffel_Tower_1m.mcpack\nBytes: 72082\nUUID: 344af436-15f2-4a62-9c52-8d4fdcbf9682\nSection lines: [12067, 8056, 5892, 2892]\nTotal setblock commands: 28907\nce36feee67ca3edf105d364803ecdff68a3ad2c213b102c47cabd2811c3ec069  /sdcard/Download/Eiffel_Tower_1m.mcpack\n-rw-rw---- 1 u0_a213 media_rw 72082 2026-12-20 23:03 /sdcard/Download/Eiffel_Tower_1m.mcpack\n",
+  "stderr": "/sdcard/Download/Eiffel_Tower_1m.mcpack: 1 file pushed, 0 skipped. 5.2 MB/s (72082 bytes in 0.013s)\n",
   "error": null
 }
