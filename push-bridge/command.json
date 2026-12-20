@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-package-diagnostic-1888",
   "sequence": 1888,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Телефон Давида 192.168.0.100: диагностика Minecraft\" --step \"Проверить SSH и ADB по подтверждённому IP; если ADB доступен, прочитать список пакетов и сведения о Minecraft без удаления или изменения данных\" --next \"Установить точную причину конфликта и предложить минимальное исправление\" --command-id \"david-minecraft-package-diagnostic-1888\" --sequence 1888 >/dev/null\necho '=== PUSHBRIDGE HEALTH ==='\ncurl -sS --max-time 10 https://fresh-valley-b07ff48b.tunnl.gg/health || true\necho\necho '=== SSH DAVID .100:8022 ==='\nssh -o BatchMode=yes -o ConnectTimeout=7 -o StrictHostKeyChecking=accept-new -p 8022 u0_a299@192.168.0.100 'printf \"DAVID_SSH_OK\\n\"; id; getprop ro.build.version.release 2>/dev/null || true' 2>&1 || true\necho '=== ADB CONNECT DAVID .100 ==='\nadb connect 192.168.0.100:5555 2>&1 || true\nsleep 2\nadb devices -l 2>&1 || true\necho '=== PACKAGE SEARCH VIA ADB ==='\nadb -s 192.168.0.100:5555 shell pm list packages -u 2>&1 | grep -iE 'minecraft|mojang' || true\necho '=== MINECRAFT PACKAGE DETAILS ==='\nadb -s 192.168.0.100:5555 shell dumpsys package com.mojang.minecraftpe 2>&1 | head -100 || true\necho '=== DEVICE AND ANDROID VERSION ==='\nadb -s 192.168.0.100:5555 shell getprop ro.build.version.release 2>&1 || true\nadb -s 192.168.0.100:5555 shell getprop ro.product.model 2>&1 || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Телефон Давида: диагностика пакетов по IP 192.168.0.100 завершена\" --step \"Изучить сведения package manager и определить конфликт Minecraft без удаления пользовательских данных\" --next \"При наличии точной причины выполнить только согласованное безопасное исправление\" --command-id \"david-minecraft-package-diagnostic-1888\" --sequence 1888 >/dev/null",
-  "completed_at": "2026-12-20T14:19:14.398780+00:00"
+  "completed_at": "2026-12-20T14:19:14.398780+00:00",
+  "acknowledged_at": "2026-12-20T14:19:24.105Z"
 }
