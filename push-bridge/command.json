@@ -2,11 +2,11 @@
   "version": 1,
   "id": "pushbridge-krasnodar-automation-inspect-1968",
   "sequence": 1968,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -euo pipefail\nID=\"pushbridge-krasnodar-automation-inspect-1968\"; SEQ=1968\npushbridge-agent update --status RUNNING --stage \"Краснодар Minecraft\" --step \"Проверка реального механизма продолжения: tick.json, tick.mcfunction, master и этапы\" --next \"Подтвердить, нужен ли второй ввод команды\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\npython - <<'PY'\nfrom pathlib import Path\nimport zipfile,json,re\np=Path(\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\")\nassert p.is_file(), \"PACK_MISSING\"\nwith zipfile.ZipFile(p) as z:\n for name in [\"functions/tick.json\",\"functions/krasnodar/park/tick.mcfunction\",\"functions/krasnodar/park_galitsky.mcfunction\",\"metadata/build_stats.json\"]:\n  print(\"\\n===== \"+name+\" =====\")\n  print(z.read(name).decode()[:12000])\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Краснодар Minecraft\" --step \"Проверены фактические функции пакета\" --next \"Сопоставить вызовы и сообщить, нужен ли повторный ввод\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": null,
+  "started_at": "2026-12-20T18:21:50.134419+00:00",
   "completed_at": null
 }
