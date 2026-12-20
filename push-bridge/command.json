@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-mansion-readme-fix-1948",
-  "sequence": 1948,
-  "status": "acknowledged",
+  "id": "pushbridge-read-skill-smarthome-1949",
+  "sequence": 1949,
+  "status": "pending",
   "operation": "shell",
   "timeout_seconds": 150,
-  "command": "set -euo pipefail\nID=\"pushbridge-mansion-readme-fix-1948\"; SEQ=1948\npushbridge-agent update --status RUNNING --stage \"Уточнение инструкции к Minecraft Mansion Pack\" --step \"Исправить ориентацию постройки в README и обновить файл на телефоне Давида\" --next \"Сверить ZIP и SHA-256 после повторной передачи\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\npython - <<'PY'\nfrom pathlib import Path\nfrom zipfile import ZipFile, ZIP_DEFLATED\nimport hashlib, os\np=Path(\"/storage/emulated/0/Download/Luxury_Mansion.mcpack\")\ntmp=p.with_suffix(\".tmp\")\nreadme=\"\"\"LUXURY MANSION BUILDER\n1. Open this .mcpack file on Android and choose Minecraft.\n2. Activate it in World Settings > Behavior Packs > My Packs.\n3. Enable cheats in the world.\n4. Stand at the front edge of a flat, open area. The player position is the origin. The house extends toward positive Z (south); its front entrance faces back toward the player. Leave roughly 50 x 45 blocks clear.\n5. Run: /function mansion\nThe pack does not clear a large area, but it places blocks across its footprint and can overwrite existing blocks. Make a copy of the world first if the area contains existing builds.\nNo experimental features are required.\n\"\"\"\nwith ZipFile(p) as src, ZipFile(tmp,\"w\",ZIP_DEFLATED) as dst:\n for item in src.infolist():\n  data=src.read(item.filename)\n  if item.filename==\"README.txt\": data=readme.encode()\n  dst.writestr(item,data)\nwith ZipFile(tmp) as z:\n assert z.testzip() is None\n assert {\"manifest.json\",\"functions/mansion.mcfunction\",\"README.txt\"}.issubset(set(z.namelist()))\n print(\"ZIP_ENTRIES\",z.namelist())\n print(\"FUNCTION_LINES\",len(z.read(\"functions/mansion.mcfunction\").decode().splitlines()))\nos.replace(tmp,p)\nprint(\"FINAL_BYTES\",p.stat().st_size)\nprint(\"FINAL_SHA256\",hashlib.sha256(p.read_bytes()).hexdigest())\nPY\nadb -s 192.168.0.100:41179 push /storage/emulated/0/Download/Luxury_Mansion.mcpack /sdcard/Download/Luxury_Mansion.mcpack\nLOCAL=\"$(sha256sum /storage/emulated/0/Download/Luxury_Mansion.mcpack | awk '{print $1}')\"\nREMOTE=\"$(adb -s 192.168.0.100:41179 shell toybox sha256sum /sdcard/Download/Luxury_Mansion.mcpack | awk '{print $1}' | tr -d '\\r')\"\necho \"LOCAL_SHA256=$LOCAL\"\necho \"REMOTE_SHA256=$REMOTE\"\ntest \"$LOCAL\" = \"$REMOTE\"\nadb -s 192.168.0.100:41179 shell ls -l /sdcard/Download/Luxury_Mansion.mcpack\necho \"FINAL_PACK_VERIFIED\"\n",
-  "approval": "approved",
-  "started_at": "2026-12-20T16:47:57.142302+00:00",
-  "completed_at": "2026-12-20T16:48:00.721190+00:00"
+  "command": "set -euo pipefail\nID=\"pushbridge-read-skill-smarthome-1949\"; SEQ=1949\npushbridge-agent update --status RUNNING --stage \"Подготовка Smart Home System\" --step \"Прочитать инструкцию Pushbridge перед работой\" --next \"Спроектировать и собрать аддон Minecraft Bedrock\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nfor f in /storage/emulated/0/Download/PUSHBRIDGE_SKILL.md \"/storage/emulated/0/Download/Память пушбридже/PUSHBRIDGE_SKILL.md\"; do\n  if [ -f \"$f\" ]; then echo \"SKILL_PATH=$f\"; cat \"$f\"; exit 0; fi\ndone\necho \"SKILL_FILE_NOT_FOUND\"\nexit 4\n",
+  "approval": "approved"
 }
