@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-krasnodar-park-batches-1966",
-  "sequence": 1966,
-  "status": "failed",
-  "started_at": "2026-12-20T18:15:20.874976+00:00",
-  "finished_at": "2026-12-20T18:15:25.062548+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 94, in <module>\nAssertionError: [('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_11.mcfunction', 'krasnodar/park/s_0_'), ('functions/krasnodar/park/batch_10.mcfunction', 'krasnodar/park/s_'), ('functions/krasnodar/park/batch_10.mcfunction', 'krasnodar/park/s_'), ('functions/krasnodar/park/batch_10.mcfunction', 'krasnodar/park/s_')]\n",
+  "id": "pushbridge-krasnodar-park-final-verify-1967",
+  "sequence": 1967,
+  "status": "completed",
+  "started_at": "2026-12-20T18:16:40.442612+00:00",
+  "finished_at": "2026-12-20T18:16:44.579263+00:00",
+  "exit_code": 0,
+  "stdout": "PACK_PATH=/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\nPACK_BYTES=916574\nPACK_SHA256=d06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f\nBATCHES=26\nMAX_BATCH_COMMANDS=5992\nSECTOR_CALLS=298\nFUNCTION_FILES=328\nMAX_FUNCTION_BYTES=40000\nCOVERAGE_HA=62.86\nTICK_ORDER=OK\nCALL_GRAPH=OK\nFILL_LIMIT=OK\nZIP_TEST=OK\nFINAL_PACK_VERIFIED\n",
+  "stderr": "",
   "error": null
 }
