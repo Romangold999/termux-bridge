@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-eiffel-tower-1m-final-package-2014",
   "sequence": 2014,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
