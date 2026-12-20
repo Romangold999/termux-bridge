@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-suv-pack-format-inspect-2058",
   "sequence": 2058,
-  "status": "running",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Inspect Bedrock pack format for armored SUV\" --step \"Read existing manifests and pack file layouts on David phone\" --next \"Prepare separate behavior/resource packs with unique IDs and five seats\" --command-id minecraft-armored-suv-pack-format-inspect-2058 --sequence 2058 >/dev/null 2>&1\nADB=\"192.168.0.100:46197\"\nadb connect \"$ADB\" >/dev/null 2>&1 || true\nBASE=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\"\nfor P in ChateaudeP LuxuryMans MININUKEX4 MININUKE—G RoyalPalac SmartHomeB; do\n  echo \"=== PACK $P FILES ===\"\n  adb -s \"$ADB\" shell \"find '$BASE/behavior_packs/$P' -maxdepth 4 -type f 2>/dev/null | head -100\" || true\n  echo \"=== PACK $P MANIFEST ===\"\n  adb -s \"$ADB\" shell \"cat '$BASE/behavior_packs/$P/manifest.json' 2>/dev/null\" || true\ndone\necho \"=== BEHAVIOR PACK ALL TOP LEVEL ===\"\nadb -s \"$ADB\" shell \"for d in '$BASE'/behavior_packs/*; do [ -d \\\"\\$d\\\" ] && echo \\\"\\$(basename \\\"\\$d\\\")\\\"; done\" || true\necho \"=== RESOURCE PACK ALL TOP LEVEL ===\"\nadb -s \"$ADB\" shell \"ls -la '$BASE/resource_packs' 2>&1\" || true\necho \"=== DOWNLOAD MC PACK FILES ===\"\nadb -s \"$ADB\" shell \"find /sdcard/Download -maxdepth 1 -type f \\\\( -iname '*.mcpack' -o -iname '*.mcaddon' -o -iname '*.zip' \\\\) -printf '%f %s bytes\\\\n' 2>/dev/null | head -100\" || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Bedrock pack format inspection complete\" --step \"Review pack manifests and resource layout\" --next \"Build the new five-seat armored SUV addon in a unique location\" --command-id minecraft-armored-suv-pack-format-inspect-2058 --sequence 2058 >/dev/null 2>&1",
-  "started_at": "2026-12-20T23:42:59.328743+00:00"
+  "started_at": "2026-12-20T23:42:59.328743+00:00",
+  "acknowledged_at": "2026-12-20T23:43:21.381Z"
 }
