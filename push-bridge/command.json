@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-krasnodar-bedrock-preflight-1957",
   "sequence": 1957,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
