@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-suv-inspect-2054",
   "sequence": 2054,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Create armored SUV Minecraft addon\" --step \"Inspect Minecraft Bedrock version and available addon tooling\" --next \"Choose a compatible drivable-vehicle implementation and create a new pack\" --command-id minecraft-armored-suv-inspect-2054 --sequence 2054 >/dev/null 2>&1\necho \"ADB\"\nadb devices\necho \"DAVID_MINECRAFT\"\nadb -s 192.168.0.100:46197 shell dumpsys package com.mojang.minecraftpe 2>/dev/null | grep -E \"versionName=|versionCode=\" | head -4 || true\necho \"LOCAL_MINECRAFT\"\ndumpsys package com.mojang.minecraftpe 2>/dev/null | grep -E \"versionName=|versionCode=\" | head -4 || true\necho \"TOOLS\"\npython - <<'PY'\nimport importlib.util, shutil\nfor x in [\"json\",\"zipfile\",\"uuid\",\"PIL\"]:\n print(x, bool(importlib.util.find_spec(x)))\nfor x in [\"python\",\"zip\",\"adb\",\"node\",\"git\"]:\n print(x,shutil.which(x))\nPY\necho \"DOWNLOADS\"\nls -ld /storage/emulated/0/Download\necho \"EXISTING_NEW_PREFIX\"\nfind /storage/emulated/0/Download -maxdepth 1 -type f -iname \"*Armored*SUV*\" -printf \"%f %s bytes\\n\" 2>/dev/null || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Inspect armored SUV addon environment\" --step \"Minecraft and build tooling inspected\" --next \"Build a fresh drivable armored SUV addon without touching existing packs\" --command-id minecraft-armored-suv-inspect-2054 --sequence 2054 >/dev/null 2>&1",
-  "started_at": "2026-12-20T23:31:44.257785+00:00"
+  "started_at": "2026-12-20T23:31:44.257785+00:00",
+  "completed_at": "2026-12-20T23:31:48.045588+00:00"
 }
