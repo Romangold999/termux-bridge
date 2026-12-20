@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-ultra-tick-inspect-2009",
   "sequence": 2009,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"minecraft-park-ultra-tick-inspect-2009\"; SEQ=2009\npushbridge-agent update --status RUNNING --stage \"Разбор механизма строительства парка\" --step \"Проверка tick, entrypoint и реального расположения миров\" --next \"Локализовать причину почему пакеты блоков не исполняются\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nA=\"192.168.0.100:41179\"\nadb connect \"$A\" >/dev/null\nP=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\"\nB=\"$P/behavior_packs/ПаркГалицк\"\necho \"=== TICK FILES ===\"\nadb -s \"$A\" shell \"find '$B/functions' -maxdepth 3 -type f | grep -E '(tick|park_galitsky_ultra|status)' || true\"\necho \"=== TICK FUNCTION ===\"\nadb -s \"$A\" shell \"cat '$B/functions/galitsky_ultra/tick.mcfunction' 2>&1 || true\"\necho \"=== BUILD ENTRY ===\"\nadb -s \"$A\" shell \"cat '$B/functions/krasnodar/park_galitsky_ultra.mcfunction' 2>&1 || true\"\necho \"=== TICK JSON ===\"\nadb -s \"$A\" shell \"cat '$B/functions/tick.json' 2>&1 || true\"\necho \"=== BATCH 0000 HEAD ===\"\nadb -s \"$A\" shell \"head -25 '$B/functions/galitsky_ultra/batch_0000.mcfunction' 2>&1 || true\"\necho \"=== WORLD PATH CANDIDATES ===\"\nadb -s \"$A\" shell \"for d in '/sdcard/games/com.mojang/minecraftWorlds' '/storage/emulated/0/games/com.mojang/minecraftWorlds' '$P/minecraftWorlds' '$P/worlds'; do echo PATH:$d; ls -la \\\"\\$d\\\" 2>&1 | head -15; done\"\necho \"=== GAME FILE PATHS ===\"\nadb -s \"$A\" shell \"find /sdcard /storage/emulated/0 -maxdepth 6 -name world_behavior_packs.json -print 2>/dev/null | head -30\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Разбор механизма строительства парка\" --step \"Содержимое диспетчера и путь мира считаны\" --next \"Исправить механизм, который не запускает batch-функции\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:59:07.651210+00:00"
+  "started_at": "2026-12-20T19:59:07.651210+00:00",
+  "completed_at": "2026-12-20T19:59:13.743835+00:00"
 }
