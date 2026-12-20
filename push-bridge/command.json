@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-mrap-explicit-picker-2066",
   "sequence": 2066,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\nID=\"minecraft-armored-mrap-explicit-picker-2066\"\nSEQ=2066\nADB=\"192.168.0.100:46197\"\npushbridge-agent update --status RUNNING --stage \"Launch Android DocumentsUI picker explicitly\" --step \"Start the actual DocumentsUI PickActivity and inspect its file list\" --next \"Navigate to Downloads and select the addon using the granted content URI\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\nadb -s \"$ADB\" shell am start -n com.google.android.documentsui/com.android.documentsui.picker.PickActivity -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t \"*/*\"\nsleep 3\nadb -s \"$ADB\" shell dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | head -2 || true\nadb -s \"$ADB\" shell uiautomator dump /sdcard/window_mrap_explicit.xml >/dev/null 2>&1\nadb -s \"$ADB\" shell cat /sdcard/window_mrap_explicit.xml | head -c 15000\necho\npushbridge-agent update --status WAITING_CHATGPT --stage \"DocumentsUI picker opened explicitly\" --step \"Inspect locations and choose Downloads\" --next \"Select the addon, import it, and verify in Minecraft\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:52:57.252897+00:00"
+  "started_at": "2026-12-20T23:52:57.252897+00:00",
+  "completed_at": "2026-12-20T23:53:06.761814+00:00"
 }
