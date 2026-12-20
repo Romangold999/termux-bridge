@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-eiffel-tower-1m-final-package-2013",
-  "sequence": 2013,
-  "status": "failed",
-  "started_at": "2026-12-20T20:05:50.074455+00:00",
-  "finished_at": "2026-12-20T20:05:53.329514+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"/data/data/com.termux/files/home/eiffel_1m.py\", line 143, in <module>\n    assert len([n for n in names if n.endswith(\".mcfunction\")])==5\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "id": "minecraft-eiffel-tower-1m-final-package-2014",
+  "sequence": 2014,
+  "status": "completed",
+  "started_at": "2026-12-20T20:07:01.291068+00:00",
+  "finished_at": "2026-12-20T20:07:05.659744+00:00",
+  "exit_code": 0,
+  "stdout": "Eiffel pack: /sdcard/Download/Eiffel_Tower_1m.mcpack\nBytes: 74183\nUUID: 344af436-15f2-4a62-9c52-8d4fdcbf9682\nSection lines: [12067, 8056, 5892, 2892]\nTotal setblock commands: 28907\nZIP_CRC OK\nBATCHES 17 MAX_LINES 1800 TOTAL_LINES 28907\nMCFUNCTIONS 20 UUID 344af436-15f2-4a62-9c52-8d4fdcbf9682\nSHA256 4ce86df05352be3b6b70b4584bc6336b0f172b114fb36321a6b09350d8a563bb BYTES 74183\n4ce86df05352be3b6b70b4584bc6336b0f172b114fb36321a6b09350d8a563bb  /sdcard/Download/Eiffel_Tower_1m.mcpack\n-rw-rw---- 1 u0_a213 media_rw 74183 2026-12-20 23:07 /sdcard/Download/Eiffel_Tower_1m.mcpack\n",
+  "stderr": "/sdcard/Download/Eiffel_Tower_1m.mcpack: 1 file pushed, 0 skipped. 8.0 MB/s (74183 bytes in 0.009s)\n",
   "error": null
 }
