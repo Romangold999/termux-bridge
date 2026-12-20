@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-inspect-minecraft-world-attachments-1979",
   "sequence": 1979,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
