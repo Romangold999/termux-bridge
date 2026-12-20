@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-generate-2002",
-  "sequence": 2002,
-  "status": "acknowledged",
+  "id": "minecraft-park-ultra-stadium-2003",
+  "sequence": 2003,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -e\nID=\"minecraft-park-ultra-generate-2002\"; SEQ=2002\npushbridge-agent update --status RUNNING --stage \"Генерация парка\" --step \"Полный прогон геометрии, зданий, стадиона, дорожек, водоёмов и озеленения\" --next \"Проверить архив и отправить на телефон Давида\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nS=\"$HOME/tmp/krasnodar-park-survey\"\npython -m py_compile \"$S/build_ultra.py\"\nif python \"$S/build_ultra.py\" > \"$S/build.log\" 2>&1; then\n echo \"BUILD_OK\"\n tail -24 \"$S/build.log\"\n ls -l /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n sha256sum /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\nelse\n echo \"BUILD_FAILED\"\n tail -100 \"$S/build.log\"\n exit 1\nfi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Генерация парка\" --step \"Генерация завершена; проверяется пакет\" --next \"Скопировать проверенный архив на телефон Давида\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:36:13.977269+00:00",
-  "completed_at": "2026-12-20T19:36:42.772135+00:00"
+  "timeout_seconds": 120,
+  "command": "set -e\nID=\"minecraft-park-ultra-stadium-2003\"; SEQ=2003\npushbridge-agent update --status RUNNING --stage \"Проверка стадиона и упаковки\" --step \"Проверка реальных контуров Ozon Арены и наличия финализатора\" --next \"Добавить стадионный контур и упаковку\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\npython - <<'PY'\nimport xml.etree.ElementTree as E,os,math\ns=os.path.expanduser(\"~/tmp/krasnodar-park-survey\");root=E.parse(s+\"/park-map.osm\").getroot()\nnodes={n.attrib[\"id\"]:(float(n.attrib[\"lat\"]),float(n.attrib[\"lon\"])) for n in root.findall(\"node\")}\nways={w.attrib[\"id\"]:w for w in root.findall(\"way\")};rels={r.attrib[\"id\"]:r for r in root.findall(\"relation\")}\ndef tags(e):return {t.attrib[\"k\"]:t.attrib[\"v\"] for t in e.findall(\"tag\")}\nfor wid in (\"232767136\",):\n w=ways.get(wid);p=[nodes[n.attrib[\"ref\"]] for n in w.findall(\"nd\") if n.attrib[\"ref\"] in nodes] if w is not None else []\n print(\"WAY\",wid,tags(w) if w is not None else None,\"points\",len(p),\"closed\",bool(p and p[0]==p[-1]),\"bounds\",([min(x[0] for x in p),max(x[0] for x in p),min(x[1] for x in p),max(x[1] for x in p)] if p else None))\nfor rid in (\"6390568\",\"12535792\"):\n r=rels.get(rid);print(\"REL\",rid,tags(r) if r is not None else None)\n if r is not None:\n  print(\"MEMBERS\",[(m.attrib.get(\"type\"),m.attrib.get(\"ref\"),m.attrib.get(\"role\"),len(ways[m.attrib[\"ref\"]].findall(\"nd\")) if m.attrib.get(\"type\")==\"way\" and m.attrib.get(\"ref\") in ways else 0) for m in r.findall(\"member\")][:80])\nprint(\"PACK_SCRIPT_TAIL\")\np=os.path.join(s,\"build_ultra.py\")\nprint(open(p).read()[-1200:])\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка стадиона и упаковки\" --step \"Геометрия стадиона и место упаковки проверены\" --next \"Исправить стадион и добавить финальный упаковщик\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
