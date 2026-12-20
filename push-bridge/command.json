@@ -1,13 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-copy-krasnodar-to-david-1972",
-  "sequence": 1972,
-  "status": "acknowledged",
+  "id": "pushbridge-copy-krasnodar-to-david-1973",
+  "sequence": 1973,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -e\nID=\"pushbridge-copy-krasnodar-to-david-1972\"; SEQ=1972\npushbridge-agent update --status RUNNING --stage \"Передача пакета на телефон Давида\" --step \"Подключение по адресу 192.168.0.100:8022\" --next \"Копирование в Download и проверка SHA256\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nSRC=\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\"\nDST=\"u0_a299@192.168.0.100\"\nFILE=\"Krasnodar_Park_Galitsky_FULL.mcpack\"\ntest -f \"$SRC\"\necho \"=== SOURCE ===\"; sha256sum \"$SRC\"; wc -c \"$SRC\"\necho \"=== DAVID DEVICE VIA SSH 8022 ===\"\nssh -p 8022 -o BatchMode=yes -o ConnectTimeout=8 \"$DST\" 'echo DAVID_DEVICE; getprop ro.product.model; getprop ro.build.version.release; mkdir -p /storage/emulated/0/Download; test -w /storage/emulated/0/Download && echo DOWNLOAD_WRITABLE'\necho \"=== COPY TO DAVID DOWNLOAD ===\"\nscp -P 8022 -o BatchMode=yes -o ConnectTimeout=8 \"$SRC\" \"$DST:/storage/emulated/0/Download/$FILE\"\necho \"=== VERIFY ON DAVID ===\"\nssh -p 8022 -o BatchMode=yes -o ConnectTimeout=8 \"$DST\" \"ls -l /storage/emulated/0/Download/$FILE; wc -c < /storage/emulated/0/Download/$FILE; sha256sum /storage/emulated/0/Download/$FILE\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Передача пакета на телефон Давида\" --step \"Копирование и проверка завершены\" --next \"Сверить размер и SHA256\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:33:49.538238+00:00",
-  "completed_at": "2026-12-20T18:33:52.040285+00:00",
-  "acknowledged_at": "2026-12-20T18:34:56.304Z"
+  "command": "set -e\nID=\"pushbridge-copy-krasnodar-to-david-1973\"; SEQ=1973\npushbridge-agent update --status RUNNING --stage \"Копирование Minecraft-пакета на телефон Давида\" --step \"Подключение по ADB Wi-Fi\" --next \"Передать файл в Download и сверить SHA256\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nSRC=\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\"\nSERIAL=\"192.168.0.100:45003\"\nFILE=\"Krasnodar_Park_Galitsky_FULL.mcpack\"\necho \"=== SOURCE ===\"\ntest -f \"$SRC\"\nwc -c \"$SRC\"\nsha256sum \"$SRC\"\necho \"=== ADB CONNECT ===\"\nadb connect \"$SERIAL\"\nadb -s \"$SERIAL\" get-state\necho \"=== TARGET DEVICE ===\"\nadb -s \"$SERIAL\" shell getprop ro.product.model\nadb -s \"$SERIAL\" shell getprop ro.build.version.release\necho \"=== COPY TO DAVID DOWNLOAD ===\"\nadb -s \"$SERIAL\" push \"$SRC\" \"/sdcard/Download/$FILE\"\necho \"=== VERIFY ON DAVID ===\"\nadb -s \"$SERIAL\" shell \"ls -l /sdcard/Download/$FILE; wc -c < /sdcard/Download/$FILE; sha256sum /sdcard/Download/$FILE\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Копирование Minecraft-пакета на телефон Давида\" --step \"ADB push выполнен, сверка результата\" --next \"Подтвердить совпадение размера и SHA256\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
