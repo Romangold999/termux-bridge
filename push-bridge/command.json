@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-minecraft-adb-runtime-locate-1927",
   "sequence": 1927,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 180,
   "command": "set +e\nID=\"david-minecraft-adb-runtime-locate-1927\"; SEQ=1927\npushbridge-agent update --status RUNNING --stage \"Поиск рабочего ADB на Tank 2\" --step \"Найти корректный arm64 adb и подключиться к Infinix без изменений\" --next \"Снять read-only сведения о системных инструментах и пакете Minecraft\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== ADB LOCATIONS ===\"\ncommand -v adb 2>&1 || true\nfor f in \"$PREFIX/bin/adb\" \"$HOME/bin/adb\" \"$HOME/android-sdk/platform-tools/adb\" \"$HOME/.local/bin/adb\"; do if [ -e \"$f\" ]; then ls -l \"$f\"; file \"$f\" 2>/dev/null; fi; done\necho \"=== SSH ===\"; command -v ssh; echo \"=== PREFIX === $PREFIX\"\nADB=\"$(command -v adb 2>/dev/null)\"\nif [ -z \"$ADB\" ]; then ADB=\"$PREFIX/bin/adb\"; fi\nif [ -x \"$ADB\" ]; then\n \"$ADB\" version 2>&1 | head -8\n \"$ADB\" connect 192.168.0.100:41179 2>&1\n \"$ADB\" -s 192.168.0.100:41179 shell 'echo DEVICE_OK; for x in aapt apksigner unzip toybox python3 openssl dalvikvm app_process cmd; do printf \"%s=\" \"$x\"; command -v \"$x\" 2>/dev/null || true; done; ls /system/bin 2>/dev/null | grep -Ei \"apk|zip|dex|sign|pm\" | head -80; echo \"-- PACKAGE --\"; dumpsys package com.mojang.minecraftpe | head -100; echo \"-- PATH --\"; pm path com.mojang.minecraftpe; echo \"-- BUILD --\"; getprop ro.build.version.release; getprop ro.product.cpu.abi'\nelse echo \"NO_EXECUTABLE_ADB\"; fi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Рабочий ADB проверен\" --step \"Определён доступ к Infinix и набор системных средств\" --next \"Точное сопоставление сертификатов без установки APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\n",
-  "started_at": "2026-12-20T15:53:18.127554+00:00"
+  "started_at": "2026-12-20T15:53:18.127554+00:00",
+  "completed_at": "2026-12-20T15:53:21.522701+00:00"
 }
