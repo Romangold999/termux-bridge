@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-minecraft-pm-reboot-recheck-1920",
   "sequence": 1920,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
