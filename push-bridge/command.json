@@ -2,10 +2,11 @@
   "version": 1,
   "id": "tank2-prepare-adb-client-1904",
   "sequence": 1904,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 240,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Подготовка ADB-клиента на Tank 2 для телефона Давида\" --step \"Проверить наличие adb; если отсутствует, установить android-tools в Termux\" --next \"После включения Wireless debugging выполнить pair/connect и очистку Minecraft через shell UID\" --command-id \"tank2-prepare-adb-client-1904\" --sequence 1904 >/dev/null\necho \"=== ADB CLIENT ===\"\nif command -v adb >/dev/null 2>&1; then adb version; else pkg install -y android-tools && adb version; fi\necho \"=== ADB READY ===\"\ncommand -v adb\npushbridge-agent update --status WAITING_CHATGPT --stage \"ADB-клиент подготовлен на Tank 2\" --step \"Ожидается включение Wireless debugging на телефоне Давида\" --next \"Получить pairing code и порт, затем удалить остатки Minecraft\" --command-id \"tank2-prepare-adb-client-1904\" --sequence 1904 >/dev/null",
-  "started_at": "2026-12-20T14:45:47.639211+00:00"
+  "started_at": "2026-12-20T14:45:47.639211+00:00",
+  "completed_at": "2026-12-20T14:45:50.610444+00:00"
 }
