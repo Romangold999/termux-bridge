@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-transfer-2005",
   "sequence": 2005,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
