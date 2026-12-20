@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-generate-2002",
-  "sequence": 2002,
-  "status": "failed",
-  "started_at": "2026-12-20T19:36:13.977269+00:00",
-  "finished_at": "2026-12-20T19:36:42.772135+00:00",
-  "exit_code": 2,
-  "stdout": "BUILD_OK\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py:28: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.\n  if not r:return []\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py:32: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.\n  if w:\nBASE GROUND\nPARK CLOUDS TERRAIN\nWATER\nPATHS\nGEOMETRY READY 31 buildings 2 stadiums 410177 path cells\nWATER SURFACE CLEANUP\nBUILDING SHELLS 31\nOZON ARENA OUTER RINGS 0\nLANDSCAPE AND TREE DISTRIBUTION\nTREES 9290\nSHRUBS 6663 FLOWER PATCHES 4025 AMENITIES 52\n",
-  "stderr": "ls: cannot access '/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack': No such file or directory\n",
+  "id": "minecraft-park-ultra-stadium-2003",
+  "sequence": 2003,
+  "status": "completed",
+  "started_at": "2026-12-20T19:37:37.338870+00:00",
+  "finished_at": "2026-12-20T19:37:42.359599+00:00",
+  "exit_code": 0,
+  "stdout": "WAY 232767136 {'leisure': 'stadium'} points 5 closed True bounds [45.0388591, 45.0393462, 39.0255115, 39.0260024]\nREL 6390568 {'addr:housenumber': '1', 'addr:street': 'улица Разведчика Леонова', 'architect': 'С.О. Кузнецов', 'building': 'yes', 'building:colour': '#d1c6be', 'leisure': 'stadium', 'name': 'Ozon Арена', 'name:en': 'Krasnodar Stadium', 'name:ru': 'Ozon Арена', 'old_name': 'Стадион «Краснодар»', 'sport': 'soccer', 'start_date': '2013..2016', 'type': 'multipolygon', 'wikidata': 'Q3080082', 'wikipedia': 'ru:Краснодар (стадион)'}\nMEMBERS [('way', '429394748', 'outer', 39), ('way', '531498143', 'outer', 2), ('way', '429518312', 'inner', 29)]\nREL 12535792 {'addr:housenumber': '15', 'addr:street': 'улица Героя Владислава Посадского', 'building': 'stadium', 'name': 'Стадион \"Краснодар 2\"', 'start_date': '2021', 'type': 'multipolygon'}\nMEMBERS [('way', '864146240', 'outer', 5), ('way', '925912070', 'inner', 5)]\nPACK_SCRIPT_TAIL\nept Exception:old_landmarks=[]\nfor lm in old_landmarks:\n name=lm[\"name\"];x=int(lm[\"x\"]);z=int(lm[\"z\"])\n if \"фонтан\" in name.lower() or \"стена с водой\" in name.lower():fountain(x,z,9)\n elif \"Пирамида\" in name:\n  for i in range(8):box(x,z,8-i,8-i,0,\"quartz_block\",64+i)\n elif \"Амфитеатр\" in name:\n  for i in range(7):ring(x,z,20-i*2,13-i,64+i*2,\"stone_bricks\",2)\n  ring(x,z,7,4,78,\"smooth_quartz\",2)\n elif \"Бык\" in name:\n  box(x,z,6,2,2,\"green_concrete\",64);box(x+6,z-2,2,3,2,\"green_concrete\",66)\n  add(f\"fill {x+7} 69 {z-2} {x+7} 73 {z-2} green_concrete\")\n  for dx in (-4,3):add(f\"fill {x+dx} 64 {z-3} {x+dx} 66 {z-3} green_concrete\")\n elif \"Внутренний\" in name or \"Мать Земля\" in name:\n  box(x,z,2,2,2,\"quartz_block\",64);box(x,z,1,4,1,\"gold_block\",67)\n elif \"Бутылочное\" in name:\n  tree_model(x,z,\"ceiba\",64)\n elif \"Смотровая\" in name:\n  for i in range(5):ring(x,z,18-i*3,18-i*3,64+i*2,\"stone_bricks\",2)\n  ring(x,z,5,5,74,\"sea_lantern\",1)\n elif \"Водопад\" in name:waterfall(x,z)\n elif \"Ворота\" in name:gate(x,z)\n elif \"Геолокация\" in name:\n  box(x,z,4,0,4,\"light_blue_concrete\",64);box(x,z,1,5,1,\"white_concrete\",65)\nprint(\"SHRUBS\",shrub_count,\"FLOWER PATCHES\",flower_count,\"AMENITIES\",amenity_count)\n\n",
+  "stderr": "",
   "error": null
 }
