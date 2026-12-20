@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "id": "minecraft-armored-mrap-picker-drawer-2064",
-  "sequence": 2064,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 90,
-  "command": "set -eu\nID=\"minecraft-armored-mrap-picker-drawer-2064\"\nSEQ=2064\nADB=\"192.168.0.100:46197\"\npushbridge-agent update --status RUNNING --stage \"Open file picker and show Downloads location\" --step \"Launch document picker and open its location drawer\" --next \"Select Downloads then the MRAP addon document\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\nadb -s \"$ADB\" shell am start -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t application/x-minecraft-addon\nsleep 2\nadb -s \"$ADB\" shell input tap 204 144\nsleep 1\nadb -s \"$ADB\" shell uiautomator dump /sdcard/window_mrap_drawer.xml >/dev/null 2>&1\nadb -s \"$ADB\" shell cat /sdcard/window_mrap_drawer.xml | head -c 14000\necho\nadb -s \"$ADB\" shell dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | head -2 || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Picker location drawer inspected\" --step \"Choose Downloads in the file picker\" --next \"Select addon, import, then test in Minecraft\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:50:59.723955+00:00",
-  "completed_at": "2026-12-20T23:51:18.065404+00:00"
-}
+{"version":1,"id":"minecraft-armored-mrap-picker-drawer-2064","sequence":2064,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":90,"command":""}
