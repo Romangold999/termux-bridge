@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-mrap-documentsui-drawer-2068",
   "sequence": 2068,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\nID=\"minecraft-armored-mrap-documentsui-drawer-2068\"\nSEQ=2068\nADB=\"192.168.0.100:46197\"\npushbridge-agent update --status RUNNING --stage \"Navigate DocumentsUI to Downloads\" --step \"Open the visible location drawer and inspect available storage roots\" --next \"Select Downloads and the MRAP addon archive\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\nadb -s \"$ADB\" shell input tap 204 144\nsleep 1\nadb -s \"$ADB\" shell uiautomator dump /sdcard/window_mrap_drawer2.xml >/dev/null 2>&1\nadb -s \"$ADB\" shell cat /sdcard/window_mrap_drawer2.xml | head -c 15000\necho\nadb -s \"$ADB\" shell dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | head -2 || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"DocumentsUI locations available\" --step \"Choose Downloads storage root\" --next \"Select addon and complete Minecraft import\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:55:22.773147+00:00"
+  "started_at": "2026-12-20T23:55:22.773147+00:00",
+  "completed_at": "2026-12-20T23:55:29.804823+00:00"
 }
