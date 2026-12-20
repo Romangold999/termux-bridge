@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-krasnodar-download-file-check-1970",
-  "sequence": 1970,
-  "status": "completed",
-  "started_at": "2026-12-20T18:30:43.826244+00:00",
-  "finished_at": "2026-12-20T18:30:48.617863+00:00",
-  "exit_code": 0,
-  "stdout": "=== DEVICE ===\nTANK2\n14\n=== DOWNLOAD PATHS ===\n--- /sdcard/Download\ndrwxrws---. 55 u0_a208 media_rw 122880 Dec 20 21:15 /sdcard/Download\n/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n/sdcard/Download/KRASNODAR_BEDROCK_PREFLIGHT.txt\n/sdcard/Download/Krasnodar_Park_Galitsky.mcpack\n-rw-rw----. 1 u0_a208 media_rw 916574 Dec 20 21:15 /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n916574\nd06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f  /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n-rw-rw----. 1 u0_a208 media_rw 8810 Dec 20 20:57 /sdcard/Download/Krasnodar_Park_Galitsky.mcpack\n8810\n2e8ee78631596eda23edb9871968396f950b3c4d13855bf1163cc8e48cebe1fa  /sdcard/Download/Krasnodar_Park_Galitsky.mcpack\n--- /storage/emulated/0/Download\ndrwxrws---. 55 u0_a208 media_rw 122880 Dec 20 21:15 /storage/emulated/0/Download\n/storage/emulated/0/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n/storage/emulated/0/Download/KRASNODAR_BEDROCK_PREFLIGHT.txt\n/storage/emulated/0/Download/Krasnodar_Park_Galitsky.mcpack\n-rw-rw----. 1 u0_a208 media_rw 916574 Dec 20 21:15 /storage/emulated/0/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n916574\nd06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f  /storage/emulated/0/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n-rw-rw----. 1 u0_a208 media_rw 8810 Dec 20 20:57 /storage/emulated/0/Download/Krasnodar_Park_Galitsky.mcpack\n8810\n2e8ee78631596eda23edb9871968396f950b3c4d13855bf1163cc8e48cebe1fa  /storage/emulated/0/Download/Krasnodar_Park_Galitsky.mcpack\n--- /storage/self/primary/Download\ndrwxrws---. 55 u0_a208 media_rw 122880 Dec 20 21:15 /storage/self/primary/Download\n/storage/self/primary/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n/storage/self/primary/Download/KRASNODAR_BEDROCK_PREFLIGHT.txt\n/storage/self/primary/Download/Krasnodar_Park_Galitsky.mcpack\n-rw-rw----. 1 u0_a208 media_rw 916574 Dec 20 21:15 /storage/self/primary/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n916574\nd06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f  /storage/self/primary/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n-rw-rw----. 1 u0_a208 media_rw 8810 Dec 20 20:57 /storage/self/primary/Download/Krasnodar_Park_Galitsky.mcpack\n8810\n2e8ee78631596eda23edb9871968396f950b3c4d13855bf1163cc8e48cebe1fa  /storage/self/primary/Download/Krasnodar_Park_Galitsky.mcpack\n=== MATCHES IN SHARED STORAGE ROOT ===\n",
-  "stderr": "",
+  "id": "pushbridge-copy-krasnodar-to-david-1971",
+  "sequence": 1971,
+  "status": "failed",
+  "started_at": "2026-12-20T18:32:21.683958+00:00",
+  "finished_at": "2026-12-20T18:32:27.543891+00:00",
+  "exit_code": 255,
+  "stdout": "=== SOURCE ===\n916574 /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\nd06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f  /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n=== DAVID SSH ===\n",
+  "stderr": "ssh: connect to host 192.168.0.106 port 22: Connection refused\n",
   "error": null
 }
