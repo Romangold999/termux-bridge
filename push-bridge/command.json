@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-krasnodar-park-osm-survey-1954",
   "sequence": 1954,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 210,
