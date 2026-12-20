@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-legacy-apk-check-1917",
   "sequence": 1917,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 240,
   "command": "set +e\nID=\"david-minecraft-legacy-apk-check-1917\"; SEQ=1917; D=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Проверка старого APK Minecraft\" --step \"Проверить APK с телефона Давида и найти совпадающую подпись\" --next \"Восстановить и штатно удалить старую запись Minecraft\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nTMP=\"$PREFIX/tmp/mc-legacy-1917\"; mkdir -p \"$TMP\"\necho \"=== DEVICE ===\"; adb -s \"$D\" get-state\necho \"=== SMALL LEGACY APK ===\"\nadb -s \"$D\" pull /sdcard/Download/5play.info.apk \"$TMP/5play.info.apk\"\necho \"PULL_RC=$?\"\nAAPT=\"$HOME/android-sdk/build-tools/36.0.0/aapt\"\nSIGN=\"$HOME/android-sdk/build-tools/36.0.0/apksigner\"\n\"$AAPT\" dump badging \"$TMP/5play.info.apk\" 2>&1 | head -n 15\n\"$SIGN\" verify --print-certs \"$TMP/5play.info.apk\" 2>&1 | head -n 30\necho \"=== LEGACY PACKAGE INSTALL STATE ===\"\nadb -s \"$D\" shell pm list packages -u -f -U | grep -iE 'minecraft|mojang'\necho \"=== APK PACKAGE METADATA ON DEVICE ===\"\nfor f in /sdcard/Download/minecraft*.apk /sdcard/Download/*minecraft*apk; do\n [ -f \"$f\" ] || continue\n echo \"--- $f\"\n ls -ln \"$f\"\ndone\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Старый APK проверен\" --step \"Определить безопасный путь удаления orphan-записи\" --next \"Установить Minecraft как новое приложение после удаления записи\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T15:19:04.970058+00:00"
+  "started_at": "2026-12-20T15:19:04.970058+00:00",
+  "completed_at": "2026-12-20T15:19:10.655767+00:00"
 }
