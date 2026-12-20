@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-mrap-contenturi-2070",
   "sequence": 2070,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\nID=\"minecraft-armored-mrap-contenturi-2070\"\nSEQ=2070\nADB=\"192.168.0.100:46197\"\nFILE=\"/storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon\"\npushbridge-agent update --status RUNNING --stage \"Open MRAP addon through MediaStore content URI\" --step \"Check exact archive and MediaStore row; if indexed, hand its content URI to Minecraft with read permission\" --next \"Verify Minecraft import screen and pack installation\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\n[ \"$(adb -s \"$ADB\" get-state)\" = \"device\" ]\necho \"=== ARCHIVE ===\"\nadb -s \"$ADB\" shell ls -l \"$FILE\"\necho \"=== MEDIASTORE ROW ===\"\nQ=\"$(adb -s \"$ADB\" shell content query --uri content://media/external_primary/file --projection _id,_display_name,mime_type 2>&1 || true)\"\necho \"$Q\" | grep -F \"Armored_MRAP_5Seat_20261221.mcaddon\" || true\nROW=\"$(printf '%s\\n' \"$Q\" | grep -F \"Armored_MRAP_5Seat_20261221.mcaddon\" | head -1 | sed -n 's/.*_id=\\([0-9][0-9]*\\).*/\\1/p')\"\nif [ -n \"$ROW\" ]; then\n  URI=\"content://media/external_primary/file/$ROW\"\n  echo \"=== CONTENT URI === $URI\"\n  adb -s \"$ADB\" shell am start -a android.intent.action.VIEW -d \"$URI\" -t application/x-minecraft-addon\n  sleep 4\n  echo \"=== FOREGROUND AFTER HANDOFF ===\"\n  adb -s \"$ADB\" shell dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | head -2 || true\nelse\n  echo \"MEDIASTORE_ROW_NOT_FOUND\"\nfi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Content URI handoff attempted\" --step \"Inspect Minecraft import state and verify the pack\" --next \"Confirm addon appears in Minecraft and test vehicle\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:57:48.559788+00:00"
+  "started_at": "2026-12-20T23:57:48.559788+00:00",
+  "completed_at": "2026-12-20T23:57:52.794772+00:00"
 }
