@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-player-relative-pack-rebuild-2021",
   "sequence": 2021,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
