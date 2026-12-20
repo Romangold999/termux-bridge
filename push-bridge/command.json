@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "id": "minecraft-mini-nuke-finalize-2038",
-  "sequence": 2038,
-  "status": "acknowledged",
+  "id": "minecraft-mini-nuke-x4-preflight-2039",
+  "sequence": 2039,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "",
-  "started_at": "2026-12-20T22:23:21.271105+00:00",
-  "completed_at": "2026-12-20T22:23:24.493596+00:00",
-  "acknowledged_at": "2026-12-20T22:23:34.775Z"
+  "timeout_seconds": 60,
+  "command": "pushbridge-agent update --help 2>&1; printf '\\n---SHOW---\\n'; pushbridge-agent show 2>&1; printf '\\n---LOCAL PROTOCOL FILES---\\n'; for f in /storage/emulated/0/Download/Память\\ пушбридже/AGENT_LOOP_PROTOCOL.md /storage/emulated/0/Download/Память\\ пушбридже/ПАМЯТЬ_PUSHBRIDGE.md; do [ -f \"$f\" ] && { echo \"### $f\"; grep -n -A5 -B3 'pushbridge-agent update\\|Agent Loop\\|MINI_NUKE' \"$f\" | tail -100; }; done",
+  "started_at": null,
+  "completed_at": null,
+  "acknowledged_at": null
 }
