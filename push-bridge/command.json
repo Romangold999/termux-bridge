@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-minecraft-package-manager-safe-audit-1936",
   "sequence": 1936,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "timeout_seconds": 120,
   "command": "set -u\nID=\"david-minecraft-package-manager-safe-audit-1936\"; SEQ=1936\npushbridge-agent update --status RUNNING --stage \"Проверка штатных команд Android Package Manager\" --step \"Проверить доступные безопасные операции и состояние записи Minecraft\" --next \"Выбрать только поддерживаемый штатный способ восстановления\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nD=192.168.0.100:41179; ADB=\"$PREFIX/bin/adb\"\necho \"=== DEVICE ===\"\n\"$ADB\" -s \"$D\" shell getprop ro.build.version.release\necho \"=== CMD PACKAGE HELP ===\"\n\"$ADB\" -s \"$D\" shell cmd package help 2>&1\necho \"=== PM HELP ===\"\n\"$ADB\" -s \"$D\" shell pm help 2>&1\necho \"=== PACKAGE RECORD ===\"\n\"$ADB\" -s \"$D\" shell dumpsys package com.mojang.minecraftpe 2>&1 | head -n 180\necho \"=== PACKAGE LIST INCLUDING UNINSTALLED ===\"\n\"$ADB\" -s \"$D\" shell cmd package list packages -u -f 2>&1 | grep -i -C 2 'mojang.minecraftpe' || true\necho \"=== SYSTEM SETTINGS FILE ACCESS (NO CONTENT READ) ===\"\n\"$ADB\" -s \"$D\" shell ls -l /data/system/packages.xml /data/system/packages-backup.xml 2>&1\necho \"=== AUDIT COMPLETE ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Аудит Package Manager завершён\" --step \"Сопоставить доступные штатные команды с осиротевшей записью\" --next \"Если shell не может удалить запись, выбрать безопасный системный путь без root и сброса\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
