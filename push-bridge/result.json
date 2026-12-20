@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "clearline-house-final-package-1886",
-  "sequence": 1886,
+  "id": "david-minecraft-package-diagnostic-1887",
+  "sequence": 1887,
   "status": "completed",
-  "started_at": "2026-12-19T01:32:12.431900+00:00",
-  "finished_at": "2026-12-19T01:32:14.049835+00:00",
+  "started_at": "2026-12-20T14:18:00.063403+00:00",
+  "finished_at": "2026-12-20T14:18:06.695014+00:00",
   "exit_code": 0,
-  "stdout": "ZIP /storage/emulated/0/Download/House-3D/ClearLine_House_Plan_v03_Final.zip 6430130 FILES 29 TEST None\nCONTENTS\nClearLine_House_Textured_Plan_v03.blend\nClearLine_House_Textured_Plan_v03.glb\nClearLine_House_Exterior_Preview_v03.png\nClearLine_View_Top_Plan_v03.png\nClearLine_View_Cutaway_v03.png\nPlan_v03_changes.txt\nREADME_FINAL.txt\nClearLine_House_Architecture.pdf\nrebuild_clearline_plan_v03.py\nexport_clearline_plan_v03_runtime.py\nTextures/Exterior warm grey mineral render.png\nTextures/Charcoal asphalt shingle roofing.png\nTextures/Natural honey oak timber.png\nTextures/Dark stained timber.png\nTextures/Poured concrete and paving.png\nTextures/Warm ivory interior plaster.png\nTextures/Bathroom ceramic tile.png\nTextures/Natural oak flooring.png\nTextures/Blue grey glazing.png\nTextures/Anthracite metal frames.png\nTextures/White painted joinery.png\nTextures/Muted sage upholstery.png\nTextures/Linen fabric.png\nTextures/Lawn.png\nSource-Plan/ClearLine_House_Architecture.txt\nSource-Plan/scene_plan_relevant.txt\nSource-Plan/ocr-hires/page-03.png\nSource-Plan/ocr-hires/page-05.png\nSource-Plan/ocr-hires/page-06.png\n=== VERIFIED FINAL FILES ===\n/storage/emulated/0/Download/House-3D/ClearLine_House_Textured_Plan_v03.blend 542422 bytes\n/storage/emulated/0/Download/House-3D/ClearLine_House_Textured_Plan_v03.glb 766944 bytes\n/storage/emulated/0/Download/House-3D/ClearLine_House_Exterior_Preview_v03.png 935077 bytes\n/storage/emulated/0/Download/House-3D/ClearLine_View_Top_Plan_v03.png 893134 bytes\n/storage/emulated/0/Download/House-3D/ClearLine_View_Cutaway_v03.png 809606 bytes\n/storage/emulated/0/Download/House-3D/ClearLine_House_Plan_v03_Final.zip 6430130 bytes\n",
+  "stdout": "=== OWNER PUSHBRIDGE ===\nPush bridge: RUNNING (PID 18586)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n=== TUNNEL STATUS ===\n{\"error\": \"not_found\"}\n=== ADB ON OWNER ===\n/data/data/com.termux/files/usr/bin/adb\nList of devices attached\n\n=== OWNER NETWORK ===\nCannot bind netlink socket: Permission denied\nCannot bind netlink socket: Permission denied\n=== DAVID SSH TEST ===\nssh: connect to host 192.168.0.106 port 8022: No route to host\n=== DAVID ADB PORT TEST ===\nCLOSED_OR_UNREACHABLE\n",
   "stderr": "",
   "error": null
 }
