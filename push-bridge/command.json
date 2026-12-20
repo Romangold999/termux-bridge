@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "id": "minecraft-armored-mrap-import-2061",
-  "sequence": 2061,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 120,
-  "command": "set -eu\nID=\"minecraft-armored-mrap-import-2061\"\nSEQ=2061\nADB=\"192.168.0.100:46197\"\nFILE=\"/sdcard/Download/Armored_MRAP_5Seat_20261221.mcaddon\"\npushbridge-agent update --status RUNNING --stage \"Import MRAP addon through Minecraft app\" --step \"Check package intent handling and open the verified addon file once\" --next \"Confirm Minecraft accepted both packs and expose the spawn command\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\n[ \"$(adb -s \"$ADB\" get-state)\" = \"device\" ]\nadb -s \"$ADB\" shell \"test -s '$FILE' && ls -l '$FILE'\"\necho \"=== MIME HANDLERS ===\"\nMIME=\"\"\nfor m in application/x-minecraft-addon application/x-minecraft-pack application/zip application/octet-stream; do\n  out=\"$(adb -s \"$ADB\" shell cmd package query-activities --brief -a android.intent.action.VIEW -d \"file://$FILE\" -t \"$m\" 2>&1 || true)\"\n  echo \"$m: $out\"\n  if echo \"$out\" | grep -qi 'com.mojang.minecraftpe'; then MIME=\"$m\"; break; fi\ndone\nif [ -z \"$MIME\" ]; then\n  echo \"NO_MINECRAFT_FILE_HANDLER\"\n  pushbridge-agent update --status WAITING_CHATGPT --stage \"Addon file is in Downloads; Android did not expose a matching import handler\" --step \"Need open the .mcaddon from Downloads with Minecraft\" --next \"Verify pack import and test vehicle in world\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n  exit 0\nfi\necho \"=== OPEN ADDON IN MINECRAFT ===\"\nadb -s \"$ADB\" shell am start -a android.intent.action.VIEW -d \"file://$FILE\" -t \"$MIME\" -p com.mojang.minecraftpe\nsleep 12\necho \"=== FOREGROUND APP ===\"\nadb -s \"$ADB\" shell dumpsys activity activities | grep -E \"mResumedActivity|topResumedActivity\" | head -3 || true\necho \"=== IMPORT LOG ===\"\nadb -s \"$ADB\" logcat -d -t 1800 | grep -iE \"mrap|mcaddon|pack import|imported|behavior_pack|resource_pack\" | tail -40 || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Minecraft import intent launched\" --step \"Inspect import result and pack registry\" --next \"Spawn and test the MRAP in the user's selected world\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:47:41.738883+00:00",
-  "completed_at": "2026-12-20T23:47:57.538503+00:00"
-}
+{"version":1,"id":"minecraft-armored-mrap-import-2061","sequence":2061,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":120,"command":""}
