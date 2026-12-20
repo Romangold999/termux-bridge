@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-clean-old-build-packs-2024",
   "sequence": 2024,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
