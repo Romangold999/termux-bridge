@@ -2,12 +2,12 @@
   "version": 1,
   "id": "david-minecraft-data-presence-audit-1942",
   "sequence": 1942,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 120,
   "command": "set -u\nID=\"david-minecraft-data-presence-audit-1942\"; SEQ=1942; D=192.168.0.100:41179; ADB=\"$PREFIX/bin/adb\"\npushbridge-agent update --status RUNNING --stage \"Проверка остаточных данных Minecraft перед решением об удалении\" --step \"Только чтение: выяснить, содержит ли Android/data возможные миры; APK не трогать\" --next \"Сообщить, какие данные могут быть затронуты обычным удалением без -k\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"; \"$ADB\" devices -l\necho \"=== EXTERNAL APP DATA TREE (READ ONLY) ===\"\n\"$ADB\" -s \"$D\" shell 'P=/storage/emulated/0/Android/data/com.mojang.minecraftpe; echo \"ROOT:\"; ls -la \"$P\" 2>&1; echo \"FILES:\"; find \"$P\" -maxdepth 5 -type f -print 2>&1 | head -n 100; echo \"DIRS:\"; find \"$P\" -maxdepth 5 -type d -print 2>&1 | head -n 100'\necho \"=== PRIVATE APP DATA PRESENCE (READ ONLY) ===\"\n\"$ADB\" -s \"$D\" shell 'for P in /data/user/0/com.mojang.minecraftpe /data/user_de/0/com.mojang.minecraftpe /data/data/com.mojang.minecraftpe; do if test -e \"$P\"; then echo \"EXISTS $P\"; ls -lad \"$P\" 2>&1; else echo \"ABSENT_OR_INACCESSIBLE $P\"; fi; done'\necho \"=== PACKAGE STATE ===\"\n\"$ADB\" -s \"$D\" shell 'dumpsys package com.mojang.minecraftpe 2>&1 | grep -E \"Package \\\\[com\\\\.mojang\\\\.minecraftpe\\\\]|appId=|pkg=null|codePath=|versionCode=|signatures=|User 0:\" | head -n 30'\necho \"=== READ ONLY COMPLETE ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка данных завершена\" --step \"Оценить риск удаления остаточной записи без -k\" --next \"Не удалять данные и APK без явного подтверждения\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
   "started_at": "2026-12-20T16:28:59.848900+00:00",
-  "completed_at": "2026-12-20T16:27:30.438229+00:00",
+  "completed_at": "2026-12-20T16:29:03.948232+00:00",
   "acknowledged_at": "2026-12-20T16:28:02.650Z",
   "approval": "approved"
 }
