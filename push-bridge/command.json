@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-inspect-bedrock-content-logs-1981",
   "sequence": 1981,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
