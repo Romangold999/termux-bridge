@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-ultra-import-inspect-2007",
   "sequence": 2007,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"minecraft-park-ultra-import-inspect-2007\"; SEQ=2007\npushbridge-agent update --status RUNNING --stage \"Диагностика Minecraft Bedrock\" --step \"Проверка импорта пакета и привязки к миру на телефоне Давида\" --next \"Сопоставить импортированный UUID, функции и активный мир\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nA=\"192.168.0.100:41179\"\nadb connect \"$A\" >/dev/null\nadb -s \"$A\" get-state\nP=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\"\necho \"=== BEHAVIOR PACKS ===\"\nadb -s \"$A\" shell \"ls -la '$P/behavior_packs' 2>&1 | head -80\"\necho \"=== UUID SEARCH ===\"\nadb -s \"$A\" shell \"grep -R -n '3a10d7a8-17d8-4e5d-94e1-f750b110ea1a' '$P/behavior_packs' '$P/worlds/Fati5NFkYuk=' 2>/dev/null | head -40 || true\"\necho \"=== WORLD PACK LIST ===\"\nadb -s \"$A\" shell \"cat '$P/worlds/Fati5NFkYuk=/world_behavior_packs.json' 2>&1 || true\"\necho \"=== STATUS FUNCTION FILES ===\"\nadb -s \"$A\" shell \"find '$P/behavior_packs' -iname '*status*' -o -path '*/functions/galitsky_ultra/*' 2>/dev/null | head -60\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Диагностика Minecraft Bedrock\" --step \"Сняты сведения об импорте и активном наборе мира\" --next \"Исправить структуру пакета или привязку после анализа\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:57:03.496652+00:00"
+  "started_at": "2026-12-20T19:57:03.496652+00:00",
+  "completed_at": "2026-12-20T19:57:08.363896+00:00"
 }
