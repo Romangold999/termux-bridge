@@ -1,18 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-krasnodar-automation-transition-1969",
-  "sequence": 1969,
-  "status": "acknowledged",
+  "id": "pushbridge-krasnodar-download-file-check-1970",
+  "sequence": 1970,
+  "status": "pending",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -euo pipefail\nID=\"pushbridge-krasnodar-automation-transition-1969\"; SEQ=1969\npushbridge-agent update --status RUNNING --stage \"Краснодар Minecraft\" --step \"Проверка старта, переключения тегов и завершения всех 26 этапов\" --next \"Если механизм корректен, подтвердить одну команду; иначе исправить пакет\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\npython - <<'PY'\nimport zipfile,re\np=\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\"\nwith zipfile.ZipFile(p) as z:\n names=set(z.namelist())\n candidates=[\"functions/krasnodar/park/build.mcfunction\",\"functions/krasnodar/park/batch_01.mcfunction\",\"functions/krasnodar/park/batch_26.mcfunction\"]\n for n in candidates:\n  print(\"\\n===== \"+n+\" =====\")\n  print(z.read(n).decode()[:16000])\n print(\"\\n===== TAG/EXECUTE REFERENCES =====\")\n for n in sorted(x for x in names if x.startswith(\"functions/\") and x.endswith(\".mcfunction\")):\n  s=z.read(n).decode()\n  lines=[x for x in s.splitlines() if any(t in x for t in [\"krd_stage_\",\"krd_park_build\",\"krd_park_built\",\"tag @s\",\"tag @p\",\"tag @a\",\"scoreboard players\"]) ]\n  if lines:\n   print(n)\n   print(\"\\n\".join(lines[:40]))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Краснодар Minecraft\" --step \"Проверена логика переключения этапов\" --next \"Оценить автопродолжение\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:23:06.023279+00:00",
-  "completed_at": "2026-12-20T18:23:09.790263+00:00",
-  "acknowledged_result": {
-    "id": "pushbridge-krasnodar-automation-transition-1969",
-    "sequence": 1969,
-    "status": "completed",
-    "exit_code": 0
-  }
+  "command": "set -u\nID=\"pushbridge-krasnodar-download-file-check-1970\"; SEQ=1970\npushbridge-agent update --status RUNNING --stage \"Проверка файла Minecraft\" --step \"Проверка фактического файла пакета в общей памяти телефона\" --next \"Сообщить точное расположение и доступность файла\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"; getprop ro.product.model; getprop ro.build.version.release\necho \"=== DOWNLOAD PATHS ===\"\nfor p in /sdcard/Download /storage/emulated/0/Download /storage/self/primary/Download; do\n  echo \"--- $p\"\n  if [ -d \"$p\" ]; then\n    ls -ld \"$p\"\n    find \"$p\" -maxdepth 2 -type f -iname '*krasnodar*' -print 2>/dev/null\n    for f in \"$p\"/Krasnodar_Park_Galitsky_FULL.mcpack \"$p\"/Krasnodar_Park_Galitsky.mcpack; do\n      if [ -f \"$f\" ]; then\n        ls -l \"$f\"; wc -c < \"$f\"; sha256sum \"$f\"\n      fi\n    done\n  else echo \"DIRECTORY_MISSING\"; fi\ndone\necho \"=== MATCHES IN SHARED STORAGE ROOT ===\"\nfind /sdcard -maxdepth 4 -type f \\( -iname '*Krasnodar*.mcpack' -o -iname '*Galitsky*.mcpack' \\) -print 2>/dev/null | head -80\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка файла Minecraft\" --step \"Проверка файловой системы завершена\" --next \"Исправить путь или восстановить файл при необходимости\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
