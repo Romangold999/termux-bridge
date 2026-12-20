@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-suv-safe-inspect-2057",
   "sequence": 2057,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Resume five-seat armored SUV addon\" --step \"Read-only inspect David phone and Minecraft addon directories\" --next \"Design a unique safe Bedrock pack based on installed version and current files\" --command-id minecraft-armored-suv-safe-inspect-2057 --sequence 2057 >/dev/null 2>&1\nADB=\"192.168.0.100:46197\"\necho \"=== ADB CONNECT ===\"\nadb connect \"$ADB\" || true\necho \"=== ADB STATE ===\"\nadb -s \"$ADB\" get-state\necho \"=== MINECRAFT VERSION ===\"\nadb -s \"$ADB\" shell dumpsys package com.mojang.minecraftpe | grep -m1 -E 'versionName=|versionCode=' || true\nBASE=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\"\nfor D in behavior_packs resource_packs minecraftWorlds; do\n  echo \"=== $D ===\"\n  adb -s \"$ADB\" shell \"ls -la '$BASE/$D' 2>&1 | head -80\" || true\ndone\necho \"=== DOWNLOAD CANDIDATES ===\"\nadb -s \"$ADB\" shell \"ls -la /sdcard/Download 2>&1 | grep -iE 'suv|vehicle|car|addon|mcpack|mcaddon' | head -80\" || true\necho \"=== PACKAGE STORAGE CANDIDATES ===\"\nadb -s \"$ADB\" shell \"find '$BASE/behavior_packs' '$BASE/resource_packs' -maxdepth 2 -type f 2>/dev/null | grep -iE 'manifest.json|vehicle|suv|car' | head -100\" || true\npushbridge-agent update --status WAITING_CHATGPT --stage \"Read-only SUV environment inspection complete\" --step \"Review exact device output and prepare a new unique five-seat pack\" --next \"Create and validate the Bedrock addon without deleting or overwriting anything\" --command-id minecraft-armored-suv-safe-inspect-2057 --sequence 2057 >/dev/null 2>&1",
-  "started_at": "2026-12-20T23:41:37.671237+00:00"
+  "started_at": "2026-12-20T23:41:37.671237+00:00",
+  "completed_at": "2026-12-20T23:41:41.643848+00:00"
 }
