@@ -20,6 +20,10 @@ Safety and scope:
 - Before relying on the session in a later conversation, check `gh auth status` through PushBridge. Do not assume the login can never expire.
 - See [docs/GITHUB_CLI_ON_DEVICE.md](../docs/GITHUB_CLI_ON_DEVICE.md) for the full capability note and decision rule.
 
+## Глобальное правило READY для всех задач и всех чатов
+
+Это обязательный pre-dispatch gate для всех репозиториев, устройств и проектов. Исполняемая команда должна иметь ровно `status: ready`, затем быть перечитана из GitHub и сверена по ID/sequence до запуска Actions. `pending` допустим только в личном черновике вне активной очереди. Если workflow пишет `No ready command; event ignored.`, команда не запускалась — даже если Actions показывает зелёный статус.
+
 ## Transport contract
 
 - The phone-side receiver is the running `pushbridge` daemon. Do not restart, reinstall or reconfigure it unless diagnostics show a reason.
