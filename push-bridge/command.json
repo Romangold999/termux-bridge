@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "david-minecraft-remove-orphan-package-1912",
-  "sequence": 1912,
-  "status": "acknowledged",
+  "id": "david-minecraft-deep-package-audit-1913",
+  "sequence": 1913,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -u\nID=\"david-minecraft-remove-orphan-package-1912\"\nSEQ=1912\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Удаление скрытой записи Minecraft\" --step \"Удалить com.mojang.minecraftpe только у пользователя 0 через ADB\" --next \"Проверить PackageManager и отсутствие Minecraft в списке пакетов\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== BEFORE ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== UNINSTALL USER 0 ===\"\nadb -s \"$D\" shell pm uninstall --user 0 com.mojang.minecraftpe 2>&1\nRC=$?\necho \"UNINSTALL_RC=$RC\"\necho \"=== AFTER PACKAGE LIST ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== AFTER PACKAGE DUMP ===\"\nadb -s \"$D\" shell dumpsys package com.mojang.minecraftpe 2>&1 | grep -iE 'Package \\\\[|pkg=|codePath=|versionCode=|User 0:|installed=|signatures=' | head -80\necho \"=== RESULT ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Удаление скрытой записи проверено\" --step \"Сверить результат удаления и принять решение о следующем шаге\" --next \"Если пакет удалён — повторная установка; если нет — разобрать отказ PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T15:07:43.780896+00:00",
-  "completed_at": "2026-12-20T15:07:46.954318+00:00"
+  "timeout_seconds": 150,
+  "command": "set -u\nID=\"david-minecraft-deep-package-audit-1913\"\nSEQ=1913\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Глубокая диагностика записи Minecraft\" --step \"Проверить состояние пакета по всем профилям и системный PackageManager\" --next \"Выбрать штатный способ убрать осиротевшую запись либо установить совместимый APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"; adb -s \"$D\" get-state 2>&1\necho \"=== USERS ===\"; adb -s \"$D\" shell pm list users 2>&1\necho \"=== PACKAGE LIST ALL USERS ===\"; adb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== PACKAGE LIST USER 0 ===\"; adb -s \"$D\" shell pm list packages --user 0 -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== PACKAGE DUMP MATCH ===\"; adb -s \"$D\" shell dumpsys package 2>&1 | grep -i -B 8 -A 30 'com.mojang.minecraftpe' | head -240\necho \"=== PACKAGE HELP ===\"; adb -s \"$D\" shell pm help 2>&1 | grep -iE 'uninstall|clear|install-existing|disable|archive|user|package' | head -100\necho \"=== RECENT INSTALL ERRORS ===\"; adb -s \"$D\" logcat -d -t 4000 -v brief 2>&1 | grep -iE 'com.mojang|INSTALL_FAILED|PackageInstaller|PackageManager|duplicate.permission|conflicting.provider|signature|already exists|not installed' | tail -250\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Глубокий аудит завершён\" --step \"Сопоставить реальную запись пакета и допустимые команды PackageManager\" --next \"Выполнить адресное исправление без вмешательства в системные файлы\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
