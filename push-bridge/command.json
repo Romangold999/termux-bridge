@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-feature-inventory-1990",
   "sequence": 1990,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
