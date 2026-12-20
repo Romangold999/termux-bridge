@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-copy-krasnodar-to-david-1974",
   "sequence": 1974,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
