@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-find-eiffel-geometry-2026",
   "sequence": 2026,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
