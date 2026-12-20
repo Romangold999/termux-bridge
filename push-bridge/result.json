@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-build-smarthome-bunker-1951",
-  "sequence": 1951,
-  "status": "completed",
-  "started_at": "2026-12-20T17:18:15.182337+00:00",
-  "finished_at": "2026-12-20T17:18:21.949242+00:00",
-  "exit_code": 0,
-  "stdout": "ZIP_ENTRIES ['README.txt', 'functions/smarthome/install.mcfunction', 'manifest.json', 'scripts/main.js']\nSCRIPT_BYTES 6069\nFUNCTION_LINES 33\nPACK_BYTES 4600\nPACK_SHA256 2c3156db090dbd0475c8a1126da2bedfe1d9e2f46e7bba1608de84a9fa7f1c16\nLOCAL_SHA256=2c3156db090dbd0475c8a1126da2bedfe1d9e2f46e7bba1608de84a9fa7f1c16\nREMOTE_SHA256=2c3156db090dbd0475c8a1126da2bedfe1d9e2f46e7bba1608de84a9fa7f1c16\n-rw-rw---- 1 u0_a213 media_rw 4600 2026-12-20 20:18 /sdcard/Download/Smart_Home_Bunker.mcpack\nSMART_HOME_PACK_DELIVERED_AND_VERIFIED\n",
-  "stderr": "/storage/emulated/0/Download/Smart_Home_Bunker.mcpack: 1 file pushed, 0 skipped. 2.7 MB/s (4600 bytes in 0.002s)\n",
+  "id": "pushbridge-krasnodar-park-osm-survey-1952",
+  "sequence": 1952,
+  "status": "failed",
+  "started_at": "2026-12-20T17:27:50.898281+00:00",
+  "finished_at": "2026-12-20T17:27:55.737250+00:00",
+  "exit_code": 22,
+  "stdout": "",
+  "stderr": "curl: (22) The requested URL returned error: 502\n",
   "error": null
 }
