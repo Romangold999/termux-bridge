@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-read-skill-smarthome-1949",
   "sequence": 1949,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 150,
   "command": "set -euo pipefail\nID=\"pushbridge-read-skill-smarthome-1949\"; SEQ=1949\npushbridge-agent update --status RUNNING --stage \"Подготовка Smart Home System\" --step \"Прочитать инструкцию Pushbridge перед работой\" --next \"Спроектировать и собрать аддон Minecraft Bedrock\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nfor f in /storage/emulated/0/Download/PUSHBRIDGE_SKILL.md \"/storage/emulated/0/Download/Память пушбридже/PUSHBRIDGE_SKILL.md\"; do\n  if [ -f \"$f\" ]; then echo \"SKILL_PATH=$f\"; cat \"$f\"; exit 0; fi\ndone\necho \"SKILL_FILE_NOT_FOUND\"\nexit 4\n",
   "approval": "approved",
-  "started_at": "2026-12-20T17:15:28.983553+00:00"
+  "started_at": "2026-12-20T17:15:28.983553+00:00",
+  "completed_at": "2026-12-20T17:15:32.032543+00:00"
 }
