@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "id": "minecraft-mini-nuke-x4-inspect-2040",
-  "sequence": 2040,
-  "status": "completed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 180,
-  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Design terrain-safe X4 Minecraft pack\" --step \"Inspect Agent Loop protocol, journal and available Bedrock pack sources before implementation\" --next \"Choose a one-shot terrain-preserving implementation that does not use tick loops; build new MINI_NUKE_X4.mcpack and verify it\" --command-id minecraft-mini-nuke-x4-inspect-2040 --sequence 2040 >/dev/null 2>&1\necho '=== AGENT LOOP PROTOCOL ==='\ncat ~/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\necho '=== AGENT SHOW ==='\npushbridge-agent show\necho '=== JOURNAL TAIL ==='\ntail -c 7000 ~/.config/termux-push-bridge/journal.json\necho\necho '=== MEMORY FILES ==='\nfind \"/storage/emulated/0/Download/Память пушбридже\" -maxdepth 1 -type f -printf '%f\\n' 2>/dev/null | sort\necho '=== MINI NUKE SOURCE CANDIDATES ==='\nfind /storage/emulated/0/Download \"$HOME\" -maxdepth 5 -type f \\( -iname '*mini*nuke*' -o -iname '*nuke*' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -80\necho '=== DEVICE / ADB ==='\nadb devices -l | grep -E '192\\.168\\.0\\.100:46197|List of devices' || true\n",
-  "started_at": "2026-12-20T22:36:15.816480+00:00",
-  "completed_at": "2026-12-20T22:36:25.248676+00:00"
-}
+{"version":1,"id":"minecraft-mini-nuke-x4-inspect-2040","sequence":2040,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":180,"command":"set -e\npushbridge-agent update --status RUNNING --stage \"Design terrain-safe X4 Minecraft pack\" --step \"Inspect Agent Loop protocol, journal and available Bedrock pack sources before implementation\" --next \"Choose a one-shot terrain-preserving implementation that does not use tick loops; build new MINI_NUKE_X4.mcpack and verify it\" --command-id minecraft-mini-nuke-x4-inspect-2040 --sequence 2040 >/dev/null 2>&1\necho '=== AGENT LOOP PROTOCOL ==='\ncat ~/.local/share/termux-push-bridge/agent/AGENT_LOOP_PROTOCOL.md\necho '=== AGENT SHOW ==='\npushbridge-agent show\necho '=== JOURNAL TAIL ==='\ntail -c 7000 ~/.config/termux-push-bridge/journal.json\necho\necho '=== MEMORY FILES ==='\nfind \"/storage/emulated/0/Download/Память пушбридже\" -maxdepth 1 -type f -printf '%f\\n' 2>/dev/null | sort\necho '=== MINI NUKE SOURCE CANDIDATES ==='\nfind /storage/emulated/0/Download \"$HOME\" -maxdepth 5 -type f \\( -iname '*mini*nuke*' -o -iname '*nuke*' \\) -printf '%p %s bytes\\n' 2>/dev/null | head -80\necho '=== DEVICE / ADB ==='\nadb devices -l | grep -E '192\\.168\\.0\\.100:46197|List of devices' || true\n"}
