@@ -2,11 +2,20 @@
   "version": 1,
   "id": "pushbridge-krasnodar-park-final-verify-1967",
   "sequence": 1967,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -euo pipefail\nID=\"pushbridge-krasnodar-park-final-verify-1967\"; SEQ=1967\npushbridge-agent update --status RUNNING --stage \"Краснодар Minecraft\" --step \"Финальная проверка полной сборки: автопостройка по тикам, ссылки функций, размеры и ZIP\" --next \"Передать проверенный файл для импорта\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\npython - <<'PY'\nfrom pathlib import Path\nimport zipfile,json,hashlib,re\np=Path(\"/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\")\nif not p.is_file():raise SystemExit(\"PACK_MISSING\")\nwith zipfile.ZipFile(p) as z:\n    assert z.testzip() is None\n    names=set(z.namelist())\n    m=json.loads(z.read(\"manifest.json\"))\n    tj=json.loads(z.read(\"functions/tick.json\"))\n    assert tj=={\"values\":[\"krasnodar/park/tick\"]}\n    fn={n for n in names if n.startswith(\"functions/\") and n.endswith(\".mcfunction\")}\n    targets={n[len(\"functions/\"):-len(\".mcfunction\")] for n in fn}\n    missing=[]\n    for n in fn:\n        for q in re.finditer(r\"\\bfunction ([a-z0-9_/-]+)\",z.read(n).decode()):\n            if q.group(1) not in targets:missing.append((n,q.group(1)))\n    assert not missing,missing[:10]\n    tick=z.read(\"functions/krasnodar/park/tick.mcfunction\").decode().splitlines()\n    nums=[int(re.search(r\"stage_(\\d+)\",x).group(1)) for x in tick]\n    assert nums==sorted(nums,reverse=True),nums\n    batches=sorted([n for n in fn if re.fullmatch(r\"functions/krasnodar/park/batch_\\d+\\.mcfunction\",n)])\n    assert len(batches)>1\n    costs=[]; sector_calls=0\n    for b in batches:\n        cost=0\n        for line in z.read(b).decode().splitlines():\n            if line.startswith(\"function \"):\n                target=line.split(\" \",1)[1]\n                cost+=len(z.read(\"functions/\"+target+\".mcfunction\").decode().splitlines())+1\n                sector_calls+=1\n        costs.append(cost)\n    assert max(costs)<=6000,max(costs)\n    maxfile=0;bad=[]\n    for n in fn:\n        raw=z.read(n);maxfile=max(maxfile,len(raw))\n        for line in raw.decode().splitlines():\n            a=line.split()\n            if a and a[0]==\"fill\":\n                x1,y1,z1,x2,y2,z2=map(int,a[1:7])\n                vol=(abs(x2-x1)+1)*(abs(y2-y1)+1)*(abs(z2-z1)+1)\n                if vol>32768:bad.append((n,vol))\n    assert not bad,bad[:5]\n    stats=json.loads(z.read(\"metadata/build_stats.json\"))\n    assert stats[\"batch_count\"]==len(batches)\n    assert stats[\"max_batch_commands\"]==max(costs)\nprint(\"PACK_PATH=\"+str(p))\nprint(\"PACK_BYTES=\"+str(p.stat().st_size))\nprint(\"PACK_SHA256=\"+hashlib.sha256(p.read_bytes()).hexdigest())\nprint(\"BATCHES=\"+str(len(batches)))\nprint(\"MAX_BATCH_COMMANDS=\"+str(max(costs)))\nprint(\"SECTOR_CALLS=\"+str(sector_calls))\nprint(\"FUNCTION_FILES=\"+str(len(fn)))\nprint(\"MAX_FUNCTION_BYTES=\"+str(maxfile))\nprint(\"COVERAGE_HA=\"+str(stats[\"estimated_covered_hectares\"]))\nprint(\"TICK_ORDER=OK\")\nprint(\"CALL_GRAPH=OK\")\nprint(\"FILL_LIMIT=OK\")\nprint(\"ZIP_TEST=OK\")\nprint(\"FINAL_PACK_VERIFIED\")\nPY\npushbridge-agent update --status WAITING_USER --stage \"Краснодар Minecraft\" --step \"Полный пакет парка создан и проверен; ожидается импорт в Minecraft на телефоне Давида\" --next \"После импорта активировать Behavior Pack и запустить /function krasnodar/park_galitsky\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
   "started_at": "2026-12-20T18:16:40.442612+00:00",
-  "completed_at": "2026-12-20T18:16:44.579263+00:00"
+  "completed_at": "2026-12-20T18:16:44.579263+00:00",
+  "acknowledged_result": {
+    "id": "pushbridge-krasnodar-park-final-verify-1967",
+    "sequence": 1967,
+    "status": "completed",
+    "exit_code": 0,
+    "pack_path": "/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack",
+    "pack_bytes": 916574,
+    "sha256": "d06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f"
+  }
 }
