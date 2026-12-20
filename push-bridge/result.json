@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-build-install-2060",
-  "sequence": 2060,
-  "status": "failed",
-  "started_at": "2026-12-20T23:46:34.710775+00:00",
-  "finished_at": "2026-12-20T23:46:39.098770+00:00",
-  "exit_code": 1,
-  "stdout": "UUID_BP bd59ca92-bd04-43a3-9adf-1243782958a2\nUUID_RP c8057345-f1a0-4d0d-9f96-4079be55bca3\nCUBES 54\nTEXTURE 48400\n    testing: Armored_MRAP_RP_20261221/pack_icon.png   OK\nNo errors detected in compressed data of /data/data/com.termux/files/home/mrap-build-2060/Armored_MRAP_5Seat_20261221.mcaddon.\nARCHIVE_VALID 16 FILES; SEATS 5 GROUND_CONTROL True\n",
-  "stderr": "/data/data/com.termux/files/home/mrap-build-2060/Armored_MRAP_5Seat_20261221.mcaddon: 1 file pushed, 0 skipped. 13.6 MB/s (55919 bytes in 0.004s)\nadb: error: failed to copy '/data/data/com.termux/files/home/mrap-build-2060/Armored_MRAP_BP_20261221/manifest.json' to '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Armored_MRAP_BP_20261221/manifest.json': remote secure_mkdirs() failed: Permission denied\n/data/data/com.termux/files/home/mrap-build-2060/Armored_MRAP_BP_20261221/: 3 files pushed, 0 skipped. 0.1 MB/s (3571 bytes in 0.023s)\nadb: error: failed to read copy response: EOF\n",
+  "id": "minecraft-armored-mrap-import-2061",
+  "sequence": 2061,
+  "status": "completed",
+  "started_at": "2026-12-20T23:47:41.738883+00:00",
+  "finished_at": "2026-12-20T23:47:57.538503+00:00",
+  "exit_code": 0,
+  "stdout": "-rw-rw---- 1 u0_a213 media_rw 55919 2026-12-21 02:46 /sdcard/Download/Armored_MRAP_5Seat_20261221.mcaddon\n=== MIME HANDLERS ===\napplication/x-minecraft-addon: 2 activities found:\n  Activity #0:\n    priority=0 preferredOrder=0 match=0x608000 specificIndex=-1 isDefault=true\n    com.mojang.minecraftpe/.MainActivity\n  Activity #1:\n    priority=0 preferredOrder=0 match=0x608000 specificIndex=-1 isDefault=true\n    com.termux/.filepicker.TermuxFileReceiverActivity\n=== OPEN ADDON IN MINECRAFT ===\nStarting: Intent { act=android.intent.action.VIEW dat=file:///... typ=application/x-minecraft-addon pkg=com.mojang.minecraftpe }\n=== FOREGROUND APP ===\n    topResumedActivity=ActivityRecord{f7d26a9 u0 com.mojang.minecraftpe/.MainActivity t595}\n=== IMPORT LOG ===\n12-21 02:47:44.253  1077  1077 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:test -s '/sdcard/Download/Armored_MRAP_5Seat_20261221.mcaddon' && ls -l '/sdcard/Download/Armored_MRAP_5Seat_20261221.mcaddon''\n12-21 02:47:44.340  1077  1077 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cmd package query-activities --brief -a android.intent.action.VIEW -d file:///sdcard/Download/Armored_MRAP_5Seat_20261221.mcaddon -t application/x-minecraft-addon'\n12-21 02:47:44.522  1077  1077 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am start -a android.intent.action.VIEW -d file:///sdcard/Download/Armored_MRAP_5Seat_20261221.mcaddon -t application/x-minecraft-addon -p com.mojang.minecraftpe'\n12-21 02:47:44.697  4204 15166 E MediaProvider: Permission to access file: /storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon is denied\n",
+  "stderr": "Warning: Activity not started, intent has been delivered to currently running top-most instance.\n",
   "error": null
 }
