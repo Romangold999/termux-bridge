@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-validate-park-block-commands-1983",
   "sequence": 1983,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
