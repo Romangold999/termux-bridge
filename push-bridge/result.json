@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-eiffel-tower-1m-batched-fix-2012",
-  "sequence": 2012,
+  "id": "minecraft-eiffel-tower-1m-final-package-2013",
+  "sequence": 2013,
   "status": "failed",
-  "started_at": "2026-12-20T20:04:43.737269+00:00",
-  "finished_at": "2026-12-20T20:04:47.473698+00:00",
+  "started_at": "2026-12-20T20:05:50.074455+00:00",
+  "finished_at": "2026-12-20T20:05:53.329514+00:00",
   "exit_code": 1,
   "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"/data/data/com.termux/files/home/eiffel_1m.py\", line 140, in <module>\n    assert \"manifest.json\" in names and \"functions/eiffel/tower.mcfunction\" in names\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "stderr": "Traceback (most recent call last):\n  File \"/data/data/com.termux/files/home/eiffel_1m.py\", line 143, in <module>\n    assert len([n for n in names if n.endswith(\".mcfunction\")])==5\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
   "error": null
 }
