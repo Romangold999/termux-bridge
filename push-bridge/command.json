@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-import-inspect-2007",
   "sequence": 2007,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
