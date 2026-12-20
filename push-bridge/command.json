@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-static-scan-park-functions-1982",
   "sequence": 1982,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
