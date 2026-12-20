@@ -2,11 +2,11 @@
   "version": 1,
   "id": "pushbridge-memory-skill-preflight-1944",
   "sequence": 1944,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "timeout_seconds": 120,
   "command": "set -u\nID=\"pushbridge-memory-skill-preflight-1944\"; SEQ=1944; ADB=\"$PREFIX/bin/adb\"; D=127.0.0.1:5555\npushbridge-agent update --status RUNNING --stage \"Чтение правил Pushbridge и существующей памяти перед записью навыка\" --step \"Найти PUSHBRIDGE_SKILL.md и ПАМЯТЬ_PUSHBRIDGE.md; ничего не менять\" --next \"Добавить отдельный практический навык в правильное место памяти\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== PUSHBRIDGE SKILL CANDIDATES ===\"\nfor P in \"$HOME/PUSHBRIDGE_SKILL.md\" \"$HOME/.local/share/termux-push-bridge/PUSHBRIDGE_SKILL.md\" \"/storage/emulated/0/Download/PUSHBRIDGE_SKILL.md\" \"/storage/emulated/0/Download/Память пушбридже/PUSHBRIDGE_SKILL.md\"; do if test -f \"$P\"; then echo \"FOUND $P\"; sed -n '1,240p' \"$P\"; fi; done\necho \"=== MEMORY FILE ===\"\nM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\nif test -f \"$M\"; then echo \"FOUND $M\"; ls -l \"$M\"; tail -n 120 \"$M\"; else echo \"NOT_FOUND $M\"; fi\necho \"=== OTHER MEMORY DIR MATCHES ===\"\nfind /storage/emulated/0/Download -maxdepth 3 -type f \\( -iname '*PUSHBRIDGE*SKILL*' -o -iname '*ПАМЯТЬ*PUSHBRIDGE*' \\) -print 2>/dev/null | head -n 60\necho \"=== PREFLIGHT COMPLETE ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Предварительное чтение завершено\" --step \"Выбрать точное место для добавления навыка\" --next \"Записать проверенный runbook без изменения runtime\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T16:30:05.449393+00:00",
+  "started_at": "2026-12-20T16:35:07.617795+00:00",
   "completed_at": "2026-12-20T16:30:10.512086+00:00",
   "acknowledged_at": "2026-12-20T16:30:23.481Z",
   "approval": "approved"
