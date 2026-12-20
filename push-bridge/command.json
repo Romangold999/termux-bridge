@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-runtime-compile-check-1893",
   "sequence": 1893,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "set -u\npushbridge-agent update --status RUNNING --stage \"PushBridge: контроль новой версии перед установкой\" --step \"Повторно проверить Python syntax, Git blob SHA, journal.active и outbox\" --next \"Если все проверки чистые, подготовить безопасную установку с резервной копией и отложенным рестартом после ACK\" --command-id \"pushbridge-runtime-compile-check-1893\" --sequence 1893 >/dev/null\npython - <<'PY'\nimport os,json,hashlib,subprocess,sys\napp=os.path.expanduser(\"~/.local/share/termux-push-bridge\")\nstage=os.path.join(app,\"bridge.py.new\")\ncurrent=os.path.join(app,\"bridge.py\")\nexpected=\"d2502a60813090f1a9ee06f3e2221ae9b90ccc7e\"\ndef gitblob(p):\n return subprocess.check_output([\"git\",\"hash-object\",p],text=True).strip()\nprint(\"STAGED_GIT_BLOB\",gitblob(stage))\nprint(\"EXPECTED_GIT_BLOB\",expected)\nif gitblob(stage)!=expected: raise SystemExit(\"STAGED_SOURCE_HASH_MISMATCH\")\nsource=open(stage,encoding=\"utf-8\").read()\ncompile(source,stage,\"exec\")\nprint(\"PYTHON_COMPILE_OK\",len(source.encode()),\"bytes\")\nprint(\"CURRENT_GIT_BLOB\",gitblob(current))\njp=os.path.expanduser(\"~/.config/termux-push-bridge/journal.json\")\nj=json.load(open(jp))\nprint(\"JOURNAL_LAST_SEQUENCE\",j.get(\"last_sequence\"))\nprint(\"JOURNAL_ACTIVE\",j.get(\"active\"))\nif j.get(\"active\") is not None: raise SystemExit(\"ACTIVE_COMMAND_PRESENT\")\nob=os.path.expanduser(\"~/.config/termux-push-bridge/outbox\")\nfiles=sorted(os.listdir(ob)) if os.path.isdir(ob) else []\nprint(\"OUTBOX_FILES\",files)\nif files: raise SystemExit(\"OUTBOX_NOT_EMPTY\")\ncfg=json.load(open(os.path.expanduser(\"~/.config/termux-push-bridge/config.json\")))\nold=json.load(open(os.path.expanduser(\"~/.config/termux-bridge/config.json\")))\nprint(\"NEW_CONFIG_KEYS\",sorted(cfg.keys()))\nprint(\"OLD_CONFIG_HAS_TOKEN\",bool(old.get(\"token\")))\nprint(\"SSH_KEY_EXISTS\",os.path.isfile(cfg.get(\"ssh_key\",\"\")))\nprint(\"KNOWN_HOSTS_EXISTS\",os.path.isfile(cfg.get(\"known_hosts\",\"\")))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Новая версия проверена перед установкой\" --step \"Оценить результаты компиляции, хешей и целостности журнала\" --next \"Сохранить текущий bridge.py и отложенно заменить его проверенным GitHub-файлом после подтверждения команды\" --command-id \"pushbridge-runtime-compile-check-1893\" --sequence 1893 >/dev/null",
-  "completed_at": "2026-12-20T14:29:20.663160+00:00"
+  "completed_at": "2026-12-20T14:29:20.663160+00:00",
+  "acknowledged_at": "2026-12-20T14:29:32.080Z"
 }
