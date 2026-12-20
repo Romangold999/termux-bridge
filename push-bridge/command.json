@@ -2,10 +2,11 @@
   "version": 1,
   "id": "david-minecraft-install-error-capture-1911",
   "sequence": 1911,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
   "command": "set -u\nID=\"david-minecraft-install-error-capture-1911\"\nSEQ=1911\nD=192.168.0.100:45003\npushbridge-agent update --status RUNNING --stage \"Снятие ошибки установки Minecraft\" --step \"Чтение свежего PackageInstaller logcat и списка пакетов\" --next \"Определить точный конфликтующий пакет и устранить только его\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"\nadb -s \"$D\" get-state 2>&1\necho \"=== INSTALLER LOG ===\"\nadb -s \"$D\" logcat -d -t 8000 -v threadtime 2>&1 | grep -iE 'PackageManager|PackageInstaller|PackageInstallerSession|installd|INSTALL_FAILED|com\\\\.mojang|signature|conflict|duplicate.permission|shared.user|provider|install.*fail|failed.*install' | tail -350\necho \"=== PACKAGE MATCHES ===\"\nadb -s \"$D\" shell pm list packages -u -f -U 2>&1 | grep -iE 'minecraft|mojang' || true\necho \"=== USER PROFILES ===\"\nadb -s \"$D\" shell pm list users 2>&1\necho \"=== MINECRAFT PACKAGE DUMP ===\"\nadb -s \"$D\" shell dumpsys package com.mojang.minecraftpe 2>&1 | head -220\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Журнал ошибки установки получен\" --step \"Анализ точного кода конфликта\" --next \"Исправить конфликтующий пакет или профиль по результатам диагностики\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T15:06:43.381194+00:00"
+  "started_at": "2026-12-20T15:06:43.381194+00:00",
+  "completed_at": "2026-12-20T15:06:46.683628+00:00"
 }
