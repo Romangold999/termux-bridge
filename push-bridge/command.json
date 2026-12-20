@@ -1,12 +1,1 @@
-{
-  "version": 1,
-  "id": "minecraft-relative-source-inspect-2018",
-  "sequence": 2018,
-  "status": "failed",
-  "operation": "shell",
-  "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -e\nID=minecraft-relative-source-inspect-2018; SEQ=2018\npushbridge-agent update --status RUNNING --stage 'Исправление привязки построек к игроку' --step 'Читаю генератор парка и состояние установленных пакетов' --next 'Подготовить новые сборки с относительными координатами' --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho '=== PARK GENERATOR ==='\nsed -n '1,320p' \"$HOME/tmp/krasnodar-park-survey/build_ultra.py\"\necho '=== SOURCE TREE ==='\nfind \"$HOME/tmp/krasnodar-park-survey\" -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort | head -100\necho '=== CURRENT PACK MANIFESTS ==='\nfor d in '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—' '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/ПаркГалицк' '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Эйфелеваба'; do echo ---$d; cat \"$d/manifest.json\"; done\necho '=== DEVICE CONNECTION ==='\nadb devices -l\npushbridge-agent update --status WAITING_CHATGPT --stage 'Исправление привязки построек к игроку' --step 'Исходник парка и идентификаторы установленных пакетов считаны' --next 'Пересобрать и установить проверенные относительные пакеты' --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T21:04:50.597575+00:00",
-  "completed_at": "2026-12-20T21:04:53.265487+00:00"
-}
+{"version":1,"id":"minecraft-relative-source-inspect-2018","sequence":2018,"status":"acknowledged","operation":"shell","approval":"approved","timeout_seconds":300,"command":""}
