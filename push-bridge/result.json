@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-script-fix-2001",
-  "sequence": 2001,
-  "status": "completed",
-  "started_at": "2026-12-20T19:34:59.595532+00:00",
-  "finished_at": "2026-12-20T19:35:03.007454+00:00",
-  "exit_code": 0,
-  "stdout": "230:print(\"OZON ARENA OUTER RINGS\",len(stadium_rings))\n233: cx,cz=map(round,centroid(p));edge=line_cells(p+[p[0]],5)\n270: if \"Пагода\" in name or \"多宝塔\" in name:pagoda(x,z)\n287:green=[]\n",
-  "stderr": "",
+  "id": "minecraft-park-ultra-generate-2002",
+  "sequence": 2002,
+  "status": "failed",
+  "started_at": "2026-12-20T19:36:13.977269+00:00",
+  "finished_at": "2026-12-20T19:36:42.772135+00:00",
+  "exit_code": 2,
+  "stdout": "BUILD_OK\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py:28: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.\n  if not r:return []\n/data/data/com.termux/files/home/tmp/krasnodar-park-survey/build_ultra.py:32: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.\n  if w:\nBASE GROUND\nPARK CLOUDS TERRAIN\nWATER\nPATHS\nGEOMETRY READY 31 buildings 2 stadiums 410177 path cells\nWATER SURFACE CLEANUP\nBUILDING SHELLS 31\nOZON ARENA OUTER RINGS 0\nLANDSCAPE AND TREE DISTRIBUTION\nTREES 9290\nSHRUBS 6663 FLOWER PATCHES 4025 AMENITIES 52\n",
+  "stderr": "ls: cannot access '/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack': No such file or directory\n",
   "error": null
 }
