@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-pm-reboot-recheck-1920",
-  "sequence": 1920,
+  "id": "david-minecraft-adb-reconnect-check-1921",
+  "sequence": 1921,
   "status": "completed",
-  "started_at": "2026-12-20T15:26:58.261046+00:00",
-  "finished_at": "2026-12-20T15:29:37.291488+00:00",
+  "started_at": "2026-12-20T15:32:07.301637+00:00",
+  "finished_at": "2026-12-20T15:32:11.083724+00:00",
   "exit_code": 0,
-  "stdout": "=== REBOOT DAVID PHONE ===\nREBOOT_REQUEST_RC=0\n=== WAIT FOR ADB RECONNECT ===\nADB_RECONNECT_FAILED port_may_have_changed_after_reboot\n",
-  "stderr": "",
+  "stdout": "=== ADB CONNECT ===\nconnected to 192.168.0.100:41179\n=== ADB STATE ===\ndevice\n=== DEVICE ===\nInfinix X6882\n=== PACKAGE PATH ===\n=== PACKAGE LIST ===\npackage:null=com.mojang.minecraftpe uid:10414\n=== PACKAGE RECORD ===\n=== END ===\n",
+  "stderr": "grep: Unmatched [, [^, [:, [., or [=\n",
   "error": null
 }
