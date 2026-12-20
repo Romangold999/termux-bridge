@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-park-ultra-landscape-1998",
-  "sequence": 1998,
-  "status": "completed",
-  "started_at": "2026-12-20T19:30:55.199215+00:00",
-  "finished_at": "2026-12-20T19:30:58.989696+00:00",
-  "exit_code": 0,
+  "id": "minecraft-park-ultra-package-1999",
+  "sequence": 1999,
+  "status": "failed",
+  "started_at": "2026-12-20T19:32:21.295738+00:00",
+  "finished_at": "2026-12-20T19:32:24.330522+00:00",
+  "exit_code": 1,
   "stdout": "",
-  "stderr": "",
+  "stderr": "green insertion point missing\n",
   "error": null
 }
