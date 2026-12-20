@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-eiffel-format-inspect-2023",
   "sequence": 2023,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set +e\nID=minecraft-eiffel-format-inspect-2023\npushbridge-agent update --status RUNNING --stage \"Minecraft Eiffel tower\" --step inspect_eiffel_archive_format --next rebuild_player_relative_eiffel_pack --command-id \"$ID\" --sequence 2023\necho '=== DEVICE ==='\nadb -s 192.168.0.100:46197 get-state\necho '=== LOCAL FILES ==='\nls -lh /sdcard/Download/Eiffel_Tower_1m.mcpack /sdcard/Download/Eiffel_Tower_PLAYER.mcpack /sdcard/Download/Krasnodar_Galitsky_PLAYER.mcpack 2>&1\necho '=== EIFFEL ZIP CONTENTS ==='\npython - <<'PY'\nimport zipfile\np='/sdcard/Download/Eiffel_Tower_1m.mcpack'\nz=zipfile.ZipFile(p)\nprint('CRC',z.testzip(),'COUNT',len(z.namelist()))\nfor n in z.namelist():\n if n.endswith(('.mcfunction','.json','.mcstructure')):\n  b=z.read(n); print('FILE',n,'BYTES',len(b))\n  if n.endswith('.mcfunction'):\n   lines=b.decode('utf-8','replace').splitlines()\n   print(' LINES',len(lines),'FIRST',repr(lines[:4]))\n   for pat in ('setblock','fill','structure load','execute'):\n    print(' ',pat, sum(x.count(pat) for x in lines))\nPY\necho '=== PLAYER PARK ENTRY ==='\npython - <<'PY'\nimport zipfile\np='/sdcard/Download/Krasnodar_Galitsky_PLAYER.mcpack'\nz=zipfile.ZipFile(p); print('CRC',z.testzip())\nfor n in z.namelist():\n if n.endswith('manifest.json') or n.endswith('.mcfunction') and ('park_galitsky_ultra' in n or 'galitsky_ultra/tick' in n):\n  print('FILE',n); print(z.read(n).decode('utf-8','replace')[:2500])\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"Minecraft Eiffel tower\" --step eiffel_archive_inspected --next rebuild_player_relative_eiffel_pack --command-id \"$ID\" --sequence 2023",
-  "started_at": "2026-12-20T21:22:18.050444+00:00"
+  "started_at": "2026-12-20T21:22:18.050444+00:00",
+  "completed_at": "2026-12-20T21:22:22.721229+00:00"
 }
