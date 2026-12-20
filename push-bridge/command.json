@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-ultra-generate-2002",
   "sequence": 2002,
-  "status": "running",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -e\nID=\"minecraft-park-ultra-generate-2002\"; SEQ=2002\npushbridge-agent update --status RUNNING --stage \"Генерация парка\" --step \"Полный прогон геометрии, зданий, стадиона, дорожек, водоёмов и озеленения\" --next \"Проверить архив и отправить на телефон Давида\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nS=\"$HOME/tmp/krasnodar-park-survey\"\npython -m py_compile \"$S/build_ultra.py\"\nif python \"$S/build_ultra.py\" > \"$S/build.log\" 2>&1; then\n echo \"BUILD_OK\"\n tail -24 \"$S/build.log\"\n ls -l /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n sha256sum /sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\nelse\n echo \"BUILD_FAILED\"\n tail -100 \"$S/build.log\"\n exit 1\nfi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Генерация парка\" --step \"Генерация завершена; проверяется пакет\" --next \"Скопировать проверенный архив на телефон Давида\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:36:13.977269+00:00"
+  "started_at": "2026-12-20T19:36:13.977269+00:00",
+  "completed_at": "2026-12-20T19:36:42.772135+00:00"
 }
