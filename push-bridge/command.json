@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-inspect-installed-mc-pack-world-1977",
   "sequence": 1977,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
