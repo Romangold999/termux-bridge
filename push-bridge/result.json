@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-krasnodar-park-osm-survey-1952",
-  "sequence": 1952,
+  "id": "pushbridge-krasnodar-park-osm-survey-1953",
+  "sequence": 1953,
   "status": "failed",
-  "started_at": "2026-12-20T17:27:50.898281+00:00",
-  "finished_at": "2026-12-20T17:27:55.737250+00:00",
-  "exit_code": 22,
+  "started_at": "2026-12-20T17:30:01.614566+00:00",
+  "finished_at": "2026-12-20T17:30:05.495509+00:00",
+  "exit_code": 1,
   "stdout": "",
-  "stderr": "curl: (22) The requested URL returned error: 502\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/__init__.py\", line 352, in loads\n    return _default_decoder.decode(s)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/data/com.termux/files/usr/lib/python3.14/json/decoder.py\", line 363, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
   "error": null
 }
