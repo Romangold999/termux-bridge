@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-check-mc-folders-1976",
   "sequence": 1976,
-  "status": "running",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"pushbridge-check-mc-folders-1976\"; SEQ=1976\npushbridge-agent update --status RUNNING --stage \"Проверка каталогов Minecraft\" --step \"Чтение каталогов паков\" --next \"Найти расположение behavior packs\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nadb -s 192.168.0.100:41179 shell ls -la /sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/\nadb -s 192.168.0.100:41179 shell ls -la /sdcard/games/com.mojang/\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка каталогов Minecraft\" --step \"Каталоги прочитаны\" --next \"Проверить активные пакеты мира\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:50:42.309403+00:00"
+  "started_at": "2026-12-20T18:50:42.309403+00:00",
+  "completed_at": "2026-12-20T18:50:45.058040+00:00"
 }
