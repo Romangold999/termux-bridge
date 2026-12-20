@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-extract-cert-hashes-1929",
-  "sequence": 1929,
-  "status": "failed",
-  "started_at": "2026-12-20T15:55:24.571726+00:00",
-  "finished_at": "2026-12-20T15:55:27.478665+00:00",
-  "exit_code": 1,
-  "stdout": "=== mod869 ===\nunable to load PKCS7 object\nF894C5EA7D000000:error:0680008E:asn1 encoding routines:asn1_d2i_read_bio:not enough data:crypto/asn1/a_d2i_fp.c:285:\n",
+  "id": "david-minecraft-extract-cert-hashes-1930",
+  "sequence": 1930,
+  "status": "completed",
+  "started_at": "2026-12-20T15:56:35.103960+00:00",
+  "finished_at": "2026-12-20T15:56:40.233864+00:00",
+  "exit_code": 0,
+  "stdout": "=== mod869 ===\nPKCS7_BYTES=1364\nsubject=C=32, ST=Georgia, L=Tbilisi, O=appda.ru, OU=appda.ru, CN=appda.ru\nissuer=C=32, ST=Georgia, L=Tbilisi, O=appda.ru, OU=appda.ru, CN=appda.ru\nsha256 Fingerprint=6A:8A:76:E6:84:F3:87:1B:3C:85:89:B2:6A:52:1A:0D:8B:5F:DA:08:7B:D3:BE:D9:AC:9C:67:D7:81:83:DF:16\nCERT_DER_BYTES 887\nANDROID_SIGNATURE_HASH 551a67c4\n=== mod98 ===\nPKCS7_BYTES=1364\nsubject=C=32, ST=Georgia, L=Tbilisi, O=appda.ru, OU=appda.ru, CN=appda.ru\nissuer=C=32, ST=Georgia, L=Tbilisi, O=appda.ru, OU=appda.ru, CN=appda.ru\nsha256 Fingerprint=6A:8A:76:E6:84:F3:87:1B:3C:85:89:B2:6A:52:1A:0D:8B:5F:DA:08:7B:D3:BE:D9:AC:9C:67:D7:81:83:DF:16\nCERT_DER_BYTES 887\nANDROID_SIGNATURE_HASH 551a67c4\n=== fabapi ===\nPKCS7_BYTES=2021\nsubject=C=RU, O=FabAPI, OU=Release, CN=FabAPI\nissuer=C=RU, O=FabAPI, OU=Release, CN=FabAPI\nsha256 Fingerprint=36:BF:1D:F9:14:90:B3:EA:24:17:75:A6:0F:8E:2B:24:D5:C1:CC:04:02:68:E3:21:F0:7C:26:53:05:F9:0E:95\nCERT_DER_BYTES 1324\nANDROID_SIGNATURE_HASH 286f72b0\n=== xboxcompressed ===\nPKCS7_BYTES=657\nsubject=C=RU\nissuer=C=RU\nsha256 Fingerprint=3D:59:C1:FA:14:32:CE:1B:31:68:07:B6:00:A1:BC:6B:F2:EA:1B:57:EC:A6:A6:BF:B4:F1:83:16:CB:DC:D2:42\nCERT_DER_BYTES 404\nANDROID_SIGNATURE_HASH 344c3ccf\n=== standard ===\nPKCS7_BYTES=657\nsubject=C=RU\nissuer=C=RU\nsha256 Fingerprint=3D:59:C1:FA:14:32:CE:1B:31:68:07:B6:00:A1:BC:6B:F2:EA:1B:57:EC:A6:A6:BF:B4:F1:83:16:CB:DC:D2:42\nCERT_DER_BYTES 404\nANDROID_SIGNATURE_HASH 344c3ccf\n=== OLD PACKAGE SIGNATURE ===\n    signatures=PackageSignatures{428425d version:3, signatures:[80c3bed3], past signatures:[]}\nCERT_TEMP_CLEANUP=OK\n",
   "stderr": "",
   "error": null
 }
