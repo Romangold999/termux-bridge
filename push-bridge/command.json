@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-mrap-picker-nav-2063",
   "sequence": 2063,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 90,
   "command": "set -eu\nID=\"minecraft-armored-mrap-picker-nav-2063\"\nSEQ=2063\nADB=\"192.168.0.100:46197\"\npushbridge-agent update --status RUNNING --stage \"Navigate Android document picker to Downloads\" --step \"Open picker locations and inspect available folders\" --next \"Select the MRAP addon file with the system-granted URI permission\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\nadb connect \"$ADB\" >/dev/null 2>&1 || true\nadb -s \"$ADB\" shell input tap 204 144\nsleep 1\nadb -s \"$ADB\" shell uiautomator dump /sdcard/window_mrap_nav.xml >/dev/null 2>&1\nadb -s \"$ADB\" shell cat /sdcard/window_mrap_nav.xml | head -c 14000\necho\npushbridge-agent update --status WAITING_CHATGPT --stage \"Picker locations displayed\" --step \"Choose Downloads and the MRAP addon\" --next \"Import and test the five-seat vehicle\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-20T23:50:09.987684+00:00"
+  "started_at": "2026-12-20T23:50:09.987684+00:00",
+  "completed_at": "2026-12-20T23:50:17.745763+00:00"
 }
