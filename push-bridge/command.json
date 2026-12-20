@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-minecraft-deep-package-audit-1913",
   "sequence": 1913,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 150,
