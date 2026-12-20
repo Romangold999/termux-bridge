@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-krasnodar-park-osm-map-api-1955",
   "sequence": 1955,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
