@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "david-minecraft-apk-certificates-1924",
-  "sequence": 1924,
-  "status": "acknowledged",
+  "id": "david-minecraft-signature-cache-cleanup-1925",
+  "sequence": 1925,
+  "status": "ready",
   "operation": "shell",
-  "approval": "not_required",
-  "timeout_seconds": 900,
-  "command": "set +e\nID=\"david-minecraft-apk-certificates-1924\"; SEQ=1924; D=192.168.0.100:41179\npushbridge-agent update --status RUNNING --stage \"Извлечение сертификатов APK Minecraft\" --step \"Временно скопировать APK с Infinix на Tank 2 и проверить сертификаты apksigner; исходники не менять\" --next \"Сопоставить сертификаты между сборками и определить варианты старой подписи\" --command-id \"$ID\" --sequence \"$SEQ\" 2>&1 || true\nBASE=\"$HOME/.cache/david-minecraft-signature-audit\"\nmkdir -p \"$BASE\"\necho \"=== DEVICE ===\"\nadb connect \"$D\" 2>&1\nadb -s \"$D\" get-state 2>&1\nFILES=\"869_minecraft_mod-menu-1_26_70_24__202611102144.apk 98_minecraft_mod-menu-1_26_70_24__202611102144.apk minecraft-1.26.71.1.apk minecraft-26-71-01-xbox-servers-compressed.apk minecraft-26-71-01.apk\"\nfor f in $FILES; do\n echo \"=== PULL $f ===\"\n adb -s \"$D\" pull \"/sdcard/Download/$f\" \"$BASE/$f\" 2>&1\n rc=$?\n echo \"PULL_RC=$rc\"\n if [ \"$rc\" = 0 ] && [ -f \"$BASE/$f\" ]; then\n  echo \"=== PACKAGE $f ===\"\n  \"$HOME/android-sdk/build-tools/36.0.0/aapt\" dump badging \"$BASE/$f\" 2>&1 | head -n 3\n  echo \"=== CERTIFICATE $f ===\"\n  \"$HOME/android-sdk/build-tools/36.0.0/apksigner\" verify --print-certs \"$BASE/$f\" 2>&1 | grep -E \"Signer #|certificate DN|certificate SHA-256|certificate SHA-1|certificate MD5|Verified\" || true\n fi\ndone\necho \"=== COMPLETE ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Сертификаты APK извлечены\" --step \"Сопоставить полученные сертификаты с доступными старыми результатами и выбрать дальнейший шаг\" --next \"При наличии совпадения подготовить безопасную проверку восстановления пакета; без совпадения продолжить поиск\" --command-id \"$ID\" --sequence \"$SEQ\" 2>&1 || true\nexit 0",
-  "started_at": "2026-12-20T15:44:45.468713+00:00",
-  "completed_at": "2026-12-20T15:50:25.853540+00:00"
+  "approval": "approved",
+  "timeout_seconds": 90,
+  "command": "set +e\nID=\"david-minecraft-signature-cache-cleanup-1925\"; SEQ=1925\npushbridge-agent update --status RUNNING --stage \"Очистка временной копии APK на Tank 2\" --step \"Удалить только временный каталог аудита сертификатов\" --next \"Проверить инструменты на Infinix и сопоставить подписи с остаточной записью PackageManager\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nBASE=\"$HOME/.cache/david-minecraft-signature-audit\"\necho \"CACHE_BEFORE=\"; du -sh \"$BASE\" 2>/dev/null || true\nif [ -d \"$BASE\" ]; then rm -rf -- \"$BASE\"; fi\nif [ -e \"$BASE\" ]; then echo CLEANUP=FAILED; exit 2; else echo CLEANUP=OK; fi\npushbridge-agent update --status WAITING_CHATGPT --stage \"Временные копии APK удалены\" --step \"Очистка cache подтверждена; перейти к анализу сертификатов и PackageManager\" --next \"Проверить инструменты Infinix и получить точное соответствие Java Signature hash\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0"
 }
