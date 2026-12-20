@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-list-installed-krasnodar-functions-1978",
   "sequence": 1978,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
