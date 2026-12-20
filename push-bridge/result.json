@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-krasnodar-park-pack-1958",
-  "sequence": 1958,
-  "status": "failed",
-  "started_at": "2026-12-20T17:53:31.783951+00:00",
-  "finished_at": "2026-12-20T17:53:34.709238+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "  File \"<stdin>\", line 85\n    z.writestr(\"functions/krasnodar/status.mcfunction\",\"tellraw @s {\\\\\"rawtext\\\\\":[{\\\\\"text\\\\\":\\\\\"Krasnodar: Park Galitsky module loaded. Origin: 45.041251, 39.031935; scale 1:2.\\\\\"}]}\\n\")\n                                                                               ^\nSyntaxError: unexpected character after line continuation character\n",
+  "id": "pushbridge-krasnodar-park-pack-1959",
+  "sequence": 1959,
+  "status": "completed",
+  "started_at": "2026-12-20T17:57:34.076688+00:00",
+  "finished_at": "2026-12-20T17:57:40.211026+00:00",
+  "exit_code": 0,
+  "stdout": "PACK_PATH=/sdcard/Download/Krasnodar_Park_Galitsky.mcpack\nPACK_BYTES=8810\nPACK_SHA256=2e8ee78631596eda23edb9871968396f950b3c4d13855bf1163cc8e48cebe1fa\nZIP_TEST=OK\nMANIFEST_JSON=OK\nFUNCTION_FILES=6\nSECTOR_STATS={\"sw\": {\"commands\": 470, \"paths\": 875, \"polygons\": 1}, \"se\": {\"commands\": 454, \"paths\": 875, \"polygons\": 1}, \"nw\": {\"commands\": 357, \"paths\": 875, \"polygons\": 0}, \"ne\": {\"commands\": 558, \"paths\": 875, \"polygons\": 0}}\nWORLD_ORIGIN=45.041251,39.031935\nSCALE=1 block = 0.5 metre\nBUILD_COMMAND=/function krasnodar/park_galitsky\nPACK_CREATED_AND_VERIFIED\n",
+  "stderr": "",
   "error": null
 }
