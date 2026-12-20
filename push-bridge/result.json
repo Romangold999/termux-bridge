@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "tank2-prepare-adb-client-1904",
-  "sequence": 1904,
+  "id": "david-adb-discover-pairing-1905",
+  "sequence": 1905,
   "status": "completed",
-  "started_at": "2026-12-20T14:45:47.639211+00:00",
-  "finished_at": "2026-12-20T14:45:50.610444+00:00",
+  "started_at": "2026-12-20T14:49:03.394326+00:00",
+  "finished_at": "2026-12-20T14:49:11.465883+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB CLIENT ===\nAndroid Debug Bridge version 1.0.41\nVersion 37.0.0p1-android-tools\nInstalled as /data/data/com.termux/files/usr/bin/adb\nRunning on Linux 5.10.198-android12-9-00090-gf7559871b50a-ab11383503 (aarch64)\n=== ADB READY ===\n/data/data/com.termux/files/usr/bin/adb\n",
+  "stdout": "=== ADB MDNS SERVICES ===\nadb: mdns is not supported by this version of adb.\n=== ADB DEVICES ===\nList of devices attached\n\n=== PHONE SSH PORT CHECK ===\nConnection timed out during banner exchange\nConnection to 192.168.0.100 port 8022 timed out\n",
   "stderr": "",
   "error": null
 }
