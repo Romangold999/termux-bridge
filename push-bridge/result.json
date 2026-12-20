@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-copy-mansion-to-david-1947",
-  "sequence": 1947,
+  "id": "pushbridge-mansion-readme-fix-1948",
+  "sequence": 1948,
   "status": "completed",
-  "started_at": "2026-12-20T16:46:39.172060+00:00",
-  "finished_at": "2026-12-20T16:46:42.344528+00:00",
+  "started_at": "2026-12-20T16:47:57.142302+00:00",
+  "finished_at": "2026-12-20T16:48:00.721190+00:00",
   "exit_code": 0,
-  "stdout": "LOCAL_SHA256=785c59f330e57b67fcc5802ab24d06ad8e40a98d18bc30fe3a1593ba70db8285\nREMOTE_SHA256=785c59f330e57b67fcc5802ab24d06ad8e40a98d18bc30fe3a1593ba70db8285\n-rw-rw---- 1 u0_a213 media_rw 2574 2026-12-20 19:45 /sdcard/Download/Luxury_Mansion.mcpack\nInfinix X6882\nDAVID_DOWNLOAD_VERIFIED\n",
-  "stderr": "/storage/emulated/0/Download/Luxury_Mansion.mcpack: 1 file pushed, 0 skipped. 1.7 MB/s (2574 bytes in 0.001s)\n",
+  "stdout": "ZIP_ENTRIES ['manifest.json', 'functions/mansion.mcfunction', 'README.txt']\nFUNCTION_LINES 216\nFINAL_BYTES 2691\nFINAL_SHA256 40cfa33422b9aaa2b7b93d5ae40cd28bba341158293f6dc2626b4535c643f410\nLOCAL_SHA256=40cfa33422b9aaa2b7b93d5ae40cd28bba341158293f6dc2626b4535c643f410\nREMOTE_SHA256=40cfa33422b9aaa2b7b93d5ae40cd28bba341158293f6dc2626b4535c643f410\n-rw-rw---- 1 u0_a213 media_rw 2691 2026-12-20 19:48 /sdcard/Download/Luxury_Mansion.mcpack\nFINAL_PACK_VERIFIED\n",
+  "stderr": "/storage/emulated/0/Download/Luxury_Mansion.mcpack: 1 file pushed, 0 skipped. 1.5 MB/s (2691 bytes in 0.002s)\n",
   "error": null
 }
