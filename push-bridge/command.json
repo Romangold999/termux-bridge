@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-eiffel-tower-1m-batched-fix-2012",
   "sequence": 2012,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
