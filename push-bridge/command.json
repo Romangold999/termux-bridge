@@ -1,13 +1,10 @@
 {
   "version": 1,
-  "id": "minecraft-mini-nuke-pack-corrected-2037",
-  "sequence": 2037,
-  "status": "acknowledged",
+  "id": "minecraft-mini-nuke-finalize-2038",
+  "sequence": 2038,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "",
-  "started_at": "2026-12-20T22:22:04.814296+00:00",
-  "completed_at": "2026-12-20T22:22:08.725408+00:00",
-  "acknowledged_at": "2026-12-20T22:22:20.341Z"
+  "timeout_seconds": 180,
+  "command": "set -e\npushbridge-agent update --status RUNNING --stage \"Finalize Minecraft mini-nuke pack\" --step \"Record verified delivery in owner memory and close Agent Loop checkpoint\" --next \"No further device changes; user imports pack and tests in Minecraft\" --command-id minecraft-mini-nuke-finalize-2038 --sequence 2038 >/dev/null 2>&1\nMEM=\"/storage/emulated/0/Download/Память пушбридже/ПАМЯТЬ_PUSHBRIDGE.md\"\ntest -f \"$MEM\"\ncat >> \"$MEM\" <<'EOF'\n\n## Minecraft Bedrock — MINI_NUKE pack (2026-12-21)\n- New pack built on Tank 2 and transferred to David's Infinix phone: `/sdcard/Download/MINI_NUKE.mcpack`.\n- SHA-256 verified on David's phone: `f3ccfd4602d223fbfe45724c676c996ab0044b63e79b2010f1eb6ecc8a5a96fa`; 6447 bytes.\n- Behavior pack display name: `MINI NUKE — Ground Safe`; manifest header UUID `f1b1b1c2-7e63-4a2d-9f4d-8a8b7c6d2036`.\n- Entry function: `/function mini_nuke/detonate`.\n- One-shot function; no tick.json, scoreboard or background loop. Contains 968 `/fill` commands in 484 16x16 chunks, two vertical slices; max fill volume 32768.\n- Approx. 200-block circular footprint, quantized to 16-block chunks. Clears blocks from one block above the invoking player's feet to 255 blocks above; preserves the player's Y layer and all blocks below it. On elevated terrain, surfaces above the player's Y can be removed; stand at the intended ground/base level. This is a broad structure-clear, not a terrain-following surface-preservation algorithm.\n- Visual effects: title, explosion sound, camera shake, explosion/smoke particles.\n- First build attempt (sequence 2036) failed on Python string quoting before packaging/transfer; corrected build (sequence 2037) completed exit_code 0. No old packs or files were deleted or overwritten except the new filename on David's phone.\n- Pack has been transferred and hash-verified, but not yet imported or tested in a Minecraft world. User must enable the behavior pack and cheats, then invoke the function manually.\nEOF\npushbridge-agent update --status COMPLETED --stage \"Minecraft mini-nuke pack\" --step \"Pack built, transferred and SHA-256 verified on David's phone; owner memory updated\" --next \"User imports MINI_NUKE.mcpack, activates behavior pack and runs /function mini_nuke/detonate in the intended world\" --command-id minecraft-mini-nuke-finalize-2038 --sequence 2038 >/dev/null 2>&1\necho \"MEMORY_APPEND=OK\"\necho \"AGENT_LOOP=COMPLETED\"\n"
 }
