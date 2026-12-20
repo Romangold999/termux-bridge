@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-inspect-installed-mc-pack-world-1977",
-  "sequence": 1977,
-  "status": "acknowledged",
+  "id": "pushbridge-list-installed-krasnodar-functions-1978",
+  "sequence": 1978,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
-  "timeout_seconds": 300,
-  "command": "set -e\nID=\"pushbridge-inspect-installed-mc-pack-world-1977\"; SEQ=1977\npushbridge-agent update --status RUNNING --stage \"Проверка установленного пака Minecraft\" --step \"Чтение manifests и конфигурации мира\" --next \"Определить почему функции не зарегистрированы\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nD=192.168.0.100:41179\nBASE=/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\necho \"=== BEHAVIOR PACKS ===\"\nadb -s \"$D\" shell \"ls -la '$BASE/behavior_packs'\"\necho \"=== PACK MANIFESTS ===\"\nadb -s \"$D\" shell \"find '$BASE/behavior_packs' -maxdepth 3 -name manifest.json -type f -print\"\nfor f in $(adb -s \"$D\" shell \"find '$BASE/behavior_packs' -maxdepth 3 -name manifest.json -type f\"); do echo \"--- $f\"; adb -s \"$D\" shell \"cat '$f'\"; done\necho \"=== WORLD FOLDERS ===\"\nadb -s \"$D\" shell \"ls -la '$BASE/minecraftWorlds'\"\nfor w in $(adb -s \"$D\" shell \"find '$BASE/minecraftWorlds' -mindepth 1 -maxdepth 1 -type d\"); do\n echo \"--- WORLD $w\"\n adb -s \"$D\" shell \"cat '$w/levelname.txt' 2>/dev/null || true\"\n adb -s \"$D\" shell \"cat '$w/world_behavior_packs.json' 2>/dev/null || echo NO_WORLD_BEHAVIOR_PACKS_JSON\"\ndone\necho \"=== MINECRAFT LOG TAIL ===\"\nadb -s \"$D\" shell \"ls -lt '$BASE/logs' | head -n 8\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка установленного пака Minecraft\" --step \"Каталоги, manifests и миры считаны\" --next \"Сопоставить UUID пака с активным миром\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:51:39.099196+00:00",
-  "completed_at": "2026-12-20T18:51:43.131576+00:00"
+  "timeout_seconds": 240,
+  "command": "set -e\nID=\"pushbridge-list-installed-krasnodar-functions-1978\"; SEQ=1978\npushbridge-agent update --status RUNNING --stage \"Проверка функций установленного пака\" --step \"Поиск mcfunction внутри папки Краснодар\" --next \"Сверить установленный путь функции с командой\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nD=192.168.0.100:41179\nP=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—\"\necho \"=== INSTALLED PACK TREE ===\"\nadb -s \"$D\" shell \"find '$P' -maxdepth 6 -type f -print | sort\"\necho \"=== INSTALLED FUNCTION FILES ===\"\nadb -s \"$D\" shell \"find '$P' -type f -name '*.mcfunction' -print | sort\"\necho \"=== INSTALLED TICK JSON ===\"\nadb -s \"$D\" shell \"find '$P' -type f -name tick.json -exec sh -c 'echo --- \\$1; cat \\$1' sh {} \\;\"\necho \"=== INSTALLED TARGET FILE CHECK ===\"\nfor f in \"$P/functions/krasnodar/park_galitsky.mcfunction\" \"$P/functions/krasnodar/status.mcfunction\" \"$P/functions/krasnodar/park/build.mcfunction\"; do\n echo \"--- $f\"; adb -s \"$D\" shell \"if [ -f '$f' ]; then echo EXISTS; cat '$f'; else echo MISSING; fi\"\ndone\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка функций установленного пака\" --step \"Дерево функций считано\" --next \"Определить точную причину function not found\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
 }
