@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-contenturi-2070",
-  "sequence": 2070,
-  "status": "completed",
-  "started_at": "2026-12-20T23:57:48.559788+00:00",
-  "finished_at": "2026-12-20T23:57:52.794772+00:00",
-  "exit_code": 0,
-  "stdout": "=== ARCHIVE ===\n-rw-rw---- 1 u0_a213 media_rw 55919 2026-12-21 02:46 /storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon\n=== MEDIASTORE ROW ===\nMEDIASTORE_ROW_NOT_FOUND\n",
-  "stderr": "",
+  "id": "minecraft-armored-mrap-archive-inspect-2071",
+  "sequence": 2071,
+  "status": "failed",
+  "started_at": "2026-12-20T23:59:53.427837+00:00",
+  "finished_at": "2026-12-20T23:59:56.274426+00:00",
+  "exit_code": 127,
+  "stdout": "",
+  "stderr": "/system/bin/sh: python3: inaccessible or not found\n",
   "error": null
 }
