@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-copy-krasnodar-to-david-1972",
-  "sequence": 1972,
+  "id": "pushbridge-copy-krasnodar-to-david-1973",
+  "sequence": 1973,
   "status": "failed",
-  "started_at": "2026-12-20T18:33:49.538238+00:00",
-  "finished_at": "2026-12-20T18:33:52.040285+00:00",
-  "exit_code": 255,
-  "stdout": "=== SOURCE ===\nd06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f  /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n916574 /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n=== DAVID DEVICE VIA SSH 8022 ===\n",
-  "stderr": "ssh: connect to host 192.168.0.100 port 8022: Connection refused\n",
+  "started_at": "2026-12-20T18:36:11.177569+00:00",
+  "finished_at": "2026-12-20T18:36:14.194621+00:00",
+  "exit_code": 1,
+  "stdout": "=== SOURCE ===\n916574 /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\nd06ebbe54ad5bfe7728a31e297edce72e9feca9a2329ec7c6975326e65c46d6f  /sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n=== ADB CONNECT ===\nfailed to connect to '192.168.0.100:45003': Connection refused\n",
+  "stderr": "error: device '192.168.0.100:45003' not found\n",
   "error": null
 }
