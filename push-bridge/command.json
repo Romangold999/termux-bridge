@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-generator-discovery-1988",
   "sequence": 1988,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"minecraft-park-generator-discovery-1988\"; SEQ=1988\npushbridge-agent update --status RUNNING --stage \"Поиск исходного генератора\" --step \"Найти скрипты OSM→Minecraft и исходные данные на Tank2\" --next \"Исправить генератор, собрать новую версию\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== HOME PROJECT CANDIDATES ===\"\nfind \"$HOME\" -maxdepth 5 \\( -iname '*krasnodar*' -o -iname '*galitsky*' -o -iname '*park*' -o -iname '*osm*' \\) -print 2>/dev/null | head -250\necho \"=== DOWNLOAD CANDIDATES ===\"\nfind /sdcard/Download -maxdepth 4 \\( -iname '*krasnodar*' -o -iname '*galitsky*' -o -iname '*park*' -o -iname '*osm*' \\) -print 2>/dev/null | head -250\necho \"=== RECENT PROJECT FILES ===\"\nfind \"$HOME\" -maxdepth 5 -type f \\( -iname '*.py' -o -iname '*.js' -o -iname '*.json' -o -iname '*.geojson' -o -iname '*.osm' -o -iname '*.pbf' \\) -printf '%TY-%Tm-%Td %TH:%TM %s %p\\n' 2>/dev/null | sort -r | head -100\necho \"=== RUNTIME ===\"\npushbridge status\npushbridge-agent update --status WAITING_CHATGPT --stage \"Поиск исходного генератора\" --step \"Исходники и входные данные перечислены\" --next \"Разобрать генератор и собрать новый парк\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:11:42.857257+00:00"
+  "started_at": "2026-12-20T19:11:42.857257+00:00",
+  "completed_at": "2026-12-20T19:11:48.971442+00:00"
 }
