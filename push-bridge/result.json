@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-clean-old-build-packs-2024",
-  "sequence": 2024,
-  "status": "completed",
-  "started_at": "2026-12-20T21:38:29.859832+00:00",
-  "finished_at": "2026-12-20T21:38:34.577482+00:00",
-  "exit_code": 0,
-  "stdout": "device\nDOWNLOAD_PACKAGES_FOUND 0\nIMPORTED_PACK_DIRS_REMOVED 0\nSOURCE_ARCHIVES []\n=== REMAINING DOWNLOAD MATCHES ===\n/sdcard/Download/Krasnodar_Park_Galitsky_FULL.mcpack\n/sdcard/Download/Krasnodar_Galitsky_ULTRA.mcpack\n/sdcard/Download/Eiffel_Tower_1m.mcpack\n/sdcard/Download/KRASNODAR_BEDROCK_PREFLIGHT.txt\n/sdcard/Download/Krasnodar_Galitsky_PLAYER.mcpack\n/sdcard/Download/Krasnodar_Park_Galitsky.mcpack\n",
-  "stderr": "",
+  "id": "minecraft-inspect-eiffel-source-2025",
+  "sequence": 2025,
+  "status": "failed",
+  "started_at": "2026-12-20T21:40:27.819089+00:00",
+  "finished_at": "2026-12-20T21:40:30.630530+00:00",
+  "exit_code": 1,
+  "stdout": "device\n",
+  "stderr": "adb: error: failed to stat remote object '/sdcard/Download/Eiffel_Tower_1m.mcpack': No such file or directory\n",
   "error": null
 }
