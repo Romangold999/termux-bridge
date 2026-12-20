@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-ultra-map-audit-1994",
   "sequence": 1994,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
