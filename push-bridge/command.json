@@ -2,9 +2,10 @@
   "version": 1,
   "id": "david-minecraft-find-apks-debug-1932",
   "sequence": 1932,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 120,
   "command": "set -e\nID=\"david-minecraft-find-apks-debug-1932\"; SEQ=1932; D=192.168.0.100:41179; ADB=\"$PREFIX/bin/adb\"\npushbridge-agent update --status RUNNING --stage \"Проверка поиска APK на Infinix\" --step \"Проверить реальное содержимое Download и синтаксис find; ничего не менять\" --next \"Исправить сканирование и найти дополнительные резервные APK\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DOWNLOAD LIST ===\"\n\"$ADB\" -s \"$D\" shell 'ls -la /sdcard/Download | head -100'\necho \"=== FIND DOWNLOAD ===\"\n\"$ADB\" -s \"$D\" shell 'find /sdcard/Download -maxdepth 3 -type f -name \"*.apk\" 2>&1 | head -100'\necho \"=== GLOB ===\"\n\"$ADB\" -s \"$D\" shell 'ls /sdcard/Download/*.apk 2>&1 | head -100'\necho \"=== ROOT STORAGE ===\"\n\"$ADB\" -s \"$D\" shell 'ls -ld /sdcard /storage/emulated/0 /sdcard/Download; find /storage/emulated/0/Download -maxdepth 2 -type f -name \"*.apk\" 2>&1 | head -100'\npushbridge-agent update --status WAITING_CHATGPT --stage \"Пути APK на Infinix проверены\" --step \"Установлена причина нулевого результата сканирования или подтверждено отсутствие APK\" --next \"Повторить поиск с корректным путём и вычислить хеши всех найденных сертификатов\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\n",
-  "started_at": "2026-12-20T15:59:11.737209+00:00"
+  "started_at": "2026-12-20T15:59:11.737209+00:00",
+  "completed_at": "2026-12-20T15:59:15.732099+00:00"
 }
