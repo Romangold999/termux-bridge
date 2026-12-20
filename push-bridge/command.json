@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-minecraft-command-catalog-1956",
   "sequence": 1956,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
