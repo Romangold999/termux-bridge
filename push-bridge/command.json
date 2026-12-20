@@ -2,11 +2,12 @@
   "version": 1,
   "id": "minecraft-palace-design-audit-2032",
   "sequence": 2032,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -e\nID=minecraft-palace-design-audit-2032\npushbridge-agent update --status RUNNING --stage \"Royal Palace Minecraft build\" --step \"inspect_generator_and_design_constraints\" --next \"create_fresh_palace_generator_and_validate_geometry\" --command-id \"$ID\" --sequence 2032 >/dev/null 2>&1\necho '=== GENERATOR SOURCE ==='\nsed -n '1,260p' \"$HOME/eiffel_1m.py\"\necho '=== HOME PROJECT TREE ==='\nfind \"$HOME\" -maxdepth 3 -type d -printf '%p\\n' 2>/dev/null | head -100\necho '=== PYTHON ==='\npython3 --version\necho '=== DEVICE CONNECTION ==='\nadb connect 192.168.0.100:46197 >/dev/null 2>&1 || true\nadb -s 192.168.0.100:46197 get-state\necho '=== STORAGE ==='\ndf -h /storage/emulated/0/Download | tail -1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Royal Palace Minecraft build\" --step \"generator_and_constraints_inspected\" --next \"generate_new_furnished_royal_palace_pack\" --command-id \"$ID\" --sequence 2032 >/dev/null 2>&1\n",
   "started_at": "2026-12-20T22:04:44.133061+00:00",
-  "completed_at": "2026-12-20T22:04:47.938888+00:00"
+  "completed_at": "2026-12-20T22:04:47.938888+00:00",
+  "acknowledged_at": "2026-12-20T22:04:57.789Z"
 }
