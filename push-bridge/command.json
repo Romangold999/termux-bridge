@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-build-smarthome-bunker-1951",
   "sequence": 1951,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 150,
