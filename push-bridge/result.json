@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-build-royal-palace-pack-2033",
-  "sequence": 2033,
-  "status": "completed",
-  "started_at": "2026-12-20T22:06:25.749385+00:00",
-  "finished_at": "2026-12-20T22:06:29.594853+00:00",
-  "exit_code": 0,
-  "stdout": "OUTPUT /storage/emulated/0/Download/Royal_Palace_Estate.mcpack\nBYTES 8089\nUUID bbe7cb7c-c28c-43d2-aa0c-2143232ab9c3\nFUNCTIONS 8\nCOMMANDS 915\nLINES {'exterior': 135, 'floors': 5, 'towers': 189, 'interior': 59, 'furnish': 127, 'gardens': 178, 'details': 222}\nSHA256 28957b42f0b45f3553ad5a3215960963a35014f30cc051ed3fb74e4f4c51bce8\nLOCAL_SHA256=28957b42f0b45f3553ad5a3215960963a35014f30cc051ed3fb74e4f4c51bce8\nDAVID_SHA256=28957b42f0b45f3553ad5a3215960963a35014f30cc051ed3fb74e4f4c51bce8\n=== DEVICE FILE ===\n-rw-rw---- 1 u0_a213 media_rw 8089 2026-12-21 01:06 /sdcard/Download/Royal_Palace_Estate.mcpack\n",
-  "stderr": "/storage/emulated/0/Download/Royal_Palace_Estate.mcpack: 1 file pushed, 0 skipped. 1.2 MB/s (8089 bytes in 0.007s)\n",
+  "id": "minecraft-palace-pack-static-audit-2034",
+  "sequence": 2034,
+  "status": "failed",
+  "started_at": "2026-12-20T22:07:36.876035+00:00",
+  "finished_at": "2026-12-20T22:07:40.992501+00:00",
+  "exit_code": 1,
+  "stdout": "Patched unsupported quartz_wall and removed malformed multi-block door fill.\nOUTPUT /storage/emulated/0/Download/Royal_Palace_Estate.mcpack\nBYTES 8097\nUUID 806d50f0-9adb-4a49-8022-09c184efc619\nFUNCTIONS 8\nCOMMANDS 917\nLINES {'exterior': 134, 'floors': 5, 'towers': 189, 'interior': 59, 'furnish': 127, 'gardens': 178, 'details': 225}\nSHA256 c927d18b6099cca8601524fc7ffe22d7d549f244f64b02b96fa3d64917fe6f6e\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 29, in <module>\nAssertionError: ['blue_carpet', 'lightning_rod', 'quartz_block', 'quartz_wall', 'smooth_stone']\n",
   "error": null
 }
