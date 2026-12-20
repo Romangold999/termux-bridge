@@ -2,12 +2,12 @@
   "version": 1,
   "id": "david-minecraft-pm-uninstall-all-keepdata-1941",
   "sequence": 1941,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "timeout_seconds": 150,
   "command": "set -u\nID=\"david-minecraft-pm-uninstall-all-keepdata-1941\"; SEQ=1941; D=192.168.0.100:41179; ADB=\"$PREFIX/bin/adb\"; PKG=com.mojang.minecraftpe\npushbridge-agent update --status RUNNING --stage \"Удаление только осиротевшей записи Minecraft штатным Package Manager\" --step \"Точный package uninstall для всех пользователей с -k и проверкой versionCode; сохранить данные и APK\" --next \"Проверить, исчезла ли запись и можно ли устанавливать подходящую сборку\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"; \"$ADB\" devices -l\necho \"=== BEFORE ===\"\n\"$ADB\" -s \"$D\" shell 'cmd package list packages -u -f | grep -F com.mojang.minecraftpe || true; pm path com.mojang.minecraftpe 2>&1 || true; dumpsys package com.mojang.minecraftpe 2>&1 | grep -E \"Package \\\\[com\\\\.mojang\\\\.minecraftpe\\\\]|appId=|pkg=null|codePath=|versionCode=|signatures=|User 0:\" | head -n 25'\necho \"=== PACKAGE MANAGER UNINSTALL: ALL USERS, KEEP DATA, EXACT VERSION ===\"\n\"$ADB\" -s \"$D\" shell cmd package uninstall -k --user all --versionCode 952112004 \"$PKG\" 2>&1\nRC=$?\necho \"UNINSTALL_EXIT=$RC\"\necho \"=== AFTER ===\"\n\"$ADB\" -s \"$D\" shell 'cmd package list packages -u -f | grep -F com.mojang.minecraftpe || echo PACKAGE_RECORD_ABSENT; pm path com.mojang.minecraftpe 2>&1 || true; dumpsys package com.mojang.minecraftpe 2>&1 | grep -E \"Package \\\\[com\\\\.mojang\\\\.minecraftpe\\\\]|appId=|pkg=null|codePath=|versionCode=|signatures=|User 0:\" | head -n 25'\necho \"=== PRESERVED USER FILES ===\"\n\"$ADB\" -s \"$D\" shell 'ls -lad /storage/emulated/0/Android/data/com.mojang.minecraftpe 2>&1 || true; ls -la /storage/emulated/0/Download/*minecraft* 2>/dev/null | head -n 30 || true'\necho \"=== END ===\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Штатная попытка удаления записи завершена\" --step \"Проверить итоговый статус пакета и сохранность данных\" --next \"При успехе — подобрать APK по совместимости; при отказе — исследовать безопасную альтернативу\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nexit 0",
   "started_at": "2026-12-20T16:27:26.533695+00:00",
-  "completed_at": "2026-12-20T16:25:17.765527+00:00",
+  "completed_at": "2026-12-20T16:27:30.438229+00:00",
   "acknowledged_at": "2026-12-20T16:25:32.360Z",
   "approval": "approved"
 }
