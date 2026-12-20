@@ -1,13 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-runtime-postupdate-1895",
-  "sequence": 1895,
-  "status": "acknowledged",
+  "id": "david-minecraft-ssh-inspect-1896",
+  "sequence": 1896,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 120,
-  "command": "set -u\npushbridge-agent update --status RUNNING --stage \"PushBridge: проверка обновлённого runtime\" --step \"Проверить установленный Git blob SHA, /health, новый /status и лог отложенного обновления\" --next \"Если новая версия подтверждена, подключиться к телефону Давида и прочитать пакеты Minecraft\" --command-id \"pushbridge-runtime-postupdate-1895\" --sequence 1895 >/dev/null\necho '=== PUSHBRIDGE STATUS ==='\npushbridge status 2>&1 || true\necho '=== INSTALLED BRIDGE HASH ==='\ngit hash-object \"$HOME/.local/share/termux-push-bridge/bridge.py\" 2>&1 || true\necho '=== LOCAL HEALTH ==='\ncurl -sS --max-time 8 http://127.0.0.1:18766/health 2>&1 || true\necho\necho '=== LOCAL STATUS ==='\ncurl -sS --max-time 8 http://127.0.0.1:18766/status 2>&1 || true\necho\necho '=== REMOTE STATUS ==='\nURL=$(python -c 'import json,os;print(json.load(open(os.path.expanduser(\"~/.config/termux-push-bridge/config.json\"))).get(\"tunnel_url\",\"\"))')\nif [ -n \"$URL\" ]; then curl -sS --max-time 12 \"$URL/status\" 2>&1 || true; else echo NO_TUNNEL_URL; fi\necho\necho '=== UPGRADE LOG ==='\ntail -n 50 \"$HOME/.config/termux-push-bridge/runtime-upgrade.log\" 2>&1 || true\necho '=== AGENT LOOP ==='\npushbridge-agent show 2>&1 | head -80\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка обновления runtime завершена\" --step \"Сверить установленный хеш и локальный/удалённый /status\" --next \"При успешном обновлении продолжить SSH диагностику телефона Давида\" --command-id \"pushbridge-runtime-postupdate-1895\" --sequence 1895 >/dev/null",
-  "started_at": "2026-12-20T14:31:55.002315+00:00",
-  "completed_at": "2026-12-20T14:32:01.410643+00:00",
-  "acknowledged_at": "2026-12-20T14:32:11.356Z"
+  "timeout_seconds": 150,
+  "command": "set -u\npushbridge-agent update --status RUNNING --stage \"Телефон Давида: SSH-подключение и диагностика Minecraft\" --step \"Через обновлённый Pushbridge подключиться к 192.168.0.100:8022 и только прочитать Android/package manager\" --next \"По фактическому выводу определить точную причину конфликта установки без удаления миров и данных\" --command-id \"david-minecraft-ssh-inspect-1896\" --sequence 1896 >/dev/null\necho '=== SSH DAVID PHONE ==='\nssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new -p 8022 u0_a299@192.168.0.100 'echo SSH_OK; id; echo ANDROID; getprop ro.build.version.release 2>/dev/null || true; getprop ro.product.model 2>/dev/null || true; echo MINECRAFT_PACKAGES_ALL; pm list packages -u 2>/dev/null | grep -iE \"minecraft|mojang\" || true; echo MINECRAFT_PACKAGES_INSTALLED; pm list packages 2>/dev/null | grep -iE \"minecraft|mojang\" || true; echo PACKAGE_DETAILS; dumpsys package com.mojang.minecraftpe 2>/dev/null | head -100 || true; echo PACKAGE_PATH; pm path com.mojang.minecraftpe 2>/dev/null || true' 2>&1\necho \"SSH_EXIT_CODE=$?\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"SSH-диагностика телефона Давида завершена\" --step \"Проанализировать список пакетов и сведения package manager\" --next \"Определить безопасное устранение конфликта Minecraft; ничего не удалять без подтверждения\" --command-id \"david-minecraft-ssh-inspect-1896\" --sequence 1896 >/dev/null"
 }
