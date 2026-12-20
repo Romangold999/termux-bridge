@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-pierrefonds-blender-blockout-2048",
   "sequence": 2048,
-  "status": "timeout",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
