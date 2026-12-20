@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-data-clean-1919",
-  "sequence": 1919,
+  "id": "david-minecraft-pm-reboot-recheck-1920",
+  "sequence": 1920,
   "status": "completed",
-  "started_at": "2026-12-20T15:21:35.204989+00:00",
-  "finished_at": "2026-12-20T15:21:39.448747+00:00",
+  "started_at": "2026-12-20T15:26:58.261046+00:00",
+  "finished_at": "2026-12-20T15:29:37.291488+00:00",
   "exit_code": 0,
-  "stdout": "=== BEFORE ===\n3.5K\t/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftpe\n3.5K\t/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/logs\n3.5K\t/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/world_templates\n14K\t/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\n18K\t/sdcard/Android/data/com.mojang.minecraftpe/files/games\n21K\t/sdcard/Android/data/com.mojang.minecraftpe/files\n25K\t/sdcard/Android/data/com.mojang.minecraftpe\n=== REMOVE MINECRAFT DATA ONLY ===\nREMOVE_RC=1\n=== VERIFY DATA ===\nSTILL_EXISTS /sdcard/Android/data/com.mojang.minecraftpe\ntotal 22\ndrwxrws---   3 u0_a414  ext_data_rw  3452 2026-05-11 00:29 .\ndrwxrws--x 165 media_rw ext_data_rw 20480 2026-12-20 17:12 ..\ndrwxrws---   3 u0_a414  ext_data_rw  3452 2026-05-11 00:29 files\nREMOVED /sdcard/Android/obb/com.mojang.minecraftpe\nREMOVED /sdcard/Android/media/com.mojang.minecraftpe\n=== APK FILES IN DOWNLOADS ===\nls: /sdcard/Download/*Minecraft*.apk: No such file or directory\n-rw-rw---- 1 10213 1023 1057059248 2026-12-20 15:38 /sdcard/Download/869_minecraft_mod-menu-1_26_70_24__202611102144.apk\n-rw-rw---- 1 10213 1023 1057059248 2026-12-20 15:30 /sdcard/Download/98_minecraft_mod-menu-1_26_70_24__202611102144.apk\n-rw-rw---- 1 10213 1023  770363708 2026-12-20 03:00 /sdcard/Download/minecraft-1.26.71.1.apk\n-rw-rw---- 1 10213 1023  764614860 2026-12-20 03:05 /sdcard/Download/minecraft-26-71-01-xbox-servers-compressed.apk\n-rw-rw---- 1 10213 1023 1111123307 2026-12-20 03:11 /sdcard/Download/minecraft-26-71-01.apk\n=== PACKAGE RECORD (EXPECTED ORPHAN) ===\npackage:null=com.mojang.minecraftpe uid:10414\n  Package [com.mojang.minecraftpe] (ade4f55):\n    pkg=null\n    codePath=/data/app/~~XMYrCTnb29t0VQGU7PRHQw==/com.mojang.minecraftpe-2H5Uju8jXnBHW5YSvvJIgQ==\n    versionCode=952112004\n    signatures=PackageSignatures{d91dd6a version:3, signatures:[80c3bed3], past signatures:[]}\n    User 0: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false\n    User 0:\n=== END ===\n",
-  "stderr": "rm: minecraftpe: Permission denied\nrm: logs: Permission denied\nrm: world_templates: Permission denied\n",
+  "stdout": "=== REBOOT DAVID PHONE ===\nREBOOT_REQUEST_RC=0\n=== WAIT FOR ADB RECONNECT ===\nADB_RECONNECT_FAILED port_may_have_changed_after_reboot\n",
+  "stderr": "",
   "error": null
 }
