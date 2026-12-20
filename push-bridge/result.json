@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-minecraft-signature-cache-cleanup-1925",
-  "sequence": 1925,
+  "id": "david-minecraft-infinix-tooling-probe-1926",
+  "sequence": 1926,
   "status": "completed",
-  "started_at": "2026-12-20T15:51:28.479618+00:00",
-  "finished_at": "2026-12-20T15:51:32.128688+00:00",
+  "started_at": "2026-12-20T15:52:23.742731+00:00",
+  "finished_at": "2026-12-20T15:52:26.536332+00:00",
   "exit_code": 0,
-  "stdout": "CACHE_BEFORE=\n4.5G\t/data/data/com.termux/files/home/.cache/david-minecraft-signature-audit\nCLEANUP=OK\n",
-  "stderr": "",
+  "stdout": "ADB=/data/data/com.termux/files/home/android-sdk/platform-tools/adb\nbash: line 6: /data/data/com.termux/files/home/android-sdk/platform-tools/adb: cannot execute binary file: Exec format error\n=== DEVICE TOOLS ===\n=== PACKAGE RECORD ===\n=== DEVICE ===\n",
+  "stderr": "bash: line 8: /data/data/com.termux/files/home/android-sdk/platform-tools/adb: cannot execute binary file: Exec format error\nbash: line 10: /data/data/com.termux/files/home/android-sdk/platform-tools/adb: cannot execute binary file: Exec format error\nbash: line 12: /data/data/com.termux/files/home/android-sdk/platform-tools/adb: cannot execute binary file: Exec format error\n",
   "error": null
 }
