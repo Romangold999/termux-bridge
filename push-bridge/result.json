@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-pierrefonds-blender-blockout-2048",
-  "sequence": 2048,
-  "status": "timeout",
-  "started_at": "2026-12-20T23:04:49.534383+00:00",
-  "finished_at": "2026-12-20T23:07:52.068046+00:00",
-  "exit_code": 124,
-  "stdout": "",
+  "id": "stop-blender-pierrefonds-2049",
+  "sequence": 2049,
+  "status": "completed",
+  "started_at": "2026-12-20T23:10:46.956980+00:00",
+  "finished_at": "2026-12-20T23:10:50.134668+00:00",
+  "exit_code": 0,
+  "stdout": "=== BLENDER PROCESSES REMAINING ===\nNONE\n=== PROJECT FILES LEFT IN PLACE ===\ndrwxrws---. 6 u0_a208 media_rw 3452 Dec 21 02:00 /storage/emulated/0/Download/Blender-Test/Pierrefonds_Estate_2026\n",
   "stderr": "",
-  "error": "Timeout after 180 seconds; process group terminated"
+  "error": null
 }
