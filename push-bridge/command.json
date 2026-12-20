@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-suv-capability-check-2059",
   "sequence": 2059,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\npushbridge-agent update --status RUNNING --stage \"Validate five-seat vehicle implementation environment\" --step \"Check Bedrock version, ADB connection, available storage and existing script API sample\" --next \"Generate the armored MRAP addon in a new unique Downloads folder\" --command-id minecraft-armored-suv-capability-check-2059 --sequence 2059 >/dev/null 2>&1\nADB=\"192.168.0.100:46197\"\nadb connect \"$ADB\" >/dev/null 2>&1 || true\necho \"=== DEVICE ===\"\nadb -s \"$ADB\" get-state\necho \"=== MINECRAFT PACKAGE ===\"\nadb -s \"$ADB\" shell dumpsys package com.mojang.minecraftpe | grep -E \"versionName=|versionCode=\" | head -4\necho \"=== STORAGE ===\"\nadb -s \"$ADB\" shell df -h /sdcard /sdcard/Android/data\necho \"=== EXISTING SCRIPT SAMPLE ===\"\nBASE=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/SmartHomeB\"\nadb -s \"$ADB\" shell \"sed -n '1,240p' '$BASE/scripts/main.js' 2>/dev/null\" || true\necho \"=== TERMUX BUILD TOOLS ===\"\npython - <<'PY'\nimport sys, importlib.util, shutil\nprint(\"python\", sys.version.split()[0])\nfor m in (\"PIL\", \"jsonschema\"):\n    print(m, bool(importlib.util.find_spec(m)))\nfor x in (\"zip\", \"unzip\", \"adb\", \"node\"):\n    print(x, shutil.which(x))\nPY\necho \"=== DOWNLOAD TARGET CHECK (READ ONLY) ===\"\nadb -s \"$ADB\" shell \"if [ -e /sdcard/Download/Armored_MRAP_5Seat_20261221 ]; then echo EXISTS_DO_NOT_OVERWRITE; else echo TARGET_FREE; fi\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Vehicle environment check complete\" --step \"Review current Bedrock build capabilities and safe output location\" --next \"Create and validate a separate five-seat drivable MRAP addon\" --command-id minecraft-armored-suv-capability-check-2059 --sequence 2059 >/dev/null 2>&1",
-  "started_at": "2026-12-20T23:45:01.626439+00:00"
+  "started_at": "2026-12-20T23:45:01.626439+00:00",
+  "completed_at": "2026-12-20T23:45:05.563316+00:00"
 }
