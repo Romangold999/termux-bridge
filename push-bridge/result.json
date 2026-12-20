@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "david-adb-connect-clean-minecraft-1907",
-  "sequence": 1907,
+  "id": "david-minecraft-package-state-1908",
+  "sequence": 1908,
   "status": "completed",
-  "started_at": "2026-12-20T14:52:30.418636+00:00",
-  "finished_at": "2026-12-20T14:52:34.560584+00:00",
+  "started_at": "2026-12-20T14:53:50.160835+00:00",
+  "finished_at": "2026-12-20T14:53:54.174466+00:00",
   "exit_code": 0,
-  "stdout": "=== ADB CONNECT ===\nconnected to 192.168.0.100:45003\n=== DEVICES ===\nList of devices attached\n192.168.0.100:45003    device product:X6882-RU model:Infinix_X6882 device:Infinix-X6882 transport_id:4\n\n=== DEVICE IDENTITY ===\nInfinix X6882\n14\nuid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0\n=== MINECRAFT PACKAGE BEFORE ===\npackage:null=com.mojang.minecraftpe uid:10414\n=== REMOVE PACKAGE FOR USER 0 ===\nFailure [not installed for 0]\n=== REMOVE MINECRAFT DATA DIRECTORIES ===\nREMOVING /sdcard/Android/data/com.mojang.minecraftpe\nrm: minecraftpe: Permission denied\nrm: logs: Permission denied\nrm: world_templates: Permission denied\nREMOVING /sdcard/Android/obb/com.mojang.minecraftpe\nABSENT /sdcard/Android/media/com.mojang.minecraftpe\nABSENT /sdcard/games/com.mojang\n=== VERIFY PACKAGE ===\npackage:null=com.mojang.minecraftpe uid:10414\n=== VERIFY DATA DIRS ===\nREMAINS /sdcard/Android/data/com.mojang.minecraftpe\nCLEAN /sdcard/Android/obb/com.mojang.minecraftpe\nCLEAN /sdcard/Android/media/com.mojang.minecraftpe\nCLEAN /sdcard/games/com.mojang\n",
+  "stdout": "=== USERS ===\nUsers:\n\tUserInfo{0:Viki Toriya:4c13} running\n=== PACKAGE DUMP ===\n  Package [com.mojang.minecraftpe] (ade4f55):\n    codePath=/data/app/~~XMYrCTnb29t0VQGU7PRHQw==/com.mojang.minecraftpe-2H5Uju8jXnBHW5YSvvJIgQ==\n    User 0: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false\n    User 0:\n=== PACKAGE STATE BY USER ===\n--- user 0 ---\npackage:com.mojang.minecraftpe\n--- user 10 ---\n--- user 11 ---\n=== TRY INSTALL-EXISTING THEN UNINSTALL ONLY IF INSTALL SUCCEEDS ===\nandroid.content.pm.PackageManager$NameNotFoundException: Package com.mojang.minecraftpe doesn't exist\nINSTALL_EXISTING_RC=1\n=== FINAL PACKAGE STATE ===\npackage:null=com.mojang.minecraftpe uid:10414\n=== DATA DIRECTORY METADATA ===\ndrwxrws--- 3 10414 1078 3452 2026-05-11 00:29 /sdcard/Android/data/com.mojang.minecraftpe\ndrwxrws--- 3 10414 1078 3452 2026-05-11 00:29 /sdcard/Android/data/com.mojang.minecraftpe/files\n",
   "stderr": "",
   "error": null
 }
