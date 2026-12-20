@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-pierrefonds-pack-create-2051",
-  "sequence": 2051,
-  "status": "completed",
-  "started_at": "2026-12-20T23:16:20.129482+00:00",
-  "finished_at": "2026-12-20T23:16:32.154587+00:00",
-  "exit_code": 0,
-  "stdout": "PACK /storage/emulated/0/Download/Pierrefonds_Minecraft_Build/Pierrefonds_Castle.mcpack\nSIZE 12428\nSHA256 2e26b59a1c0583ca5aad59e63c556237fb1060bd0edb34cc92fd7d84a79ba1ef\nFUNCTIONS 22 COMMANDS 1141 MAX 168\nENTRY /function pierrefonds/build\n2e26b59a1c0583ca5aad59e63c556237fb1060bd0edb34cc92fd7d84a79ba1ef  /storage/emulated/0/Download/Pierrefonds_Minecraft_Build/Pierrefonds_Castle.mcpack\n",
+  "id": "minecraft-pierrefonds-transfer-check-2052",
+  "sequence": 2052,
+  "status": "failed",
+  "started_at": "2026-12-20T23:17:46.365299+00:00",
+  "finished_at": "2026-12-20T23:17:48.895221+00:00",
+  "exit_code": 1,
+  "stdout": "already connected to 192.168.0.100:46197\n",
   "stderr": "",
   "error": null
 }
