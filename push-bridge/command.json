@@ -2,10 +2,11 @@
   "version": 1,
   "id": "pushbridge-list-installed-krasnodar-functions-1978",
   "sequence": 1978,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 240,
   "command": "set -e\nID=\"pushbridge-list-installed-krasnodar-functions-1978\"; SEQ=1978\npushbridge-agent update --status RUNNING --stage \"Проверка функций установленного пака\" --step \"Поиск mcfunction внутри папки Краснодар\" --next \"Сверить установленный путь функции с командой\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nadb connect 192.168.0.100:41179 >/dev/null\nD=192.168.0.100:41179\nP=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—\"\necho \"=== INSTALLED PACK TREE ===\"\nadb -s \"$D\" shell \"find '$P' -maxdepth 6 -type f -print | sort\"\necho \"=== INSTALLED FUNCTION FILES ===\"\nadb -s \"$D\" shell \"find '$P' -type f -name '*.mcfunction' -print | sort\"\necho \"=== INSTALLED TICK JSON ===\"\nadb -s \"$D\" shell \"find '$P' -type f -name tick.json -exec sh -c 'echo --- \\$1; cat \\$1' sh {} \\;\"\necho \"=== INSTALLED TARGET FILE CHECK ===\"\nfor f in \"$P/functions/krasnodar/park_galitsky.mcfunction\" \"$P/functions/krasnodar/status.mcfunction\" \"$P/functions/krasnodar/park/build.mcfunction\"; do\n echo \"--- $f\"; adb -s \"$D\" shell \"if [ -f '$f' ]; then echo EXISTS; cat '$f'; else echo MISSING; fi\"\ndone\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка функций установленного пака\" --step \"Дерево функций считано\" --next \"Определить точную причину function not found\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T18:52:47.327174+00:00"
+  "started_at": "2026-12-20T18:52:47.327174+00:00",
+  "completed_at": "2026-12-20T18:52:50.717646+00:00"
 }
