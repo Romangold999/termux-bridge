@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-generator-discovery-1988",
   "sequence": 1988,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
