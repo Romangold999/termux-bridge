@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-park-coordinate-audit-1986",
   "sequence": 1986,
-  "status": "running",
+  "status": "failed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -e\nID=\"minecraft-park-coordinate-audit-1986\"; SEQ=1986\npushbridge-agent update --status RUNNING --stage \"Аудит геометрии парка\" --step \"Проверить реальные команды в секторах и координаты\" --next \"Установить причину длинных синих полос и парящих дорожек\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nD=192.168.0.100:41179\nadb connect \"$D\" >/dev/null\nROOT=\"/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—/functions/krasnodar/park\"\necho \"=== SAMPLE SECTOR ===\"\nadb -s \"$D\" shell \"for f in '$ROOT'/s_0_0.mcfunction '$ROOT'/s_0_1.mcfunction '$ROOT'/s_1_0.mcfunction '$ROOT'/s_-1_0.mcfunction; do echo ---\\$f; sed -n '1,45p' \\\"\\$f\\\" 2>/dev/null; done\"\necho \"=== BATCH 01 ===\"\nadb -s \"$D\" shell \"sed -n '1,100p' '$ROOT/batch_01.mcfunction'\"\necho \"=== BATCH 26 ===\"\nadb -s \"$D\" shell \"sed -n '1,100p' '$ROOT/batch_26.mcfunction'\"\necho \"=== SAMPLE COMMAND TYPES AND COORDINATE RANGES ===\"\nadb -s \"$D\" shell \"python - <<'PY'\nfrom pathlib import Path\nimport re,collections\np=Path('$ROOT')\nfiles=list(p.glob('s_*.mcfunction'))\nprint('sector_files',len(files))\nfor pat in ('blue','water','concrete','grass','dirt','stone','air'):\n print(pat, sum(x.read_text(errors='ignore').lower().count(pat) for x in files))\ncmds=collections.Counter(); examples=collections.defaultdict(list)\nfor f in files:\n for line in f.read_text(errors='ignore').splitlines():\n  if line.strip():\n   k=line.strip().split()[0];cmds[k]+=1\n   if len(examples[k])<3: examples[k].append(line[:240])\nprint('commands',cmds.most_common(15))\nfor k,v in examples.items(): print('EXAMPLE',k,*v,sep='\\n')\nPY\"\necho \"=== PACK README ===\"\nadb -s \"$D\" shell \"cat '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/Краснодар—/README.txt'\"\npushbridge-agent update --status WAITING_CHATGPT --stage \"Аудит геометрии парка\" --step \"Выборочные сектора и батчи прочитаны\" --next \"Пересобрать корректную геометрию и проверить тестовый участок\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
-  "started_at": "2026-12-20T19:08:09.604434+00:00"
+  "started_at": "2026-12-20T19:08:09.604434+00:00",
+  "completed_at": "2026-12-20T19:08:12.569570+00:00"
 }
