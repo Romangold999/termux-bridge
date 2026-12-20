@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-mini-nuke-pack-corrected-2037",
-  "sequence": 2037,
+  "id": "minecraft-mini-nuke-finalize-2038",
+  "sequence": 2038,
   "status": "completed",
-  "started_at": "2026-12-20T22:22:04.814296+00:00",
-  "finished_at": "2026-12-20T22:22:08.725408+00:00",
+  "started_at": "2026-12-20T22:23:21.271105+00:00",
+  "finished_at": "2026-12-20T22:23:24.493596+00:00",
   "exit_code": 0,
-  "stdout": "OUTPUT /data/data/com.termux/files/home/mini-nuke-build-2036/MINI_NUKE.mcpack\nBYTES 6447\nSHA256 f3ccfd4602d223fbfe45724c676c996ab0044b63e79b2010f1eb6ecc8a5a96fa\nFILL_COMMANDS 968 CHUNKS 484 TOTAL_COMMANDS 979\nMAX_FILL_VOLUME 32768 GROUND_LAYER_PRESERVED=YES TICK_FILES=0\nf3ccfd4602d223fbfe45724c676c996ab0044b63e79b2010f1eb6ecc8a5a96fa  /sdcard/Download/MINI_NUKE.mcpack\n-rw-rw---- 1 u0_a213 media_rw 6447 2026-12-21 01:22 /sdcard/Download/MINI_NUKE.mcpack\n",
-  "stderr": "/data/data/com.termux/files/home/mini-nuke-build-2036/MINI_NUKE.mcpack: 1 file pushed, 0 skipped. 7.8 MB/s (6447 bytes in 0.001s)\n",
+  "stdout": "MEMORY_APPEND=OK\nAGENT_LOOP=COMPLETED\n",
+  "stderr": "",
   "error": null
 }
