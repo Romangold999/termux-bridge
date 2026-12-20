@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-park-landmark-audit-1991",
   "sequence": 1991,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
