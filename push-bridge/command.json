@@ -2,7 +2,7 @@
   "version": 1,
   "id": "minecraft-relative-diagnostics-2019",
   "sequence": 2019,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
