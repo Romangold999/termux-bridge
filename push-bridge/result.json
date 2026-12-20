@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-files-app-2069",
-  "sequence": 2069,
-  "status": "failed",
-  "started_at": "2026-12-20T23:56:15.402891+00:00",
-  "finished_at": "2026-12-20T23:56:23.037471+00:00",
-  "exit_code": 137,
-  "stdout": "Starting: Intent { act=android.intent.action.MAIN cmp=com.google.android.documentsui/com.android.documentsui.files.FilesActivity }\n=== TOP ACTIVITY ===\n    topResumedActivity=ActivityRecord{f14d10e u0 com.google.android.documentsui/com.android.documentsui.files.FilesActivity t602}\n=== FILES UI ===\n",
+  "id": "minecraft-armored-mrap-contenturi-2070",
+  "sequence": 2070,
+  "status": "completed",
+  "started_at": "2026-12-20T23:57:48.559788+00:00",
+  "finished_at": "2026-12-20T23:57:52.794772+00:00",
+  "exit_code": 0,
+  "stdout": "=== ARCHIVE ===\n-rw-rw---- 1 u0_a213 media_rw 55919 2026-12-21 02:46 /storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon\n=== MEDIASTORE ROW ===\nMEDIASTORE_ROW_NOT_FOUND\n",
   "stderr": "",
   "error": null
 }
