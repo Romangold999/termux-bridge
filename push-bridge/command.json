@@ -2,9 +2,10 @@
   "version": 1,
   "id": "minecraft-park-ultra-inspect-1993",
   "sequence": 1993,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
-  "command": "set -e\nID=\"minecraft-park-ultra-inspect-1993\"; SEQ=1993\npushbridge-agent update --status RUNNING --stage \"Проверка генератора парка\" --step \"Проверка исходных карт и файла генератора\" --next \"Продолжить генерацию\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nS=\"$HOME/tmp/krasnodar-park-survey\"\necho \"=== FILES ===\"\nfind \"$S\" -maxdepth 2 -type f -printf '%p %s bytes\\n' | head -80\necho \"=== PYTHON TAIL ===\"\ntail -35 \"$S/build_ultra.py\"\necho \"=== SYNTAX ===\"\npython -m py_compile \"$S/build_ultra.py\" 2>&1 || true\necho \"=== DISK ===\"\ndf -h /sdcard/Download | tail -1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка генератора парка\" --step \"Инвентаризация завершена\" --next \"Исправить и собрать полный пакет\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true"
+  "command": "set -e\nID=\"minecraft-park-ultra-inspect-1993\"; SEQ=1993\npushbridge-agent update --status RUNNING --stage \"Проверка генератора парка\" --step \"Проверка исходных карт и файла генератора\" --next \"Продолжить генерацию\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true\nS=\"$HOME/tmp/krasnodar-park-survey\"\necho \"=== FILES ===\"\nfind \"$S\" -maxdepth 2 -type f -printf '%p %s bytes\\n' | head -80\necho \"=== PYTHON TAIL ===\"\ntail -35 \"$S/build_ultra.py\"\necho \"=== SYNTAX ===\"\npython -m py_compile \"$S/build_ultra.py\" 2>&1 || true\necho \"=== DISK ===\"\ndf -h /sdcard/Download | tail -1\npushbridge-agent update --status WAITING_CHATGPT --stage \"Проверка генератора парка\" --step \"Инвентаризация завершена\" --next \"Исправить и собрать полный пакет\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1 || true",
+  "started_at": "2026-12-20T19:24:09.169452+00:00"
 }
