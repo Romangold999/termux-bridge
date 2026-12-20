@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-world-pack-activation-2020",
   "sequence": 2020,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set +e\nID=minecraft-world-pack-activation-2020\npushbridge-agent update --status RUNNING --stage minecraft --step world_pack_activation --next inspect_active_world_and_schedulers --command-id \"$ID\" --sequence 2020\nadb connect 192.168.0.100:41179\necho '=== DEVICE ==='\nadb devices -l\nROOT=/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang\necho '=== WORLD FOLDERS ==='\nadb -s 192.168.0.100:41179 shell \"ls -la '$ROOT/minecraftWorlds' 2>&1 | head -60\"\necho '=== PACK ACTIVATION FILES ==='\nadb -s 192.168.0.100:41179 shell \"find '$ROOT/minecraftWorlds' -maxdepth 3 -type f \\\\( -name world_behavior_packs.json -o -name world_resource_packs.json \\\\) 2>/dev/null\"\necho '=== INSTALLED BEHAVIOR PACKS ==='\nadb -s 192.168.0.100:41179 shell \"find '$ROOT/behavior_packs' -maxdepth 3 -name manifest.json 2>/dev/null\"\necho '=== DOWNLOAD PACKS ==='\nadb -s 192.168.0.100:41179 shell \"ls -l /sdcard/Download/*Galitsky*.mcpack /sdcard/Download/*Eiffel*.mcpack 2>&1\"\necho '=== EIFFEL SCHEDULER ==='\nadb -s 192.168.0.100:41179 shell \"unzip -p /sdcard/Download/Eiffel_Tower_1m.mcpack functions/eiffel/tick.mcfunction; echo; unzip -p /sdcard/Download/Eiffel_Tower_1m.mcpack functions/eiffel/batch_000.mcfunction | head -5\"\npushbridge-agent update --status WAITING_CHATGPT --stage minecraft --step activation_diagnostics_collected --next review_world_activation --command-id \"$ID\" --sequence 2020",
-  "started_at": "2026-12-20T21:10:08.232063+00:00"
+  "started_at": "2026-12-20T21:10:08.232063+00:00",
+  "completed_at": "2026-12-20T21:10:12.155199+00:00"
 }
