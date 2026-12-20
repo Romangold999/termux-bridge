@@ -2,7 +2,7 @@
   "version": 1,
   "id": "david-minecraft-full-audit-1915",
   "sequence": 1915,
-  "status": "pending",
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 180,
