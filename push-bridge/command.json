@@ -2,11 +2,11 @@
   "version": 1,
   "id": "lasvegas-architecture-audit-2096",
   "sequence": 2096,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -eu\nD=\"/storage/emulated/0/Download/LasVegas-City\"\npython - <<'PY'\nfrom pathlib import Path\nimport re,json\nd=Path('/storage/emulated/0/Download/LasVegas-City')\np=d/'generate_city.py'\ns=p.read_text()\nprint('GENERATOR_BYTES',len(s),'LINES',len(s.splitlines()))\nfor i,line in enumerate(s.splitlines(),1):\n if any(k in line.lower() for k in ['tower_','skyscraper','buildings','facade','window','roof','casino','coordinates','fill(']):\n  print(f'{i}: {line[:260]}')\nroot=d/'LasVegas_City_BP'/'functions'/'vegasmega4'\nfor name in ['tower_a','tower_b','tower_c','tower_d','tower_e','tower_f','tower_g','tower_h','tower_i','tower_j','tower_k','tower_l','tower_m','tower_n','tower_o','roads','boulevard','details']:\n p=root/(name+'.mcfunction')\n if p.exists():\n  lines=p.read_text().splitlines()\n  print('\\nFUNCTION',name,'LINES',len(lines))\n  for x in lines[:min(14,len(lines))]: print(x[:220])\n  print('...LAST...')\n  for x in lines[-min(5,len(lines)):]: print(x[:220])\nPY\n",
-  "started_at": "2026-12-21T02:19:25.966612+00:00",
+  "started_at": "2026-12-21T02:32:48.522767+00:00",
   "completed_at": "2026-12-21T02:19:30.027723+00:00"
 }
