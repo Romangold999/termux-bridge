@@ -2,9 +2,10 @@
   "version": 1,
   "id": "check-github-2fa-status-2100",
   "sequence": 2100,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
-  "command": "gh api user --jq '.two_factor_authentication'"
+  "command": "gh api user --jq '.two_factor_authentication'",
+  "started_at": "2026-12-21T03:41:48.346020+00:00"
 }
