@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-city-final-pack-audit-import-tank2-2086",
-  "sequence": 2086,
-  "status": "failed",
-  "started_at": "2026-12-21T01:41:56.785692+00:00",
-  "finished_at": "2026-12-21T01:41:59.928404+00:00",
-  "exit_code": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 35, in <module>\nAssertionError: [('functions/lasvegas/help.mcfunction', 'literal slash-n')]\n",
+  "id": "lasvegas-city-final-audit-and-import-chooser-tank2-2087",
+  "sequence": 2087,
+  "status": "completed",
+  "started_at": "2026-12-21T01:43:02.129436+00:00",
+  "finished_at": "2026-12-21T01:43:06.681437+00:00",
+  "exit_code": 0,
+  "stdout": "ZIP_INTEGRITY=PASS\nFUNCTIONS 22 COMMANDS 4544 FILL_COMMANDS 4415 MAX_FILL_VOLUME 32634\nPACK_BYTES 34158 PACK_PATH /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack\nMANIFEST Las Vegas City — Premium Build [1, 0, 0]\nANDROID_CHOOSER:\nFOREGROUND_ACTIVITY:\nMINECRAFT_PROCESS:\n-rw-rw----. 1 u0_a208 media_rw 34K Dec 21 04:40 /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack\n",
+  "stderr": "",
   "error": null
 }
