@@ -2,10 +2,11 @@
   "version": 1,
   "id": "lasvegas-investigate-identical-in-game-build-tank2-2091",
   "sequence": 2091,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
   "command": "set -eu\nID=\"lasvegas-investigate-identical-in-game-build-tank2-2091\"\nSEQ=2091\nD=\"/storage/emulated/0/Download/LasVegas-City\"\necho \"=== INSTALLED/EXPORTED PACK MANIFESTS ===\"\npython3 - <<'PY'\nimport zipfile,json,os\nfrom pathlib import Path\nbase=Path(\"/storage/emulated/0/Download/LasVegas-City\")\nfor fn in [\"Las_Vegas_City_Premium.mcpack\",\"Las_Vegas_Megacity_v2.mcpack\"]:\n p=base/fn\n if not p.exists():continue\n with zipfile.ZipFile(p) as z:\n  m=json.loads(z.read(\"manifest.json\"))\n  print(fn,p.stat().st_size,\"uuid\",m[\"header\"][\"uuid\"],\"version\",m[\"header\"][\"version\"],\"name\",m[\"header\"][\"name\"])\n  for n in [\"functions/lasvegas/build.mcfunction\",\"functions/lasvegas/tower_a.mcfunction\",\"functions/lasvegas/tower_g.mcfunction\"]:\n   if n in z.namelist():\n    s=z.read(n).decode().splitlines()\n    print(\"\\n\",n,\"lines\",len(s))\n    print(\"\\n\".join(s[:35]))\nPY\necho \"=== GAME DATA PACK INSTALLS ===\"\nfind \"$HOME/.local/share/mcpelauncher\" \"$HOME/.minecraft\" /storage/emulated/0/Android/data/com.mojang.minecraftpe/files -maxdepth 6 -type f \\( -name manifest.json -o -name world_behavior_packs.json -o -name global_packs.json \\) 2>/dev/null | head -100\necho \"=== GENERATED SCRIPT BUILD AND COORDINATES ===\"\ngrep -nE 'def tower|Skyline|tower_[a-o]|def fill|def add|build.mcfunction|relative|~' \"$D/generate_city.py\" | head -140\npushbridge-agent update --status WAITING_CHATGPT --stage \"Investigating why Minecraft shows the same city after v2 import\" --step \"Inspect old/new pack UUIDs, actual build function tower references and coordinates, and Android Minecraft installed pack/world metadata\" --next \"Identify whether the pack is being selected, function commands are valid, or generated structures are positioned/scaled incorrectly\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-21T02:03:47.688661+00:00"
+  "started_at": "2026-12-21T02:03:47.688661+00:00",
+  "completed_at": "2026-12-21T02:03:50.425694+00:00"
 }
