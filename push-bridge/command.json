@@ -2,11 +2,12 @@
   "version": 1,
   "id": "minecraft-armored-mrap-diagnose-2074",
   "sequence": 2074,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\nID=\"minecraft-armored-mrap-diagnose-2074\"\nSEQ=2074\nROOT=\"$HOME/.mrap_install_2072\"\npushbridge-agent update --status RUNNING --stage \"Diagnose invisible and uncontrollable MRAP\" --step \"Inspect all BP/RP JSON, model, textures, animation controllers and entity components from exact addon archive\" --next \"Identify missing client entity/render geometry and broken movement/steering configuration before rebuilding\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\npython3 - \"$ROOT\" <<'PY'\nimport sys,pathlib,json\nroot=pathlib.Path(sys.argv[1])\nfor sub in (\"bp\",\"rp\"):\n    base=root/sub\n    print(\"\\\\n=== PACK\",sub,\"===\")\n    if not base.exists(): print(\"MISSING\"); continue\n    for p in sorted(base.rglob(\"*\")):\n        if p.is_file():\n            rel=p.relative_to(base)\n            print(\"FILE\",rel,\"SIZE\",p.stat().st_size)\n            if p.suffix.lower()==\".json\":\n                try: d=json.loads(p.read_text())\n                except Exception as e: print(\"BAD_JSON\",e); continue\n                if \"minecraft:entity\" in d:\n                    print(\"ENTITY_JSON\",json.dumps(d,ensure_ascii=False))\n                elif \"minecraft:client_entity\" in d:\n                    print(\"CLIENT_ENTITY_JSON\",json.dumps(d,ensure_ascii=False))\n                elif \"minecraft:geometry\" in d:\n                    print(\"GEOMETRY_JSON\",json.dumps(d,ensure_ascii=False)[:12000])\n                elif \"render_controllers\" in str(rel) or \"animation_controllers\" in str(rel):\n                    print(\"CONTROLLER_JSON\",json.dumps(d,ensure_ascii=False)[:10000])\n                elif p.name==\"manifest.json\":\n                    print(\"MANIFEST_JSON\",json.dumps(d,ensure_ascii=False))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"MRAP diagnostics captured\" --step \"Read complete entity and resource-pack definitions, identify why the model is invisible and controls fail\" --next \"Patch pack source and rebuild a corrected addon with visible model and working ground steering\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
   "started_at": "2026-12-21T00:21:46.922964+00:00",
-  "completed_at": "2026-12-21T00:21:49.742623+00:00"
+  "completed_at": "2026-12-21T00:21:49.742623+00:00",
+  "acknowledged": true
 }
