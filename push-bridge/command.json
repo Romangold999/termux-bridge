@@ -2,10 +2,11 @@
   "version": 1,
   "id": "identify-receipt-bin-download-2098",
   "sequence": 2098,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "python - <<'PY'\nfrom pathlib import Path\nimport json\nd=Path('/storage/emulated/0/Download')\nfor name in ['ReceiptJsonDownload.bin','ReceiptJsonDownload-1.bin']:\n p=d/name\n print('\\nFILE',p,'EXISTS',p.exists())\n if not p.exists(): continue\n try:\n  obj=json.loads(p.read_text(encoding='utf-8'))\n  print('TOP_KEYS',list(obj.keys()))\n  print('VERSION',obj.get('Version'))\n  print('DOCUMENT_FORMAT',obj.get('DocumentFormat'))\n  doc=obj.get('Document',{})\n  print('DOCUMENT_KEYS',list(doc.keys())[:40] if isinstance(doc,dict) else type(doc).__name__)\n  if isinstance(doc,dict):\n   for k,v in doc.items():\n    if isinstance(v,(str,int,float,bool)) or v is None:\n     print(k,repr(v)[:400])\n    elif isinstance(v,dict):\n     print(k,'OBJECT_KEYS',list(v.keys())[:30])\n    elif isinstance(v,list):\n     print(k,'ARRAY_LEN',len(v))\n except Exception as e: print('JSON_ERROR',repr(e))\nPY",
-  "started_at": "2026-12-21T03:03:22.892133+00:00"
+  "started_at": "2026-12-21T03:03:22.892133+00:00",
+  "completed_at": "2026-12-21T03:03:25.489776+00:00"
 }
