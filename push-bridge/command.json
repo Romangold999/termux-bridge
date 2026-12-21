@@ -2,7 +2,7 @@
   "version": 1,
   "id": "lasvegas-megacity-skyscraper-redesign-tank2-2089",
   "sequence": 2089,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
