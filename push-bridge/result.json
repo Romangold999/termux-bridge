@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-city-import-open-tank2-2083",
-  "sequence": 2083,
-  "status": "completed",
-  "started_at": "2026-12-21T01:38:19.896320+00:00",
-  "finished_at": "2026-12-21T01:38:26.702226+00:00",
-  "exit_code": 0,
-  "stdout": "-rw-rw----. 1 u0_a208 media_rw 34K Dec 21 04:37 /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack\nTERMUX_OPEN:\nFOREGROUND_ACTIVITY:\nMINECRAFT_PROCESS:\nPACK:\n-rw-rw----. 1 u0_a208 media_rw 34K Dec 21 04:37 /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack\n",
-  "stderr": "",
+  "id": "lasvegas-city-fix-mcfunction-newlines-tank2-2084",
+  "sequence": 2084,
+  "status": "failed",
+  "started_at": "2026-12-21T01:39:46.036946+00:00",
+  "finished_at": "2026-12-21T01:39:48.891347+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nAssertionError: expected escaped-newline source not found\n",
   "error": null
 }
