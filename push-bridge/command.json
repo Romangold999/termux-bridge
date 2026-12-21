@@ -2,7 +2,7 @@
   "version": 1,
   "id": "lasvegas-v3-unique-namespace-tank2-2092",
   "sequence": 2092,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
