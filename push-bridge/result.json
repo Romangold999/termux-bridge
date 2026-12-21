@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-city-finalize-tank2-2082",
-  "sequence": 2082,
-  "status": "failed",
-  "started_at": "2026-12-21T01:36:56.333556+00:00",
-  "finished_at": "2026-12-21T01:37:00.418350+00:00",
-  "exit_code": 1,
-  "stdout": "AST_FILL_CALL_AUDIT=PASS\nFILL_JOIN_LINE '    return \"\\\\n\".join(out)'\nPACK /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack BYTES 34158 FILES 24 FUNCTIONS 22 COMMANDS 4533\nMANIFEST_UUID e22993f3-88f0-45ca-81d1-2b16aeb26660 MIN_ENGINE [1, 26, 0]\nFUNCTIONS roads,boulevard,sphere,resort,pyramid,park_west,park_east,park_south,tower_a,tower_b,tower_c,tower_d,tower_e,tower_f,tower_g,tower_h,tower_i,tower_j,casinos,details,build,help\n",
-  "stderr": "mkdir: cannot create directory ‘/storage/emulated/0/Android/data/com.mojang.minecraftpe’: Permission denied\n",
+  "id": "lasvegas-city-import-open-tank2-2083",
+  "sequence": 2083,
+  "status": "completed",
+  "started_at": "2026-12-21T01:38:19.896320+00:00",
+  "finished_at": "2026-12-21T01:38:26.702226+00:00",
+  "exit_code": 0,
+  "stdout": "-rw-rw----. 1 u0_a208 media_rw 34K Dec 21 04:37 /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack\nTERMUX_OPEN:\nFOREGROUND_ACTIVITY:\nMINECRAFT_PROCESS:\nPACK:\n-rw-rw----. 1 u0_a208 media_rw 34K Dec 21 04:37 /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack\n",
+  "stderr": "",
   "error": null
 }
