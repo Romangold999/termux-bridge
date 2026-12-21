@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-v4-source-inspection-2093",
-  "sequence": 2093,
-  "status": "completed",
+  "id": "lasvegas-v4-function-audit-2094",
+  "sequence": 2094,
+  "status": "ready",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
-  "command": "set -eu\nID=\"lasvegas-v4-source-inspection-2093\"\nSEQ=2093\nD=\"/storage/emulated/0/Download/LasVegas-City\"\necho '--- GENERATOR ---'\nsed -n '1,260p' \"$D/generate_city.py\"\necho '--- FILES ---'\nls -lah \"$D\"\necho '--- AGENT ---'\npushbridge-agent show 2>/dev/null || true\n",
+  "command": "set -eu\nID=\"lasvegas-v4-function-audit-2094\"\nSEQ=2094\nD=\"/storage/emulated/0/Download/LasVegas-City\"\necho '--- GENERATOR TAIL ---'\nsed -n '260,520p' \"$D/generate_city.py\"\necho '--- FUNCTION GRAPH AUDIT ---'\npython - <<'PY'\nfrom pathlib import Path\nimport re,collections\nroot=Path('/storage/emulated/0/Download/LasVegas-City/LasVegas_City_BP/functions')\nfiles={p.relative_to(root).with_suffix('').as_posix():p.read_text().splitlines() for p in root.rglob('*.mcfunction')}\ncalls={k:[x.strip().split()[1] for x in v if x.strip().startswith('function ')] for k,v in files.items()}\nmissing=sorted({c for v in calls.values() for c in v if c not in files})\nmemo={}; visiting=set()\ndef count(k):\n if k in memo:return memo[k]\n if k in visiting: raise Exception('cycle '+k)\n visiting.add(k)\n n=len(files[k])+sum(count(c) for c in calls[k])\n visiting.remove(k);memo[k]=n\n return n\nfor k in sorted(files):\n try: n=count(k)\n except Exception as e: print(e);break\nprint('FILES',len(files),'MISSING',missing)\nfor k in sorted(files):\n if not calls[k]: print(k,'direct',len(files[k]),'recursive',memo.get(k))\nprint('ENTRYPOINTS')\nfor k in sorted(files):\n if k.count('/')==0 or k.endswith('/build'):\n  print(k,'direct',len(files[k]),'calls',calls[k],'recursive',memo.get(k,'cycle'))\nprint('MAX',max(memo.values(),default=0))\nPY\n",
   "started_at": "2026-12-21T02:16:14.709346+00:00",
   "completed_at": "2026-12-21T02:16:17.285048+00:00"
 }
