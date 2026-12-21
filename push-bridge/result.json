@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-city-newline-fix-and-audit-tank2-2085",
-  "sequence": 2085,
+  "id": "lasvegas-city-final-pack-audit-import-tank2-2086",
+  "sequence": 2086,
   "status": "failed",
-  "started_at": "2026-12-21T01:40:46.564205+00:00",
-  "finished_at": "2026-12-21T01:40:50.741025+00:00",
+  "started_at": "2026-12-21T01:41:56.785692+00:00",
+  "finished_at": "2026-12-21T01:41:59.928404+00:00",
   "exit_code": 1,
-  "stdout": "JOIN_SOURCE_REPR '    return \"\\\\n\".join(out)'\nGENERATOR_SYNTAX=PASS\nPACK /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack BYTES 34158 FILES 24 FUNCTIONS 22 COMMANDS 4533\nMANIFEST_UUID be939443-465f-4157-9eae-93d28df01723 MIN_ENGINE [1, 26, 0]\nFUNCTIONS roads,boulevard,sphere,resort,pyramid,park_west,park_east,park_south,tower_a,tower_b,tower_c,tower_d,tower_e,tower_f,tower_g,tower_h,tower_i,tower_j,casinos,details,build,help\n",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 27, in <module>\nAssertionError: [('functions/lasvegas/roads.mcfunction', 7, 'coordinates', ['~-220', '~', '~-12', '~220', '~', '~12']), ('functions/lasvegas/roads.mcfunction', 8, 'coordinates', ['~-12', '~', '~-220', '~12', '~', '~220']), ('functions/lasvegas/roads.mcfunction', 9, 'coordinates', ['~-220', '~', '~-110', '~220', '~', '~-96']), ('functions/lasvegas/roads.mcfunction', 10, 'coordinates', ['~-220', '~', '~96', '~220', '~', '~110']), ('functions/lasvegas/roads.mcfunction', 11, 'coordinates', ['~-110', '~', '~-220', '~-96', '~', '~220']), ('functions/lasvegas/roads.mcfunction', 12, 'coordinates', ['~96', '~', '~-220', '~110', '~', '~220']), ('functions/lasvegas/roads.mcfunction', 13, 'coordinates', ['~-220', '~', '~-18', '~220', '~', '~-13']), ('functions/lasvegas/roads.mcfunction', 14, 'coordinates', ['~-18', '~', '~-220', '~-13', '~', '~220']), ('functions/lasvegas/roads.mcfunction', 15, 'coordinates', ['~-220', '~', '~13', '~220', '~', '~18']), ('functions/lasvegas/roads.mcfunction', 16, 'coordinates', ['~13', '~', '~-220', '~18', '~', '~220']), ('functions/lasvegas/roads.mcfunction', 161, 'coordinates', ['~-200', '~', '~-22', '~-200', '~5', '~-22']), ('functions/lasvegas/roads.mcfunction', 165, 'coordinates', ['~-200', '~', '~22', '~-200', '~5', '~22']), ('functions/lasvegas/roads.mcfunction', 169, 'coordinates', ['~-168', '~', '~-22', '~-168', '~5', '~-22']), ('functions/lasvegas/roads.mcfunction', 173, 'coordinates', ['~-168', '~', '~22', '~-168', '~5', '~22']), ('functions/lasvegas/roads.mcfunction', 177, 'coordinates', ['~-136', '~', '~-22', '~-136', '~5', '~-22']), ('functions/lasvegas/roads.mcfunction', 181, 'coordinates', ['~-136', '~', '~22', '~-136', '~5', '~22']), ('functions/lasvegas/roads.mcfunction', 185, 'coordinates', ['~-104', '~', '~-22', '~-104', '~5', '~-22']), ('functions/lasvegas/roads.mcfunction', 189, 'coordinates', ['~-104', '~', '~22', '~-104', '~5', '~22']), ('functions/lasvegas/roads.mcfunction', 193, 'coordinates', ['~-72', '~', '~-22', '~-72', '~5', '~-22']), ('functions/lasvegas/roads.mcfunction', 197, 'coordinates', ['~-72', '~', '~22', '~-72', '~5', '~22'])]\n",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 35, in <module>\nAssertionError: [('functions/lasvegas/help.mcfunction', 'literal slash-n')]\n",
   "error": null
 }
