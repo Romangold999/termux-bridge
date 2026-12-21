@@ -2,10 +2,11 @@
   "version": 1,
   "id": "minecraft-armored-mrap-entity-id-inspect-2073",
   "sequence": 2073,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 120,
   "command": "set -eu\nID=\"minecraft-armored-mrap-entity-id-inspect-2073\"\nSEQ=2073\nROOT=\"$HOME/.mrap_install_2072/bp\"\npushbridge-agent update --status RUNNING --stage \"Inspect actual MRAP entity identifier\" --step \"Read extracted behavior pack JSON on Tank2 and print exact entity identifiers and rideable components\" --next \"Give user the summon command only after reading description.identifier\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\ntest -d \"$ROOT\"\npython3 - \"$ROOT\" <<'PY'\nimport sys,json,pathlib\nroot=pathlib.Path(sys.argv[1])\nfiles=sorted(root.rglob(\"*.json\"))\nprint(\"BP_ROOT\",root)\nprint(\"JSON_FILES\",len(files))\nfor p in files:\n    try: d=json.loads(p.read_text())\n    except Exception as e:\n        print(\"JSON_ERROR\",p.relative_to(root),str(e)); continue\n    desc=d.get(\"minecraft:entity\",{}).get(\"description\",{})\n    ident=desc.get(\"identifier\")\n    if ident:\n        comps=d.get(\"minecraft:entity\",{}).get(\"components\",{})\n        print(\"ENTITY_FILE\",p.relative_to(root))\n        print(\"IDENTIFIER\",ident)\n        print(\"IS_SPAWNABLE\",desc.get(\"is_spawnable\"))\n        print(\"IS_SUMMONABLE\",desc.get(\"is_summonable\"))\n        print(\"COMPONENTS\",\",\".join(sorted(comps)))\n        ride=comps.get(\"minecraft:rideable\",{})\n        print(\"RIDEABLE_SEATS\",json.dumps(ride.get(\"seats\"),ensure_ascii=False))\n        print(\"RIDEABLE_FAMILY\",json.dumps(ride.get(\"family_types\"),ensure_ascii=False))\n        print(\"CONTROL_COMPONENTS\",json.dumps({k:v for k,v in comps.items() if \"control\" in k or \"input\" in k},ensure_ascii=False))\n    elif \"minecraft:item\" in d:\n        print(\"ITEM_FILE\",p.relative_to(root),\"IDENTIFIER\",d[\"minecraft:item\"].get(\"description\",{}).get(\"identifier\"))\nPY\npushbridge-agent update --status WAITING_CHATGPT --stage \"MRAP entity identifier inspection complete\" --step \"Read exact description.identifier from extracted addon entity JSON\" --next \"Return verified summon command and correct any mismatch\" --command-id \"$ID\" --sequence \"$SEQ\" >/dev/null 2>&1\n",
-  "started_at": "2026-12-21T00:15:43.696879+00:00"
+  "started_at": "2026-12-21T00:15:43.696879+00:00",
+  "completed_at": "2026-12-21T00:15:46.740532+00:00"
 }
