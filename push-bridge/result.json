@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-rebuild-2077",
-  "sequence": 2077,
+  "id": "minecraft-copy-david-phone-to-tank2-2078",
+  "sequence": 2078,
   "status": "completed",
-  "started_at": "2026-12-21T00:25:36.477960+00:00",
-  "finished_at": "2026-12-21T00:25:39.755417+00:00",
+  "started_at": "2026-12-21T01:15:18.233646+00:00",
+  "finished_at": "2026-12-21T01:16:33.056511+00:00",
   "exit_code": 0,
-  "stdout": "ARCHIVE /data/data/com.termux/files/home/Armored_MRAP_5Seat_FIXED_v1.0.2_20261221.mcaddon BYTES 54366 FILES 9\nMODEL_PATH models/entity/armored_mrap.geo.json\nMODEL_ID geometry.armored_mrap\nMOVEMENT {\"minecraft:movement\": {\"value\": 0.3}, \"minecraft:movement.basic\": {\"max_turn\": 30.0}, \"minecraft:navigation.walk\": {\"can_walk\": true, \"can_jump\": true, \"avoid_water\": true}, \"minecraft:input_ground_controlled\": {}}\nSEATS 5 DRIVER 0\nPACK_VERSIONS [1, 0, 2] [1, 0, 2]\ndevice\n-rw-rw---- 1 u0_a213 media_rw 54366 2026-12-21 03:25 /storage/emulated/0/Download/Armored_MRAP_5Seat_FIXED_v1.0.2_20261221.mcaddon\n",
-  "stderr": "/data/data/com.termux/files/home/Armored_MRAP_5Seat_FIXED_v1.0.2_20261221.mcaddon: 1 file pushed, 0 skipped. 76.5 MB/s (54366 bytes in 0.001s)\n",
+  "stdout": "device\nMINECRAFT_VERSION 1.26.71.1 VERSION_CODE 982607101\nAPK_PARTS 1\nPULLED base.apk 1111123307\nSAVED /storage/emulated/0/Download/Minecraft_1.26.71.1_David.apk\nBYTES 1111123307\n-rw-rw----. 1 u0_a208 media_rw 1.1G Dec 21 04:16 /storage/emulated/0/Download/Minecraft_1.26.71.1_David.apk\n",
+  "stderr": "",
   "error": null
 }
