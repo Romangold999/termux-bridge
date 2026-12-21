@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-city-pack-repair-tank2-2081",
-  "sequence": 2081,
+  "id": "lasvegas-city-finalize-tank2-2082",
+  "sequence": 2082,
   "status": "failed",
-  "started_at": "2026-12-21T01:35:48.878960+00:00",
-  "finished_at": "2026-12-21T01:35:51.949461+00:00",
+  "started_at": "2026-12-21T01:36:56.333556+00:00",
+  "finished_at": "2026-12-21T01:37:00.418350+00:00",
   "exit_code": 1,
-  "stdout": "PATCHED /storage/emulated/0/Download/LasVegas-City/generate_city.py\n",
-  "stderr": "Traceback (most recent call last):\n  File \"/storage/emulated/0/Download/LasVegas-City/generate_city.py\", line 210, in <module>\n    tower(\"tower_a\",-150,-20,26,26,82,\"blue_stained_glass\",\"blackstone\",\"gold_block\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/storage/emulated/0/Download/LasVegas-City/generate_city.py\", line 59, in tower\n    fill(cx-1,h+9,cz-1,cx+1,h+12,glass),\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: fill() missing 1 required positional argument: 'b'\n",
+  "stdout": "AST_FILL_CALL_AUDIT=PASS\nFILL_JOIN_LINE '    return \"\\\\n\".join(out)'\nPACK /storage/emulated/0/Download/LasVegas-City/Las_Vegas_City_Premium.mcpack BYTES 34158 FILES 24 FUNCTIONS 22 COMMANDS 4533\nMANIFEST_UUID e22993f3-88f0-45ca-81d1-2b16aeb26660 MIN_ENGINE [1, 26, 0]\nFUNCTIONS roads,boulevard,sphere,resort,pyramid,park_west,park_east,park_south,tower_a,tower_b,tower_c,tower_d,tower_e,tower_f,tower_g,tower_h,tower_i,tower_j,casinos,details,build,help\n",
+  "stderr": "mkdir: cannot create directory ‘/storage/emulated/0/Android/data/com.mojang.minecraftpe’: Permission denied\n",
   "error": null
 }
