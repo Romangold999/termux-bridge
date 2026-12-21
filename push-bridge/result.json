@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-archive-inspect-2071",
-  "sequence": 2071,
+  "id": "minecraft-armored-mrap-direct-install-2072",
+  "sequence": 2072,
   "status": "failed",
-  "started_at": "2026-12-20T23:59:53.427837+00:00",
-  "finished_at": "2026-12-20T23:59:56.274426+00:00",
-  "exit_code": 127,
-  "stdout": "",
-  "stderr": "/system/bin/sh: python3: inaccessible or not found\n",
+  "started_at": "2026-12-21T00:05:22.557031+00:00",
+  "finished_at": "2026-12-21T00:05:25.919763+00:00",
+  "exit_code": 1,
+  "stdout": "device\nPACK bp NAME Armored MRAP 5-Seat | Behavior UUID bd59ca92-bd04-43a3-9adf-1243782958a2 FILES 3\nPACK rp NAME Armored MRAP 5-Seat | Resources UUID c8057345-f1a0-4d0d-9f96-4079be55bca3 FILES 6\n",
+  "stderr": "/storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon: 1 file pulled, 0 skipped. 3.6 MB/s (55919 bytes in 0.015s)\nmkdir: '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/.Armored_MRAP_BP_stage_2072': Permission denied\nmkdir: '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/resource_packs/.Armored_MRAP_RP_stage_2072': Permission denied\n",
   "error": null
 }
