@@ -2,7 +2,7 @@
   "version": 1,
   "id": "lasvegas-city-inspect-generator-and-geometry-tank2-2088",
   "sequence": 2088,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
