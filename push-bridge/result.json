@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "tank2-disconnect-david-and-minecraft-preflight-2079",
-  "sequence": 2079,
-  "status": "completed",
-  "started_at": "2026-12-21T01:32:19.872775+00:00",
-  "finished_at": "2026-12-21T01:32:22.899284+00:00",
-  "exit_code": 0,
-  "stdout": "disconnected 192.168.0.100:46197\nADB_DEVICES:\nList of devices attached\n\nMINECRAFT_PACKAGE:\nINSTALLED=YES\n-rw-rw----. 1 u0_a208 media_rw 1.1G Dec 21 04:16 /storage/emulated/0/Download/Minecraft_1.26.71.1_David.apk\nSTORAGE:\nFilesystem      Size Used Avail Use% Mounted on\n/dev/fuse       466G 373G   93G  81% /storage/emulated\nPROJECT_DIR=/storage/emulated/0/Download/LasVegas-City\n",
-  "stderr": "bash: line 10: dumpsys: command not found\n",
+  "id": "lasvegas-city-pack-build-tank2-2080",
+  "sequence": 2080,
+  "status": "failed",
+  "started_at": "2026-12-21T01:34:34.358378+00:00",
+  "finished_at": "2026-12-21T01:34:37.651653+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/storage/emulated/0/Download/LasVegas-City/generate_city.py\", line 198, in <module>\n    tower(\"tower_a\",-150,-20,26,26,82,\"blue_stained_glass\",\"blackstone\",\"gold_block\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/storage/emulated/0/Download/LasVegas-City/generate_city.py\", line 46, in tower\n    fill(cx-2,h+3,cz-2,cx+2,h+8,accent),\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: fill() missing 1 required positional argument: 'b'\n",
   "error": null
 }
