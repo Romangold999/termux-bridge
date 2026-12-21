@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-direct-install-2072",
-  "sequence": 2072,
-  "status": "failed",
-  "started_at": "2026-12-21T00:05:22.557031+00:00",
-  "finished_at": "2026-12-21T00:05:25.919763+00:00",
-  "exit_code": 1,
-  "stdout": "device\nPACK bp NAME Armored MRAP 5-Seat | Behavior UUID bd59ca92-bd04-43a3-9adf-1243782958a2 FILES 3\nPACK rp NAME Armored MRAP 5-Seat | Resources UUID c8057345-f1a0-4d0d-9f96-4079be55bca3 FILES 6\n",
-  "stderr": "/storage/emulated/0/Download/Armored_MRAP_5Seat_20261221.mcaddon: 1 file pulled, 0 skipped. 3.6 MB/s (55919 bytes in 0.015s)\nmkdir: '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs/.Armored_MRAP_BP_stage_2072': Permission denied\nmkdir: '/sdcard/Android/data/com.mojang.minecraftpe/files/games/com.mojang/resource_packs/.Armored_MRAP_RP_stage_2072': Permission denied\n",
+  "id": "minecraft-armored-mrap-entity-id-inspect-2073",
+  "sequence": 2073,
+  "status": "completed",
+  "started_at": "2026-12-21T00:15:43.696879+00:00",
+  "finished_at": "2026-12-21T00:15:46.740532+00:00",
+  "exit_code": 0,
+  "stdout": "BP_ROOT /data/data/com.termux/files/home/.mrap_install_2072/bp\nJSON_FILES 2\nENTITY_FILE entities/armored_mrap.entity.json\nIDENTIFIER mrap:armored_mrap\nIS_SPAWNABLE True\nIS_SUMMONABLE True\nCOMPONENTS minecraft:collision_box,minecraft:health,minecraft:input_ground_controlled,minecraft:movement,minecraft:movement.basic,minecraft:nameable,minecraft:physics,minecraft:pushable,minecraft:rideable,minecraft:type_family,minecraft:variable_max_auto_step\nRIDEABLE_SEATS [{\"position\": [-0.62, 1.05, -1.05], \"lock_rider_rotation\": 0}, {\"position\": [0.62, 1.05, -1.05], \"lock_rider_rotation\": 0}, {\"position\": [-0.82, 1.05, 0.65], \"lock_rider_rotation\": 0}, {\"position\": [0.0, 1.05, 0.65], \"lock_rider_rotation\": 0}, {\"position\": [0.82, 1.05, 0.65], \"lock_rider_rotation\": 0}]\nRIDEABLE_FAMILY [\"player\"]\nCONTROL_COMPONENTS {\"minecraft:input_ground_controlled\": {}}\n",
+  "stderr": "",
   "error": null
 }
