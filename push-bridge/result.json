@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "lasvegas-megacity-skyscraper-redesign-tank2-2089",
-  "sequence": 2089,
-  "status": "failed",
-  "started_at": "2026-12-21T01:54:25.199848+00:00",
-  "finished_at": "2026-12-21T01:54:28.897817+00:00",
-  "exit_code": 1,
-  "stdout": "PATCHED_GENERATOR 17546 bytes\nTOWER_FUNCTIONS 15\nMEGACITY_PACK_OUTPUT True\nPACK /storage/emulated/0/Download/LasVegas-City/Las_Vegas_Megacity_v2.mcpack BYTES 85372 FILES 29 FUNCTIONS 27 COMMANDS 12884\nMANIFEST_UUID a4a5c76b-1cda-458b-83f3-85e711d0de63 MIN_ENGINE [1, 26, 0]\nFUNCTIONS roads,boulevard,sphere,resort,pyramid,park_west,park_east,park_south,tower_a,tower_b,tower_c,tower_d,tower_e,tower_f,tower_g,tower_h,tower_i,tower_j,tower_k,tower_l,tower_m,tower_n,tower_o,casinos,details,build,help\n",
-  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\nValueError: invalid literal for int() with base 10: ''\n",
+  "id": "lasvegas-megacity-v2-final-audit-tank2-2090",
+  "sequence": 2090,
+  "status": "completed",
+  "started_at": "2026-12-21T01:55:49.361625+00:00",
+  "finished_at": "2026-12-21T01:55:52.270657+00:00",
+  "exit_code": 0,
+  "stdout": "ZIP_INTEGRITY=PASS\nFUNCTIONS 27 COMMANDS 12895 FILL_COMMANDS 12756 MAX_FILL_VOLUME 32634\nSKYSCRAPERS 15 MAX_RELATIVE_HEIGHT 260\nTOWER_HEIGHTS [('a', 220), ('b', 250), ('c', 235), ('d', 210), ('e', 255), ('f', 240), ('g', 260), ('h', 215), ('i', 245), ('j', 200), ('k', 220), ('l', 235), ('m', 205), ('n', 190), ('o', 225)]\nPACK_BYTES 85372 PACK_PATH /storage/emulated/0/Download/LasVegas-City/Las_Vegas_Megacity_v2.mcpack\nMANIFEST Las Vegas MEGACITY — Skyline Edition [2, 0, 0]\nBUILD_REFERENCES_15_TOWERS=PASS\nAUDIT=PASS\n",
+  "stderr": "",
   "error": null
 }
