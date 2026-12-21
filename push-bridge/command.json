@@ -2,10 +2,11 @@
   "version": 1,
   "id": "inspect-download-bin-tank2-2097",
   "sequence": 2097,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
   "command": "set -eu\necho '--- AGENT LOOP ---'\npushbridge-agent show || true\necho '--- BIN FILES IN DOWNLOADS ---'\npython - <<'PY'\nfrom pathlib import Path\nd=Path('/storage/emulated/0/Download')\nfiles=sorted((p for p in d.rglob('*') if p.is_file() and p.suffix.lower()=='.bin'),key=lambda p:p.stat().st_mtime,reverse=True)\nif not files:\n print('NO_BIN_FILES_FOUND')\nelse:\n for p in files[:30]:\n  b=p.open('rb').read(64)\n  print('PATH:',p)\n  print('SIZE:',p.stat().st_size)\n  print('HEADER_HEX:',b.hex(' '))\n  print('HEADER_ASCII:', ''.join(chr(x) if 32<=x<127 else '.' for x in b))\nPY",
-  "started_at": "2026-12-21T03:02:04.904079+00:00"
+  "started_at": "2026-12-21T03:02:04.904079+00:00",
+  "completed_at": "2026-12-21T03:02:17.230713+00:00"
 }
