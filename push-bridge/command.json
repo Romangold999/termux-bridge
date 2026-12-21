@@ -2,7 +2,7 @@
   "version": 1,
   "id": "inspect-download-bin-tank2-2097",
   "sequence": 2097,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 180,
