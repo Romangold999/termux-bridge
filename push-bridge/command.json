@@ -2,7 +2,7 @@
   "version": 1,
   "id": "lasvegas-investigate-identical-in-game-build-tank2-2091",
   "sequence": 2091,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "approved",
   "timeout_seconds": 300,
