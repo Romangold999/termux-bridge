@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "minecraft-armored-mrap-asset-check-2075",
-  "sequence": 2075,
-  "status": "failed",
-  "started_at": "2026-12-21T00:23:13.314345+00:00",
-  "finished_at": "2026-12-21T00:23:16.164416+00:00",
-  "exit_code": 1,
-  "stdout": "ARCHIVE_ROOT [\"Armored_MRAP_BP_20261221/\", \"Armored_MRAP_BP_20261221/entities/\", \"Armored_MRAP_BP_20261221/entities/armored_mrap.entity.json\", \"Armored_MRAP_BP_20261221/manifest.json\", \"Armored_MRAP_BP_20261221/pack_icon.png\", \"Armored_MRAP_RP_20261221/\", \"Armored_MRAP_RP_20261221/entity/\", \"Armored_MRAP_RP_20261221/entity/armored_mrap.geo.json\", \"Armored_MRAP_RP_20261221/entity/armored_mrap.entity.json\", \"Armored_MRAP_RP_20261221/textures/\", \"Armored_MRAP_RP_20261221/textures/entity/\", \"Armored_MRAP_RP_20261221/textures/entity/armored_mrap.png\", \"Armored_MRAP_RP_20261221/render_controllers/\", \"Armored_MRAP_RP_20261221/render_controllers/armored_mrap.render_controllers.json\", \"Armored_MRAP_RP_20261221/manifest.json\", \"Armored_MRAP_RP_20261221/pack_icon.png\"]\nPNG_SIGNATURE 89504e470d0a1a0a SIZE 48400\nPNG_IHDR (256, 256, 8, 6, 0, 0, 0)\nPNG_CHUNKS [('IHDR', 13), ('IDAT', 48343), ('IEND', 0)]\nPIL_IMAGE (256, 256) ALPHA_BBOX (0, 0, 256, 256) ALPHA_EXTREMA (255, 255) COLORS 16\nINSTALLED_DIR behavior_packs\nINSTALLED_DIR resource_packs\n",
-  "stderr": "bash: line 38: d: unbound variable\n",
+  "id": "minecraft-armored-mrap-rebuild-2076",
+  "sequence": 2076,
+  "status": "completed",
+  "started_at": "2026-12-21T00:24:26.233829+00:00",
+  "finished_at": "2026-12-21T00:24:29.858896+00:00",
+  "exit_code": 0,
+  "stdout": "device\n===BEHAVIOR_PACKS===\nArmoredMRA\nChateaudeP\nLuxuryMans\nMININUKEX4\nMININUKE—G\nRoyalPalac\nSmartHomeB\nКраснодар—\nПаркГалицк\nПаркГалицк(1)\nЭйфелеваба\nЭйфелеваба(1)\n===RESOURCE_PACKS===\nArmoredMRA\nARCHIVE /data/data/com.termux/files/home/Armored_MRAP_5Seat_FIXED_20261221.mcaddon BYTES 54388 FILES 9\nENTITY {'value': 0.3} {'max_turn': 30.0} {'can_walk': True, 'can_jump': True, 'avoid_water': True}\nSEATS 5 DRIVER_SEAT 0\nBP_UUID bd59ca92-bd04-43a3-9adf-1243782958a2\nRP_UUID c8057345-f1a0-4d0d-9f96-4079be55bca3\n-rw-rw---- 1 u0_a213 media_rw 54388 2026-12-21 03:24 /storage/emulated/0/Download/Armored_MRAP_5Seat_FIXED_20261221.mcaddon\n",
+  "stderr": "/data/data/com.termux/files/home/Armored_MRAP_5Seat_FIXED_20261221.mcaddon: 1 file pushed, 0 skipped. 14.1 MB/s (54388 bytes in 0.004s)\n",
   "error": null
 }
