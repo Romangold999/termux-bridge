@@ -2,7 +2,7 @@
   "version": 1,
   "id": "pushbridge-live-health-2102",
   "sequence": 2102,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
