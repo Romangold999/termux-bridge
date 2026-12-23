@@ -2,10 +2,11 @@
   "version": 1,
   "id": "sharp-tv-volume-plus-10-points-2110",
   "sequence": 2110,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
   "command": "pushbridge-agent update --status RUNNING --stage \"Увеличение громкости Sharp на 10 пунктов\" --step \"Проверено: STREAM_MUSIC сейчас 12 из 100; прибавить 10 пунктов\" --next \"Проверить итоговое значение 22 из 100\" --command-id sharp-tv-volume-plus-10-points-2110 --sequence 2110 && adb -s 192.168.0.104:5555 shell cmd media_session volume --stream 3 --set 22 && echo '== VERIFY STREAM_MUSIC ==' && adb -s 192.168.0.104:5555 shell dumpsys audio | sed -n '/- STREAM_MUSIC:/,/ - STREAM_/p' | head -14",
-  "started_at": "2026-12-23T16:57:46.909905+00:00"
+  "started_at": "2026-12-23T16:57:46.909905+00:00",
+  "completed_at": "2026-12-23T16:57:50.187693+00:00"
 }
