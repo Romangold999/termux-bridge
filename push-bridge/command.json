@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-roblox-series-2122",
   "sequence": 2122,
-  "status": "failed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
