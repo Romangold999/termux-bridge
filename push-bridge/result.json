@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "verify-sharp-roblox-playback-2126",
-  "sequence": 2126,
-  "status": "failed",
-  "started_at": "2026-12-23T18:08:02.336968+00:00",
-  "finished_at": "2026-12-23T18:08:05.206842+00:00",
-  "exit_code": 1,
-  "stdout": "",
+  "id": "verify-sharp-tv-current-state-2127",
+  "sequence": 2127,
+  "status": "completed",
+  "started_at": "2026-12-23T18:09:39.181614+00:00",
+  "finished_at": "2026-12-23T18:09:41.924713+00:00",
+  "exit_code": 0,
+  "stdout": "      state=PlaybackState {state=3, position=1555, buffered position=0, speed=1.0, updated=1797566310, actions=379, custom actions=[], active item id=-1, error=null}\n",
   "stderr": "",
   "error": null
 }
