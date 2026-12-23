@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-tv-adb-connect-2103",
   "sequence": 2103,
-  "status": "timeout",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
