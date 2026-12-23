@@ -2,7 +2,7 @@
   "version": 1,
   "id": "sharp-youtube-space-2120",
   "sequence": 2120,
-  "status": "ready",
+  "status": "blocked",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 35,
