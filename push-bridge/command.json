@@ -2,10 +2,11 @@
   "version": 1,
   "id": "sharp-roblox-brookhaven-series-2124",
   "sequence": 2124,
-  "status": "running",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
   "command": "adb connect 192.168.0.104:5555 && adb -s 192.168.0.104:5555 shell am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity -a android.intent.action.VIEW -d \"https://www.youtube.com/watch?v=kw1VTqFAAAo\" && sleep 3 && adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -m1 \"state=\"",
-  "started_at": "2026-12-23T18:05:58.559197+00:00"
+  "started_at": "2026-12-23T18:05:58.559197+00:00",
+  "completed_at": "2026-12-23T18:06:04.780800+00:00"
 }
