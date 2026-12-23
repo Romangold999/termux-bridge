@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-youtube-foreground-check-2112",
-  "sequence": 2112,
-  "status": "completed",
+  "id": "sharp-tv-youtube-search-diagnostics-2113",
+  "sequence": 2113,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 40,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка открытого YouTube на Sharp\" --step \"Считать активное приложение непосредственно на телевизоре\" --next \"Подтвердить, что YouTube открыт и поиск Roblox отображается\" --command-id sharp-tv-youtube-foreground-check-2112 --sequence 2112 && echo '== TV FOREGROUND ==' && adb -s 192.168.0.104:5555 shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -5 && echo '== TV WINDOW ==' && adb -s 192.168.0.104:5555 shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -5 && echo '== YOUTUBE PROCESS ==' && adb -s 192.168.0.104:5555 shell pidof com.google.android.youtube",
-  "started_at": "2026-12-23T17:19:53.602547+00:00",
-  "completed_at": "2026-12-23T17:19:57.212335+00:00"
+  "timeout_seconds": 60,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика поиска YouTube TV\" --step \"Проверить поддерживаемые поисковые Activity и текущий интерфейс\" --next \"Выбрать рабочий способ поиска и запуска видео Roblox\" --command-id sharp-tv-youtube-search-diagnostics-2113 --sequence 2113 && echo '== PACKAGE ACTIVITIES ==' && adb -s 192.168.0.104:5555 shell dumpsys package com.google.android.youtube.tv | grep -E 'Activity Resolver Table|android.intent.action.SEARCH|android.intent.action.VIEW|youtube.tv|SearchActivity|search' | head -100 && echo '== RESOLVE SEARCH ==' && adb -s 192.168.0.104:5555 shell cmd package resolve-activity --brief -a android.intent.action.SEARCH -p com.google.android.youtube.tv && echo '== UI HIERARCHY ==' && adb -s 192.168.0.104:5555 shell uiautomator dump /sdcard/youtube-ui.xml >/dev/null 2>&1 && adb -s 192.168.0.104:5555 shell cat /sdcard/youtube-ui.xml | head -c 14000"
 }
