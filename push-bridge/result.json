@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "pushbridge-roundtrip-check-2121",
-  "sequence": 2121,
-  "status": "completed",
-  "started_at": "2026-12-23T17:55:17.916274+00:00",
-  "finished_at": "2026-12-23T17:55:20.923243+00:00",
-  "exit_code": 0,
-  "stdout": "Push bridge: RUNNING (PID 29309)\nTunnel URL: https://fresh-valley-b07ff48b.tunnl.gg\n",
+  "id": "sharp-roblox-series-2122",
+  "sequence": 2122,
+  "status": "failed",
+  "started_at": "2026-12-23T17:58:57.248360+00:00",
+  "finished_at": "2026-12-23T17:59:03.216252+00:00",
+  "exit_code": 1,
+  "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... cmp=com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity }\n",
   "stderr": "",
   "error": null
 }
