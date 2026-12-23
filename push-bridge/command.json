@@ -2,10 +2,11 @@
   "version": 1,
   "id": "sharp-tv-volume-read-2109",
   "sequence": 2109,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 30,
   "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Увеличение громкости Sharp на 10 процентов\" --step \"Предыдущее изменение выполнено с неверным разбором строки Current; требуется корректно прочитать реальный уровень\" --next \"Считать точный уровень STREAM_MUSIC и затем прибавить 10 пунктов\" --command-id sharp-tv-volume-plus-10pct-2108 --sequence 2108 && pushbridge-agent update --status RUNNING --stage \"Проверка фактической громкости Sharp\" --step \"Считать все представления громкости, ничего не менять\" --next \"Исправить уровень громкости на +10 пунктов\" --command-id sharp-tv-volume-read-2109 --sequence 2109 && echo '== MEDIA SESSION =='; adb -s 192.168.0.104:5555 shell cmd media_session volume --stream 3 --get 2>&1; echo '== AUDIO STREAM MUSIC =='; adb -s 192.168.0.104:5555 shell dumpsys audio | sed -n '/- STREAM_MUSIC:/,/ - STREAM_/p' | head -35; echo '== MEDIA VOLUME SERVICE =='; adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -i -E 'volume|music' | head -25",
-  "started_at": "2026-12-23T16:57:08.118601+00:00"
+  "started_at": "2026-12-23T16:57:08.118601+00:00",
+  "completed_at": "2026-12-23T16:57:11.478263+00:00"
 }
