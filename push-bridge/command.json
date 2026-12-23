@@ -2,10 +2,11 @@
   "version": 1,
   "id": "verify-sharp-roblox-playback-2126",
   "sequence": 2126,
-  "status": "running",
+  "status": "failed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 12,
   "command": "adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -m1 \"state=\"",
-  "started_at": "2026-12-23T18:08:02.336968+00:00"
+  "started_at": "2026-12-23T18:08:02.336968+00:00",
+  "completed_at": "2026-12-23T18:08:05.206842+00:00"
 }
