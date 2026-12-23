@@ -1,1 +1,11 @@
-{"version":1,"id":"sharp-tv-adb-connect-2107","sequence":2107,"status":"ready","operation":"shell","approval":"not_required","timeout_seconds":40,"command":"pushbridge-agent update --status WAITING_CHATGPT --stage \"Повторная проверка Sharp AQUOS_TVE19A\" --step \"Проверка TCP доступности завершена: 192.168.0.104:5555 открыт\" --next \"Подключить ADB и проверить модель телевизора\" --command-id sharp-tv-live-check-2106 --sequence 2106 && pushbridge-agent update --status RUNNING --stage \"ADB подключение к Sharp AQUOS_TVE19A\" --step \"Подключиться к 192.168.0.104:5555 и проверить состояние авторизации и модель\" --next \"Проверить управление телевизором\" --command-id sharp-tv-adb-connect-2107 --sequence 2107 && timeout 15 adb connect 192.168.0.104:5555; echo '== DEVICES =='; adb devices -l; echo '== STATE =='; adb -s 192.168.0.104:5555 get-state 2>&1; echo '== MODEL =='; adb -s 192.168.0.104:5555 shell 'getprop ro.product.model; getprop ro.product.device; id' 2>&1"}
+{
+  "version": 1,
+  "id": "sharp-tv-adb-connect-2107",
+  "sequence": 2107,
+  "status": "running",
+  "operation": "shell",
+  "approval": "not_required",
+  "timeout_seconds": 40,
+  "command": "pushbridge-agent update --status WAITING_CHATGPT --stage \"Повторная проверка Sharp AQUOS_TVE19A\" --step \"Проверка TCP доступности завершена: 192.168.0.104:5555 открыт\" --next \"Подключить ADB и проверить модель телевизора\" --command-id sharp-tv-live-check-2106 --sequence 2106 && pushbridge-agent update --status RUNNING --stage \"ADB подключение к Sharp AQUOS_TVE19A\" --step \"Подключиться к 192.168.0.104:5555 и проверить состояние авторизации и модель\" --next \"Проверить управление телевизором\" --command-id sharp-tv-adb-connect-2107 --sequence 2107 && timeout 15 adb connect 192.168.0.104:5555; echo '== DEVICES =='; adb devices -l; echo '== STATE =='; adb -s 192.168.0.104:5555 get-state 2>&1; echo '== MODEL =='; adb -s 192.168.0.104:5555 shell 'getprop ro.product.model; getprop ro.product.device; id' 2>&1",
+  "started_at": "2026-12-23T16:29:26.660025+00:00"
+}
