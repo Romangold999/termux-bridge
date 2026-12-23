@@ -2,10 +2,11 @@
   "version": 1,
   "id": "sharp-tv-adb-connect-2103",
   "sequence": 2103,
-  "status": "running",
+  "status": "timeout",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "pushbridge-agent update --status RUNNING --stage \"Подключение к Sharp AQUOS_TVE19A\" --step \"Подключиться по ADB к ранее сопряжённому телевизору 192.168.0.104:5555 и проверить состояние устройства\" --next \"Проверить модель, производителя и доступность Android shell; затем подтвердить подключение\" --command-id sharp-tv-adb-connect-2103 --sequence 2103 && printf '\\n== ADB CONNECT ==\\n' && adb connect 192.168.0.104:5555 && printf '\\n== DEVICE STATE ==\\n' && adb -s 192.168.0.104:5555 get-state && printf '\\n== MODEL ==\\n' && adb -s 192.168.0.104:5555 shell getprop ro.product.model && printf '\\n== MANUFACTURER ==\\n' && adb -s 192.168.0.104:5555 shell getprop ro.product.manufacturer && printf '\\n== ANDROID VERSION ==\\n' && adb -s 192.168.0.104:5555 shell getprop ro.build.version.release && printf '\\n== DEVICE IDENTITY ==\\n' && adb -s 192.168.0.104:5555 shell 'echo connected && id'",
-  "started_at": "2026-12-23T16:20:30.648391+00:00"
+  "started_at": "2026-12-23T16:20:30.648391+00:00",
+  "completed_at": "2026-12-23T16:22:03.272229+00:00"
 }
