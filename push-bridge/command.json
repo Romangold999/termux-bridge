@@ -6,5 +6,6 @@
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 35,
-  "command": "adb -s 192.168.0.104:5555 shell am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=PEN8osMMeLk' && sleep 3 && adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -m1 'state='"
+  "command": "adb -s 192.168.0.104:5555 shell am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity -a android.intent.action.VIEW -d 'https://www.youtube.com/watch?v=PEN8osMMeLk' && sleep 3 && adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -m1 'state='",
+  "status_probe": true
 }
