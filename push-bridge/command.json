@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-roblox-series-2122",
   "sequence": 2122,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
-  "command": "adb -s 192.168.0.104:5555 shell am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity -a android.intent.action.VIEW -d \"https://www.youtube.com/watch?v=AJwRBSyc2OI\" && sleep 3 && adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -m1 \"state=\""
+  "command": "adb -s 192.168.0.104:5555 shell am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity -a android.intent.action.VIEW -d \"https://www.youtube.com/watch?v=AJwRBSyc2OI\" && sleep 3 && adb -s 192.168.0.104:5555 shell dumpsys media_session | grep -m1 \"state=\"",
+  "started_at": "2026-12-23T17:58:57.248360+00:00"
 }
