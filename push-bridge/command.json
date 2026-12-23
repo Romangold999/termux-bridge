@@ -2,10 +2,11 @@
   "version": 1,
   "id": "read-alice-pushbridge-skill-2118",
   "sequence": 2118,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
   "command": "pushbridge-agent update --status RUNNING --stage \"Read Alice-created Pushbridge skill\" --step \"Прочитать навык Алисы из папки памяти Pushbridge на телефоне\" --next \"Использовать инструкции навыка для YouTube на Sharp TV\" --command-id read-alice-pushbridge-skill-2118 --sequence 2118 >/dev/null 2>&1; python - <<'PY'\nimport os\nbase=os.path.expanduser('~/storage/shared/Download/Память пушбридже')\nprint('BASE_EXISTS',os.path.isdir(base),'BASE',base)\nif not os.path.isdir(base):\n for p in ['/sdcard/Download/Память пушбридже','/storage/emulated/0/Download/Память пушбридже']:\n  print('ALT',p,os.path.isdir(p))\n  if os.path.isdir(p): base=p; break\nif os.path.isdir(base):\n files=[]\n for dp,dn,fn in os.walk(base):\n  dn[:]=[d for d in dn if d not in {'.git','node_modules'}]\n  for n in fn:\n   p=os.path.join(dp,n)\n   if n.lower().endswith(('.md','.txt','.json','.yaml','.yml')): files.append(p)\n print('FILES',len(files))\n for p in files:\n  print('\\n===== FILE:',p,'=====')\n  try:\n   s=open(p,encoding='utf-8',errors='replace').read()\n   if any(x in (os.path.basename(p)+' '+s).lower() for x in ['alice','mcp','youtube','sharp','телевиз','skill','навык']): print(s[:24000])\n   else: print('[non-matching memory file skipped]')\n  except Exception as e: print('READ_ERROR',repr(e))\nPY",
-  "started_at": "2026-12-23T17:42:22.715434+00:00"
+  "started_at": "2026-12-23T17:42:22.715434+00:00",
+  "completed_at": "2026-12-23T17:42:25.836301+00:00"
 }
