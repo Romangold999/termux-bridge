@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-adb-diagnose-2104",
-  "sequence": 2104,
-  "status": "completed",
+  "id": "sharp-tv-network-discovery-2105",
+  "sequence": 2105,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
-  "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика ADB до Sharp AQUOS_TVE19A\" --step \"Проверить сеть до ТВ, TCP 5555, ADB server и доступность adb без перезапуска служб\" --next \"По результатам выбрать безопасное исправление подключения\" --command-id sharp-tv-adb-diagnose-2104 --sequence 2104 && printf '\\n== ADB BINARY ==\\n' && command -v adb && timeout 5 adb version 2>&1 || true; printf '\\n== ADB PROCESSES ==\\n'; pgrep -af 'adb|adbd' || true; printf '\\n== NETWORK ROUTE ==\\n'; ip route get 192.168.0.104 2>&1 || true; printf '\\n== TCP PROBES ==\\n'; python - <<'PY'\nimport socket\nfor host,port in [('192.168.0.104',5555),('127.0.0.1',5037)]:\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect((host,port)); print(f'{host}:{port} OPEN')\n except Exception as e: print(f'{host}:{port} {type(e).__name__}: {e}')\n finally: s.close()\nPY\nprintf '\\n== ADB DEVICES (8s limit) ==\\n'; timeout 8 adb devices -l 2>&1; printf 'adb_devices_exit=%s\\n' \"$?\"",
-  "started_at": "2026-12-23T16:22:54.323942+00:00",
-  "completed_at": "2026-12-23T16:23:01.100607+00:00"
+  "timeout_seconds": 45,
+  "command": "pushbridge-agent update --status RUNNING --stage \"Поиск Sharp в локальной сети\" --step \"Проверить соседей сети и найти устройства с открытым ADB 5555, не меняя настройки\" --next \"Подключиться к найденному Sharp и проверить модель\" --command-id sharp-tv-network-discovery-2105 --sequence 2105 && python - <<'PY'\nimport socket, concurrent.futures, subprocess\nprint('== NEIGHBOURS ==')\nr=subprocess.run(['ip','neigh'],capture_output=True,text=True,timeout=4); print(r.stdout or r.stderr)\nprint('== LOCAL ADB SCAN 192.168.0.0/24:5555 ==')\ndef probe(i):\n h=f'192.168.0.{i}'; s=socket.socket(); s.settimeout(.35)\n try:\n  s.connect((h,5555)); return h\n except: return None\n finally: s.close()\nwith concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:\n found=[x for x in ex.map(probe,range(1,255)) if x]\nprint('ADB_5555_OPEN:', found if found else 'NONE')\nprint('== GATEWAY ==')\nr=subprocess.run(['getprop','dhcp.wlan0.gateway'],capture_output=True,text=True); print(r.stdout.strip())\nPY"
 }
