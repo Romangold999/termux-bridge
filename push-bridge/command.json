@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "sharp-tv-youtube-roblox-series-2111",
-  "sequence": 2111,
-  "status": "completed",
+  "id": "sharp-tv-youtube-foreground-check-2112",
+  "sequence": 2112,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 40,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Открытие поиска сериала Roblox на YouTube\" --step \"Проверить установленное приложение YouTube и открыть поиск по запросу сериал из Roblox\" --next \"Убедиться, что YouTube открыл страницу результатов\" --command-id sharp-tv-youtube-roblox-series-2111 --sequence 2111 && echo '== YOUTUBE PACKAGES ==' && pm list packages | grep -i youtube && echo '== OPEN YOUTUBE SEARCH ==' && am start -a android.intent.action.VIEW -d 'https://www.youtube.com/results?search_query=%D1%81%D0%B5%D1%80%D0%B8%D0%B0%D0%BB+%D0%B8%D0%B7+%D1%80%D0%BE%D0%B1%D0%BB%D0%BE%D0%BA%D1%81%D0%B0' && sleep 3 && echo '== FOREGROUND ==' && dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3",
-  "started_at": "2026-12-23T17:19:07.140995+00:00",
-  "completed_at": "2026-12-23T17:19:14.853907+00:00"
+  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка открытого YouTube на Sharp\" --step \"Считать активное приложение непосредственно на телевизоре\" --next \"Подтвердить, что YouTube открыт и поиск Roblox отображается\" --command-id sharp-tv-youtube-foreground-check-2112 --sequence 2112 && echo '== TV FOREGROUND ==' && adb -s 192.168.0.104:5555 shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -5 && echo '== TV WINDOW ==' && adb -s 192.168.0.104:5555 shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -5 && echo '== YOUTUBE PROCESS ==' && adb -s 192.168.0.104:5555 shell pidof com.google.android.youtube"
 }
