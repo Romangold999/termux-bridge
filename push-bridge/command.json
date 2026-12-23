@@ -2,10 +2,11 @@
   "version": 1,
   "id": "alice-mcp-call-inspection-2116",
   "sequence": 2116,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 120,
   "command": "pushbridge-agent update --status RUNNING --stage \"Read existing Alice MCP calls only\" --step \"Прочитать MCP-конфиги, скрипты и историю вызовов без изменений\" --next \"Выделить точные инструменты, параметры и YouTube-команды Алисы\" --command-id alice-mcp-call-inspection-2116 --sequence 2116 && python - <<'PY'\nimport os,re\nhome=os.path.expanduser('~')\nroots=[os.path.join(home,'.config'),os.path.join(home,'.local/share'),os.path.join(home,'.local/bin'),os.path.join(home,'bin'),os.path.join(home,'scripts'),os.path.join(home,'projects'),home]\nexts={'.json','.js','.mjs','.cjs','.py','.sh','.toml','.yaml','.yml','.md','.log','.history'}\nneedles=re.compile(r'mcp|alice|youtube|pushbridge|tool_call|tools/list|tools/call',re.I)\nsecret=re.compile(r'(?i)(token|secret|password|api[_-]?key|authorization)(\\\\s*[=:]\\\\s*)([^,;\\\\s\\\"\\']+)')\nseen=set(); count=0\nfor root in roots:\n  if not os.path.isdir(root): continue\n  for dp,dn,fn in os.walk(root):\n    dn[:]=[d for d in dn if d not in {'node_modules','.git','.cache','.npm','__pycache__','venv','.venv'}]\n    for name in fn:\n      p=os.path.join(dp,name)\n      if p in seen: continue\n      seen.add(p)\n      if name in {'.bash_history','.zsh_history'} or os.path.splitext(name)[1].lower() in exts:\n        try:\n          if os.path.getsize(p)>700000: continue\n          with open(p,encoding='utf-8',errors='ignore') as h: lines=h.readlines()\n        except: continue\n        matches=[]\n        for i,line in enumerate(lines):\n          if needles.search(line):\n            line=secret.sub(lambda m:m.group(1)+m.group(2)+'[REDACTED]',line)\n            line=re.sub(r'(?i)(bearer\\\\s+)[A-Za-z0-9._~+/-]+=*',r'\\\\1[REDACTED]',line)\n            matches.append((i+1,line.strip()[:420]))\n        if matches:\n          print('\\\\n### '+p)\n          for i,line in matches[:12]: print(f'{i}: {line}')\n          count+=1\n          if count>=90: raise SystemExit\nprint('\\\\nFILES_WITH_MATCHES:',count)\nPY",
-  "started_at": "2026-12-23T17:28:08.553010+00:00"
+  "started_at": "2026-12-23T17:28:08.553010+00:00",
+  "completed_at": "2026-12-23T17:28:11.659449+00:00"
 }
