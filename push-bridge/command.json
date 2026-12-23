@@ -2,9 +2,10 @@
   "version": 1,
   "id": "sharp-tv-adb-diagnose-2104",
   "sequence": 2104,
-  "status": "ready",
+  "status": "running",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика ADB до Sharp AQUOS_TVE19A\" --step \"Проверить сеть до ТВ, TCP 5555, ADB server и доступность adb без перезапуска служб\" --next \"По результатам выбрать безопасное исправление подключения\" --command-id sharp-tv-adb-diagnose-2104 --sequence 2104 && printf '\\n== ADB BINARY ==\\n' && command -v adb && timeout 5 adb version 2>&1 || true; printf '\\n== ADB PROCESSES ==\\n'; pgrep -af 'adb|adbd' || true; printf '\\n== NETWORK ROUTE ==\\n'; ip route get 192.168.0.104 2>&1 || true; printf '\\n== TCP PROBES ==\\n'; python - <<'PY'\nimport socket\nfor host,port in [('192.168.0.104',5555),('127.0.0.1',5037)]:\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect((host,port)); print(f'{host}:{port} OPEN')\n except Exception as e: print(f'{host}:{port} {type(e).__name__}: {e}')\n finally: s.close()\nPY\nprintf '\\n== ADB DEVICES (8s limit) ==\\n'; timeout 8 adb devices -l 2>&1; printf 'adb_devices_exit=%s\\n' \"$?\""
+  "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика ADB до Sharp AQUOS_TVE19A\" --step \"Проверить сеть до ТВ, TCP 5555, ADB server и доступность adb без перезапуска служб\" --next \"По результатам выбрать безопасное исправление подключения\" --command-id sharp-tv-adb-diagnose-2104 --sequence 2104 && printf '\\n== ADB BINARY ==\\n' && command -v adb && timeout 5 adb version 2>&1 || true; printf '\\n== ADB PROCESSES ==\\n'; pgrep -af 'adb|adbd' || true; printf '\\n== NETWORK ROUTE ==\\n'; ip route get 192.168.0.104 2>&1 || true; printf '\\n== TCP PROBES ==\\n'; python - <<'PY'\nimport socket\nfor host,port in [('192.168.0.104',5555),('127.0.0.1',5037)]:\n s=socket.socket(); s.settimeout(3)\n try:\n  s.connect((host,port)); print(f'{host}:{port} OPEN')\n except Exception as e: print(f'{host}:{port} {type(e).__name__}: {e}')\n finally: s.close()\nPY\nprintf '\\n== ADB DEVICES (8s limit) ==\\n'; timeout 8 adb devices -l 2>&1; printf 'adb_devices_exit=%s\\n' \"$?\"",
+  "started_at": "2026-12-23T16:22:54.323942+00:00"
 }
