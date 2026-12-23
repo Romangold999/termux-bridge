@@ -2,10 +2,11 @@
   "version": 1,
   "id": "find-chatgpt-tv-skill-2123",
   "sequence": 2123,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 25,
   "command": "find '/storage/emulated/0/Download/Память пушбридже' -maxdepth 2 -type f -iname '*chatgpt*tv*' -print -exec sh -c 'printf '\\''\\n===== %s =====\\n'\\'' \"$1\"; cat \"$1\"; printf '\\''\\n===== END =====\\n'\\''' _ {} \\;",
-  "started_at": "2026-12-23T18:04:25.014731+00:00"
+  "started_at": "2026-12-23T18:04:25.014731+00:00",
+  "completed_at": "2026-12-23T18:04:28.196936+00:00"
 }
