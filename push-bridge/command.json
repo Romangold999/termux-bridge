@@ -1,12 +1,10 @@
 {
   "version": 1,
-  "id": "pushbridge-live-health-2102",
-  "sequence": 2102,
-  "status": "acknowledged",
+  "id": "sharp-tv-adb-connect-2103",
+  "sequence": 2103,
+  "status": "ready",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
-  "command": "pushbridge-agent update --status RUNNING --stage \"Проверка Pushbridge live health\" --step \"Проверить работающий демон, локальные health/status и публичный tunnel endpoint\" --next \"Сверить фактическое состояние и сообщить результат без изменения конфигурации\" --command-id pushbridge-live-health-2102 --sequence 2102 && printf '\\n== PUSHBRIDGE STATUS ==\\n' && pushbridge status && printf '\\n== LOCAL HEALTH ==\\n' && curl -fsS --max-time 8 http://127.0.0.1:18766/health && printf '\\n== LOCAL STATUS ==\\n' && curl -fsS --max-time 8 http://127.0.0.1:18766/status && printf '\\n== PUBLIC HEALTH ==\\n' && URL=\"$(cat ~/.config/termux-push-bridge/config.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get(\"tunnel_url\", \"\"))')\" && printf 'Configured tunnel: %s\\n' \"$URL\" && test -n \"$URL\" && curl -fsS --max-time 12 \"$URL/health\" && printf '\\n== PUBLIC STATUS ==\\n' && curl -fsS --max-time 12 \"$URL/status\"",
-  "started_at": "2026-12-22T21:47:08.908731+00:00",
-  "completed_at": "2026-12-22T21:47:14.038765+00:00"
+  "command": "pushbridge-agent update --status RUNNING --stage \"Подключение к Sharp AQUOS_TVE19A\" --step \"Подключиться по ADB к ранее сопряжённому телевизору 192.168.0.104:5555 и проверить состояние устройства\" --next \"Проверить модель, производителя и доступность Android shell; затем подтвердить подключение\" --command-id sharp-tv-adb-connect-2103 --sequence 2103 && printf '\\n== ADB CONNECT ==\\n' && adb connect 192.168.0.104:5555 && printf '\\n== DEVICE STATE ==\\n' && adb -s 192.168.0.104:5555 get-state && printf '\\n== MODEL ==\\n' && adb -s 192.168.0.104:5555 shell getprop ro.product.model && printf '\\n== MANUFACTURER ==\\n' && adb -s 192.168.0.104:5555 shell getprop ro.product.manufacturer && printf '\\n== ANDROID VERSION ==\\n' && adb -s 192.168.0.104:5555 shell getprop ro.build.version.release && printf '\\n== DEVICE IDENTITY ==\\n' && adb -s 192.168.0.104:5555 shell 'echo connected && id'"
 }
