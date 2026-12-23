@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "id": "sharp-roblox-brookhaven-retry-2125",
-  "sequence": 2125,
-  "status": "completed",
-  "started_at": "2026-12-23T18:06:50.114635+00:00",
-  "finished_at": "2026-12-23T18:06:52.770058+00:00",
-  "exit_code": 0,
-  "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... cmp=com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity }\n",
+  "id": "verify-sharp-roblox-playback-2126",
+  "sequence": 2126,
+  "status": "failed",
+  "started_at": "2026-12-23T18:08:02.336968+00:00",
+  "finished_at": "2026-12-23T18:08:05.206842+00:00",
+  "exit_code": 1,
+  "stdout": "",
   "stderr": "",
   "error": null
 }
