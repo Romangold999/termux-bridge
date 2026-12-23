@@ -2,10 +2,11 @@
   "version": 1,
   "id": "sharp-tv-youtube-search-diagnostics-2113",
   "sequence": 2113,
-  "status": "running",
+  "status": "completed",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 60,
   "command": "pushbridge-agent update --status RUNNING --stage \"Диагностика поиска YouTube TV\" --step \"Проверить поддерживаемые поисковые Activity и текущий интерфейс\" --next \"Выбрать рабочий способ поиска и запуска видео Roblox\" --command-id sharp-tv-youtube-search-diagnostics-2113 --sequence 2113 && echo '== PACKAGE ACTIVITIES ==' && adb -s 192.168.0.104:5555 shell dumpsys package com.google.android.youtube.tv | grep -E 'Activity Resolver Table|android.intent.action.SEARCH|android.intent.action.VIEW|youtube.tv|SearchActivity|search' | head -100 && echo '== RESOLVE SEARCH ==' && adb -s 192.168.0.104:5555 shell cmd package resolve-activity --brief -a android.intent.action.SEARCH -p com.google.android.youtube.tv && echo '== UI HIERARCHY ==' && adb -s 192.168.0.104:5555 shell uiautomator dump /sdcard/youtube-ui.xml >/dev/null 2>&1 && adb -s 192.168.0.104:5555 shell cat /sdcard/youtube-ui.xml | head -c 14000",
-  "started_at": "2026-12-23T17:22:15.472215+00:00"
+  "started_at": "2026-12-23T17:22:15.472215+00:00",
+  "completed_at": "2026-12-23T17:22:23.352629+00:00"
 }
