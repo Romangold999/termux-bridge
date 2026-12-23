@@ -2,7 +2,7 @@
   "version": 1,
   "id": "identify-alice-tv-skill-2119",
   "sequence": 2119,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
