@@ -2,7 +2,7 @@
   "version": 1,
   "id": "read-alice-pushbridge-skill-2118",
   "sequence": 2118,
-  "status": "completed",
+  "status": "acknowledged",
   "operation": "shell",
   "approval": "not_required",
   "timeout_seconds": 90,
